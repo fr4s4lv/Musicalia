@@ -34,7 +34,7 @@ const S = {
   selNota: null,      // indice della nota scelta in un accordo
   modo: 'inserisci',  // 'inserisci' | 'seleziona'
   durata: 4, punti: 0,
-  accordo: false, terzina: 0, toccoInserisce: true,
+  accordo: false, terzina: 0, toccoInserisce: true, estendi: false,
   ultima: [],         // ultima altezza per rigo
   storia: [], futuro: [],
   strumenti: [], scheda: 'note',
@@ -393,7 +393,7 @@ function suTocco(e) {
     const t = P.trova(S.comp, id);
     if (!t) return;
     S.selNota = t.ev.pausa || t.ev.note.length < 2 ? null : j;
-    seleziona(id, e.shiftKey);
+    seleziona(id, e.shiftKey || S.estendi);
     if (!t.ev.pausa) suonaNote(S.selNota != null ? [t.ev.note[S.selNota]] : t.ev.note);
     evidenzia();
     costruisciScheda();
@@ -505,6 +505,7 @@ function costruisciScheda() {
       metti(tasto('Rigo sopra', () => { S.cursore = { b: S.cursore.b, r: 0, i: S.comp.battute[S.cursore.b].righi[0].length }; S.sel = []; evidenzia(); costruisciScheda(); }, { on: S.cursore.r === 0 }));
       metti(tasto('Rigo sotto', () => { S.cursore = { b: S.cursore.b, r: 1, i: S.comp.battute[S.cursore.b].righi[1].length }; S.sel = []; evidenzia(); costruisciScheda(); }, { on: S.cursore.r === 1 }));
     }
+    metti(tasto('Seleziona più note', () => { S.estendi = !S.estendi; costruisciScheda(); }, { on: S.estendi, titolo: 'Toccare la prima e l\'ultima nota per selezionare un passaggio (come Maiusc)' }));
     metti(tasto('Il tocco scrive', () => { S.toccoInserisce = !S.toccoInserisce; costruisciScheda(); }, { on: S.toccoInserisce, titolo: 'Toccando il pentagramma si scrive una nota' }));
     metti(tasto('Elimina', eliminaSelezione, { titolo: 'Elimina (Canc)' }));
   }
@@ -650,7 +651,7 @@ function legaturaPortamento() {
 }
 function forcella(tipo) {
   const sel = selezionati();
-  if (sel.length < 2) { avviso('Selezionare almeno due note (tenere premuto Maiusc o toccare la prima e poi l\'ultima con Maiusc)'); return; }
+  if (sel.length < 2) { avviso('Selezionare almeno due note: attivare «Seleziona più note» (o tenere premuto Maiusc) e toccare la prima e l\'ultima'); return; }
   modifica(() => S.comp.forcelle.push({ da: sel[0].ev.id, a: sel[sel.length - 1].ev.id, tipo }));
 }
 function applicaTempo(nome, bpm) {
