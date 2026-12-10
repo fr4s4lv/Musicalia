@@ -23,7 +23,7 @@ jobs:
           cd omr
           pyinstaller --noconfirm --onedir --name musicalia-omr --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
           ./dist/musicalia-omr/musicalia-omr.exe prova.pdf prova.musicxml
-          echo "battute riconosciute: $(grep -c '<measure' prova.musicxml)"
+          echo "battute riconosciute: $(grep -o '<measure ' prova.musicxml | wc -l)"
           du -sh dist/musicalia-omr
       - uses: actions/upload-artifact@v4
         with:
@@ -31,13 +31,12 @@ jobs:
           path: omr/dist/musicalia-omr
 
   omr-mac:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          architecture: x64
       - name: Installa homr (versioni compatibili con i Mac Intel)
         run: |
           python -c "import platform; print('architettura', platform.machine())"
@@ -50,7 +49,7 @@ jobs:
           pyinstaller --noconfirm --onedir --name musicalia-omr --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
           file dist/musicalia-omr/musicalia-omr
           ./dist/musicalia-omr/musicalia-omr prova.pdf prova.musicxml
-          echo "battute riconosciute: $(grep -c '<measure' prova.musicxml)"
+          echo "battute riconosciute: $(grep -o '<measure ' prova.musicxml | wc -l)"
           du -sh dist/musicalia-omr
           tar czf ../omr-mac.tgz -C dist musicalia-omr
       - uses: actions/upload-artifact@v4
