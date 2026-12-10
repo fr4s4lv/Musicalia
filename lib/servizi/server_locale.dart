@@ -32,6 +32,7 @@ class ServerLocale {
     '.musicxml': 'application/xml',
     '.mxl': 'application/octet-stream',
     '.mei': 'application/xml',
+    '.pdf': 'application/pdf',
   };
 
   /// Controlla che il server risponda; se il sistema lo ha chiuso (succede su iPhone

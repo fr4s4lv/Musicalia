@@ -194,9 +194,13 @@ class _ScritturaSchermataState extends State<ScritturaSchermata> {
 }
 
 class EditorSchermata extends StatelessWidget {
-  const EditorSchermata({super.key, required this.id, this.nuova = false});
+  const EditorSchermata({super.key, required this.id, this.nuova = false, this.da, this.originale});
   final String id;
   final bool nuova;
+
+  /// Brano (MusicXML) da importare per correggerlo, con l'eventuale PDF originale.
+  final String? da;
+  final String? originale;
 
   @override
   Widget build(BuildContext context) {
@@ -207,7 +211,13 @@ class EditorSchermata extends StatelessWidget {
       body: PaginaWeb(
         key: ValueKey(scuro),
         percorso: '/app/scrittura.html',
-        parametri: {'id': id, if (nuova) 'nuovo': '1', 'tema': scuro ? 'scuro' : 'chiaro'},
+        parametri: {
+          'id': id,
+          if (nuova) 'nuovo': '1',
+          if (da != null) 'da': da!,
+          if (originale != null) 'originale': originale!,
+          'tema': scuro ? 'scuro' : 'chiaro',
+        },
         onCreata: (c) {
           c.addJavaScriptHandler(
             handlerName: 'salva',

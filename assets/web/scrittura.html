@@ -31,6 +31,9 @@
   </div>
   <div class="separatore"></div>
   <div class="gruppo">
+    <button class="pillola-chiara" id="mostra-originale" hidden title="Mostra accanto il PDF da cui è stato riconosciuto il brano">Originale</button>
+  </div>
+  <div class="gruppo">
     <button class="icona" id="annulla" title="Annulla (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
     <button class="icona" id="ripeti" title="Ripeti (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
   </div>
@@ -42,7 +45,26 @@
   </div>
 </header>
 
+<div class="controllo" id="controllo" hidden>
+  <span class="controllo-segno"></span>
+  <span id="controllo-testo"></span>
+  <button class="icona" id="controllo-prec" title="Battuta da controllare precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="icona" id="controllo-succ" title="Battuta da controllare successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="pillola-chiara" id="controllo-ok" title="La battuta con il cursore è giusta (o è stata corretta)">Battuta giusta</button>
+</div>
+
 <main id="spartito"></main>
+
+<aside class="originale" id="originale">
+  <div class="originale-testata">
+    <b>PDF originale</b>
+    <div class="spingi"></div>
+    <button class="icona" id="originale-meno" title="Riduci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+    <button class="icona" id="originale-piu" title="Ingrandisci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
+    <button class="icona" id="originale-chiudi" title="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="originale-pagine" id="originale-pagine"></div>
+</aside>
 
 <section class="pannello" id="pannello">
   <nav class="schede" id="schede">
@@ -114,6 +136,7 @@
 <script src="partitura.js"></script>
 <script src="jspdf.umd.min.js"></script>
 <script src="svg2pdf.umd.min.js"></script>
+<script src="correzione.js"></script>
 <script src="scrittura.js"></script>
 </body>
 </html>

@@ -35,6 +35,7 @@ flutter:
         - asset: assets/fonts/Inter.ttf
   assets:
     - assets/web/
+    - assets/web/pdfjs/
     - assets/fonts/
     - assets/dati/
     - assets/brani/

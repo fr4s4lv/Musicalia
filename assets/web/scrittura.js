@@ -125,7 +125,8 @@ const ORN_GLIFI = { corona: 'E4C0', trillo: 'E566', mordente: 'E56D', gruppetto:
 
 // ---------------------------------------------------------------- disegno
 function opzioniSchermo() {
-  const larghezza = Math.min(window.innerWidth - 40, 1150);
+  const area = document.body.classList.contains('con-originale') && window.innerWidth > 760 ? window.innerWidth * 0.55 : window.innerWidth;
+  const larghezza = Math.min(area - 40, 1150);
   return {
     scale: S.scala, pageWidth: Math.round(larghezza * 100 / S.scala), pageHeight: 60000, adjustPageHeight: true,
     breaks: 'auto', footer: 'none', header: 'auto', pageMarginTop: 30, pageMarginBottom: 30,
@@ -151,6 +152,14 @@ function disegna() {
   }
   window.scrollTo(0, scorri);
   evidenzia();
+  segnaSospette();
+}
+function livello(b, r, v = 0) { return P.voce(S.comp.battute[b], r, v || 0); }
+function cambiaVoce(v) {
+  const { b, r } = S.cursore;
+  S.cursore = { b, r, v, i: livello(b, r, v).length };
+  S.sel = []; S.selNota = null; S.modo = 'inserisci';
+  evidenzia(); costruisciScheda();
 }
 function elementoEvento(ev) {
   return document.getElementById(ev.pausa || ev.note.length > 1 ? ev.id : `${ev.id}-0`);
@@ -184,12 +193,13 @@ function disegnaCursore() {
   document.querySelectorAll('.cursore-scrittura, .battuta-cursore').forEach((e) => e.remove());
   const { b, r, i } = S.cursore;
   const staff = rigoSvg(b, r);
+  const voce2 = !!S.cursore.v;
   if (!staff) return;
   const pagina = staff.closest('.pagina');
   const pr = pagina.getBoundingClientRect();
   const { y0, y4, s } = lineeRigo(staff);
   const misura = document.getElementById(S.comp.battute[b].id).getBoundingClientRect();
-  const eventi = S.comp.battute[b].righi[r];
+  const eventi = livello(b, r, S.cursore.v);
   let x;
   if (i < eventi.length) {
     const el = elementoEvento(eventi[i]);
@@ -201,7 +211,7 @@ function disegnaCursore() {
     x = misura.left + Math.min(misura.width * 0.25, s * 3);
   }
   const c = document.createElement('div');
-  c.className = 'cursore-scrittura';
+  c.className = voce2 ? 'cursore-scrittura voce2' : 'cursore-scrittura';
   Object.assign(c.style, { left: `${x - pr.left}px`, top: `${y0 - pr.top - s * 1.5}px`, height: `${y4 - y0 + s * 3}px` });
   pagina.appendChild(c);
   const bc = document.createElement('div');
@@ -221,6 +231,7 @@ function aggiornaStato() {
   const { b, r } = S.cursore;
   const parti = [`Battuta ${b + 1}`];
   if (S.comp.righi.length > 1) parti.push(r === 0 ? 'rigo superiore' : 'rigo inferiore');
+  if (S.cursore.v) parti.push('voce 2');
   parti.push(`${P.NOMI_DURATE[S.durata]}${S.punti ? ' puntata' : ''}`);
   if (S.accordo) parti.push('accordo');
   if (S.terzina) parti.push(`terzina (${S.terzina} da scrivere)`);
@@ -229,6 +240,7 @@ function aggiornaStato() {
     if (t) parti.push(t.ev.pausa ? `selezionata: pausa di ${P.NOMI_DURATE[t.ev.d].toLowerCase()}` : `selezionata: ${t.ev.note.map(P.nomeNota).join(' – ')}`);
   } else if (S.sel.length > 1) parti.push(`${S.sel.length} elementi selezionati`);
   $('stato').textContent = parti.join(' · ');
+  aggiornaControllo();
 }
 
 // ---------------------------------------------------------------- inserimento
@@ -243,7 +255,7 @@ function inserisciAltezza(nota) {
   memorizza();
   const { b, r, i } = S.cursore;
   if (S.accordo && i > 0) {
-    const prec = S.comp.battute[b].righi[r][i - 1];
+    const prec = livello(b, r, S.cursore.v)[i - 1];
     if (prec && !prec.pausa) {
       if (!prec.note.some((n) => P.midiDi(n) === P.midiDi(nota))) prec.note.push(nota);
       S.sel = [prec.id];
@@ -293,13 +305,13 @@ function seleziona(id, estendi) {
   if (!t) return;
   if (estendi && S.sel.length) {
     const primo = P.trova(S.comp, S.sel[0]);
-    if (primo && primo.r === t.r) {
-      const seq = P.sequenza(S.comp, t.r);
+    if (primo && primo.r === t.r && (primo.v || 0) === (t.v || 0)) {
+      const seq = P.sequenza(S.comp, t.r, t.v || 0);
       const a = seq.findIndex((x) => x.ev.id === primo.ev.id), z = seq.findIndex((x) => x.ev.id === id);
       S.sel = seq.slice(Math.min(a, z), Math.max(a, z) + 1).map((x) => x.ev.id);
     }
   } else S.sel = [id];
-  S.cursore = { b: t.b, r: t.r, i: t.i + 1 };
+  S.cursore = { b: t.b, r: t.r, v: t.v || 0, i: t.i + 1 };
   S.modo = 'seleziona';
   if (!t.ev.pausa) S.ultima[t.r] = t.ev.note[S.selNota ?? 0] || t.ev.note[0];
 }
@@ -332,17 +344,17 @@ function eliminaSelezione() {
       if (c) S.cursore = c;
     });
   } else {
-    const { b, r, i } = S.cursore;
-    if (i > 0) modifica(() => { S.comp.battute[b].righi[r].splice(i - 1, 1); S.cursore.i -= 1; });
+    const { b, r, v = 0, i } = S.cursore;
+    if (i > 0) modifica(() => { livello(b, r, v).splice(i - 1, 1); S.cursore.i -= 1; });
     else if (b > 0) {
-      S.cursore = { b: b - 1, r, i: S.comp.battute[b - 1].righi[r].length };
+      S.cursore = { b: b - 1, r, v, i: livello(b - 1, r, v).length };
       evidenzia();
     }
   }
 }
 function muovi(d) {
-  const r = S.cursore.r;
-  const seq = P.sequenza(S.comp, r);
+  const r = S.cursore.r, v = S.cursore.v || 0;
+  const seq = P.sequenza(S.comp, r, v);
   if (S.sel.length) {
     const k = seq.findIndex((x) => x.ev.id === S.sel[S.sel.length - 1]);
     const n = seq[k + d];
@@ -350,9 +362,9 @@ function muovi(d) {
   } else {
     let { b, i } = S.cursore;
     i += d;
-    if (i < 0 && b > 0) { b -= 1; i = S.comp.battute[b].righi[r].length; }
-    else if (i > S.comp.battute[b].righi[r].length && b < S.comp.battute.length - 1) { b += 1; i = 0; }
-    S.cursore = { b, r, i: Math.max(0, Math.min(i, S.comp.battute[b].righi[r].length)) };
+    if (i < 0 && b > 0) { b -= 1; i = livello(b, r, v).length; }
+    else if (i > livello(b, r, v).length && b < S.comp.battute.length - 1) { b += 1; i = 0; }
+    S.cursore = { b, r, v, i: Math.max(0, Math.min(i, livello(b, r, v).length)) };
   }
   evidenzia();
 }
@@ -402,7 +414,8 @@ function suTocco(e) {
   const info = rigoSottoIlPunto(e.clientX, e.clientY);
   if (!info) { if (S.sel.length) { S.sel = []; S.modo = 'inserisci'; evidenzia(); } return; }
   const stessa = info.b === S.cursore.b && info.r === S.cursore.r;
-  if (!stessa) S.cursore = { b: info.b, r: info.r, i: S.comp.battute[info.b].righi[info.r].length };
+  const v = info.r === S.cursore.r ? (S.cursore.v || 0) : 0;
+  if (!stessa) S.cursore = { b: info.b, r: info.r, v, i: livello(info.b, info.r, v).length };
   S.sel = [];
   if (S.toccoInserisce) inserisciAltezza(altezzaDaY(info, e.clientY));
   else evidenzia();
@@ -502,9 +515,11 @@ function costruisciScheda() {
     metti(sep());
     metti(tasto('Tastiera', () => { const v = $('tastiera-cornice').style.display === 'none'; mostraTastiera(v); costruisciScheda(); }, { on: $('tastiera-cornice').style.display !== 'none' }));
     if (S.comp.righi.length > 1) {
-      metti(tasto('Rigo sopra', () => { S.cursore = { b: S.cursore.b, r: 0, i: S.comp.battute[S.cursore.b].righi[0].length }; S.sel = []; evidenzia(); costruisciScheda(); }, { on: S.cursore.r === 0 }));
-      metti(tasto('Rigo sotto', () => { S.cursore = { b: S.cursore.b, r: 1, i: S.comp.battute[S.cursore.b].righi[1].length }; S.sel = []; evidenzia(); costruisciScheda(); }, { on: S.cursore.r === 1 }));
+      metti(tasto('Rigo sopra', () => { S.cursore = { b: S.cursore.b, r: 0, v: 0, i: livello(S.cursore.b, 0, 0).length }; S.sel = []; evidenzia(); costruisciScheda(); }, { on: S.cursore.r === 0 }));
+      metti(tasto('Rigo sotto', () => { S.cursore = { b: S.cursore.b, r: 1, v: 0, i: livello(S.cursore.b, 1, 0).length }; S.sel = []; evidenzia(); costruisciScheda(); }, { on: S.cursore.r === 1 }));
     }
+    metti(tasto('Voce 1', () => cambiaVoce(0), { on: !S.cursore.v, titolo: 'Voce principale del rigo (gambi in su quando c\'è una seconda voce)' }));
+    metti(tasto('Voce 2', () => cambiaVoce(1), { on: !!S.cursore.v, titolo: 'Seconda voce sullo stesso rigo (gambi in giù)' }));
     metti(tasto('Seleziona più note', () => { S.estendi = !S.estendi; costruisciScheda(); }, { on: S.estendi, titolo: 'Toccare la prima e l\'ultima nota per selezionare un passaggio (come Maiusc)' }));
     metti(tasto('Il tocco scrive', () => { S.toccoInserisce = !S.toccoInserisce; costruisciScheda(); }, { on: S.toccoInserisce, titolo: 'Toccando il pentagramma si scrive una nota' }));
     metti(tasto('Elimina', eliminaSelezione, { titolo: 'Elimina (Canc)' }));
@@ -576,12 +591,12 @@ function costruisciScheda() {
   }
 
   if (sch === 'battute') {
-    metti(tasto('Aggiungi battuta', () => modifica(() => { S.comp.battute.splice(S.cursore.b + 1, 0, P.nuovaBattuta(S.comp.righi.length)); S.cursore = { b: S.cursore.b + 1, r: S.cursore.r, i: 0 }; })));
+    metti(tasto('Aggiungi battuta', () => modifica(() => { S.comp.battute.splice(S.cursore.b + 1, 0, P.nuovaBattuta(S.comp.righi.length)); S.cursore = { b: S.cursore.b + 1, r: S.cursore.r, v: S.cursore.v || 0, i: 0 }; })));
     metti(tasto('Elimina battuta', () => modifica(() => {
-      if (S.comp.battute.length <= 1) { S.comp.battute[0] = P.nuovaBattuta(S.comp.righi.length); S.cursore = { b: 0, r: S.cursore.r, i: 0 }; return; }
+      if (S.comp.battute.length <= 1) { S.comp.battute[0] = P.nuovaBattuta(S.comp.righi.length); S.cursore = { b: 0, r: S.cursore.r, v: 0, i: 0 }; return; }
       S.comp.battute.splice(S.cursore.b, 1);
       const b = Math.min(S.cursore.b, S.comp.battute.length - 1);
-      S.cursore = { b, r: S.cursore.r, i: 0 }; S.sel = [];
+      S.cursore = { b, r: S.cursore.r, v: 0, i: 0 }; S.sel = [];
     })));
     metti(sep());
     const fine = S.comp.battute[S.cursore.b].fine || 'single';
@@ -885,6 +900,12 @@ async function caricaComposizione() {
     } catch (e) { /* nuova */ }
     if (!comp && !flutter()) try { comp = JSON.parse(localStorage.getItem(`musicalia-${S.id}`)); } catch (e) { /* niente */ }
   }
+  if (!comp && parametri.get('da')) {
+    $('attesa-testo').textContent = 'Preparazione dello spartito da correggere…';
+    const { comp: c, rapporto } = await importaBrano(parametri.get('da'), parametri.get('originale'));
+    comp = c;
+    S.rapportoImport = rapporto;
+  }
   if (!comp) comp = P.nuova({ pianoforte: true });
   S.comp = comp;
 }
@@ -916,12 +937,21 @@ async function avvioVerovio() {
     await caricaComposizione();
     preparaImpostazioni();
     collega();
+    preparaCorrezione();
     costruisciTastiera();
     aggiorna();
     $('attesa').classList.add('via');
     motore.avvia();
     motore.carica(strumento().suono);
     if (parametri.get('nuovo') === '1') apriImpostazioni();
+    if (S.rapportoImport) {
+      salvaPresto();
+      const r = S.rapportoImport;
+      const parti = [`${r.note} note importate`];
+      if (r.sospette) parti.push(`${r.sospette} battute da controllare`);
+      if (r.perse) parti.push(`${r.perse} note in voci in più non riportate`);
+      avviso(parti.join(' · '));
+    }
   } catch (e) {
     console.error(e);
     $('attesa-testo').textContent = `Errore: ${e.message || e}`;

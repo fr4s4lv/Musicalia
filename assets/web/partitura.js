@@ -69,6 +69,23 @@
   function nuovaBattuta(nRighi) {
     return { id: nuovoId(), righi: Array.from({ length: nRighi }, () => []), fine: 'single' };
   }
+  // eventi di una voce di un rigo (v = 0 prima voce, gambi in su; v = 1 seconda voce, gambi in giù)
+  function voce(bat, r, v = 0) {
+    if (!v) return bat.righi[r];
+    if (!bat.v2) bat.v2 = [];
+    while (bat.v2.length < bat.righi.length) bat.v2.push([]);
+    return bat.v2[r];
+  }
+  function haVoce2(bat, r) { return !!(bat.v2 && bat.v2[r] && bat.v2[r].length); }
+  // [r, v, eventi] per tutte le voci non vuote (la prima voce c'è sempre)
+  function vociDi(bat) {
+    const out = [];
+    bat.righi.forEach((ev, r) => {
+      out.push([r, 0, ev]);
+      if (haVoce2(bat, r)) out.push([r, 1, bat.v2[r]]);
+    });
+    return out;
+  }
 
   // ---------- durate ----------
   function ticks(ev) {
@@ -141,15 +158,22 @@
     for (let b = 0; b < comp.battute.length; b++) {
       const bat = comp.battute[b];
       for (let r = 0; r < bat.righi.length; r++) {
-        const i = bat.righi[r].findIndex((e) => e.id === id);
-        if (i >= 0) return { b, r, i, ev: bat.righi[r][i] };
+        for (const v of [0, 1]) {
+          if (v && !haVoce2(bat, r)) continue;
+          const lista = voce(bat, r, v);
+          const i = lista.findIndex((e) => e.id === id);
+          if (i >= 0) return { b, r, v, i, ev: lista[i] };
+        }
       }
     }
     return null;
   }
-  function sequenza(comp, r) {
+  function sequenza(comp, r, v = 0) {
     const out = [];
-    comp.battute.forEach((bat, b) => bat.righi[r].forEach((ev, i) => out.push({ b, r, i, ev })));
+    comp.battute.forEach((bat, b) => {
+      if (v && !haVoce2(bat, r)) return;
+      voce(bat, r, v).forEach((ev, i) => out.push({ b, r, v, i, ev }));
+    });
     return out;
   }
 
@@ -157,37 +181,38 @@
   // cursore: {b, r, i}. Ritorna il nuovo cursore.
   function inserisci(comp, cursore, ev) {
     let { b, r, i } = cursore;
+    const v = cursore.v || 0;
     const durata = ticks(ev);
     let cap = capacita(metroDi(comp, b));
-    let occ = occupato(comp.battute[b].righi[r]);
+    let occ = occupato(voce(comp.battute[b], r, v));
     if (occ + durata > cap && occ > 0) {
       // nella battuta non c'è più posto: si passa alla successiva
       b += 1;
       if (b >= comp.battute.length) comp.battute.push(nuovaBattuta(comp.righi.length));
       i = 0;
     }
-    comp.battute[b].righi[r].splice(i, 0, ev);
+    voce(comp.battute[b], r, v).splice(i, 0, ev);
     i += 1;
-    occ = occupato(comp.battute[b].righi[r]);
+    occ = occupato(voce(comp.battute[b], r, v));
     cap = capacita(metroDi(comp, b));
-    if (occ >= cap && i >= comp.battute[b].righi[r].length) {
+    if (occ >= cap && i >= voce(comp.battute[b], r, v).length) {
       if (b + 1 >= comp.battute.length) comp.battute.push(nuovaBattuta(comp.righi.length));
     }
-    return { b, r, i };
+    return { b, r, v, i };
   }
   function elimina(comp, id) {
     const t = trova(comp, id);
     if (!t) return null;
-    comp.battute[t.b].righi[t.r].splice(t.i, 1);
+    voce(comp.battute[t.b], t.r, t.v).splice(t.i, 1);
     comp.legature = comp.legature.filter((l) => l.da !== id && l.a !== id);
     comp.forcelle = comp.forcelle.filter((l) => l.da !== id && l.a !== id);
-    return { b: t.b, r: t.r, i: t.i };
+    return { b: t.b, r: t.r, v: t.v, i: t.i };
   }
   // toglie battute vuote in coda (ne lascia una)
   function pulisciCoda(comp) {
     while (comp.battute.length > 1) {
       const u = comp.battute[comp.battute.length - 1];
-      if (u.righi.every((x) => x.length === 0) && !u.cambio && u.fine === 'single') comp.battute.pop();
+      if (u.righi.every((x) => x.length === 0) && !(u.v2 || []).some((x) => x.length) && !u.cambio && u.fine === 'single') comp.battute.pop();
       else break;
     }
   }
@@ -197,8 +222,9 @@
     const vis = new Map();
     comp.battute.forEach((bat, b) => {
       const arm = armaturaDi(comp, b);
-      bat.righi.forEach((eventi) => {
+      bat.righi.forEach((eventi1, r) => {
         const viste = {};
+        const eventi = haVoce2(bat, r) ? eventi1.concat(bat.v2[r]) : eventi1;
         eventi.forEach((ev) => {
           if (ev.pausa) return;
           ev.note.forEach((n, j) => {
@@ -232,8 +258,8 @@
     const programma = opz.programma ?? 0;
     // legature di valore: dalla nota con leg alla stessa altezza nell'evento successivo
     const ties = [];
-    comp.righi.forEach((_, r) => {
-      const seq = sequenza(comp, r);
+    comp.righi.forEach((_, r) => [0, 1].forEach((v) => {
+      const seq = sequenza(comp, r, v);
       seq.forEach((x, k) => {
         if (x.ev.pausa) return;
         x.ev.note.forEach((n, j) => {
@@ -244,7 +270,7 @@
           if (j2 >= 0) ties.push({ b: x.b, da: `${x.ev.id}-${j}`, a: `${succ.ev.id}-${j2}` });
         });
       });
-    });
+    }));
 
     const visibili = alterazioniVisibili(comp);
     const righe = [];
@@ -285,10 +311,10 @@
       if (bat.inizioRitornello && fine !== 'rptstart' && fine !== 'rptboth') attr += ' left="rptstart"';
       righe.push(`<measure${attr}>`);
       const controlli = [];
-      bat.righi.forEach((eventi, r) => {
-        righe.push(`<staff n="${r + 1}"><layer n="1">`);
+      const scriviLivello = (eventi, r, nLivello) => {
+        righe.push(`<layer n="${nLivello}">`);
         if (eventi.length === 0) {
-          righe.push(`<mRest xml:id="${bat.id}-vuoto${r}"/>`);
+          righe.push(nLivello === 1 ? `<mRest xml:id="${bat.id}-vuoto${r}"/>` : '');
         }
         let inTerzina = false;
         eventi.forEach((ev) => {
@@ -311,7 +337,13 @@
           }
         });
         if (inTerzina) righe.push('</tuplet>');
-        righe.push('</layer></staff>');
+        righe.push('</layer>');
+      };
+      bat.righi.forEach((eventi, r) => {
+        righe.push(`<staff n="${r + 1}">`);
+        scriviLivello(eventi, r, 1);
+        if (haVoce2(bat, r)) scriviLivello(bat.v2[r], r, 2);
+        righe.push('</staff>');
       });
       // tempo iniziale
       if (b === 0 && comp.tempo && comp.tempo.dicitura !== undefined) {
@@ -362,14 +394,14 @@
   // ---------- intensità per l'esecuzione ----------
   function intensita(comp) {
     const mappa = new Map();
-    comp.righi.forEach((_, r) => {
+    comp.righi.forEach((_, r) => [0, 1].forEach((v) => {
       let liv = 0.68;
-      sequenza(comp, r).forEach(({ ev }) => {
+      sequenza(comp, r, v).forEach(({ ev }) => {
         if (ev.din && INTENSITA[ev.din]) liv = INTENSITA[ev.din];
         const accento = (ev.art || []).some((a) => a === 'acc' || a === 'marc') ? 1.18 : 1;
         if (!ev.pausa) ev.note.forEach((_, j) => mappa.set(`${ev.id}-${j}`, Math.min(1, liv * accento)));
       });
-    });
+    }));
     return mappa;
   }
 
@@ -391,8 +423,8 @@
     out.push('<part id="P1">');
     // legature di valore
     const tieStart = new Set(), tieStop = new Set();
-    comp.righi.forEach((_, r) => {
-      const seq = sequenza(comp, r);
+    comp.righi.forEach((_, r) => [0, 1].forEach((v) => {
+      const seq = sequenza(comp, r, v);
       seq.forEach((x, k) => {
         if (x.ev.pausa) return;
         x.ev.note.forEach((n, j) => {
@@ -403,7 +435,7 @@
           if (j2 >= 0) { tieStart.add(`${x.ev.id}-${j}`); tieStop.add(`${s.ev.id}-${j2}`); }
         });
       });
-    });
+    }));
     const slurInizio = new Map(), slurFine = new Map();
     comp.legature.forEach((l, k) => { slurInizio.set(l.da, k + 1); slurFine.set(l.a, k + 1); });
     const fInizio = new Map(), fFine = new Map();
@@ -432,12 +464,17 @@
         out.push(`<direction placement="above"><direction-type><words font-weight="bold">${esc(comp.tempo.dicitura || '')}</words></direction-type><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${comp.tempo.bpm}</per-minute></metronome></direction-type><sound tempo="${comp.tempo.bpm}"/></direction>`);
       }
       const cap = capacita(metroDi(comp, b));
-      bat.righi.forEach((eventi, r) => {
-        if (r > 0) out.push(`<backup><duration>${Math.max(cap, occupato(bat.righi[r - 1]))}</duration></backup>`);
+      let posizione = 0;
+      vociDi(bat).forEach(([r, v, eventi]) => {
+        const numVoce = r * 2 + v + 1;
+        if (posizione > 0) out.push(`<backup><duration>${posizione}</duration></backup>`);
+        posizione = 0;
         if (eventi.length === 0) {
-          out.push(`<note><rest measure="yes"/><duration>${cap}</duration><voice>${r + 1}</voice>${comp.righi.length > 1 ? `<staff>${r + 1}</staff>` : ''}</note>`);
+          out.push(`<note><rest measure="yes"/><duration>${cap}</duration><voice>${numVoce}</voice>${comp.righi.length > 1 ? `<staff>${r + 1}</staff>` : ''}</note>`);
+          posizione = cap;
           return;
         }
+        posizione = occupato(eventi);
         let terz = 0;
         eventi.forEach((ev) => {
           const dirs = [];
@@ -462,7 +499,7 @@
             const idn = `${ev.id}-${j}`;
             if (tieStop.has(idn)) parti.push('<tie type="stop"/>');
             if (tieStart.has(idn)) parti.push('<tie type="start"/>');
-            parti.push(`<voice>${r + 1}</voice>`, tipo);
+            parti.push(`<voice>${numVoce}</voice>`, tipo);
             if (n && visibili.has(idn)) parti.push(`<accidental>${{ '-2': 'flat-flat', '-1': 'flat', 0: 'natural', 1: 'sharp', 2: 'double-sharp' }[n.alt || 0]}</accidental>`);
             parti.push(tm, staffTag);
             const nots = [];
@@ -503,11 +540,264 @@
   }
   const o2 = (ev) => (ev.orn || []).includes('arpeggio');
 
+
+  // ---------- importazione da MusicXML ----------
+  const TIPI_D = { breve: 1, whole: 1, half: 2, quarter: 4, eighth: 8, '16th': 16, '32nd': 32, '64th': 64, '128th': 64 };
+  const ARTIC_DA_XML = { staccato: 'stacc', accent: 'acc', tenuto: 'ten', 'strong-accent': 'marc', staccatissimo: 'stacciss', 'detached-legato': 'ten-stacc', spiccato: 'spicc' };
+  const PASSI_XML = { C: 'c', D: 'd', E: 'e', F: 'f', G: 'g', A: 'a', B: 'b' };
+
+  function figli(el, tag) {
+    const out = [];
+    if (!el) return out;
+    for (let n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 1 && (!tag || n.nodeName === tag)) out.push(n);
+    return out;
+  }
+  const figlio = (el, tag) => figli(el, tag)[0] || null;
+  const testo = (el, tag) => { const x = tag ? figlio(el, tag) : el; return x ? (x.textContent || '').trim() : ''; };
+  const numero = (el, tag, pred = null) => { const t = testo(el, tag); return t === '' ? pred : Number(t); };
+
+  // scompone una durata (in tick) in valori regolari, per riempire i vuoti con pause
+  function scomponi(t) {
+    const out = [];
+    const valori = [];
+    for (const d of [1, 2, 4, 8, 16, 32, 64]) for (const p of [1, 0]) valori.push({ d, p, t: Math.round((4 / d) * TPQ * (p ? 1.5 : 1)) });
+    let resto = Math.round(t);
+    while (resto >= 6) {
+      const v = valori.find((x) => x.t <= resto);
+      if (!v) break;
+      out.push({ d: v.d, p: v.p });
+      resto -= v.t;
+    }
+    return out;
+  }
+  function chiaveDa(clef) {
+    const segno = testo(clef, 'sign'), riga = numero(clef, 'line', segno === 'F' ? 4 : 2);
+    const ott = numero(clef, 'clef-octave-change', 0);
+    if (segno === 'G') return ott === -1 ? 'G2_8' : 'G2';
+    if (segno === 'F') return 'F4';
+    if (segno === 'C') return { 1: 'C1', 3: 'C3', 4: 'C4' }[riga] || 'C3';
+    return 'G2';
+  }
+
+  /**
+   * Converte un MusicXML (score-partwise) nel modello dell'editor.
+   * Restituisce { comp, rapporto } dove rapporto conta note importate e note non importabili.
+   */
+  function daMusicXml(xml, ParserDOM) {
+    const P = ParserDOM || (typeof DOMParser !== 'undefined' ? DOMParser : null);
+    const doc = new P().parseFromString(xml, 'application/xml');
+    const radice = doc.documentElement;
+    if (!radice || radice.nodeName !== 'score-partwise') throw new Error('Serve un MusicXML «score-partwise»');
+    const rapporto = { note: 0, perse: 0, voci_unite: 0 };
+    const parti = figli(radice, 'part');
+    // pentagrammi per parte
+    const nRighiParte = parti.map((p) => {
+      let n = 1;
+      for (const m of figli(p, 'measure')) for (const a of figli(m, 'attributes')) n = Math.max(n, numero(a, 'staves', 1));
+      return n;
+    });
+    const inizioParte = [];
+    let totRighi = 0;
+    nRighiParte.forEach((n) => { inizioParte.push(totRighi); totRighi += n; });
+    const titolo = testo(figlio(radice, 'work'), 'work-title') || testo(radice, 'movement-title') || 'Spartito importato';
+    let autore = '';
+    for (const c of figli(figlio(radice, 'identification'), 'creator')) if (c.getAttribute('type') === 'composer') autore = testo(c);
+    const comp = nuova({ titolo, autore, pianoforte: totRighi === 2 });
+    comp.righi = Array.from({ length: totRighi }, () => ({ chiave: 'G2' }));
+    comp.battute = [];
+    comp.tempo = { bpm: 100, dicitura: '' };
+    const nMis = Math.max(...parti.map((p) => figli(p, 'measure').length));
+    const legAperte = {};
+    let metroCorr = null, armCorr = null;
+
+    for (let k = 0; k < nMis; k++) {
+      const bat = nuovaBattuta(totRighi);
+      comp.battute.push(bat);
+      // per rigo: mappa voce -> lista di {t, ev}
+      const vociRigo = Array.from({ length: totRighi }, () => new Map());
+      let lunghezza = null;
+      parti.forEach((parte, ip) => {
+        const mis = figli(parte, 'measure')[k];
+        if (!mis) return;
+        parte._div = parte._div || 1;
+        let pos = 0, ultimo = null;
+        const pendenti = {};
+        for (const el of figli(mis)) {
+          const tag = el.nodeName;
+          if (tag === 'attributes') {
+            if (figlio(el, 'divisions')) parte._div = numero(el, 'divisions', 1);
+            const key = figlio(el, 'key');
+            if (key && ip === 0) {
+              const a = numero(key, 'fifths', 0);
+              if (k === 0) { comp.armatura = a; armCorr = a; } else if (a !== armCorr) { bat.cambio = { ...(bat.cambio || {}), armatura: a }; armCorr = a; }
+            }
+            const time = figlio(el, 'time');
+            if (time && ip === 0) {
+              const sym = time.getAttribute('symbol');
+              const m = { n: numero(time, 'beats', 4), d: numero(time, 'beat-type', 4), simbolo: sym === 'common' ? 'C' : sym === 'cut' ? 'C|' : null };
+              if (k === 0) { comp.metro = m; metroCorr = m; } else if (!metroCorr || m.n !== metroCorr.n || m.d !== metroCorr.d) { bat.cambio = { ...(bat.cambio || {}), metro: m }; metroCorr = m; }
+            }
+            for (const c of figli(el, 'clef')) {
+              const r = inizioParte[ip] + (Number(c.getAttribute('number') || 1) - 1);
+              if (k === 0 && comp.righi[r]) comp.righi[r].chiave = chiaveDa(c);
+            }
+          } else if (tag === 'direction') {
+            const r = inizioParte[ip] + (numero(el, 'staff', 1) - 1);
+            const p = pendenti[r] = pendenti[r] || {};
+            const suono = figlio(el, 'sound');
+            for (const dt of figli(el, 'direction-type')) {
+              const din = figlio(dt, 'dynamics');
+              if (din) { const x = figli(din)[0]; if (x) p.din = x.nodeName === 'other-dynamics' ? testo(x) : x.nodeName; }
+              const w = figlio(dt, 'words');
+              if (w && testo(w)) p.esp = testo(w);
+              const mm = figlio(dt, 'metronome');
+              if (mm && figlio(mm, 'per-minute')) p.bpm = numero(mm, 'per-minute', null);
+            }
+            if (suono && suono.getAttribute('tempo')) p.bpm = Math.round(Number(suono.getAttribute('tempo')));
+            if (p.bpm || (p.esp && /^(grave|largo|lento|adagio|andante|moderato|allegr|vivace|presto|larghetto|andantino|allegretto)/i.test(p.esp))) {
+              const dt = { dicitura: p.esp || '', bpm: p.bpm || (DICITURE_TEMPO.find(([n]) => (p.esp || '').toLowerCase().startsWith(n.toLowerCase())) || [0, 100])[1] };
+              if (k === 0 && pos === 0) comp.tempo = dt; else p.diciTempo = dt;
+              delete p.esp; delete p.bpm;
+            }
+          } else if (tag === 'backup') {
+            pos -= numero(el, 'duration', 0) / parte._div;
+          } else if (tag === 'forward') {
+            pos += numero(el, 'duration', 0) / parte._div;
+          } else if (tag === 'barline') {
+            const rip = figlio(el, 'repeat');
+            const stile = testo(el, 'bar-style');
+            if (el.getAttribute('location') === 'left') { if (rip) bat.inizioRitornello = true; }
+            else if (rip && rip.getAttribute('direction') === 'backward') bat.fine = bat.inizioRitornello ? 'rptboth' : 'rptend';
+            else if (stile === 'light-heavy') bat.fine = 'end';
+            else if (stile === 'light-light') bat.fine = 'dbl';
+          } else if (tag === 'note') {
+            const r = inizioParte[ip] + (numero(el, 'staff', 1) - 1);
+            if (r >= totRighi) continue;
+            const idVoce = `${ip}-${testo(el, 'voice') || '1'}`;
+            const pitch = figlio(el, 'pitch');
+            const nota = pitch ? { passo: PASSI_XML[testo(pitch, 'step')] || 'c', ott: numero(pitch, 'octave', 4), alt: Math.round(numero(pitch, 'alter', 0)) } : null;
+            const accordo = !!figlio(el, 'chord');
+            const grazia = figlio(el, 'grace');
+            if (nota) {
+              for (const t of figli(el, 'tie')) if (t.getAttribute('type') === 'start') nota.leg = true;
+              const nots = figlio(el, 'notations');
+              for (const t of figli(nots, 'tied')) if (t.getAttribute('type') === 'start') nota.leg = true;
+            }
+            if (accordo && ultimo) {
+              if (nota && !ultimo.ev.pausa) ultimo.ev.note.push(nota);
+              if (nota) rapporto.note++;
+              continue;
+            }
+            const durTick = numero(el, 'duration', 0) / parte._div * TPQ;
+            let d = TIPI_D[testo(el, 'type')];
+            let punti = figli(el, 'dot').length;
+            const tm = figlio(el, 'time-modification');
+            const terzina = !!(tm && numero(tm, 'actual-notes', 0) === 3 && numero(tm, 'normal-notes', 0) === 2);
+            if (!d) {
+              // senza <type>: si ricava dalla durata
+              const base = terzina ? durTick * 1.5 : durTick;
+              const cand = [];
+              for (const dd of [1, 2, 4, 8, 16, 32, 64]) for (const pp of [0, 1, 2]) cand.push({ dd, pp, t: (4 / dd) * TPQ * [1, 1.5, 1.75][pp] });
+              const best = cand.reduce((a, b) => (Math.abs(b.t - base) < Math.abs(a.t - base) ? b : a));
+              d = best.dd; punti = best.pp;
+            }
+            const ev = { id: nuovoId(), d, p: Math.min(punti, 2) };
+            if (terzina) ev.terzina = true;
+            if (grazia) ev.grazia = grazia.getAttribute('slash') === 'yes' ? 'unacc' : 'acc';
+            if (nota) { ev.note = [nota]; rapporto.note++; } else { ev.pausa = true; if (figlio(figlio(el, 'rest'), 'x') || (figlio(el, 'rest') && figlio(el, 'rest').getAttribute('measure') === 'yes')) ev.misura = true; }
+            const nots = figlio(el, 'notations');
+            if (nots) {
+              for (const a of figli(figlio(nots, 'articulations'))) if (ARTIC_DA_XML[a.nodeName]) (ev.art = ev.art || []).push(ARTIC_DA_XML[a.nodeName]);
+              if (figlio(nots, 'fermata')) (ev.orn = ev.orn || []).push('corona');
+              for (const o of figli(figlio(nots, 'ornaments'))) {
+                const mappa = { 'trill-mark': 'trillo', mordent: 'mordente', 'inverted-mordent': 'mordente', turn: 'gruppetto', 'inverted-turn': 'gruppetto' };
+                if (mappa[o.nodeName]) (ev.orn = ev.orn || []).push(mappa[o.nodeName]);
+              }
+              if (figlio(nots, 'arpeggiate')) (ev.orn = ev.orn || []).push('arpeggio');
+              for (const sl of figli(nots, 'slur')) {
+                const nr = `${ip}-${sl.getAttribute('number') || '1'}`;
+                if (sl.getAttribute('type') === 'start') legAperte[nr] = ev.id;
+                else if (sl.getAttribute('type') === 'stop' && legAperte[nr]) { comp.legature.push({ da: legAperte[nr], a: ev.id }); delete legAperte[nr]; }
+              }
+            }
+            const lir = figlio(el, 'lyric');
+            if (lir && testo(lir, 'text')) ev.testo = testo(lir, 'text') + (['begin', 'middle'].includes(testo(lir, 'syllabic')) ? '-' : '');
+            const p = pendenti[r];
+            if (p) {
+              if (p.din) ev.din = p.din;
+              if (p.esp) ev.esp = p.esp;
+              if (p.diciTempo) ev.diciTempo = p.diciTempo;
+              delete pendenti[r];
+            }
+            if (!vociRigo[r].has(idVoce)) vociRigo[r].set(idVoce, []);
+            const inizio = pos;
+            const durata = grazia ? 0 : (durTick || ticks(ev)) / TPQ;
+            vociRigo[r].get(idVoce).push({ t: inizio, dur: durata, ev });
+            ultimo = { ev };
+            if (!grazia) pos += numero(el, 'duration', 0) / parte._div;
+          }
+        }
+      });
+      const metro = metroCorr || comp.metro;
+      lunghezza = metro.n * (4 / metro.d);
+
+      // battute sospette: una voce che sfora o non riempie la battuta (tranne anacrusi e chiusa finale)
+      const perseprima = rapporto.perse;
+      for (const mappa of vociRigo) for (const v of mappa.values()) {
+        const fine = v.reduce((m, x) => Math.max(m, x.t + x.dur), 0);
+        if (fine > lunghezza + 1e-3 || (fine < lunghezza - 1e-3 && k > 0 && k < nMis - 1 && v.some((x) => !x.ev.pausa))) bat.sospetta = true;
+      }
+      // assegnazione alle due voci del modello
+      for (let r = 0; r < totRighi; r++) {
+        const voci = [...vociRigo[r].values()].filter((v) => v.length);
+        // la prima voce è quella con più note vere
+        voci.sort((a, b) => b.filter((x) => !x.ev.pausa).length - a.filter((x) => !x.ev.pausa).length);
+        const dest = [[], []];
+        voci.forEach((v, iv) => {
+          if (iv < 2) { dest[iv].push(...v); return; }
+          // voci in più: si uniscono dove non si sovrappongono, altrimenti come accordo, altrimenti si perdono
+          for (const x of v) {
+            if (x.ev.pausa) continue;
+            let messa = false;
+            for (const dv of dest) {
+              const stesso = dv.find((y) => Math.abs(y.t - x.t) < 1e-6 && Math.abs(y.dur - x.dur) < 1e-6 && !y.ev.pausa);
+              if (stesso) { stesso.ev.note.push(...x.ev.note); messa = true; rapporto.voci_unite++; break; }
+              const libera = !dv.some((y) => x.t < y.t + y.dur - 1e-6 && y.t < x.t + x.dur - 1e-6 && !(y.ev.pausa));
+              if (libera) { dv.push(x); dv.sort((a, b) => a.t - b.t); messa = true; rapporto.voci_unite++; break; }
+            }
+            if (!messa) rapporto.perse += x.ev.note.length;
+          }
+        });
+        dest.forEach((lista, v) => {
+          lista.sort((a, b) => a.t - b.t);
+          // togli le pause che si sovrappongono a note (rimaste dalle unioni)
+          const finale = [];
+          let t = 0;
+          for (const x of lista) {
+            if (x.t < t - 1e-6) { if (!x.ev.pausa) rapporto.perse += x.ev.note.length; continue; }
+            if (x.t > t + 1e-6) scomponi((x.t - t) * TPQ).forEach((q) => finale.push({ id: nuovoId(), d: q.d, p: q.p, pausa: true }));
+            finale.push(x.ev);
+            t = x.t + x.dur;
+          }
+          // terzine: chiusura ogni tre
+          let n3 = 0;
+          finale.forEach((e) => { if (e.terzina) { n3++; if (n3 % 3 === 0) e.fineTerzina = true; } else n3 = 0; });
+          if (v === 0) bat.righi[r] = finale.filter((e) => !(e.misura && finale.length === 1));
+          else if (finale.some((e) => !e.pausa)) voce(bat, r, 1).push(...finale);
+        });
+      }
+      if (rapporto.perse > perseprima) bat.sospetta = true;
+    }
+    if (!comp.battute.length) comp.battute.push(nuovaBattuta(totRighi));
+    rapporto.sospette = comp.battute.filter((x) => x.sospetta).length;
+    return { comp, rapporto };
+  }
+
   const api = {
     TPQ, PASSI, CHIAVI, DICITURE_TEMPO, ESPRESSIONI, DINAMICHE, ARTICOLAZIONI, ORNAMENTI, NOMI_DURATE, NOMI_PASSI,
     nuova, nuovaBattuta, nuovoId, ticks, capacita, metroDi, armaturaDi, occupato,
     altDaArmatura, midiDi, daIndiceDiatonico, indiceDiatonico, daMidi, enarmonia, nomeNota,
-    alterazioniVisibili, trova, sequenza, inserisci, elimina, pulisciCoda, aMei, aMusicXml, intensita, puntoDi,
+    alterazioniVisibili, voce, haVoce2, vociDi, trova, sequenza, inserisci, elimina, pulisciCoda, aMei, aMusicXml, daMusicXml, intensita, puntoDi,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else radice.Partitura = api;

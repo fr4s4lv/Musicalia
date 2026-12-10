@@ -95,7 +95,7 @@ class Riconoscimento {
         throw StateError('Riconoscimento non riuscito ($motivo).${coda.isNotEmpty ? '\n${coda.last}' : ''}');
       }
       avanzamento(Avanzamento(totali, totali, 'Aggiunta alla biblioteca…'));
-      return Biblioteca.istanza.importa(uscita, dettaglio: 'Riconosciuto da PDF');
+      return Biblioteca.istanza.importa(uscita, dettaglio: 'Riconosciuto da PDF', pdfOriginale: pdf);
     } finally {
       try {
         await lavoro.delete(recursive: true);

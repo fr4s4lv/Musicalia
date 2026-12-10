@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../servizi/biblioteca.dart';
+import '../servizi/composizioni.dart';
+import 'scrittura_schermata.dart';
 import '../widget/pagina_web.dart';
 
 class LeggioSchermata extends StatelessWidget {
@@ -23,6 +25,23 @@ class LeggioSchermata extends StatelessWidget {
               Text(brano.autore, style: t.bodySmall?.copyWith(color: schema.onSurfaceVariant, fontStyle: FontStyle.italic)),
           ],
         ),
+        actions: [
+          if (brano.correggibile)
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: MediaQuery.sizeOf(context).width < 600
+                  ? IconButton(
+                      tooltip: 'Correggi in Scrittura',
+                      icon: const Icon(Icons.edit_note_rounded),
+                      onPressed: () => _correggi(context),
+                    )
+                  : TextButton.icon(
+                      icon: const Icon(Icons.edit_note_rounded),
+                      label: const Text('Correggi in Scrittura'),
+                      onPressed: () => _correggi(context),
+                    ),
+            ),
+        ],
       ),
       body: PaginaWeb(
         key: ValueKey(scuro),
@@ -42,4 +61,12 @@ class LeggioSchermata extends StatelessWidget {
       ),
     );
   }
+
+  void _correggi(BuildContext context) => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => EditorSchermata(
+          id: Composizioni.istanza.nuovoId(),
+          da: brano.percorsoServer,
+          originale: brano.originaleServer,
+        ),
+      ));
 }

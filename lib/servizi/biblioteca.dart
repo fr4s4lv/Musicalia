@@ -15,6 +15,7 @@ class Brano {
     this.dettaglio = '',
     this.strumento = 'pianoforte',
     this.importato = false,
+    this.originale,
     DateTime? aggiunto,
   }) : aggiunto = aggiunto ?? DateTime.now();
 
@@ -24,9 +25,18 @@ class Brano {
   String dettaglio;
   String strumento;
   final bool importato;
+
+  /// PDF da cui il brano è stato riconosciuto (nella stessa cartella), se c'è.
+  String? originale;
   final DateTime aggiunto;
 
   /// Indirizzo del file sul server locale.
+  /// Indirizzo del PDF originale sul server locale.
+  String? get originaleServer => originale == null ? null : '/brani/importati/${Uri.encodeComponent(originale!)}';
+
+  /// Si può aprire nell'editor per correggerlo (MusicXML, compresso o no).
+  bool get correggibile => ['.musicxml', '.xml', '.mxl'].contains(p.extension(file).toLowerCase());
+
   String get percorsoServer => importato ? '/brani/importati/${Uri.encodeComponent(file)}' : '/brani/${Uri.encodeComponent(file)}';
 
   factory Brano.daJson(Map<String, dynamic> j, {bool importato = false}) => Brano(
@@ -36,6 +46,7 @@ class Brano {
         dettaglio: j['dettaglio'] as String? ?? '',
         strumento: j['strumento'] as String? ?? 'pianoforte',
         importato: importato,
+        originale: j['originale'] as String?,
         aggiunto: DateTime.tryParse(j['aggiunto'] as String? ?? ''),
       );
 
@@ -45,6 +56,7 @@ class Brano {
         'autore': autore,
         'dettaglio': dettaglio,
         'strumento': strumento,
+        if (originale != null) 'originale': originale,
         'aggiunto': aggiunto.toIso8601String(),
       };
 }
@@ -117,7 +129,7 @@ class Biblioteca extends ChangeNotifier {
   }
 
   /// Copia il file nella biblioteca e ne legge titolo e autore.
-  Future<Brano> importa(String percorso, {String dettaglio = 'Importato'}) async {
+  Future<Brano> importa(String percorso, {String dettaglio = 'Importato', String? pdfOriginale}) async {
     final orig = File(percorso);
     final est = p.extension(percorso).toLowerCase();
     if (!estensioni.contains(est)) {
@@ -140,6 +152,13 @@ class Biblioteca extends ChangeNotifier {
       dettaglio: dettaglio,
       importato: true,
     );
+    if (pdfOriginale != null) {
+      try {
+        final nomePdf = '${p.basenameWithoutExtension(nome)}.pdf';
+        await File(pdfOriginale).copy(p.join(cartella.path, nomePdf));
+        b.originale = nomePdf;
+      } catch (_) {/* senza originale si può comunque correggere */}
+    }
     importati.insert(0, b);
     await _salva();
     notifyListeners();
@@ -171,6 +190,10 @@ class Biblioteca extends ChangeNotifier {
     importati.remove(b);
     final f = File(p.join((await cartellaImportati()).path, b.file));
     if (await f.exists()) await f.delete();
+    if (b.originale != null) {
+      final o = File(p.join((await cartellaImportati()).path, b.originale!));
+      if (await o.exists()) await o.delete();
+    }
     await _salva();
     notifyListeners();
   }
