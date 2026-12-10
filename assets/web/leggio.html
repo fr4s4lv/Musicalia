@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Musicalia — Leggio</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<div id="attesa">
+  <div class="attesa-box">
+    <img class="chiave" src="chiave.svg" alt="">
+    <div class="attesa-testo" id="attesa-testo">Preparazione dello spartito…</div>
+    <div class="barretta"><div id="barretta"></div></div>
+  </div>
+</div>
+
+<main id="spartito"></main>
+
+<nav class="barra" id="barra">
+  <div class="gruppo">
+    <button class="tondo" id="suona" title="Suona (barra spaziatrice)">
+      <svg id="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg>
+      <svg id="ico-pausa" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
+    </button>
+    <button class="icona" id="ferma" title="Torna all'inizio">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </button>
+    <div class="tempo-pos" id="posizione">0:00</div>
+  </div>
+  <div class="separatore"></div>
+  <div class="gruppo">
+    <span class="etichetta">Tempo</span>
+    <input type="range" id="tempo" min="25" max="200" value="100" step="5">
+    <span class="tempo-valore" id="tempo-valore">100%</span>
+  </div>
+  <div class="separatore"></div>
+  <div class="gruppo">
+    <select class="strumento" id="strumento" title="Strumento"></select>
+  </div>
+  <div class="gruppo" id="gruppo-mani" style="display:none">
+    <div class="segmenti" id="mani">
+      <button data-m="ds" class="on">Due mani</button>
+      <button data-m="d">Destra</button>
+      <button data-m="s">Sinistra</button>
+    </div>
+  </div>
+  <div class="spingi"></div>
+  <div class="gruppo">
+    <button class="icona" id="metronomo" title="Metronomo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6l4 18H5L9 3z"/><path d="M12 15l5-9"/><path d="M7.5 15h9"/></svg>
+    </button>
+    <button class="icona" id="rimpicciolisci" title="Riduci">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>
+    </button>
+    <button class="icona" id="ingrandisci" title="Ingrandisci">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg>
+    </button>
+  </div>
+</nav>
+
+<script src="verovio-toolkit-wasm.js"></script>
+<script src="motore.js"></script>
+<script src="leggio.js"></script>
+</body>
+</html>

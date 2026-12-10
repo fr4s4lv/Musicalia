@@ -1,0 +1,405 @@
+// Musicalia — leggio: visualizzazione (Verovio) ed esecuzione
+'use strict';
+
+const $ = (id) => document.getElementById(id);
+const parametri = new URLSearchParams(location.search);
+
+const stato = {
+  tk: null,
+  scala: 42,
+  eventi: [],        // {t, d, p, id, staff}
+  timemap: [],
+  battiti: [],       // {t, accento}
+  durata: 0,
+  numeroStaff: 1,
+  staffDi: new Map(),
+  mani: 'ds',
+  strumenti: [],
+  suono: 'acoustic_grand_piano',
+  inEsecuzione: false,
+  metronomo: false,
+  fattore: 1,
+  da: 0,             // ms di partitura da cui si è partiti
+  t0: 0,             // tempo AudioContext corrispondente a "da"
+  prossimo: 0,
+  prossimoBattito: 0,
+  timer: null,
+  posizione: 0,
+  attive: new Set(),
+  battutaAttiva: null,
+  indiceTm: 0,
+};
+
+function attesa(testo, frazione) {
+  if (testo) $('attesa-testo').textContent = testo;
+  if (frazione != null) $('barretta').style.width = `${Math.round(frazione * 100)}%`;
+}
+function fineAttesa() { $('attesa').classList.add('via'); }
+function errore(msg) {
+  $('attesa').classList.remove('via');
+  $('attesa').querySelector('.attesa-box').innerHTML =
+    `<img class="chiave" src="chiave.svg" alt=""><div class="errore">${msg}</div>`;
+}
+
+function aBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+// ---------- caricamento ----------
+async function carica() {
+  const brano = parametri.get('brano');
+  if (!brano) { errore('Nessuno spartito indicato.'); return; }
+  attesa('Lettura del brano…', 0.15);
+  const risposta = await fetch(brano);
+  if (!risposta.ok) throw new Error('File non trovato');
+  const nome = brano.toLowerCase();
+  let ok;
+  if (nome.endsWith('.mxl')) {
+    ok = stato.tk.loadZipDataBase64(aBase64(await risposta.arrayBuffer()));
+  } else {
+    ok = stato.tk.loadData(await risposta.text());
+  }
+  if (!ok) throw new Error('Formato non riconosciuto');
+  attesa('Impaginazione…', 0.35);
+  disegna();
+  preparaEsecuzione();
+}
+
+function disegna() {
+  const tk = stato.tk;
+  const larghezza = Math.min(window.innerWidth - 56, 1100);
+  tk.setOptions({
+    scale: stato.scala,
+    pageWidth: Math.round(larghezza * 100 / stato.scala),
+    pageHeight: 60000,
+    adjustPageHeight: true,
+    breaks: 'auto',
+    pageMarginTop: 40, pageMarginBottom: 40, pageMarginLeft: 30, pageMarginRight: 30,
+    footer: 'none',
+    header: 'auto',
+    font: 'Leipzig',
+    spacingSystem: 14,
+  });
+  tk.redoLayout();
+  const cont = $('spartito');
+  cont.innerHTML = '';
+  const pagine = tk.getPageCount();
+  for (let i = 1; i <= pagine; i++) {
+    const div = document.createElement('div');
+    div.className = 'pagina';
+    div.innerHTML = tk.renderToSVG(i);
+    const luce = document.createElement('div');
+    luce.className = 'battuta-luce';
+    div.appendChild(luce);
+    cont.appendChild(div);
+  }
+  // staff di ogni nota (per separare le mani)
+  stato.staffDi.clear();
+  let massimo = 1;
+  cont.querySelectorAll('g.measure').forEach((m) => {
+    const staves = m.querySelectorAll(':scope > g.staff');
+    massimo = Math.max(massimo, staves.length);
+    staves.forEach((s, i) => s.querySelectorAll('g.note').forEach((n) => stato.staffDi.set(n.id, i)));
+  });
+  stato.numeroStaff = massimo;
+  $('gruppo-mani').style.display = massimo === 2 ? '' : 'none';
+  applicaMani();
+  stato.attive.clear();
+  stato.battutaAttiva = null;
+}
+
+function preparaEsecuzione() {
+  const tk = stato.tk;
+  stato.timemap = tk.renderToTimemap({ includeMeasures: true, includeRests: false });
+  const eventi = [];
+  const visti = new Set();
+  for (const voce of stato.timemap) {
+    for (const id of voce.on || []) {
+      if (visti.has(id)) continue;
+      visti.add(id);
+      const v = tk.getMIDIValuesForElement(id);
+      if (!v || v.pitch == null || v.pitch <= 0) continue;
+      eventi.push({ t: v.time, d: v.duration, p: v.pitch, id, staff: stato.staffDi.get(id) ?? 0 });
+    }
+  }
+  eventi.sort((a, b) => a.t - b.t);
+  stato.eventi = eventi;
+  stato.durata = eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);
+  // battiti del metronomo (a semiminime)
+  const tm = stato.timemap;
+  const inizioBattute = new Set(tm.filter((x) => x.measureOn).map((x) => x.qstamp));
+  const battiti = [];
+  for (let i = 0; i < tm.length; i++) {
+    const a = tm[i], b = tm[i + 1];
+    const q1 = b ? b.qstamp : a.qstamp + 1;
+    const t1 = b ? b.tstamp : a.tstamp + 60000 / (a.tempo || 120);
+    for (let q = Math.ceil(a.qstamp - 1e-6); q < q1 - 1e-6; q++) {
+      const t = a.tstamp + (q - a.qstamp) * (t1 - a.tstamp) / (q1 - a.qstamp);
+      battiti.push({ t, accento: inizioBattute.has(q) });
+    }
+  }
+  stato.battiti = battiti;
+  aggiornaPosizione(0);
+}
+
+// ---------- mani ----------
+function suonaStaff(staff) {
+  if (stato.numeroStaff !== 2 || stato.mani === 'ds') return true;
+  return stato.mani === 'd' ? staff === 0 : staff === 1;
+}
+function applicaMani() {
+  document.querySelectorAll('#spartito g.measure').forEach((m) => {
+    m.querySelectorAll(':scope > g.staff').forEach((s, i) => s.classList.toggle('muta', !suonaStaff(i)));
+  });
+}
+
+// ---------- esecuzione ----------
+function adesso() {
+  if (!stato.inEsecuzione) return stato.posizione;
+  return stato.da + (motore.ctx.currentTime - stato.t0) * 1000 * stato.fattore;
+}
+
+function avvia(da) {
+  motore.avvia();
+  stato.da = da;
+  stato.t0 = motore.ctx.currentTime + 0.12;
+  stato.prossimo = stato.eventi.findIndex((e) => e.t >= da - 1);
+  if (stato.prossimo < 0) stato.prossimo = stato.eventi.length;
+  stato.prossimoBattito = stato.battiti.findIndex((b) => b.t >= da - 1);
+  if (stato.prossimoBattito < 0) stato.prossimoBattito = stato.battiti.length;
+  stato.indiceTm = 0;
+  stato.inEsecuzione = true;
+  pianifica();
+  stato.timer = setInterval(pianifica, 40);
+  requestAnimationFrame(anima);
+  iconaPlay();
+}
+
+function pausa() {
+  if (!stato.inEsecuzione) return;
+  stato.posizione = adesso();
+  stato.inEsecuzione = false;
+  clearInterval(stato.timer);
+  motore.silenzio();
+  iconaPlay();
+}
+
+function ferma() {
+  pausa();
+  stato.posizione = 0;
+  pulisciEvidenze();
+  aggiornaPosizione(0);
+  const prima = document.querySelector('.pagina');
+  if (prima) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function pianifica() {
+  const ora = adesso();
+  const finestra = ora + 450 * stato.fattore;
+  const ev = stato.eventi;
+  while (stato.prossimo < ev.length && ev[stato.prossimo].t < finestra) {
+    const e = ev[stato.prossimo++];
+    if (!suonaStaff(e.staff)) continue;
+    const quando = stato.t0 + (e.t - stato.da) / 1000 / stato.fattore;
+    motore.nota(stato.suono, e.p, quando, e.d / 1000 / stato.fattore, 0.72);
+  }
+  if (stato.metronomo) {
+    const b = stato.battiti;
+    while (stato.prossimoBattito < b.length && b[stato.prossimoBattito].t < finestra) {
+      const x = b[stato.prossimoBattito++];
+      motore.click(stato.t0 + (x.t - stato.da) / 1000 / stato.fattore, x.accento);
+    }
+  } else {
+    while (stato.prossimoBattito < stato.battiti.length && stato.battiti[stato.prossimoBattito].t < finestra) stato.prossimoBattito++;
+  }
+  if (ora > stato.durata + 600) ferma();
+}
+
+function pulisciEvidenze() {
+  stato.attive.forEach((id) => { const el = document.getElementById(id); if (el) el.classList.remove('attiva'); });
+  stato.attive.clear();
+  document.querySelectorAll('.battuta-luce').forEach((l) => (l.style.display = 'none'));
+  stato.battutaAttiva = null;
+}
+
+function anima() {
+  if (!stato.inEsecuzione) return;
+  const ora = adesso();
+  // note attive in questo istante
+  const nuove = new Set();
+  for (const e of stato.eventi) {
+    if (e.t > ora) break;
+    if (e.t + e.d > ora && suonaStaff(e.staff)) nuove.add(e.id);
+  }
+  stato.attive.forEach((id) => { if (!nuove.has(id)) { const el = document.getElementById(id); if (el) el.classList.remove('attiva'); } });
+  nuove.forEach((id) => { if (!stato.attive.has(id)) { const el = document.getElementById(id); if (el) el.classList.add('attiva'); } });
+  stato.attive = nuove;
+  // battuta corrente
+  let battuta = null;
+  for (const x of stato.timemap) {
+    if (x.tstamp > ora) break;
+    if (x.measureOn) battuta = x.measureOn;
+  }
+  if (battuta && battuta !== stato.battutaAttiva) evidenziaBattuta(battuta);
+  aggiornaPosizione(ora);
+  requestAnimationFrame(anima);
+}
+
+function evidenziaBattuta(id) {
+  stato.battutaAttiva = id;
+  const m = document.getElementById(id);
+  document.querySelectorAll('.battuta-luce').forEach((l) => (l.style.display = 'none'));
+  if (!m) return;
+  const pagina = m.closest('.pagina');
+  const luce = pagina.querySelector('.battuta-luce');
+  const r = m.getBoundingClientRect(), p = pagina.getBoundingClientRect();
+  Object.assign(luce.style, {
+    display: 'block', left: `${r.left - p.left - 4}px`, top: `${r.top - p.top - 6}px`,
+    width: `${r.width + 8}px`, height: `${r.height + 12}px`,
+  });
+  // scorrimento morbido: tiene la battuta nel terzo alto dello schermo
+  const alto = r.top, basso = r.bottom, h = window.innerHeight;
+  if (alto < 70 || basso > h - 150) {
+    window.scrollTo({ top: window.scrollY + alto - h * 0.22, behavior: 'smooth' });
+  }
+}
+
+function formatta(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000 / stato.fattore));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function aggiornaPosizione(ms) {
+  $('posizione').textContent = `${formatta(ms)} / ${formatta(stato.durata)}`;
+}
+function iconaPlay() {
+  $('ico-play').style.display = stato.inEsecuzione ? 'none' : '';
+  $('ico-pausa').style.display = stato.inEsecuzione ? '' : 'none';
+}
+
+// ---------- strumenti ----------
+async function caricaStrumenti() {
+  const dati = await (await fetch('/dati/strumenti.json')).json();
+  stato.strumenti = dati.strumenti;
+  const sel = $('strumento');
+  for (const classe of dati.classi) {
+    const og = document.createElement('optgroup');
+    og.label = classe.nome;
+    dati.strumenti.filter((s) => s.classe === classe.id).forEach((s) => {
+      const o = document.createElement('option');
+      o.value = s.id; o.textContent = s.nome;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  }
+  const scelto = dati.strumenti.find((s) => s.id === parametri.get('strumento')) || dati.strumenti[0];
+  sel.value = scelto.id;
+  stato.suono = scelto.suono;
+}
+
+async function cambiaStrumento(id) {
+  const s = stato.strumenti.find((x) => x.id === id);
+  if (!s) return;
+  const eraInEsecuzione = stato.inEsecuzione;
+  pausa();
+  $('strumento').disabled = true;
+  await motore.carica(s.suono);
+  $('strumento').disabled = false;
+  stato.suono = s.suono;
+  if (window.flutter_inappwebview) window.flutter_inappwebview.callHandler('strumento', id);
+  if (eraInEsecuzione) avvia(stato.posizione);
+}
+
+// ---------- comandi ----------
+function collegaComandi() {
+  $('suona').onclick = () => (stato.inEsecuzione ? pausa() : avvia(stato.posizione));
+  $('ferma').onclick = ferma;
+  $('tempo').oninput = (e) => {
+    const v = +e.target.value;
+    $('tempo-valore').textContent = `${v}%`;
+    const era = stato.inEsecuzione;
+    if (era) pausa();
+    stato.fattore = v / 100;
+    aggiornaPosizione(stato.posizione);
+    if (era) avvia(stato.posizione);
+  };
+  $('strumento').onchange = (e) => cambiaStrumento(e.target.value);
+  $('mani').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    stato.mani = b.dataset.m;
+    $('mani').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    applicaMani();
+    if (stato.inEsecuzione) { pausa(); avvia(stato.posizione); }
+  };
+  $('metronomo').onclick = () => {
+    stato.metronomo = !stato.metronomo;
+    $('metronomo').classList.toggle('on', stato.metronomo);
+  };
+  const zoom = (d) => {
+    const era = stato.inEsecuzione;
+    pausa();
+    stato.scala = Math.max(26, Math.min(80, stato.scala + d));
+    disegna();
+    if (era) avvia(stato.posizione);
+  };
+  $('ingrandisci').onclick = () => zoom(6);
+  $('rimpicciolisci').onclick = () => zoom(-6);
+
+  // tocco su una nota o su una battuta: si parte da lì
+  $('spartito').addEventListener('click', (e) => {
+    const nota = e.target.closest('g.note');
+    const battuta = e.target.closest('g.measure');
+    let t = null;
+    if (nota) {
+      t = stato.tk.getTimeForElement(nota.id);
+      const ev = stato.eventi.find((x) => x.id === nota.id);
+      if (ev && !stato.inEsecuzione) { motore.avvia(); motore.nota(stato.suono, ev.p, motore.ctx.currentTime, 0.6, 0.75); }
+    } else if (battuta) {
+      const x = stato.timemap.find((v) => v.measureOn === battuta.id);
+      if (x) t = x.tstamp;
+    }
+    if (t == null) return;
+    pulisciEvidenze();
+    if (stato.inEsecuzione) { pausa(); stato.posizione = t; avvia(t); }
+    else {
+      stato.posizione = t;
+      aggiornaPosizione(t);
+      if (battuta) evidenziaBattuta(battuta.id);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); $('suona').click(); }
+  });
+
+  let attesaResize;
+  window.addEventListener('resize', () => {
+    clearTimeout(attesaResize);
+    attesaResize = setTimeout(() => {
+      const era = stato.inEsecuzione;
+      pausa();
+      disegna();
+      if (era) avvia(stato.posizione);
+    }, 300);
+  });
+}
+
+// ---------- avvio ----------
+verovio.module.onRuntimeInitialized = async () => {
+  try {
+    stato.tk = new verovio.toolkit();
+    collegaComandi();
+    await caricaStrumenti();
+    await carica();
+    attesa('Accordatura dello strumento…', 0.5);
+    motore.avvia();
+    await motore.carica(stato.suono, (f) => attesa(null, 0.5 + f * 0.5));
+    fineAttesa();
+  } catch (e) {
+    console.error(e);
+    errore(`Non è stato possibile aprire lo spartito.<br><small>${e.message || e}</small>`);
+  }
+};

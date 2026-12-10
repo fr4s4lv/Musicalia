@@ -1,0 +1,86 @@
+name: Compila Musicalia
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Suoni (se mancano)
+        run: python tools/scarica_suoni.py
+      - name: Prepara la piattaforma Windows
+        shell: bash
+        run: |
+          flutter create --platforms=windows --org it.musicalia --project-name musicalia .
+          rm -f test/widget_test.dart
+          sed -i 's/L"musicalia"/L"Musicalia"/' windows/runner/main.cpp
+          sed -i 's/"FileDescription", "musicalia"/"FileDescription", "Musicalia"/; s/"ProductName", "musicalia"/"ProductName", "Musicalia"/' windows/runner/Runner.rc
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter build windows --release
+      - name: Versione portatile
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath dist/Musicalia-portatile-windows.zip
+      - name: Installatore
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" tools\installatore.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Musicalia-Windows
+          path: dist/*
+
+  apple:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Suoni (se mancano)
+        run: python3 tools/scarica_suoni.py
+      - name: Prepara iOS e macOS
+        run: |
+          flutter create --platforms=ios,macos --org it.musicalia --project-name musicalia .
+          rm -f test/widget_test.dart
+          # iOS: nome, server locale, condivisione file
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Musicalia" ios/Runner/Info.plist || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Musicalia" ios/Runner/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" ios/Runner/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" ios/Runner/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" ios/Runner/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" ios/Runner/Info.plist || true
+          # macOS: rete locale e file scelti dall'utente
+          for f in macos/Runner/DebugProfile.entitlements macos/Runner/Release.entitlements; do
+            /usr/libexec/PlistBuddy -c "Add :com.apple.security.network.server bool true" $f || /usr/libexec/PlistBuddy -c "Set :com.apple.security.network.server true" $f
+            /usr/libexec/PlistBuddy -c "Add :com.apple.security.network.client bool true" $f || true
+            /usr/libexec/PlistBuddy -c "Add :com.apple.security.files.user-selected.read-only bool true" $f || true
+          done
+          sed -i '' 's/PRODUCT_NAME = musicalia;/PRODUCT_NAME = Musicalia;/' macos/Runner/Configs/AppInfo.xcconfig
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - name: App per Mac
+        run: |
+          flutter build macos --release
+          mkdir -p dist
+          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/Musicalia.app dist/Musicalia-mac.zip
+      - name: App per iPhone e iPad (non firmata)
+        run: |
+          flutter build ios --release --no-codesign
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr dist/Musicalia-ios.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Musicalia-Apple
+          path: dist/*

@@ -1,0 +1,103 @@
+name: musicalia
+description: "Musicalia — leggio, esecuzione degli spartiti e atlante degli strumenti."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_inappwebview: ^6.1.5
+  file_picker: ^8.1.7
+  path_provider: ^2.1.5
+  path: ^1.9.0
+  archive: ^3.6.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  image_path: "assets/img/icona.png"
+  ios: true
+  remove_alpha_ios: true
+  macos:
+    generate: true
+  windows:
+    generate: true
+    icon_size: 256
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Cormorant
+      fonts:
+        - asset: assets/fonts/CormorantGaramond.ttf
+        - asset: assets/fonts/CormorantGaramond-Italic.ttf
+          style: italic
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
+  assets:
+    - assets/web/
+    - assets/fonts/
+    - assets/dati/
+    - assets/brani/
+    - assets/img/
+    # suoni (una cartella per strumento, generate da tools/scarica_suoni.py)
+    - assets/suoni/accordion/
+    - assets/suoni/acoustic_grand_piano/
+    - assets/suoni/acoustic_guitar_nylon/
+    - assets/suoni/acoustic_guitar_steel/
+    - assets/suoni/alto_sax/
+    - assets/suoni/bagpipe/
+    - assets/suoni/banjo/
+    - assets/suoni/baritone_sax/
+    - assets/suoni/bassoon/
+    - assets/suoni/celesta/
+    - assets/suoni/cello/
+    - assets/suoni/church_organ/
+    - assets/suoni/clarinet/
+    - assets/suoni/contrabass/
+    - assets/suoni/drawbar_organ/
+    - assets/suoni/dulcimer/
+    - assets/suoni/electric_bass_finger/
+    - assets/suoni/electric_guitar_clean/
+    - assets/suoni/electric_piano_1/
+    - assets/suoni/english_horn/
+    - assets/suoni/flute/
+    - assets/suoni/french_horn/
+    - assets/suoni/glockenspiel/
+    - assets/suoni/harmonica/
+    - assets/suoni/harpsichord/
+    - assets/suoni/kalimba/
+    - assets/suoni/koto/
+    - assets/suoni/marimba/
+    - assets/suoni/music_box/
+    - assets/suoni/oboe/
+    - assets/suoni/ocarina/
+    - assets/suoni/orchestral_harp/
+    - assets/suoni/pad_2_warm/
+    - assets/suoni/pan_flute/
+    - assets/suoni/piccolo/
+    - assets/suoni/recorder/
+    - assets/suoni/shamisen/
+    - assets/suoni/shanai/
+    - assets/suoni/sitar/
+    - assets/suoni/soprano_sax/
+    - assets/suoni/steel_drums/
+    - assets/suoni/taiko_drum/
+    - assets/suoni/tenor_sax/
+    - assets/suoni/timpani/
+    - assets/suoni/trombone/
+    - assets/suoni/trumpet/
+    - assets/suoni/tuba/
+    - assets/suoni/tubular_bells/
+    - assets/suoni/vibraphone/
+    - assets/suoni/viola/
+    - assets/suoni/violin/
+    - assets/suoni/xylophone/

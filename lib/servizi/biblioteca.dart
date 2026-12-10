@@ -1,0 +1,196 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:archive/archive.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+
+class Brano {
+  Brano({
+    required this.file,
+    required this.titolo,
+    this.autore = '',
+    this.dettaglio = '',
+    this.strumento = 'pianoforte',
+    this.importato = false,
+    DateTime? aggiunto,
+  }) : aggiunto = aggiunto ?? DateTime.now();
+
+  final String file;
+  String titolo;
+  String autore;
+  String dettaglio;
+  String strumento;
+  final bool importato;
+  final DateTime aggiunto;
+
+  /// Indirizzo del file sul server locale.
+  String get percorsoServer => importato ? '/brani/importati/${Uri.encodeComponent(file)}' : '/brani/${Uri.encodeComponent(file)}';
+
+  factory Brano.daJson(Map<String, dynamic> j, {bool importato = false}) => Brano(
+        file: j['file'] as String,
+        titolo: j['titolo'] as String? ?? '',
+        autore: j['autore'] as String? ?? '',
+        dettaglio: j['dettaglio'] as String? ?? '',
+        strumento: j['strumento'] as String? ?? 'pianoforte',
+        importato: importato,
+        aggiunto: DateTime.tryParse(j['aggiunto'] as String? ?? ''),
+      );
+
+  Map<String, dynamic> aJson() => {
+        'file': file,
+        'titolo': titolo,
+        'autore': autore,
+        'dettaglio': dettaglio,
+        'strumento': strumento,
+        'aggiunto': aggiunto.toIso8601String(),
+      };
+}
+
+/// Elenco dei brani: quelli inclusi nell'app e quelli importati.
+class Biblioteca extends ChangeNotifier {
+  Biblioteca._();
+  static final Biblioteca istanza = Biblioteca._();
+
+  final List<Brano> inclusi = [];
+  final List<Brano> importati = [];
+  final Map<String, String> _strumentiScelti = {};
+  bool caricata = false;
+
+  static const estensioni = ['.musicxml', '.xml', '.mxl'];
+
+  Future<Directory> _cartellaDati() async {
+    final doc = await getApplicationSupportDirectory();
+    final d = Directory(p.join(doc.path, 'Musicalia'));
+    if (!await d.exists()) await d.create(recursive: true);
+    return d;
+  }
+
+  Future<Directory> cartellaImportati() async {
+    final d = Directory(p.join((await _cartellaDati()).path, 'brani'));
+    if (!await d.exists()) await d.create(recursive: true);
+    return d;
+  }
+
+  Future<File> get _fileIndice async => File(p.join((await _cartellaDati()).path, 'biblioteca.json'));
+
+  Future<void> carica() async {
+    if (caricata) return;
+    final testo = await rootBundle.loadString('assets/brani/indice.json');
+    inclusi
+      ..clear()
+      ..addAll((jsonDecode(testo) as List).map((e) => Brano.daJson(e as Map<String, dynamic>)));
+    try {
+      final f = await _fileIndice;
+      if (await f.exists()) {
+        final j = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
+        importati
+          ..clear()
+          ..addAll((j['importati'] as List? ?? []).map((e) => Brano.daJson(e as Map<String, dynamic>, importato: true)));
+        _strumentiScelti
+          ..clear()
+          ..addAll((j['strumenti'] as Map? ?? {}).map((k, v) => MapEntry(k as String, v as String)));
+      }
+    } catch (_) {/* indice danneggiato: si riparte vuoti */}
+    for (final b in inclusi) {
+      b.strumento = _strumentiScelti[b.file] ?? b.strumento;
+    }
+    caricata = true;
+    notifyListeners();
+  }
+
+  Future<void> _salva() async {
+    final f = await _fileIndice;
+    await f.writeAsString(jsonEncode({
+      'importati': importati.map((b) => b.aJson()).toList(),
+      'strumenti': _strumentiScelti,
+    }));
+  }
+
+  Future<void> impostaStrumento(Brano b, String strumento) async {
+    b.strumento = strumento;
+    _strumentiScelti[b.file] = strumento;
+    await _salva();
+    notifyListeners();
+  }
+
+  /// Copia il file nella biblioteca e ne legge titolo e autore.
+  Future<Brano> importa(String percorso) async {
+    final orig = File(percorso);
+    final est = p.extension(percorso).toLowerCase();
+    if (!estensioni.contains(est)) {
+      throw const FormatException('formato');
+    }
+    final bytes = await orig.readAsBytes();
+    final cartella = await cartellaImportati();
+    var nome = p.basename(percorso);
+    var n = 1;
+    while (await File(p.join(cartella.path, nome)).exists()) {
+      nome = '${p.basenameWithoutExtension(percorso)} ($n)$est';
+      n++;
+    }
+    await File(p.join(cartella.path, nome)).writeAsBytes(bytes);
+    final meta = _leggiMetadati(bytes, est);
+    final b = Brano(
+      file: nome,
+      titolo: meta.titolo ?? p.basenameWithoutExtension(percorso),
+      autore: meta.autore ?? '',
+      dettaglio: 'Importato',
+      importato: true,
+    );
+    importati.insert(0, b);
+    await _salva();
+    notifyListeners();
+    return b;
+  }
+
+  Future<void> elimina(Brano b) async {
+    if (!b.importato) return;
+    importati.remove(b);
+    final f = File(p.join((await cartellaImportati()).path, b.file));
+    if (await f.exists()) await f.delete();
+    await _salva();
+    notifyListeners();
+  }
+
+  ({String? titolo, String? autore}) _leggiMetadati(List<int> bytes, String est) {
+    try {
+      String xml;
+      if (est == '.mxl') {
+        final arch = ZipDecoder().decodeBytes(bytes);
+        String? radice;
+        final container = arch.findFile('META-INF/container.xml');
+        if (container != null) {
+          final c = utf8.decode(container.content as List<int>, allowMalformed: true);
+          radice = RegExp(r'full-path="([^"]+)"').firstMatch(c)?.group(1);
+        }
+        final f = radice != null
+            ? arch.findFile(radice)
+            : arch.files.firstWhere((f) => f.name.endsWith('.xml') && !f.name.startsWith('META-INF'));
+        xml = utf8.decode(f!.content as List<int>, allowMalformed: true);
+      } else {
+        xml = utf8.decode(bytes, allowMalformed: true);
+      }
+      String? cerca(String re) {
+        final m = RegExp(re, dotAll: true).firstMatch(xml);
+        final v = m?.group(1)?.trim();
+        return (v == null || v.isEmpty) ? null : _sistema(v);
+      }
+
+      return (
+        titolo: cerca(r'<work-title>(.*?)</work-title>') ?? cerca(r'<movement-title>(.*?)</movement-title>'),
+        autore: cerca(r'<creator type="composer">(.*?)</creator>'),
+      );
+    } catch (_) {
+      return (titolo: null, autore: null);
+    }
+  }
+
+  String _sistema(String s) => s
+      .replaceAll('&amp;', '&')
+      .replaceAll('&apos;', "'")
+      .replaceAll('&quot;', '"')
+      .replaceAll(RegExp(r'\s+'), ' ');
+}

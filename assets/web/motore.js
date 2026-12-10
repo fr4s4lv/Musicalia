@@ -1,0 +1,149 @@
+// Musicalia — motore audio a campioni (Web Audio)
+'use strict';
+
+const SOSTENUTI = new Set([
+  'violin', 'viola', 'cello', 'contrabass', 'flute', 'piccolo', 'recorder', 'oboe',
+  'english_horn', 'clarinet', 'bassoon', 'soprano_sax', 'alto_sax', 'tenor_sax',
+  'baritone_sax', 'trumpet', 'french_horn', 'trombone', 'tuba', 'church_organ',
+  'accordion', 'harmonica', 'pan_flute', 'ocarina', 'bagpipe', 'shanai',
+  'drawbar_organ', 'pad_2_warm'
+]);
+
+class Motore {
+  constructor() {
+    this.ctx = null;
+    this.buffer = {};      // suono -> Map(midi -> AudioBuffer)
+    this.voci = new Set();
+  }
+
+  avvia() {
+    if (this.ctx) {
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    this.ctx = new AC({ latencyHint: 'interactive' });
+    this.uscita = this.ctx.createDynamicsCompressor();
+    this.uscita.threshold.value = -14;
+    this.uscita.ratio.value = 3;
+    this.uscita.connect(this.ctx.destination);
+    this.secco = this.ctx.createGain();
+    this.secco.gain.value = 0.85;
+    this.secco.connect(this.uscita);
+    // riverbero di sala, generato
+    this.riverbero = this.ctx.createConvolver();
+    this.riverbero.buffer = this._impulso(2.4, 2.8);
+    this.umido = this.ctx.createGain();
+    this.umido.gain.value = 0.22;
+    this.riverbero.connect(this.umido).connect(this.uscita);
+    this.ingresso = this.ctx.createGain();
+    this.ingresso.connect(this.secco);
+    this.ingresso.connect(this.riverbero);
+  }
+
+  _impulso(durata, decadimento) {
+    const sr = this.ctx.sampleRate, n = Math.floor(sr * durata);
+    const b = this.ctx.createBuffer(2, n, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = b.getChannelData(c);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decadimento);
+    }
+    return b;
+  }
+
+  async carica(suono, avanzamento) {
+    this.avvia();
+    if (this.buffer[suono]) return;
+    const base = `/suoni/${suono}/`;
+    const indice = await (await fetch(base + 'indice.json')).json();
+    const mappa = new Map();
+    let fatti = 0;
+    await Promise.all(indice.map(async (m) => {
+      const dati = await (await fetch(`${base}${m}.mp3`)).arrayBuffer();
+      const buf = await new Promise((ok, ko) => this.ctx.decodeAudioData(dati, ok, ko));
+      mappa.set(m, buf);
+      fatti++;
+      if (avanzamento) avanzamento(fatti / indice.length);
+    }));
+    this.buffer[suono] = mappa;
+  }
+
+  _piuVicino(mappa, midi) {
+    let migliore = null, dist = 1e9;
+    for (const m of mappa.keys()) {
+      const d = Math.abs(m - midi);
+      if (d < dist) { dist = d; migliore = m; }
+    }
+    return migliore;
+  }
+
+  // suona una nota: quando = tempo AudioContext, durata in secondi
+  nota(suono, midi, quando, durata, intensita = 0.8) {
+    const mappa = this.buffer[suono];
+    if (!mappa || !mappa.size) return null;
+    const base = this._piuVicino(mappa, midi);
+    const src = this.ctx.createBufferSource();
+    src.buffer = mappa.get(base);
+    src.playbackRate.value = Math.pow(2, (midi - base) / 12);
+    const sost = SOSTENUTI.has(suono);
+    if (sost && durata > 2.2) {
+      src.loop = true;
+      src.loopStart = 0.9;
+      src.loopEnd = 2.4;
+    }
+    const g = this.ctx.createGain();
+    const t0 = Math.max(quando, this.ctx.currentTime);
+    const rilascio = sost ? 0.12 : 0.35;
+    const fine = t0 + Math.max(durata, 0.05);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(intensita, t0 + (sost ? 0.03 : 0.004));
+    g.gain.setValueAtTime(intensita, fine);
+    g.gain.exponentialRampToValueAtTime(0.0008, fine + rilascio);
+    src.connect(g).connect(this.ingresso);
+    src.start(t0);
+    src.stop(fine + rilascio + 0.05);
+    const voce = { src, g };
+    this.voci.add(voce);
+    src.onended = () => this.voci.delete(voce);
+    return voce;
+  }
+
+  // colpo di metronomo sintetizzato
+  click(quando, accento) {
+    const o = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    o.frequency.value = accento ? 1760 : 1175;
+    g.gain.setValueAtTime(0, quando);
+    g.gain.linearRampToValueAtTime(accento ? 0.5 : 0.3, quando + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.001, quando + 0.06);
+    o.connect(g).connect(this.secco);
+    o.start(quando);
+    o.stop(quando + 0.08);
+  }
+
+  silenzio() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    for (const v of this.voci) {
+      try {
+        v.g.gain.cancelScheduledValues(t);
+        v.g.gain.setValueAtTime(v.g.gain.value, t);
+        v.g.gain.linearRampToValueAtTime(0, t + 0.06);
+        v.src.stop(t + 0.08);
+      } catch (e) { /* già fermata */ }
+    }
+    this.voci.clear();
+  }
+}
+
+window.motore = new Motore();
+
+// Nomi italiani delle note
+const NOMI_NOTE = ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
+window.nomeNota = (m) => `${NOMI_NOTE[m % 12]}${Math.floor(m / 12) - 1}`;
+
+// Tema chiaro/scuro da parametro
+(function () {
+  const p = new URLSearchParams(location.search);
+  document.documentElement.dataset.tema = p.get('tema') === 'scuro' ? 'scuro' : 'chiaro';
+})();

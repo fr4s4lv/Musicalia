@@ -1,0 +1,176 @@
+@font-face { font-family: 'Cormorant'; src: url('fonts/CormorantGaramond.ttf') format('truetype'); font-weight: 300 700; }
+@font-face { font-family: 'Cormorant'; src: url('fonts/CormorantGaramond-Italic.ttf') format('truetype'); font-weight: 300 700; font-style: italic; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter.ttf') format('truetype'); font-weight: 100 900; }
+
+:root {
+  --fondo: #EFE7D8;
+  --fondo2: #E6DCC8;
+  --carta: #FBF7EE;
+  --inchiostro: #231D18;
+  --tenue: #7A6D60;
+  --oro: #A8793A;
+  --oro-chiaro: #C9A262;
+  --porpora: #7A2338;
+  --vetro: rgba(251, 247, 238, 0.82);
+  --bordo: rgba(35, 29, 24, 0.10);
+  --ombra: 0 18px 50px rgba(60, 40, 20, 0.16), 0 2px 6px rgba(60, 40, 20, 0.08);
+}
+[data-tema="scuro"] {
+  --fondo: #17120F;
+  --fondo2: #211A15;
+  --carta: #F4EDDF;
+  --inchiostro: #EDE4D3;
+  --tenue: #A89A88;
+  --oro: #C9A262;
+  --oro-chiaro: #E0C48E;
+  --porpora: #8E2A42;
+  --vetro: rgba(33, 26, 21, 0.84);
+  --bordo: rgba(237, 228, 211, 0.10);
+  --ombra: 0 18px 50px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  color: var(--inchiostro);
+  background:
+    radial-gradient(1200px 600px at 50% -200px, var(--fondo2), transparent),
+    var(--fondo);
+  -webkit-font-smoothing: antialiased;
+  user-select: none; -webkit-user-select: none;
+}
+button, select, input { font: inherit; color: inherit; }
+
+/* ---------- Leggio ---------- */
+#spartito {
+  padding: 28px 18px 150px;
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+}
+.pagina {
+  background: var(--carta);
+  border-radius: 6px;
+  box-shadow: var(--ombra);
+  padding: 14px 10px;
+  max-width: 100%;
+  position: relative;
+}
+.pagina::before {
+  content: ''; position: absolute; inset: 0; border-radius: 6px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.35), transparent 30%);
+}
+.pagina svg { display: block; color: #231D18; }
+.pagina svg g.note, .pagina svg g.chord { cursor: pointer; }
+.pagina g.attiva, .pagina g.attiva * { fill: var(--porpora) !important; stroke: var(--porpora); }
+.pagina g.muta { opacity: 0.28; }
+.cursore {
+  position: absolute; width: 0; border-left: 2px solid var(--oro);
+  box-shadow: 0 0 12px var(--oro-chiaro);
+  pointer-events: none; transition: left 0.08s linear; display: none;
+}
+.battuta-luce {
+  position: absolute; background: rgba(201, 162, 98, 0.13); border-radius: 4px;
+  pointer-events: none; display: none;
+}
+
+/* ---------- Barra comandi ---------- */
+.barra {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  width: min(960px, calc(100% - 24px));
+  background: var(--vetro);
+  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid var(--bordo);
+  border-radius: 22px; box-shadow: var(--ombra);
+  padding: 10px 14px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  color: var(--inchiostro);
+}
+.gruppo { display: flex; align-items: center; gap: 8px; }
+.separatore { width: 1px; align-self: stretch; background: var(--bordo); }
+.tondo {
+  width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, var(--oro-chiaro), var(--oro));
+  color: #1b140e; display: grid; place-items: center;
+  box-shadow: 0 6px 18px rgba(168, 121, 58, 0.45), inset 0 1px 0 rgba(255,255,255,0.5);
+  transition: transform 0.12s;
+}
+.tondo:active { transform: scale(0.94); }
+.tondo svg { width: 22px; height: 22px; }
+.icona {
+  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--bordo);
+  background: transparent; cursor: pointer; display: grid; place-items: center;
+}
+.icona svg { width: 19px; height: 19px; }
+.icona.on { background: var(--oro); color: #1b140e; border-color: transparent; }
+.etichetta { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tenue); }
+.tempo-valore { font-family: 'Cormorant', serif; font-size: 22px; font-weight: 600; min-width: 64px; text-align: center; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 130px; height: 4px; border-radius: 2px; background: var(--bordo); }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--oro); border: 2px solid var(--carta); box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.segmenti { display: flex; border: 1px solid var(--bordo); border-radius: 12px; overflow: hidden; }
+.segmenti button { border: none; background: transparent; padding: 9px 12px; cursor: pointer; font-size: 13px; }
+.segmenti button.on { background: var(--oro); color: #1b140e; }
+select.strumento {
+  appearance: none; -webkit-appearance: none;
+  border: 1px solid var(--bordo); border-radius: 12px; background: transparent;
+  padding: 10px 34px 10px 12px; font-size: 14px; cursor: pointer; max-width: 190px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--tenue) 50%), linear-gradient(135deg, var(--tenue) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+select.strumento option { color: #231D18; }
+.tempo-pos { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--tenue); min-width: 86px; }
+.spingi { flex: 1; }
+
+/* ---------- Caricamento ---------- */
+#attesa {
+  position: fixed; inset: 0; display: grid; place-items: center; z-index: 10;
+  background: var(--fondo); transition: opacity 0.4s;
+}
+#attesa.via { opacity: 0; pointer-events: none; }
+.attesa-box { text-align: center; }
+.chiave {
+  height: 96px; display: block; margin: 0 auto;
+  animation: respiro 1.8s ease-in-out infinite;
+}
+@keyframes respiro { 0%,100% { opacity: 0.45; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-6px); } }
+.attesa-testo { font-family: 'Cormorant', serif; font-style: italic; font-size: 22px; color: var(--tenue); margin-top: 6px; }
+.barretta { width: 180px; height: 2px; background: var(--bordo); margin: 16px auto 0; border-radius: 1px; overflow: hidden; }
+.barretta div { height: 100%; width: 0; background: var(--oro); transition: width 0.2s; }
+.errore { color: var(--porpora); max-width: 420px; padding: 0 20px; font-size: 15px; line-height: 1.5; }
+
+/* ---------- Strumento ---------- */
+.strumento-pagina { padding: 18px 16px 24px; }
+.tastiera-cornice {
+  background: linear-gradient(180deg, #2b211b, #17110d);
+  border-radius: 16px; padding: 14px 12px 12px; box-shadow: var(--ombra);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.tastiera { position: relative; height: 170px; display: flex; }
+.bianco {
+  flex: 0 0 38px; height: 100%; margin-right: 2px; border-radius: 0 0 7px 7px;
+  background: linear-gradient(180deg, #f3ede1, #fffdf8 70%, #ece4d4);
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,0.08);
+  position: relative; cursor: pointer;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;
+  font-size: 10px; color: #8a7b6a;
+}
+.nero {
+  position: absolute; top: 0; width: 26px; height: 62%; z-index: 2; border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #2a2420, #0d0a08); cursor: pointer;
+  box-shadow: inset 0 -4px 0 rgba(255,255,255,0.08), 0 3px 4px rgba(0,0,0,0.4);
+}
+.bianco.premuto { background: linear-gradient(180deg, #e8d3aa, #f6e7c6); }
+.nero.premuto { background: linear-gradient(180deg, #7a5a2a, #4a3418); }
+.fuori { opacity: 0.25; pointer-events: none; }
+.azioni { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+.pillola {
+  border: 1px solid var(--bordo); background: var(--carta); color: #231D18;
+  padding: 10px 16px; border-radius: 999px; cursor: pointer; font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+[data-tema="scuro"] .pillola { background: var(--fondo2); color: var(--inchiostro); }
+.pillola:active { transform: scale(0.97); }
+.nota-mostrata { font-family: 'Cormorant', serif; font-size: 30px; color: var(--oro); min-width: 90px; }

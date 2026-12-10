@@ -1,0 +1,79 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:path/path.dart' as p;
+
+import 'biblioteca.dart';
+
+/// Piccolo server HTTP su 127.0.0.1 che serve al leggio (WebView)
+/// le pagine, i suoni e gli spartiti. Usare http invece di file://
+/// permette al motore audio e a Verovio di funzionare uguale su
+/// iOS, macOS e Windows.
+class ServerLocale {
+  ServerLocale._();
+  static final ServerLocale istanza = ServerLocale._();
+
+  HttpServer? _server;
+  int get porta => _server?.port ?? 0;
+  String get base => 'http://127.0.0.1:$porta';
+
+  static const _tipi = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.mp3': 'audio/mpeg',
+    '.ttf': 'font/ttf',
+    '.svg': 'image/svg+xml',
+    '.xml': 'application/xml',
+    '.musicxml': 'application/xml',
+    '.mxl': 'application/octet-stream',
+  };
+
+  Future<void> avvia() async {
+    if (_server != null) return;
+    final s = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    _server = s;
+    s.listen(_gestisci);
+  }
+
+  Future<void> _gestisci(HttpRequest req) async {
+    final percorso = Uri.decodeComponent(req.uri.path);
+    final r = req.response;
+    try {
+      if (percorso.contains('..')) throw const FileSystemException('percorso non valido');
+      List<int>? dati;
+      if (percorso.startsWith('/brani/importati/')) {
+        final nome = percorso.substring('/brani/importati/'.length);
+        final cartella = await Biblioteca.istanza.cartellaImportati();
+        final f = File(p.join(cartella.path, nome));
+        if (await f.exists()) dati = await f.readAsBytes();
+      } else {
+        final asset = _asset(percorso);
+        if (asset != null) {
+          final bd = await rootBundle.load(asset);
+          dati = bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes);
+        }
+      }
+      if (dati == null) {
+        r.statusCode = HttpStatus.notFound;
+      } else {
+        r.headers.set(HttpHeaders.contentTypeHeader, _tipi[p.extension(percorso).toLowerCase()] ?? 'application/octet-stream');
+        r.headers.set(HttpHeaders.cacheControlHeader, 'no-cache');
+        r.add(dati);
+      }
+    } catch (_) {
+      r.statusCode = HttpStatus.notFound;
+    }
+    await r.close();
+  }
+
+  String? _asset(String percorso) {
+    if (percorso.startsWith('/app/fonts/')) return 'assets/fonts/${percorso.substring(11)}';
+    if (percorso.startsWith('/app/')) return 'assets/web/${percorso.substring(5)}';
+    if (percorso.startsWith('/suoni/')) return 'assets/suoni/${percorso.substring(7)}';
+    if (percorso.startsWith('/dati/')) return 'assets/dati/${percorso.substring(6)}';
+    if (percorso.startsWith('/brani/')) return 'assets/brani/${percorso.substring(7)}';
+    return null;
+  }
+}
