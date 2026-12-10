@@ -59,7 +59,7 @@ class Biblioteca extends ChangeNotifier {
   final Map<String, String> _strumentiScelti = {};
   bool caricata = false;
 
-  static const estensioni = ['.musicxml', '.xml', '.mxl', '.mei'];
+  static const estensioni = ['.musicxml', '.xml', '.mxl', '.mei', '.krn'];
 
   Future<Directory> _cartellaDati() async {
     final doc = await getApplicationSupportDirectory();
@@ -147,17 +147,19 @@ class Biblioteca extends ChangeNotifier {
   }
 
   /// Aggiunge un brano scritto nella sezione Scrittura (MEI).
-  Future<Brano> aggiungiTesto(String nome, String testo, {required String titolo, String autore = '', String strumento = 'pianoforte'}) async {
+  Future<Brano> aggiungiTesto(String nome, String testo,
+      {required String titolo, String autore = '', String strumento = 'pianoforte', String dettaglio = 'Dalla Scrittura'}) async {
     final cartella = await cartellaImportati();
+    final est = p.extension(nome).isEmpty ? '.mei' : p.extension(nome).toLowerCase();
     final base = p.basenameWithoutExtension(nome).replaceAll(RegExp(r'[\\/:*?"<>|]'), '');
-    var file = '$base.mei';
+    var file = '$base$est';
     var n = 1;
     while (await File(p.join(cartella.path, file)).exists()) {
-      file = '$base ($n).mei';
+      file = '$base ($n)$est';
       n++;
     }
     await File(p.join(cartella.path, file)).writeAsString(testo);
-    final b = Brano(file: file, titolo: titolo, autore: autore, dettaglio: 'Dalla Scrittura', strumento: strumento, importato: true);
+    final b = Brano(file: file, titolo: titolo, autore: autore, dettaglio: dettaglio, strumento: strumento, importato: true);
     importati.insert(0, b);
     await _salva();
     notifyListeners();
@@ -192,14 +194,14 @@ class Biblioteca extends ChangeNotifier {
         xml = utf8.decode(bytes, allowMalformed: true);
       }
       String? cerca(String re) {
-        final m = RegExp(re, dotAll: true).firstMatch(xml);
+        final m = RegExp(re, dotAll: !re.startsWith('^'), multiLine: true).firstMatch(xml);
         final v = m?.group(1)?.trim();
         return (v == null || v.isEmpty) ? null : _sistema(v);
       }
 
       return (
-        titolo: cerca(r'<work-title>(.*?)</work-title>') ?? cerca(r'<movement-title>(.*?)</movement-title>') ?? cerca(r'<title[^>]*>([^<]+)</title>'),
-        autore: cerca(r'<creator type="composer">(.*?)</creator>') ?? cerca(r'<persName role="composer">(.*?)</persName>'),
+        titolo: cerca(r'^!!!OTL[^:\n]*:[ \t]*(.+)$') ?? cerca(r'<work-title>(.*?)</work-title>') ?? cerca(r'<movement-title>(.*?)</movement-title>') ?? cerca(r'<title[^>]*>([^<]+)</title>'),
+        autore: cerca(r'<creator type="composer">(.*?)</creator>') ?? cerca(r'<persName role="composer">(.*?)</persName>') ?? cerca(r'^!!!COM[^:\n]*:[ \t]*(.+)$'),
       );
     } catch (_) {
       return (titolo: null, autore: null);

@@ -7,6 +7,7 @@ import '../servizi/biblioteca.dart';
 import '../servizi/strumenti.dart';
 import '../tema.dart';
 import '../widget/ornamenti.dart';
+import 'archivio_schermata.dart';
 import 'leggio_schermata.dart';
 
 class BibliotecaSchermata extends StatelessWidget {
@@ -102,6 +103,12 @@ class BibliotecaSchermata extends StatelessWidget {
                               const SizedBox(height: 4),
                               Text('Gli spartiti da leggere, ascoltare e studiare',
                                   style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w400, color: schema.onSurfaceVariant, fontSize: 21)),
+                              const SizedBox(height: 16),
+                              FilledButton.tonalIcon(
+                                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ArchivioSchermata())),
+                                icon: const Icon(Icons.travel_explore),
+                                label: const Text('Cercare nell\'archivio di spartiti'),
+                              ),
                             ],
                           ),
                         ),

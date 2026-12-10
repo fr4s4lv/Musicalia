@@ -21,6 +21,8 @@ class ServerLocale {
   static const _tipi = {
     '.html': 'text/html; charset=utf-8',
     '.js': 'application/javascript; charset=utf-8',
+    '.mjs': 'application/javascript; charset=utf-8',
+    '.krn': 'text/plain; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
     '.json': 'application/json; charset=utf-8',
     '.mp3': 'audio/mpeg',
