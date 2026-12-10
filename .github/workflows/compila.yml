@@ -6,7 +6,60 @@ on:
   workflow_dispatch:
 
 jobs:
+  omr-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installa homr
+        run: |
+          pip install homr onnxruntime pyinstaller
+          homr --init --no-title
+      - name: Programma di riconoscimento
+        shell: bash
+        run: |
+          cd omr
+          pyinstaller --noconfirm --onedir --name musicalia-omr --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
+          ./dist/musicalia-omr/musicalia-omr.exe prova.pdf prova.musicxml
+          echo "battute riconosciute: $(grep -c '<measure' prova.musicxml)"
+          du -sh dist/musicalia-omr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omr-windows
+          path: omr/dist/musicalia-omr
+
+  omr-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Installa homr (versioni compatibili con i Mac Intel)
+        run: |
+          python -c "import platform; print('architettura', platform.machine())"
+          pip install "onnxruntime==1.23.2" "opencv-python-headless==4.12.0.88" "numpy>=2" pillow pypdfium2 "rapidocr>=3.7,<4" requests typing_extensions pyinstaller
+          pip install homr --no-deps
+          homr --init --no-title
+      - name: Programma di riconoscimento
+        run: |
+          cd omr
+          pyinstaller --noconfirm --onedir --name musicalia-omr --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
+          file dist/musicalia-omr/musicalia-omr
+          ./dist/musicalia-omr/musicalia-omr prova.pdf prova.musicxml
+          echo "battute riconosciute: $(grep -c '<measure' prova.musicxml)"
+          du -sh dist/musicalia-omr
+          tar czf ../omr-mac.tgz -C dist musicalia-omr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omr-mac
+          path: omr-mac.tgz
+
   windows:
+    needs: omr-windows
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +85,13 @@ jobs:
       - run: flutter build windows --release
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+      - uses: actions/download-artifact@v4
+        with:
+          name: omr-windows
+          path: omr-dist
+      - name: Inserisci il riconoscimento PDF
+        shell: pwsh
+        run: Copy-Item -Recurse omr-dist build/windows/x64/runner/Release/omr
       - name: Versione portatile
         shell: pwsh
         run: |
@@ -47,6 +107,7 @@ jobs:
           path: dist/*
 
   apple:
+    needs: omr-mac
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,11 +134,22 @@ jobs:
             /usr/libexec/PlistBuddy -c "Add :com.apple.security.files.user-selected.read-write bool true" $f || true
           done
           sed -i '' 's/PRODUCT_NAME = musicalia;/PRODUCT_NAME = Musicalia;/' macos/Runner/Configs/AppInfo.xcconfig
+          for f in macos/Runner/DebugProfile.entitlements macos/Runner/Release.entitlements; do
+            /usr/libexec/PlistBuddy -c "Set :com.apple.security.app-sandbox false" $f || true
+          done
       - run: flutter pub get
       - run: dart run flutter_launcher_icons -f tools/icone_apple.yaml
+      - uses: actions/download-artifact@v4
+        with:
+          name: omr-mac
+          path: .
       - name: App per Mac
         run: |
           flutter build macos --release
+          APP=build/macos/Build/Products/Release/Musicalia.app
+          mkdir -p $APP/Contents/Resources/omr
+          tar xzf omr-mac.tgz -C $APP/Contents/Resources/omr --strip-components=1
+          codesign --force --deep --sign - $APP
           mkdir -p dist
           ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/Musicalia.app dist/Musicalia-mac.zip
       - name: App per iPhone e iPad (non firmata)

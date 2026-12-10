@@ -117,7 +117,7 @@ class Biblioteca extends ChangeNotifier {
   }
 
   /// Copia il file nella biblioteca e ne legge titolo e autore.
-  Future<Brano> importa(String percorso) async {
+  Future<Brano> importa(String percorso, {String dettaglio = 'Importato'}) async {
     final orig = File(percorso);
     final est = p.extension(percorso).toLowerCase();
     if (!estensioni.contains(est)) {
@@ -137,7 +137,7 @@ class Biblioteca extends ChangeNotifier {
       file: nome,
       titolo: meta.titolo ?? p.basenameWithoutExtension(percorso),
       autore: meta.autore ?? '',
-      dettaglio: 'Importato',
+      dettaglio: dettaglio,
       importato: true,
     );
     importati.insert(0, b);

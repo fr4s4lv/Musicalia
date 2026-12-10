@@ -4,6 +4,7 @@ import 'package:path/path.dart' as p;
 
 import '../main.dart' show PulsanteTema, mostraInformazioni;
 import '../servizi/biblioteca.dart';
+import '../servizi/riconoscimento.dart';
 import '../servizi/strumenti.dart';
 import '../tema.dart';
 import '../widget/ornamenti.dart';
@@ -18,13 +19,13 @@ class BibliotecaSchermata extends StatelessWidget {
     final r = await FilePicker.platform.pickFiles(type: FileType.any, allowMultiple: true);
     if (r == null) return;
     var importati = 0;
-    var pdf = false;
+    final pdfs = <String>[];
     for (final f in r.files) {
       final percorso = f.path;
       if (percorso == null) continue;
       final est = p.extension(percorso).toLowerCase();
       if (est == '.pdf') {
-        pdf = true;
+        pdfs.add(percorso);
         continue;
       }
       try {
@@ -34,23 +35,78 @@ class BibliotecaSchermata extends StatelessWidget {
         messaggi.showSnackBar(SnackBar(content: Text('«${p.basename(percorso)}» non è un file MusicXML.')));
       }
     }
-    if (pdf && context.mounted) {
-      await showDialog<void>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: const Text('Lettura dei PDF'),
-          content: const Text(
-            'La lettura automatica degli spartiti in PDF arriverà nella prossima tappa di Musicalia.\n\n'
-            'Per ora si possono aprire file MusicXML (.musicxml, .xml, .mxl), che MuseScore, Sibelius, '
-            'Finale e Dorico esportano direttamente.',
+    if (pdfs.isNotEmpty && context.mounted) {
+      if (!Riconoscimento.istanza.disponibile) {
+        await showDialog<void>(
+          context: context,
+          builder: (c) => AlertDialog(
+            title: const Text('Lettura dei PDF'),
+            content: const Text(
+              'La lettura automatica degli spartiti in PDF è disponibile nella versione per Mac e Windows di Musicalia.\n\n'
+              'Su iPhone e iPad si possono aprire file MusicXML (.musicxml, .xml, .mxl) oppure cercare il brano nell\'archivio di spartiti.',
+            ),
+            actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Ho capito'))],
           ),
-          actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Ho capito'))],
-        ),
-      );
+        );
+      } else {
+        for (final pdf in pdfs) {
+          if (!context.mounted) break;
+          final brano = await _riconosci(context, pdf);
+          if (brano != null && context.mounted) _apri(context, brano);
+        }
+      }
     }
     if (importati > 0) {
       messaggi.showSnackBar(SnackBar(content: Text(importati == 1 ? 'Spartito aggiunto alla biblioteca.' : '$importati spartiti aggiunti alla biblioteca.')));
     }
+  }
+
+  Future<Brano?> _riconosci(BuildContext context, String pdf) async {
+    final stato = ValueNotifier(const Avanzamento(0, 0, 'Avvio…'));
+    Brano? risultato;
+    Object? errore;
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (c) => AlertDialog(
+        title: Text('Lettura di «${p.basenameWithoutExtension(pdf)}»'),
+        content: ValueListenableBuilder<Avanzamento>(
+          valueListenable: stato,
+          builder: (_, a, __) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            LinearProgressIndicator(value: a.totali > 0 ? a.fatte / a.totali : null),
+            const SizedBox(height: 12),
+            Text(a.messaggio),
+            const SizedBox(height: 6),
+            Text('Il riconoscimento richiede da qualche secondo a mezzo minuto per pagina.', style: Theme.of(c).textTheme.bodySmall),
+          ]),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Riconoscimento.istanza.annulla();
+            },
+            child: const Text('Annulla'),
+          ),
+        ],
+      ),
+    );
+    try {
+      risultato = await Riconoscimento.istanza.riconosci(pdf, (a) => stato.value = a);
+    } catch (e) {
+      errore = e;
+    }
+    if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+    if (errore != null && context.mounted) {
+      await showDialog<void>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Lettura non riuscita'),
+          content: Text('$errore'.replaceFirst('Bad state: ', '')),
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Chiudi'))],
+        ),
+      );
+    }
+    return risultato;
   }
 
   void _apri(BuildContext context, Brano b) {
@@ -295,7 +351,7 @@ class _Vuoto extends StatelessWidget {
               children: [
                 Text('La tua biblioteca è ancora vuota', style: t.titleLarge),
                 const SizedBox(height: 4),
-                Text('Importa uno spartito MusicXML (.musicxml, .xml, .mxl). La lettura dei PDF arriverà presto.', style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant)),
+                Text('Importare uno spartito PDF (su Mac e Windows) o MusicXML, oppure cercarlo nell\'archivio.', style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant)),
               ],
             ),
           ),
