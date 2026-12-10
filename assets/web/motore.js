@@ -53,6 +53,8 @@ class Motore {
 
   async carica(suono, avanzamento) {
     this.avvia();
+    this._suoni = this._suoni || new Set();
+    this._suoni.add(suono);
     if (this.buffer[suono]) return;
     const base = `/suoni/${suono}/`;
     const indice = await (await fetch(base + 'indice.json')).json();
@@ -122,9 +124,42 @@ class Motore {
     o.stop(quando + 0.08);
   }
 
+  // ricrea il contesto audio da capo (quando il sistema lo ha congelato) e ricarica i suoni
+  ricrea() {
+    this._chiudiContesto();
+    this.ctx = null;
+    this.buffer = {};
+    this.voci.clear();
+    this._sbloccato = false;
+    this.avvia();
+    const suoni = [...(this._suoni || [])];
+    this.ricarica = Promise.all(suoni.map((s) => this.carica(s).catch(() => {})));
+    return this.ricarica;
+  }
+
+  _chiudiContesto() {
+    try {
+      if (this.ctx && this.ctx.state !== 'closed') { const p = this.ctx.close(); if (p && p.catch) p.catch(() => {}); }
+    } catch (e) { /* già chiuso */ }
+  }
+
+  chiudi() {
+    this._chiudiContesto();
+    this.ctx = null;
+    this.buffer = {};
+  }
+
   // sblocca l'audio: va chiamato dentro un gesto dell'utente (tocco, clic, tasto)
   sblocca() {
+    if (this.ctx && this.ctx.state === 'closed') this.ricrea();
     this.avvia();
+    // se dopo un attimo il sistema lo tiene ancora fermo, lo si ricrea
+    if (this.ctx.state !== 'running') {
+      clearTimeout(this._controllo);
+      this._controllo = setTimeout(() => {
+        if (this.ctx && this.ctx.state !== 'running') this.ricrea();
+      }, 500);
+    }
     if (this.ctx.state !== 'running') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
     if (!this._sbloccato) {
       this._sbloccato = true;
@@ -157,6 +192,15 @@ try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } ca
 window.motore = new Motore();
 ['pointerdown', 'touchend', 'mousedown', 'keydown'].forEach((tipo) =>
   document.addEventListener(tipo, () => window.motore.sblocca(), { capture: true, passive: true }));
+// uscendo dalla pagina si libera il canale audio (iOS ne tiene aperti pochi)
+window.addEventListener('pagehide', () => window.motore.chiudi());
+window.addEventListener('beforeunload', () => window.motore.chiudi());
+// tornando visibile si riattiva
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && window.motore.ctx && window.motore.ctx.state !== 'running') {
+    const p = window.motore.ctx.resume(); if (p && p.catch) p.catch(() => {});
+  }
+});
 
 // Nomi italiani delle note
 const NOMI_NOTE = ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
