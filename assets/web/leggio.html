@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Musicalia — Leggio</title>
+<script src="diagnosi.js"></script>
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
@@ -60,6 +61,7 @@
 </nav>
 
 <script type="module" src="verovio-avvio.mjs"></script>
+<script id="controllo-avvio">setTimeout(function(){ if(!window.verovioPronto && window.mostraErrore) window.mostraErrore("Il motore di notazione non si è avviato dopo 25 secondi (moduli JavaScript non supportati?). " + navigator.userAgent); }, 25000);</script>
 <script src="motore.js"></script>
 <script src="leggio.js"></script>
 </body>

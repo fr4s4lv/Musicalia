@@ -18,7 +18,7 @@ class Motore {
 
   avvia() {
     if (this.ctx) {
-      if (this.ctx.state === 'suspended') this.ctx.resume();
+      if (this.ctx.state === 'suspended') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
       return;
     }
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -81,7 +81,7 @@ class Motore {
   nota(suono, midi, quando, durata, intensita = 0.8) {
     const mappa = this.buffer[suono];
     if (!mappa || !mappa.size) return null;
-    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+    if (this.ctx.state !== 'running') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
     const base = this._piuVicino(mappa, midi);
     const src = this.ctx.createBufferSource();
     src.buffer = mappa.get(base);
@@ -125,7 +125,7 @@ class Motore {
   // sblocca l'audio: va chiamato dentro un gesto dell'utente (tocco, clic, tasto)
   sblocca() {
     this.avvia();
-    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+    if (this.ctx.state !== 'running') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
     if (!this._sbloccato) {
       this._sbloccato = true;
       const b = this.ctx.createBuffer(1, 1, 22050);
