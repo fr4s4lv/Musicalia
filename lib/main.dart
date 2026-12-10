@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:audio_session/audio_session.dart';
 import 'package:flutter/material.dart';
 
 import 'schermate/biblioteca_schermata.dart';
@@ -11,6 +14,7 @@ import 'tema.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await _preparaAudio();
   await Future.wait([
     ServerLocale.istanza.avvia(),
     Impostazioni.istanza.carica(),
@@ -18,6 +22,17 @@ Future<void> main() async {
     Biblioteca.istanza.carica(),
   ]);
   runApp(const Musicalia());
+}
+
+/// Su iPhone e iPad l'app suona anche con l'interruttore silenzioso attivo,
+/// come un'app musicale (categoria audio «playback»).
+Future<void> _preparaAudio() async {
+  if (!Platform.isIOS) return;
+  try {
+    final sessione = await AudioSession.instance;
+    await sessione.configure(const AudioSessionConfiguration.music());
+    await sessione.setActive(true);
+  } catch (_) {/* l'app funziona comunque */}
 }
 
 class Musicalia extends StatelessWidget {

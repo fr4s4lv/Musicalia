@@ -81,6 +81,7 @@ class Motore {
   nota(suono, midi, quando, durata, intensita = 0.8) {
     const mappa = this.buffer[suono];
     if (!mappa || !mappa.size) return null;
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
     const base = this._piuVicino(mappa, midi);
     const src = this.ctx.createBufferSource();
     src.buffer = mappa.get(base);
@@ -121,6 +122,20 @@ class Motore {
     o.stop(quando + 0.08);
   }
 
+  // sblocca l'audio: va chiamato dentro un gesto dell'utente (tocco, clic, tasto)
+  sblocca() {
+    this.avvia();
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+    if (!this._sbloccato) {
+      this._sbloccato = true;
+      const b = this.ctx.createBuffer(1, 1, 22050);
+      const src = this.ctx.createBufferSource();
+      src.buffer = b;
+      src.connect(this.ctx.destination);
+      src.start(0);
+    }
+  }
+
   silenzio() {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
@@ -136,7 +151,12 @@ class Motore {
   }
 }
 
+// iPhone e iPad: senza questa impostazione l'audio web tace con l'interruttore silenzioso
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* non supportato */ }
+
 window.motore = new Motore();
+['pointerdown', 'touchend', 'mousedown', 'keydown'].forEach((tipo) =>
+  document.addEventListener(tipo, () => window.motore.sblocca(), { capture: true, passive: true }));
 
 // Nomi italiani delle note
 const NOMI_NOTE = ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
