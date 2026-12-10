@@ -24,7 +24,7 @@ jobs:
           sed -i 's/L"musicalia"/L"Musicalia"/' windows/runner/main.cpp
           sed -i 's/"FileDescription", "musicalia"/"FileDescription", "Musicalia"/; s/"ProductName", "musicalia"/"ProductName", "Musicalia"/' windows/runner/Runner.rc
       - run: flutter pub get
-      - run: dart run flutter_launcher_icons
+      - run: dart run flutter_launcher_icons -f tools/icone_windows.yaml
       - run: flutter build windows --release
       - name: Versione portatile
         shell: pwsh
@@ -68,7 +68,7 @@ jobs:
           done
           sed -i '' 's/PRODUCT_NAME = musicalia;/PRODUCT_NAME = Musicalia;/' macos/Runner/Configs/AppInfo.xcconfig
       - run: flutter pub get
-      - run: dart run flutter_launcher_icons
+      - run: dart run flutter_launcher_icons -f tools/icone_apple.yaml
       - name: App per Mac
         run: |
           flutter build macos --release
