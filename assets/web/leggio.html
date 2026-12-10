@@ -60,6 +60,7 @@
 </nav>
 
 <script src="verovio-toolkit-wasm.js"></script>
+<script>verovio.module.onRuntimeInitialized = () => { window.verovioPronto = true; if (window.suVerovioPronto) window.suVerovioPronto(); };</script>
 <script src="motore.js"></script>
 <script src="leggio.js"></script>
 </body>

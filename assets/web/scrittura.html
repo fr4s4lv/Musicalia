@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Musicalia — Scrittura</title>
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="scrittura.css">
+</head>
+<body>
+<div id="attesa">
+  <div class="attesa-box">
+    <img class="chiave" src="chiave.svg" alt="">
+    <div class="attesa-testo" id="attesa-testo">Preparazione del foglio…</div>
+  </div>
+</div>
+
+<header class="testata">
+  <button class="titolo-btn" id="apri-impostazioni" title="Impostazioni del brano">
+    <span id="titolo">Senza titolo</span>
+    <small id="riassunto"></small>
+  </button>
+  <div class="spingi"></div>
+  <div class="gruppo">
+    <button class="tondo piccolo" id="suona" title="Ascolta (barra spaziatrice)">
+      <svg id="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg>
+      <svg id="ico-pausa" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
+    </button>
+    <button class="icona" id="ferma" title="Ferma"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+  </div>
+  <div class="separatore"></div>
+  <div class="gruppo">
+    <button class="icona" id="annulla" title="Annulla (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
+    <button class="icona" id="ripeti" title="Ripeti (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
+  </div>
+  <div class="separatore"></div>
+  <div class="gruppo">
+    <button class="icona" id="rimpicciolisci" title="Riduci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+    <button class="icona" id="ingrandisci" title="Ingrandisci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
+    <button class="pillola-scura" id="esporta">Esporta</button>
+  </div>
+</header>
+
+<main id="spartito"></main>
+
+<section class="pannello" id="pannello">
+  <nav class="schede" id="schede">
+    <button data-s="note" class="on">Note</button>
+    <button data-s="alterazioni">Alterazioni</button>
+    <button data-s="segni">Segni</button>
+    <button data-s="dinamiche">Dinamiche</button>
+    <button data-s="espressione">Espressione</button>
+    <button data-s="tempo">Tempo</button>
+    <button data-s="battute">Battute</button>
+    <button data-s="testo">Testo</button>
+  </nav>
+  <div class="contenuto" id="contenuto"></div>
+  <div class="tastiera-cornice compatta" id="tastiera-cornice" style="display:none"><div class="tastiera" id="tastiera"></div></div>
+  <div class="stato" id="stato"></div>
+</section>
+
+<div class="velo" id="velo"></div>
+
+<dialog class="finestra" id="impostazioni">
+  <form method="dialog" id="form-impostazioni">
+    <h2>Il brano</h2>
+    <div class="campi">
+      <label class="largo">Titolo<input name="titolo" autocomplete="off"></label>
+      <label class="largo">Sottotitolo<input name="sottotitolo" autocomplete="off"></label>
+      <label class="largo">Autore<input name="autore" autocomplete="off"></label>
+      <label>Strumento<select name="strumento"></select></label>
+      <label>Organico<select name="organico">
+        <option value="piano">Doppio pentagramma (pianoforte, arpa, organo)</option>
+        <option value="G2">Rigo singolo, chiave di violino</option>
+        <option value="F4">Rigo singolo, chiave di basso</option>
+        <option value="C3">Rigo singolo, chiave di contralto</option>
+        <option value="C4">Rigo singolo, chiave di tenore</option>
+        <option value="C1">Rigo singolo, chiave di soprano</option>
+        <option value="G2_8">Rigo singolo, violino ottava bassa</option>
+      </select></label>
+      <label>Tonalità<select name="armatura"></select></label>
+      <label>Tempo (metro)<select name="metro"></select></label>
+      <label>Indicazione di tempo<select name="dicitura"></select></label>
+      <label>Metronomo (♩ al minuto)<input name="bpm" type="number" min="20" max="260"></label>
+    </div>
+    <p class="nota-piccola">Cambiare l'organico da doppio pentagramma a rigo singolo conserva solo il rigo superiore.</p>
+    <div class="azioni-finestra">
+      <button value="annulla" class="pillola">Annulla</button>
+      <button value="ok" class="pillola oro">Conferma</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="finestra" id="finestra-esporta">
+  <form method="dialog">
+    <h2>Esporta e condividi</h2>
+    <div class="elenco-esporta">
+      <button value="pdf"><b>PDF</b><span>Partitura da stampare o inviare</span></button>
+      <button value="midi"><b>MIDI</b><span>Da riprodurre con qualsiasi programma musicale</span></button>
+      <button value="musicxml"><b>MusicXML</b><span>Per MuseScore, Sibelius, Finale, Dorico</span></button>
+      <button value="mei"><b>MEI</b><span>Codifica musicale accademica</span></button>
+      <button value="musicalia"><b>Musicalia</b><span>Copia del brano da riaprire nell'app</span></button>
+      <button value="leggio"><b>Aggiungi alla biblioteca</b><span>Per leggerlo e ascoltarlo nel leggio</span></button>
+    </div>
+    <div class="azioni-finestra"><button value="annulla" class="pillola">Chiudi</button></div>
+  </form>
+</dialog>
+
+<script src="verovio-toolkit-wasm.js"></script>
+<script>verovio.module.onRuntimeInitialized = () => { window.verovioPronto = true; if (window.suVerovioPronto) window.suVerovioPronto(); };</script>
+<script src="glifi.js"></script>
+<script src="motore.js"></script>
+<script src="partitura.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script src="svg2pdf.umd.min.js"></script>
+<script src="scrittura.js"></script>
+</body>
+</html>

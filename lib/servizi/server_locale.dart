@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:path/path.dart' as p;
 
 import 'biblioteca.dart';
+import 'composizioni.dart';
 
 /// Piccolo server HTTP su 127.0.0.1 che serve al leggio (WebView)
 /// le pagine, i suoni e gli spartiti. Usare http invece di file://
@@ -28,11 +29,18 @@ class ServerLocale {
     '.xml': 'application/xml',
     '.musicxml': 'application/xml',
     '.mxl': 'application/octet-stream',
+    '.mei': 'application/xml',
   };
 
   Future<void> avvia() async {
     if (_server != null) return;
-    final s = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    // porta fissa, così i dati salvati dalle pagine (es. punteggi) restano tra un avvio e l'altro
+    HttpServer s;
+    try {
+      s = await HttpServer.bind(InternetAddress.loopbackIPv4, 47317);
+    } catch (_) {
+      s = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    }
     _server = s;
     s.listen(_gestisci);
   }
@@ -43,7 +51,11 @@ class ServerLocale {
     try {
       if (percorso.contains('..')) throw const FileSystemException('percorso non valido');
       List<int>? dati;
-      if (percorso.startsWith('/brani/importati/')) {
+      if (percorso.startsWith('/composizioni/')) {
+        final nome = percorso.substring('/composizioni/'.length);
+        final f = File(p.join((await Composizioni.istanza.cartella()).path, nome));
+        if (await f.exists()) dati = await f.readAsBytes();
+      } else if (percorso.startsWith('/brani/importati/')) {
         final nome = percorso.substring('/brani/importati/'.length);
         final cartella = await Biblioteca.istanza.cartellaImportati();
         final f = File(p.join(cartella.path, nome));

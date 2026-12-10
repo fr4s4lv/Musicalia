@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'schermate/biblioteca_schermata.dart';
+import 'schermate/lettura_schermata.dart';
+import 'schermate/scrittura_schermata.dart';
 import 'schermate/strumenti_schermata.dart';
 import 'servizi/biblioteca.dart';
 import 'servizi/server_locale.dart';
@@ -46,25 +48,44 @@ class Guscio extends StatefulWidget {
 
 class _GuscioState extends State<Guscio> {
   int _sezione = 0;
+  final Set<int> _visitate = {0};
 
   static const _voci = [
     (icona: Icons.library_music_outlined, attiva: Icons.library_music, nome: 'Biblioteca'),
+    (icona: Icons.edit_note_outlined, attiva: Icons.edit_note, nome: 'Scrittura'),
+    (icona: Icons.school_outlined, attiva: Icons.school, nome: 'Lettura'),
     (icona: Icons.piano_outlined, attiva: Icons.piano, nome: 'Strumenti'),
   ];
+
+  void _vai(int i) => setState(() {
+        _sezione = i;
+        _visitate.add(i);
+      });
+
+  Widget _pagina(int i) {
+    // le sezioni si costruiscono la prima volta che vengono aperte
+    if (!_visitate.contains(i)) return const SizedBox.shrink();
+    return switch (i) {
+      0 => const BibliotecaSchermata(),
+      1 => const ScritturaSchermata(),
+      2 => const LetturaSchermata(),
+      _ => const StrumentiSchermata(),
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
     final largo = MediaQuery.sizeOf(context).width >= 820;
     final pagina = IndexedStack(
       index: _sezione,
-      children: const [BibliotecaSchermata(), StrumentiSchermata()],
+      children: [for (var i = 0; i < _voci.length; i++) _pagina(i)],
     );
     if (!largo) {
       return Scaffold(
         body: SfondoMusicalia(child: pagina),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _sezione,
-          onDestinationSelected: (i) => setState(() => _sezione = i),
+          onDestinationSelected: _vai,
           destinations: [
             for (final v in _voci) NavigationDestination(icon: Icon(v.icona), selectedIcon: Icon(v.attiva), label: v.nome),
           ],
@@ -79,7 +100,7 @@ class _GuscioState extends State<Guscio> {
             SafeArea(
               child: NavigationRail(
                 selectedIndex: _sezione,
-                onDestinationSelected: (i) => setState(() => _sezione = i),
+                onDestinationSelected: _vai,
                 labelType: NavigationRailLabelType.all,
                 leading: Padding(
                   padding: const EdgeInsets.only(top: 18, bottom: 26),
@@ -131,14 +152,14 @@ void mostraInformazioni(BuildContext context) {
   showAboutDialog(
     context: context,
     applicationName: 'Musicalia',
-    applicationVersion: '0.1 — prima tappa',
+    applicationVersion: '0.2 — Scrittura e Lettura',
     applicationIcon: Image.asset('assets/img/chiave.png', height: 48, color: Theme.of(context).colorScheme.primary),
     children: const [
       SizedBox(height: 8),
-      Text('Leggio, esecuzione degli spartiti e atlante degli strumenti musicali.'),
+      Text('Leggio, scrittura musicale, esercizi di lettura e atlante degli strumenti.'),
       SizedBox(height: 14),
       Text('Notazione: Verovio (LGPL). Suoni: FluidR3 GM, via midi-js-soundfonts (MIT). '
-          'Caratteri: Cormorant Garamond e Inter (SIL Open Font License). '
+          'Caratteri: Cormorant Garamond e Inter (SIL Open Font License). PDF: jsPDF e svg2pdf.js (MIT). '
           'Brani di esempio: corpus di music21.'),
     ],
   );

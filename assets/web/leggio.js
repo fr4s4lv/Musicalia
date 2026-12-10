@@ -388,7 +388,7 @@ function collegaComandi() {
 }
 
 // ---------- avvio ----------
-verovio.module.onRuntimeInitialized = async () => {
+async function avvioVerovio() {
   try {
     stato.tk = new verovio.toolkit();
     collegaComandi();
@@ -402,4 +402,7 @@ verovio.module.onRuntimeInitialized = async () => {
     console.error(e);
     errore(`Non è stato possibile aprire lo spartito.<br><small>${e.message || e}</small>`);
   }
-};
+}
+// il modulo potrebbe essere già pronto quando questo script viene eseguito
+if (window.verovioPronto) avvioVerovio();
+else window.suVerovioPronto = avvioVerovio;

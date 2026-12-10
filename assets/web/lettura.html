@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Musicalia — Lettura</title>
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="lettura.css">
+</head>
+<body>
+<div id="attesa">
+  <div class="attesa-box">
+    <img class="chiave" src="chiave.svg" alt="">
+    <div class="attesa-testo">Preparazione degli esercizi…</div>
+  </div>
+</div>
+
+<!-- scelta dell'esercizio -->
+<section id="vista-scelta" class="vista">
+  <div class="colonne">
+    <div class="colonna">
+      <h2>Il percorso</h2>
+      <p class="sotto">Dalle prime note sulle righe fino alle scale in tutte le tonalità. Ogni tappa è di 20 note.</p>
+      <div id="livelli" class="livelli"></div>
+    </div>
+    <div class="colonna">
+      <h2>Esercizio libero</h2>
+      <p class="sotto">Scegliere chiave, scala ed estensione.</p>
+      <form id="libero" class="scheda-libera">
+        <label>Chiave<select name="chiave">
+          <option value="G2">Violino</option><option value="F4">Basso</option>
+          <option value="piano">Pianoforte (violino e basso)</option>
+          <option value="C3">Contralto</option><option value="C4">Tenore</option><option value="C1">Soprano</option>
+        </select></label>
+        <label>Scala<select name="armatura"></select></label>
+        <label>Estensione<select name="estensione">
+          <option value="0">Solo il pentagramma</option>
+          <option value="1">Con un taglio addizionale</option>
+          <option value="2" selected>Con due tagli addizionali</option>
+          <option value="3">Con tre tagli addizionali</option>
+        </select></label>
+        <label>Modalità<select name="modo">
+          <option value="vedi">Leggere</option>
+          <option value="vedi-ascolta">Leggere e ascoltare</option>
+          <option value="ascolta">Solo ascolto (orecchio)</option>
+        </select></label>
+        <label>Risposta<select name="risposta">
+          <option value="nomi">Con il nome della nota</option>
+          <option value="tastiera">Sulla tastiera</option>
+        </select></label>
+        <label>Numero di note<select name="quante">
+          <option>10</option><option selected>20</option><option>30</option><option>50</option>
+        </select></label>
+        <label>Strumento<select name="strumento"></select></label>
+        <button class="pillola oro grande" type="submit">Inizia</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- esercizio -->
+<section id="vista-esercizio" class="vista" hidden>
+  <div class="esercizio-testa">
+    <button class="icona" id="esci" title="Torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="titolo-esercizio" id="titolo-esercizio"></div>
+    <div class="spingi"></div>
+    <div class="contatori">
+      <div><b id="giuste">0</b><span>giuste</span></div>
+      <div><b id="serie">0</b><span>di fila</span></div>
+      <div><b id="tempo-medio">—</b><span>secondi</span></div>
+    </div>
+  </div>
+  <div class="progresso"><div id="progresso"></div></div>
+  <div class="leggio-esercizio">
+    <div class="foglio" id="foglio"></div>
+    <div class="ascolta-segno" id="ascolta-segno" hidden>
+      <button class="tondo grande" id="riascolta" title="Ascolta di nuovo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8v8a4.5 4.5 0 002.5-4zM14 3.2v2.1a7 7 0 010 13.4v2.1a9 9 0 000-17.6z"/></svg></button>
+      <div class="sotto">Ascoltare e riconoscere la nota</div>
+    </div>
+    <div class="esito" id="esito">&nbsp;</div>
+  </div>
+  <div class="risposte" id="risposte"></div>
+  <div class="tastiera-cornice" id="tastiera-cornice" hidden><div class="tastiera" id="tastiera"></div></div>
+</section>
+
+<!-- risultato -->
+<section id="vista-fine" class="vista" hidden>
+  <div class="fine-scheda">
+    <div class="stelle" id="stelle"></div>
+    <h2 id="fine-titolo"></h2>
+    <p class="sotto" id="fine-dettaglio"></p>
+    <div class="note-sbagliate" id="sbagliate"></div>
+    <div class="azioni">
+      <button class="pillola" id="altra-scelta">Altri esercizi</button>
+      <button class="pillola oro" id="ripeti-esercizio">Ripeti</button>
+    </div>
+  </div>
+</section>
+
+<script src="verovio-toolkit-wasm.js"></script>
+<script>verovio.module.onRuntimeInitialized = () => { window.verovioPronto = true; if (window.suVerovioPronto) window.suVerovioPronto(); };</script>
+<script src="motore.js"></script>
+<script src="partitura.js"></script>
+<script src="lettura.js"></script>
+</body>
+</html>

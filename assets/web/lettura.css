@@ -1,0 +1,86 @@
+/* Musicalia — esercitazione di lettura */
+.vista { padding: 26px 22px 40px; max-width: 1180px; margin: 0 auto; }
+.vista[hidden] { display: none; }
+h2 { font-family: 'Cormorant', serif; font-weight: 600; font-size: 34px; margin: 0 0 4px; }
+.sotto { color: var(--tenue); font-size: 14px; margin: 0 0 16px; line-height: 1.5; }
+.colonne { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 34px; }
+@media (max-width: 820px) { .colonne { grid-template-columns: 1fr; } }
+
+.livelli { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.livello {
+  text-align: left; border: 1px solid var(--bordo); border-radius: 16px; padding: 14px 16px; cursor: pointer;
+  background: var(--carta); color: #231D18; box-shadow: 0 4px 14px rgba(60,40,20,0.06);
+  display: flex; flex-direction: column; gap: 4px; transition: transform 0.12s, border-color 0.15s;
+}
+[data-tema="scuro"] .livello { background: var(--fondo2); color: var(--inchiostro); }
+.livello:hover { border-color: var(--oro); transform: translateY(-2px); }
+.livello .num { font-size: 11px; letter-spacing: 0.12em; color: var(--oro); font-weight: 600; text-transform: uppercase; }
+.livello .nome { font-family: 'Cormorant', serif; font-size: 21px; font-weight: 600; line-height: 1.15; }
+.livello .desc { font-size: 12.5px; color: var(--tenue); }
+.livello .stelline { font-size: 15px; color: var(--oro); letter-spacing: 2px; margin-top: 2px; }
+.livello .stelline .vuota { color: var(--bordo); }
+
+.scheda-libera {
+  background: var(--carta); color: #231D18; border: 1px solid var(--bordo); border-radius: 18px; padding: 18px;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px 14px; box-shadow: var(--ombra);
+}
+[data-tema="scuro"] .scheda-libera { background: var(--fondo2); color: var(--inchiostro); }
+.scheda-libera label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--tenue); }
+.scheda-libera select {
+  height: 42px; border-radius: 11px; border: 1px solid var(--bordo); padding: 0 10px; font-size: 14.5px;
+  background: rgba(255,255,255,0.5); color: inherit; width: 100%; min-width: 0;
+}
+[data-tema="scuro"] .scheda-libera select { background: rgba(0,0,0,0.2); }
+.scheda-libera select option { color: #231D18; }
+.pillola.oro { background: var(--oro); color: #1b140e; border-color: transparent; font-weight: 600; }
+.pillola.grande { grid-column: 1 / -1; height: 48px; font-size: 16px; }
+
+/* esercizio */
+.esercizio-testa { display: flex; align-items: center; gap: 14px; }
+.titolo-esercizio { font-family: 'Cormorant', serif; font-size: 26px; font-weight: 600; }
+.contatori { display: flex; gap: 22px; }
+.contatori div { display: flex; flex-direction: column; align-items: center; }
+.contatori b { font-family: 'Cormorant', serif; font-size: 28px; line-height: 1; }
+.contatori span { font-size: 11px; color: var(--tenue); text-transform: uppercase; letter-spacing: 0.08em; }
+.progresso { height: 4px; border-radius: 2px; background: var(--bordo); margin: 14px 0 20px; overflow: hidden; }
+.progresso div { height: 100%; width: 0; background: linear-gradient(90deg, var(--oro-chiaro), var(--oro)); transition: width 0.3s; }
+.leggio-esercizio {
+  background: var(--carta); border-radius: 22px; box-shadow: var(--ombra); padding: 18px 10px 14px;
+  display: flex; flex-direction: column; align-items: center; min-height: 270px; position: relative;
+}
+.foglio { min-height: 210px; display: flex; align-items: center; justify-content: center; width: 100%; }
+.foglio svg { max-width: 100%; height: auto; color: #231D18; }
+.foglio g.note { transition: fill 0.2s; }
+.foglio.giusta g.note, .foglio.giusta g.note * { fill: #2f7d4a !important; }
+.foglio.sbagliata g.note, .foglio.sbagliata g.note * { fill: var(--porpora) !important; }
+.esito { font-family: 'Cormorant', serif; font-size: 26px; color: #231D18; min-height: 34px; }
+.esito.ok { color: #2f7d4a; }
+.esito.no { color: var(--porpora); }
+.ascolta-segno { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px 0; }
+.ascolta-segno[hidden] { display: none; }
+.tondo.grande { width: 92px; height: 92px; }
+.tondo.grande svg { width: 38px; height: 38px; }
+
+.risposte { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.risposte button {
+  height: 74px; border-radius: 18px; border: 1px solid var(--bordo); cursor: pointer;
+  background: var(--carta); color: #231D18; font-family: 'Cormorant', serif; font-size: 28px; font-weight: 600;
+  box-shadow: 0 4px 14px rgba(60,40,20,0.07); transition: transform 0.08s, background 0.2s;
+}
+[data-tema="scuro"] .risposte button { background: var(--fondo2); color: var(--inchiostro); }
+.risposte button:active { transform: scale(0.96); }
+.risposte button.ok { background: #2f7d4a; color: #fff; }
+.risposte button.no { background: var(--porpora); color: #fff; }
+.risposte button small { display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 500; color: var(--tenue); }
+@media (max-width: 640px) { .risposte { grid-template-columns: repeat(4, minmax(0, 1fr)); } .risposte button { height: 62px; font-size: 23px; } }
+.tastiera-cornice { margin-top: 18px; }
+.tastiera-cornice[hidden] { display: none; }
+
+/* fine */
+.fine-scheda { max-width: 620px; margin: 30px auto; text-align: center; background: var(--carta); color: #231D18; border-radius: 24px; padding: 34px; box-shadow: var(--ombra); }
+[data-tema="scuro"] .fine-scheda { background: var(--fondo2); color: var(--inchiostro); }
+.stelle { font-size: 52px; color: var(--oro); letter-spacing: 8px; }
+.stelle .vuota { color: var(--bordo); }
+.note-sbagliate { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 20px; }
+.note-sbagliate span { border: 1px solid var(--bordo); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+.fine-scheda .azioni { justify-content: center; }

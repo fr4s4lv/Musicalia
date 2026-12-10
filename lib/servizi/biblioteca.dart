@@ -59,7 +59,7 @@ class Biblioteca extends ChangeNotifier {
   final Map<String, String> _strumentiScelti = {};
   bool caricata = false;
 
-  static const estensioni = ['.musicxml', '.xml', '.mxl'];
+  static const estensioni = ['.musicxml', '.xml', '.mxl', '.mei'];
 
   Future<Directory> _cartellaDati() async {
     final doc = await getApplicationSupportDirectory();
@@ -146,6 +146,24 @@ class Biblioteca extends ChangeNotifier {
     return b;
   }
 
+  /// Aggiunge un brano scritto nella sezione Scrittura (MEI).
+  Future<Brano> aggiungiTesto(String nome, String testo, {required String titolo, String autore = '', String strumento = 'pianoforte'}) async {
+    final cartella = await cartellaImportati();
+    final base = p.basenameWithoutExtension(nome).replaceAll(RegExp(r'[\\/:*?"<>|]'), '');
+    var file = '$base.mei';
+    var n = 1;
+    while (await File(p.join(cartella.path, file)).exists()) {
+      file = '$base ($n).mei';
+      n++;
+    }
+    await File(p.join(cartella.path, file)).writeAsString(testo);
+    final b = Brano(file: file, titolo: titolo, autore: autore, dettaglio: 'Dalla Scrittura', strumento: strumento, importato: true);
+    importati.insert(0, b);
+    await _salva();
+    notifyListeners();
+    return b;
+  }
+
   Future<void> elimina(Brano b) async {
     if (!b.importato) return;
     importati.remove(b);
@@ -180,8 +198,8 @@ class Biblioteca extends ChangeNotifier {
       }
 
       return (
-        titolo: cerca(r'<work-title>(.*?)</work-title>') ?? cerca(r'<movement-title>(.*?)</movement-title>'),
-        autore: cerca(r'<creator type="composer">(.*?)</creator>'),
+        titolo: cerca(r'<work-title>(.*?)</work-title>') ?? cerca(r'<movement-title>(.*?)</movement-title>') ?? cerca(r'<title[^>]*>([^<]+)</title>'),
+        autore: cerca(r'<creator type="composer">(.*?)</creator>') ?? cerca(r'<persName role="composer">(.*?)</persName>'),
       );
     } catch (_) {
       return (titolo: null, autore: null);

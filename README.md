@@ -10,6 +10,15 @@ Flutter: iPhone/iPad, Mac, Windows.
 - Strumenti: 53 voci per classe Hornbostel-Sachs, tastiera suonabile, scala/arpeggio/melodia
 - Tema chiaro, scuro o automatico
 
+## Seconda tappa
+- Scrittura: editor di partiture (rigo singolo in sei chiavi o doppio pentagramma), durate dalla semibreve
+  alla semibiscroma, punti, pause, accordi, terzine, alterazioni, articolazioni, ornamenti, legature,
+  dinamiche e forcelle, indicazioni di tempo e d'espressione in italiano, testo sotto le note, stanghette
+  e ritornelli, cambi di metro e tonalità; ascolto; esportazione PDF, MIDI, MusicXML, MEI, .musicalia;
+  invio alla biblioteca
+- Lettura: percorso in 16 tappe (righe, spazi, tagli, chiave di basso, pianoforte, scale, chiavi di do,
+  orecchio) ed esercizio libero; risposte con nomi o tastiera; stelle e note da ripassare
+
 ## Struttura
 - `lib/` app Flutter (schermate, servizi, tema)
 - `assets/web/` leggio e tastiera (HTML/JS) serviti da un server locale su 127.0.0.1
