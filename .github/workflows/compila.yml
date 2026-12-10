@@ -24,10 +24,14 @@ jobs:
           flutter create --platforms=windows --org it.musicalia --project-name musicalia .
           rm -f test/widget_test.dart
           sed -i 's/L"musicalia"/L"Musicalia"/' windows/runner/main.cpp
+          # flutter_inappwebview usa le coroutine sperimentali, rifiutate dai compilatori recenti
+          sed -i '/^project(/a add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)' windows/CMakeLists.txt
           sed -i 's/"FileDescription", "musicalia"/"FileDescription", "Musicalia"/; s/"ProductName", "musicalia"/"ProductName", "Musicalia"/' windows/runner/Runner.rc
       - run: flutter pub get
       - run: dart run flutter_launcher_icons -f tools/icone_windows.yaml
       - run: flutter build windows --release
+        env:
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
       - name: Versione portatile
         shell: pwsh
         run: |
