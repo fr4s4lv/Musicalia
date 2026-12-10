@@ -61,8 +61,25 @@ class Guscio extends StatefulWidget {
   State<Guscio> createState() => _GuscioState();
 }
 
-class _GuscioState extends State<Guscio> {
+class _GuscioState extends State<Guscio> with WidgetsBindingObserver {
   int _sezione = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState stato) {
+    if (stato == AppLifecycleState.resumed) ServerLocale.istanza.verifica();
+  }
   final Set<int> _visitate = {0};
 
   static const _voci = [

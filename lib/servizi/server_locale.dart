@@ -34,6 +34,26 @@ class ServerLocale {
     '.mei': 'application/xml',
   };
 
+  /// Controlla che il server risponda; se il sistema lo ha chiuso (succede su iPhone
+  /// e iPad quando l'app va in secondo piano) lo riavvia.
+  Future<void> verifica() async {
+    final s = _server;
+    if (s == null) return avvia();
+    try {
+      final client = HttpClient()..connectionTimeout = const Duration(seconds: 2);
+      final req = await client.getUrl(Uri.parse('$base/dati/strumenti.json'));
+      final res = await req.close().timeout(const Duration(seconds: 3));
+      await res.drain<void>();
+      client.close(force: true);
+      if (res.statusCode == 200) return;
+    } catch (_) {/* non risponde */}
+    try {
+      await s.close(force: true);
+    } catch (_) {}
+    _server = null;
+    await avvia();
+  }
+
   Future<void> avvia() async {
     if (_server != null) return;
     // porta fissa, così i dati salvati dalle pagine (es. punteggi) restano tra un avvio e l'altro

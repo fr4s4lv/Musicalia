@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import '../main.dart' show PulsanteTema;
 import '../servizi/composizioni.dart';
-import '../servizi/server_locale.dart';
+import '../widget/pagina_web.dart';
 
 class LetturaSchermata extends StatelessWidget {
   const LetturaSchermata({super.key});
@@ -14,7 +13,6 @@ class LetturaSchermata extends StatelessWidget {
     final schema = Theme.of(context).colorScheme;
     final largo = MediaQuery.sizeOf(context).width >= 820;
     final scuro = Theme.of(context).brightness == Brightness.dark;
-    final url = Uri.parse('${ServerLocale.istanza.base}/app/lettura.html').replace(queryParameters: {'tema': scuro ? 'scuro' : 'chiaro'});
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
@@ -34,17 +32,11 @@ class LetturaSchermata extends StatelessWidget {
             ]),
           ),
           Expanded(
-            child: InAppWebView(
-              key: ValueKey(scuro),
-              initialUrlRequest: URLRequest(url: WebUri(url.toString())),
-              initialSettings: InAppWebViewSettings(
-                mediaPlaybackRequiresUserGesture: false,
-                allowsInlineMediaPlayback: true,
-                transparentBackground: true,
-                supportZoom: false,
-                disableContextMenu: true,
-              ),
-              onWebViewCreated: (c) {
+            child: PaginaWeb(
+        key: ValueKey(scuro),
+        percorso: '/app/lettura.html',
+        parametri: {'tema': scuro ? 'scuro' : 'chiaro'},
+        onCreata: (c) {
                 c.addJavaScriptHandler(handlerName: 'leggiRecord', callback: (_) => RecordLettura.leggi());
                 c.addJavaScriptHandler(
                   handlerName: 'record',
@@ -54,7 +46,7 @@ class LetturaSchermata extends StatelessWidget {
                   },
                 );
               },
-            ),
+      ),
           ),
         ]),
       ),

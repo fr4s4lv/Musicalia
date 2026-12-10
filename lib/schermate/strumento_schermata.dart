@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
-import '../servizi/server_locale.dart';
 import '../servizi/strumenti.dart';
 import '../tema.dart';
 import '../widget/ornamenti.dart';
+import '../widget/pagina_web.dart';
 
 class StrumentoSchermata extends StatelessWidget {
   const StrumentoSchermata({super.key, required this.strumento});
@@ -17,12 +16,6 @@ class StrumentoSchermata extends StatelessWidget {
     final schema = Theme.of(context).colorScheme;
     final scuro = Theme.of(context).brightness == Brightness.dark;
     final classe = Catalogo.istanza.classe(s.classe);
-    final url = Uri.parse('${ServerLocale.istanza.base}/app/strumento.html').replace(queryParameters: {
-      'suono': s.suono,
-      'min': '${s.min}',
-      'max': '${s.max}',
-      'tema': scuro ? 'scuro' : 'chiaro',
-    });
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -68,16 +61,10 @@ class StrumentoSchermata extends StatelessWidget {
                     const SizedBox(height: 22),
                     SizedBox(
                       height: 330,
-                      child: InAppWebView(
+                      child: PaginaWeb(
                         key: ValueKey(scuro),
-                        initialUrlRequest: URLRequest(url: WebUri(url.toString())),
-                        initialSettings: InAppWebViewSettings(
-                          mediaPlaybackRequiresUserGesture: false,
-                          allowsInlineMediaPlayback: true,
-                          transparentBackground: true,
-                          supportZoom: false,
-                          disableContextMenu: true,
-                        ),
+                        percorso: '/app/strumento.html',
+                        parametri: {'suono': s.suono, 'min': '${s.min}', 'max': '${s.max}', 'tema': scuro ? 'scuro' : 'chiaro'},
                       ),
                     ),
                     const SizedBox(height: 18),

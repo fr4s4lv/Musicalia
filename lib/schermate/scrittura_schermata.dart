@@ -1,12 +1,11 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import '../main.dart' show PulsanteTema;
 import '../servizi/biblioteca.dart';
 import '../servizi/composizioni.dart';
 import '../servizi/salvataggio.dart';
-import '../servizi/server_locale.dart';
+import '../widget/pagina_web.dart';
 import '../tema.dart';
 import '../widget/ornamenti.dart';
 
@@ -203,25 +202,13 @@ class EditorSchermata extends StatelessWidget {
   Widget build(BuildContext context) {
     final scuro = Theme.of(context).brightness == Brightness.dark;
     final messaggi = ScaffoldMessenger.of(context);
-    final url = Uri.parse('${ServerLocale.istanza.base}/app/scrittura.html').replace(queryParameters: {
-      'id': id,
-      if (nuova) 'nuovo': '1',
-      'tema': scuro ? 'scuro' : 'chiaro',
-    });
     return Scaffold(
       appBar: AppBar(toolbarHeight: 44, title: const Text('Scrittura', style: TextStyle(fontSize: 20))),
-      body: InAppWebView(
+      body: PaginaWeb(
         key: ValueKey(scuro),
-        initialUrlRequest: URLRequest(url: WebUri(url.toString())),
-        initialSettings: InAppWebViewSettings(
-          mediaPlaybackRequiresUserGesture: false,
-          allowsInlineMediaPlayback: true,
-          transparentBackground: true,
-          supportZoom: false,
-          disableContextMenu: true,
-          isInspectable: true,
-        ),
-        onWebViewCreated: (c) {
+        percorso: '/app/scrittura.html',
+        parametri: {'id': id, if (nuova) 'nuovo': '1', 'tema': scuro ? 'scuro' : 'chiaro'},
+        onCreata: (c) {
           c.addJavaScriptHandler(
             handlerName: 'salva',
             callback: (a) async {

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 import '../servizi/biblioteca.dart';
-import '../servizi/server_locale.dart';
+import '../widget/pagina_web.dart';
 
 class LeggioSchermata extends StatelessWidget {
   const LeggioSchermata({super.key, required this.brano});
@@ -13,11 +12,6 @@ class LeggioSchermata extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final schema = Theme.of(context).colorScheme;
     final scuro = Theme.of(context).brightness == Brightness.dark;
-    final url = Uri.parse('${ServerLocale.istanza.base}/app/leggio.html').replace(queryParameters: {
-      'brano': brano.percorsoServer,
-      'strumento': brano.strumento,
-      'tema': scuro ? 'scuro' : 'chiaro',
-    });
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 66,
@@ -30,19 +24,11 @@ class LeggioSchermata extends StatelessWidget {
           ],
         ),
       ),
-      body: InAppWebView(
-        // la chiave cambia col tema, così il leggio si ridisegna nei colori giusti
+      body: PaginaWeb(
         key: ValueKey(scuro),
-        initialUrlRequest: URLRequest(url: WebUri(url.toString())),
-        initialSettings: InAppWebViewSettings(
-          mediaPlaybackRequiresUserGesture: false,
-          allowsInlineMediaPlayback: true,
-          transparentBackground: true,
-          supportZoom: false,
-          disableContextMenu: true,
-          isInspectable: true,
-        ),
-        onWebViewCreated: (c) {
+        percorso: '/app/leggio.html',
+        parametri: {'brano': brano.percorsoServer, 'strumento': brano.strumento, 'tema': scuro ? 'scuro' : 'chiaro'},
+        onCreata: (c) {
           c.addJavaScriptHandler(
             handlerName: 'strumento',
             callback: (argomenti) {
