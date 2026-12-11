@@ -2,7 +2,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
-import '../main.dart' show PulsanteTema, mostraInformazioni;
+import '../main.dart' show PulsanteTema;
 import '../servizi/biblioteca.dart';
 import '../servizi/riconoscimento.dart';
 import '../servizi/strumenti.dart';
@@ -13,6 +13,7 @@ import '../servizi/composizioni.dart';
 import 'scrittura_schermata.dart';
 import 'leggio_schermata.dart';
 import 'lettura_pdf_schermata.dart';
+import 'impostazioni_schermata.dart';
 
 class BibliotecaSchermata extends StatelessWidget {
   const BibliotecaSchermata({super.key});
@@ -170,7 +171,7 @@ class BibliotecaSchermata extends StatelessWidget {
                           ),
                         ),
                         if (!largo) const PulsanteTema(),
-                        IconButton(tooltip: 'Informazioni', icon: const Icon(Icons.info_outline), onPressed: () => mostraInformazioni(context)),
+                        IconButton(tooltip: 'Impostazioni', icon: const Icon(Icons.settings_outlined), onPressed: () => ImpostazioniSchermata.apri(context)),
                       ],
                     ),
                   ),

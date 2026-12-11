@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart';
@@ -17,7 +18,9 @@ class Brano {
     this.importato = false,
     this.originale,
     DateTime? aggiunto,
-  }) : aggiunto = aggiunto ?? DateTime.now();
+    DateTime? modificato,
+  })  : aggiunto = aggiunto ?? DateTime.now(),
+        modificato = modificato ?? aggiunto ?? DateTime.now();
 
   final String file;
   String titolo;
@@ -29,6 +32,9 @@ class Brano {
   /// PDF da cui il brano è stato riconosciuto (nella stessa cartella), se c'è.
   String? originale;
   final DateTime aggiunto;
+
+  /// Ultima modifica di titolo, autore o strumento (per la sincronizzazione).
+  DateTime modificato;
 
   /// Indirizzo del file sul server locale.
   /// Indirizzo del PDF originale sul server locale.
@@ -48,6 +54,7 @@ class Brano {
         importato: importato,
         originale: j['originale'] as String?,
         aggiunto: DateTime.tryParse(j['aggiunto'] as String? ?? ''),
+        modificato: DateTime.tryParse(j['modificato'] as String? ?? ''),
       );
 
   Map<String, dynamic> aJson() => {
@@ -57,6 +64,7 @@ class Brano {
         'dettaglio': dettaglio,
         'strumento': strumento,
         if (originale != null) 'originale': originale,
+        'modificato': modificato.toUtc().toIso8601String(),
         'aggiunto': aggiunto.toIso8601String(),
       };
 }
@@ -123,6 +131,7 @@ class Biblioteca extends ChangeNotifier {
 
   Future<void> impostaStrumento(Brano b, String strumento) async {
     b.strumento = strumento;
+    b.modificato = DateTime.now();
     _strumentiScelti[b.file] = strumento;
     await _salva();
     notifyListeners();
@@ -132,6 +141,7 @@ class Biblioteca extends ChangeNotifier {
   Future<void> rinomina(Brano b, String titolo, String autore) async {
     if (titolo.trim().isNotEmpty) b.titolo = titolo.trim();
     b.autore = autore.trim();
+    b.modificato = DateTime.now();
     await _salva();
     notifyListeners();
   }
@@ -145,11 +155,10 @@ class Biblioteca extends ChangeNotifier {
     }
     final bytes = await orig.readAsBytes();
     final cartella = await cartellaImportati();
-    var nome = p.basename(percorso);
-    var n = 1;
+    final base = p.basenameWithoutExtension(percorso).replaceAll(RegExp(r'[\\/:*?"<>|]'), '').trim();
+    var nome = '${base.isEmpty ? 'Spartito' : base} ${_sigla()}$est';
     while (await File(p.join(cartella.path, nome)).exists()) {
-      nome = '${p.basenameWithoutExtension(percorso)} ($n)$est';
-      n++;
+      nome = '${base.isEmpty ? 'Spartito' : base} ${_sigla()}$est';
     }
     await File(p.join(cartella.path, nome)).writeAsBytes(bytes);
     final meta = _leggiMetadati(bytes, est);
@@ -179,11 +188,9 @@ class Biblioteca extends ChangeNotifier {
     final cartella = await cartellaImportati();
     final est = p.extension(nome).isEmpty ? '.mei' : p.extension(nome).toLowerCase();
     final base = p.basenameWithoutExtension(nome).replaceAll(RegExp(r'[\\/:*?"<>|]'), '');
-    var file = '$base$est';
-    var n = 1;
+    var file = '$base ${_sigla()}$est';
     while (await File(p.join(cartella.path, file)).exists()) {
-      file = '$base ($n)$est';
-      n++;
+      file = '$base ${_sigla()}$est';
     }
     await File(p.join(cartella.path, file)).writeAsString(testo);
     final b = Brano(file: file, titolo: titolo, autore: autore, dettaglio: dettaglio, strumento: strumento, importato: true);
@@ -191,6 +198,38 @@ class Biblioteca extends ChangeNotifier {
     await _salva();
     notifyListeners();
     return b;
+  }
+
+  /// Sigla breve e casuale che rende unici i nomi dei file fra i dispositivi.
+  String _sigla() {
+    const c = 'abcdefghijkmnpqrstuvwxyz23456789';
+    final r = Random();
+    return List.generate(5, (_) => c[r.nextInt(c.length)]).join();
+  }
+
+  // ---- sincronizzazione
+
+  /// Metadati di uno spartito importato, come vengono scritti nella cartella condivisa.
+  Map<String, dynamic> metadati(Brano b) => b.aJson();
+
+  /// Aggiunge o aggiorna uno spartito arrivato dalla cartella condivisa (i file sono già al loro posto).
+  Future<void> daSincronia(Map<String, dynamic> j) async {
+    final nuovo = Brano.daJson(j, importato: true);
+    final i = importati.indexWhere((b) => b.file == nuovo.file);
+    if (i >= 0) {
+      importati[i] = nuovo;
+    } else {
+      importati.insert(0, nuovo);
+      importati.sort((a, b) => b.aggiunto.compareTo(a.aggiunto));
+    }
+    await _salva();
+    notifyListeners();
+  }
+
+  /// Toglie uno spartito eliminato su un altro dispositivo.
+  Future<void> eliminatoAltrove(String file) async {
+    final i = importati.indexWhere((b) => b.file == file);
+    if (i >= 0) await elimina(importati[i]);
   }
 
   Future<void> elimina(Brano b) async {

@@ -31,6 +31,8 @@ def main():
         subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', f'homr=={HOMR}', 'onnxruntime'])
     sorg = homr_installato()
     subprocess.check_call([shutil.which('homr') or 'homr', '--init', '--no-title'])
+    # sempre i modelli per processore (non le varianti fp16 per GPU che homr sceglie su alcuni sistemi)
+    subprocess.check_call([sys.executable, '-c', 'from homr.main import download_weights; download_weights(False, False, False)'])
     modelli = os.path.join(DEST, 'modelli')
     os.makedirs(modelli, exist_ok=True)
     for f in glob.glob(os.path.join(sorg, '**', '*.onnx'), recursive=True):
@@ -38,6 +40,8 @@ def main():
             continue
         shutil.copy(f, os.path.join(modelli, os.path.basename(f)))
     print('modelli:', sorted(os.listdir(modelli)))
+    if not any(n.startswith('segnet_') for n in os.listdir(modelli)):
+        raise SystemExit('manca il modello di segmentazione (segnet)')
     # 2. homr asincrono + moduli di appoggio, in un unico zip
     tmp = tempfile.mkdtemp()
     subprocess.check_call([sys.executable, os.path.join(QUI, 'asincrono.py'), sorg, os.path.join(tmp, 'homr')])

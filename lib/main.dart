@@ -8,6 +8,8 @@ import 'schermate/lettura_schermata.dart';
 import 'schermate/scrittura_schermata.dart';
 import 'schermate/strumenti_schermata.dart';
 import 'servizi/biblioteca.dart';
+import 'servizi/sincronia.dart';
+import 'schermate/impostazioni_schermata.dart';
 import 'servizi/server_locale.dart';
 import 'servizi/strumenti.dart';
 import 'tema.dart';
@@ -22,6 +24,7 @@ Future<void> main() async {
     Biblioteca.istanza.carica(),
   ]);
   runApp(const Musicalia());
+  Sincronia.istanza.avvio();
 }
 
 /// Su iPhone e iPad l'app suona anche con l'interruttore silenzioso attivo,
@@ -144,10 +147,22 @@ class _GuscioState extends State<Guscio> with WidgetsBindingObserver {
                   padding: const EdgeInsets.only(top: 22, bottom: 30),
                   child: Image.asset('assets/img/chiave.png', height: 54, color: schema.primary),
                 ),
-                trailing: const Expanded(
+                trailing: Expanded(
                   child: Align(
                     alignment: Alignment.bottomCenter,
-                    child: Padding(padding: EdgeInsets.only(bottom: 18), child: PulsanteTema()),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 18),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        const PulsanteTema(),
+                        const SizedBox(height: 6),
+                        IconButton(
+                          tooltip: 'Impostazioni',
+                          iconSize: 28,
+                          icon: const Icon(Icons.settings_outlined),
+                          onPressed: () => ImpostazioniSchermata.apri(context),
+                        ),
+                      ]),
+                    ),
                   ),
                 ),
                 destinations: [
