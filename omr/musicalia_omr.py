@@ -24,6 +24,8 @@ def main():
         copia = os.path.join(tmp, 'spartito' + est)
         shutil.copy(entrata, copia)
         from homr import main as homr_main
+        import pagine
+        pagine.installa(homr_main)
         sys.argv = ['homr', copia, '--no-title']
         homr_main.main()
         risultati = sorted(glob.glob(os.path.join(tmp, '*.musicxml')), key=os.path.getsize, reverse=True)

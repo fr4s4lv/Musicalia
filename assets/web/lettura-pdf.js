@@ -29,10 +29,17 @@ function stato(messaggio, frazione) {
   invia('avanzamento', messaggio, frazione ?? -1);
 }
 
+const datiPdf = { titolo: '', autore: '' };
+
 async function pagineDelPdf(url) {
   const pdfjs = await import('./pdfjs/pdf.min.mjs');
   pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.mjs', location.href).href;
   const doc = await pdfjs.getDocument({ url, isEvalSupported: false }).promise;
+  try {
+    const { info } = await doc.getMetadata();
+    datiPdf.titolo = (info?.Title || '').trim();
+    datiPdf.autore = (info?.Author || '').trim();
+  } catch (e) { /* senza metadati */ }
   const pagine = [];
   for (let i = 1; i <= doc.numPages; i++) {
     stato(`Preparazione della pagina ${i} di ${doc.numPages}…`, null);
@@ -66,7 +73,7 @@ async function avvia() {
       stato(messaggio, totali ? Math.min(0.98, (fatte + 0.15) / totali) : null);
     }, { nativo: parametri.get('motore') === 'nativo' });
     stato('Spartito pronto', 1);
-    invia('fatto', xml);
+    invia('fatto', xml, datiPdf.titolo, datiPdf.autore);
   } catch (e) {
     console.error(e);
     const testo = String(e && e.message || e).split('\n').filter((r) => r.trim()).pop() || 'errore sconosciuto';

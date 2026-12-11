@@ -55,12 +55,22 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
     if (mounted) setState(() => _servito = '/lavoro/$nome');
   }
 
-  Future<void> _fatto(String xml) async {
+  /// Nomi di file senza senso (come quelli che iOS dà ai file condivisi da altre app).
+  static bool _nomeAnonimo(String n) =>
+      RegExp(r'^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$').hasMatch(n) ||
+      RegExp(r'^(scan|scansione|img|image|document|documento)?[ _-]?\d*$', caseSensitive: false).hasMatch(n);
+
+  Future<void> _fatto(String xml, [String titoloPdf = '', String autorePdf = '']) async {
     final cartella = await ServerLocale.cartellaLavoro();
     final nome = p.basenameWithoutExtension(widget.pdf).replaceAll(RegExp(r'[\\/:*?"<>|]'), '').trim();
     final f = File(p.join(cartella.path, '${nome.isEmpty ? 'Spartito' : nome}.musicxml'));
     await f.writeAsString(xml);
     final brano = await Biblioteca.istanza.importa(f.path, dettaglio: 'Riconosciuto da PDF', pdfOriginale: widget.pdf);
+    // titolo e autore scritti dentro il PDF, se il nome del file non dice nulla
+    final titolo = titoloPdf.trim();
+    if (titolo.isNotEmpty && titolo.length < 120 && _nomeAnonimo(p.basenameWithoutExtension(widget.pdf))) {
+      await Biblioteca.istanza.rinomina(brano, titolo, brano.autore.isEmpty ? autorePdf : brano.autore);
+    }
     _finito = true;
     if (mounted) Navigator.of(context).pop(brano);
   }
@@ -139,7 +149,9 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
                   c.addJavaScriptHandler(
                     handlerName: 'fatto',
                     callback: (a) {
-                      if (a.isNotEmpty && a.first is String) _fatto(a.first as String);
+                      if (a.isNotEmpty && a.first is String) {
+                        _fatto(a.first as String, a.length > 1 ? '${a[1] ?? ''}' : '', a.length > 2 ? '${a[2] ?? ''}' : '');
+                      }
                       return null;
                     },
                   );

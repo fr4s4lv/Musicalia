@@ -1,0 +1,62 @@
+"""Scelta delle pagine da unire.
+
+homr legge ogni pagina del PDF e poi le unisce, prendendo la prima pagina come modello
+(numero di pentagrammi, strumenti). Copertine con un pentagramma disegnato, pagine di
+presentazione o di indice producono «pagine» di poche note con una struttura diversa,
+che rovinano tutto lo spartito. Qui si tengono solo le pagine di musica vera:
+  - almeno 2 battute e 12 note;
+  - lo stesso numero di pentagrammi per sistema della maggioranza delle note del brano.
+"""
+import sys
+import xml.etree.ElementTree as ET
+from collections import Counter
+
+
+def _descrivi(percorso):
+    radice = ET.parse(percorso).getroot()
+    righi = 0
+    battute = 0
+    note = 0
+    for parte in radice.iter('part'):
+        n = 1
+        for s in parte.iter('staves'):
+            n = max(n, int(s.text or 1))
+        righi += n
+        battute = max(battute, len(parte.findall('measure')))
+        note += sum(1 for x in parte.iter('note') if x.find('pitch') is not None)
+    return righi, battute, note
+
+
+def filtra(percorsi):
+    info = {}
+    for p in percorsi:
+        try:
+            info[p] = _descrivi(p)
+        except Exception:  # noqa: BLE001
+            info[p] = (0, 0, 0)
+    musica = [p for p in percorsi if info[p][1] >= 2 and info[p][2] >= 12]
+    if not musica:
+        return list(percorsi)
+    peso = Counter()
+    for p in musica:
+        peso[info[p][0]] += info[p][2]
+    righi = peso.most_common(1)[0][0]
+    scelte = [p for p in musica if info[p][0] == righi]
+    for p in percorsi:
+        if p not in scelte:
+            r, b, n = info[p]
+            print(f'Pagina esclusa (non sembra musica del brano: {r} righi, {b} battute, {n} note): {p}', file=sys.stderr, flush=True)
+    return scelte or list(percorsi)
+
+
+def installa(homr_main):
+    """Fa passare le pagine dal filtro prima che homr le unisca."""
+    if getattr(homr_main, '_musicalia_pagine', False):
+        return
+    unisci = homr_main.process_concat
+
+    def process_concat(percorsi, *a, **k):
+        return unisci(filtra(list(percorsi)), *a, **k)
+
+    homr_main.process_concat = process_concat
+    homr_main._musicalia_pagine = True

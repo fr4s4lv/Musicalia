@@ -21,7 +21,7 @@ jobs:
         shell: bash
         run: |
           cd omr
-          pyinstaller --noconfirm --onedir --name musicalia-omr --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
+          pyinstaller --noconfirm --onedir --name musicalia-omr --hidden-import pagine --hidden-import correzione --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
           ./dist/musicalia-omr/musicalia-omr.exe prova.pdf prova.musicxml
           echo "battute riconosciute: $(grep -o '<measure ' prova.musicxml | wc -l)"
           du -sh dist/musicalia-omr
@@ -46,7 +46,7 @@ jobs:
       - name: Programma di riconoscimento
         run: |
           cd omr
-          pyinstaller --noconfirm --onedir --name musicalia-omr --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
+          pyinstaller --noconfirm --onedir --name musicalia-omr --hidden-import pagine --hidden-import correzione --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
           file dist/musicalia-omr/musicalia-omr
           ./dist/musicalia-omr/musicalia-omr prova.pdf prova.musicxml
           echo "battute riconosciute: $(grep -o '<measure ' prova.musicxml | wc -l)"

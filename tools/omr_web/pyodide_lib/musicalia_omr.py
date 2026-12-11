@@ -35,6 +35,8 @@ def _risparmia_memoria():
 
 async def riconosci(percorsi, uscita):
     _risparmia_memoria()
+    import pagine
+    pagine.installa(homr_main)
     prepara_pagine(percorsi)
     cfg = homr_main.ProcessingConfig(False, False, False, False, -1, False, False, False, False)
     await homr_main.run_homr(list(percorsi), cfg, XmlGeneratorArguments(False, None, None))
