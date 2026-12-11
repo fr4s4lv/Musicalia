@@ -137,9 +137,15 @@ class _GuscioState extends State<Guscio> with WidgetsBindingObserver {
                 selectedIndex: _sezione,
                 onDestinationSelected: _vai,
                 labelType: NavigationRailLabelType.all,
+                minWidth: 112,
+                groupAlignment: -0.6,
+                selectedIconTheme: IconThemeData(size: 30, color: schema.onSecondaryContainer),
+                unselectedIconTheme: IconThemeData(size: 30, color: schema.onSurfaceVariant),
+                selectedLabelTextStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: schema.onSurface),
+                unselectedLabelTextStyle: TextStyle(fontSize: 14, color: schema.onSurfaceVariant),
                 leading: Padding(
-                  padding: const EdgeInsets.only(top: 18, bottom: 26),
-                  child: Image.asset('assets/img/chiave.png', height: 46, color: schema.primary),
+                  padding: const EdgeInsets.only(top: 22, bottom: 30),
+                  child: Image.asset('assets/img/chiave.png', height: 54, color: schema.primary),
                 ),
                 trailing: const Expanded(
                   child: Align(
@@ -149,7 +155,12 @@ class _GuscioState extends State<Guscio> with WidgetsBindingObserver {
                 ),
                 destinations: [
                   for (final v in _voci)
-                    NavigationRailDestination(icon: Icon(v.icona), selectedIcon: Icon(v.attiva), label: Text(v.nome)),
+                    NavigationRailDestination(
+                      icon: Icon(v.icona),
+                      selectedIcon: Icon(v.attiva),
+                      label: Text(v.nome),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                    ),
                 ],
               ),
             ),
