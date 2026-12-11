@@ -78,8 +78,21 @@
         if (!nota) continue;
         const a = abbell.get(id);
         const passo = nota.getAttribute('pname'), ott = +nota.getAttribute('oct');
+        // chiusa del trillo scritta con notine subito dopo la nota: diventa la fine del trillo
+        const chiusa = [];
+        if (a.tipo === 'trill') {
+          const seguente = (n) => { let y = n.nextSibling; while (y && y.nodeType !== 1) y = y.nextSibling; return y; };
+          let x = seguente(el);
+          while (x && (x.localName === 'note' || x.localName === 'chord') && x.getAttribute('grace')) {
+            const nx = ultimaNota(x);
+            if (nx) chiusa.push(nx.getAttribute('xml:id') || nx.getAttribute('id'));
+            x = seguente(x);
+          }
+          if (chiusa.length > 3) chiusa.length = 0; // più di tre notine: non è una chiusa
+        }
         risultato.set(nota.getAttribute('xml:id') || nota.getAttribute('id'), {
           ...a,
+          chiusa,
           sopra: vicina(passo, ott, 1, a.accSopra),
           sotto: vicina(passo, ott, -1, a.accSotto),
         });
@@ -91,23 +104,33 @@
   /** Sostituisce gli eventi delle note con abbellimento con le note che lo realizzano. */
   function realizza(eventi, abbell) {
     if (!abbell.size) return eventi;
+    const perId = new Map(eventi.map((e) => [e.id, e]));
+    const assorbite = new Set();
+    for (const a of abbell.values()) for (const id of a.chiusa || []) assorbite.add(id);
     const out = [];
     for (const e of eventi) {
+      if (assorbite.has(e.id)) continue;
       const a = abbell.get(e.id);
       if (!a) { out.push(e); continue; }
       const note = []; // [altezza, durata]
       const p = e.p, su = a.sopra, giu = a.sotto;
       if (a.tipo === 'trill') {
-        // note di circa 1/14 di secondo, in numero pari, con la principale tenuta in fondo
+        const chiusa = (a.chiusa || []).map((id) => perId.get(id)).filter(Boolean).map((x) => x.p);
+        // note di circa 1/14 di secondo; con la chiusa il trillo arriva fino in fondo
         const passo = Math.max(55, Math.min(85, e.d / 6));
-        let n = Math.floor((e.d * 0.85) / passo);
+        const spazio = e.d - chiusa.length * passo;
+        let n = Math.floor((chiusa.length ? spazio : e.d * 0.85) / passo);
         if (n < 4) { // nota breve: trillo corto (superiore, principale, superiore, principale)
-          const q = Math.min(passo, e.d / 5);
-          note.push([su, q], [p, q], [su, q], [p, e.d - 3 * q]);
+          const q = Math.min(passo, e.d / (5 + chiusa.length));
+          note.push([su, q], [p, q], [su, q]);
+          chiusa.forEach((x) => note.push([x, q]));
+          const usato = (3 + chiusa.length) * q;
+          if (chiusa.length) note.splice(3, 0, [p, e.d - usato]); else note.push([p, e.d - usato]);
         } else {
           if (n % 2) n--;
           for (let i = 0; i < n; i++) note.push([i % 2 ? p : su, passo]);
-          note.push([p, e.d - n * passo]);
+          if (chiusa.length) chiusa.forEach((x, i) => note.push([x, i === chiusa.length - 1 ? e.d - (n + i) * passo : passo]));
+          else note.push([p, e.d - n * passo]);
         }
       } else if (a.tipo === 'mordent') {
         const vicina = a.forma === 'upper' ? su : giu;
