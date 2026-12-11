@@ -30,7 +30,7 @@ def main():
     if not homr_installato():
         subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', f'homr=={HOMR}', 'onnxruntime'])
     sorg = homr_installato()
-    subprocess.check_call(['homr', '--init', '--no-title'])
+    subprocess.check_call([shutil.which('homr') or 'homr', '--init', '--no-title'])
     modelli = os.path.join(DEST, 'modelli')
     os.makedirs(modelli, exist_ok=True)
     for f in glob.glob(os.path.join(sorg, '**', '*.onnx'), recursive=True):
@@ -73,7 +73,7 @@ def main():
     if not os.path.exists(os.path.join(odir, 'ort.wasm.min.mjs')):
         os.makedirs(odir, exist_ok=True)
         tmp = tempfile.mkdtemp()
-        subprocess.check_call(['npm', 'pack', f'onnxruntime-web@{ORT_WEB}', '--silent'], cwd=tmp)
+        subprocess.check_call([shutil.which('npm') or 'npm', 'pack', f'onnxruntime-web@{ORT_WEB}', '--silent'], cwd=tmp)
         tgz = glob.glob(os.path.join(tmp, '*.tgz'))[0]
         with tarfile.open(tgz) as t:
             for nome in ('ort.wasm.min.mjs', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm'):
