@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -97,8 +98,12 @@ Future<void> mostraServizioLettura(BuildContext context) async {
 /// e restituisce lettore e codice pronti per l'uso.
 Future<(Lettore, String)?> scegliLettore(BuildContext context) async {
   final cliente = ClienteLettura.istanza;
-  await cliente.cerca();
-  final ultimo = await cliente.ultimoUsato();
+  // la ricerca prosegue mentre il dialogo è aperto (iOS può chiedere prima il permesso per la rete locale)
+  unawaited(cliente.cerca());
+  Lettore? ultimo;
+  try {
+    ultimo = await cliente.ultimoUsato();
+  } catch (_) {}
   if (!context.mounted) return null;
 
   final scelto = await showDialog<Lettore>(
@@ -112,7 +117,8 @@ Future<(Lettore, String)?> scegliLettore(BuildContext context) async {
           builder: (c, trovati, _) {
             final t = Theme.of(c).textTheme;
             final elenco = [...trovati];
-            if (ultimo != null && !elenco.any((l) => l.chiave == ultimo.chiave)) elenco.add(ultimo);
+            final u = ultimo;
+            if (u != null && !elenco.any((l) => l.chiave == u.chiave)) elenco.add(u);
             return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
                 'Su iPhone e iPad lo spartito viene letto da Musicalia sul Mac o sul PC, collegato alla stessa rete Wi-Fi.',

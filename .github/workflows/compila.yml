@@ -130,6 +130,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :NSLocalNetworkUsageDescription string 'Musicalia cerca nella rete di casa il Mac o il PC che legge gli spartiti in PDF.'" ios/Runner/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :NSBonjourServices array" ios/Runner/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :NSBonjourServices:0 string _musicalia._tcp" ios/Runner/Info.plist || true
+          plutil -p ios/Runner/Info.plist | grep -A3 -E "Bonjour|LocalNetwork"
           # macOS: rete locale e file scelti dall'utente
           for f in macos/Runner/DebugProfile.entitlements macos/Runner/Release.entitlements; do
             /usr/libexec/PlistBuddy -c "Add :com.apple.security.network.server bool true" $f || /usr/libexec/PlistBuddy -c "Set :com.apple.security.network.server true" $f

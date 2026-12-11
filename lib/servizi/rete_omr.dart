@@ -270,12 +270,14 @@ class ClienteLettura {
 
   final lettori = ValueNotifier<List<Lettore>>([]);
   nsd.Discovery? _ricerca;
+  bool _avviata = false;
 
   /// Cerca i computer con Musicalia nella rete (Bonjour).
   Future<void> cerca() async {
-    if (_ricerca != null) return;
+    if (_ricerca != null || _avviata) return;
+    _avviata = true;
     try {
-      final d = await nsd.startDiscovery(tipoServizio, ipLookupType: nsd.IpLookupType.v4);
+      final d = await nsd.startDiscovery(tipoServizio, ipLookupType: nsd.IpLookupType.v4).timeout(const Duration(seconds: 10));
       _ricerca = d;
       void aggiorna() {
         final trovati = <Lettore>[];
@@ -297,6 +299,7 @@ class ClienteLettura {
       aggiorna();
     } catch (_) {
       // senza Bonjour resta l'indirizzo a mano
+      _avviata = false;
     }
   }
 

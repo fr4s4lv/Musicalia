@@ -128,6 +128,14 @@ class Biblioteca extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Cambia titolo e autore di uno spartito importato.
+  Future<void> rinomina(Brano b, String titolo, String autore) async {
+    if (titolo.trim().isNotEmpty) b.titolo = titolo.trim();
+    b.autore = autore.trim();
+    await _salva();
+    notifyListeners();
+  }
+
   /// Copia il file nella biblioteca e ne legge titolo e autore.
   Future<Brano> importa(String percorso, {String dettaglio = 'Importato', String? pdfOriginale}) async {
     final orig = File(percorso);

@@ -9,6 +9,8 @@ import '../servizi/strumenti.dart';
 import '../tema.dart';
 import '../widget/ornamenti.dart';
 import 'archivio_schermata.dart';
+import '../servizi/composizioni.dart';
+import 'scrittura_schermata.dart';
 import 'leggio_schermata.dart';
 import 'lettura_rete.dart';
 import '../servizi/rete_omr.dart';
@@ -24,7 +26,10 @@ class BibliotecaSchermata extends StatelessWidget {
     final pdfs = <String>[];
     for (final f in r.files) {
       final percorso = f.path;
-      if (percorso == null) continue;
+      if (percorso == null) {
+        messaggi.showSnackBar(SnackBar(content: Text('Non è stato possibile aprire «${f.name}».')));
+        continue;
+      }
       final est = p.extension(percorso).toLowerCase();
       if (est == '.pdf') {
         pdfs.add(percorso);
@@ -42,8 +47,21 @@ class BibliotecaSchermata extends StatelessWidget {
         // iPhone e iPad: legge il computer di casa
         for (final pdf in pdfs) {
           if (!context.mounted) break;
-          final brano = await riconosciInRete(context, pdf);
-          if (brano != null && context.mounted) _apri(context, brano);
+          try {
+            final brano = await riconosciInRete(context, pdf);
+            if (brano != null && context.mounted) _apri(context, brano);
+          } catch (e) {
+            if (context.mounted) {
+              await showDialog<void>(
+                context: context,
+                builder: (c) => AlertDialog(
+                  title: const Text('Lettura non riuscita'),
+                  content: Text('$e'.replaceFirst('Bad state: ', '')),
+                  actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Chiudi'))],
+                ),
+              );
+            }
+          }
         }
       } else {
         for (final pdf in pdfs) {
@@ -238,7 +256,65 @@ class _SchedaBranoState extends State<_SchedaBrano> {
   bool _sopra = false;
 
   Future<void> _menu() async {
-    if (!widget.brano.importato) return;
+    final b = widget.brano;
+    if (!b.importato) return;
+    final scelta = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(title: Text(b.titolo, style: Theme.of(c).textTheme.titleLarge), subtitle: b.autore.isEmpty ? null : Text(b.autore)),
+          ListTile(leading: const Icon(Icons.edit_outlined), title: const Text('Rinominare'), onTap: () => Navigator.pop(c, 'rinomina')),
+          if (b.correggibile)
+            ListTile(leading: const Icon(Icons.edit_note_rounded), title: const Text('Correggere in Scrittura'), onTap: () => Navigator.pop(c, 'correggi')),
+          ListTile(leading: const Icon(Icons.delete_outline), title: const Text('Rimuovere dalla biblioteca'), onTap: () => Navigator.pop(c, 'rimuovi')),
+          const SizedBox(height: 8),
+        ]),
+      ),
+    );
+    if (!mounted) return;
+    if (scelta == 'rinomina') await _rinomina();
+    if (scelta == 'correggi') {
+      await Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => EditorSchermata(id: Composizioni.istanza.nuovoId(), da: b.percorsoServer, originale: b.originaleServer),
+      ));
+    }
+    if (scelta == 'rimuovi') await _rimuovi();
+  }
+
+  Future<void> _rinomina() async {
+    final b = widget.brano;
+    final titolo = TextEditingController(text: b.titolo);
+    final autore = TextEditingController(text: b.autore);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Rinominare lo spartito'),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          TextField(
+            controller: titolo,
+            autofocus: true,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: const InputDecoration(labelText: 'Titolo'),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: autore,
+            textCapitalization: TextCapitalization.words,
+            decoration: const InputDecoration(labelText: 'Autore'),
+            onSubmitted: (_) => Navigator.pop(c, true),
+          ),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Salvare')),
+        ],
+      ),
+    );
+    if (ok == true) await Biblioteca.istanza.rinomina(b, titolo.text, autore.text);
+  }
+
+  Future<void> _rimuovi() async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
