@@ -249,6 +249,12 @@ class Sincronia {
 
     // ---------------- spartiti ----------------
     final remoti = {for (final v in await c.elenca('spartiti')) v.nome: v};
+    // cartella vuota ma prima piena: quasi certamente non raggiungibile (rete, servizio cloud non pronto).
+    // Meglio fermarsi che scambiarlo per «eliminato tutto altrove».
+    final c1 = await c.elenca('composizioni');
+    if (remoti.isEmpty && c1.isEmpty && _stato.values.any((v) => v is Map && v['r'] != null)) {
+      throw 'cartella condivisa vuota o non raggiungibile: nessuna modifica fatta';
+    }
     final locali = {for (final b in bib.importati) b.file: b};
     final chiavi = <String>{
       ...locali.keys,
@@ -346,7 +352,7 @@ class Sincronia {
     }
 
     // ---------------- composizioni ----------------
-    final remComp = {for (final v in await c.elenca('composizioni')) if (v.nome.endsWith('.json')) v.nome: v};
+    final remComp = {for (final v in c1) if (v.nome.endsWith('.json')) v.nome: v};
     final locComp = <String, File>{};
     await for (final f in Directory(dirComp).list()) {
       if (f is File && f.path.endsWith('.json')) locComp[p.basename(f.path)] = f;
