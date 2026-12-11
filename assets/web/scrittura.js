@@ -713,6 +713,9 @@ async function avviaEsecuzione() {
     eventi.push({ t: x.time, d: x.duration, p: x.pitch, id, v: vel.get(id) ?? 0.68 });
   }
   eventi.sort((a, b) => a.t - b.t);
+  const abbelliti = Ornamenti.espandiAbbellimenti(tk, eventi);
+  eventi.length = 0;
+  eventi.push(...abbelliti);
   const idBattuta = S.comp.battute[S.cursore.b].id;
   const inizio = (tm.find((v) => v.measureOn === idBattuta) || { tstamp: 0 }).tstamp;
   const durata = eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);

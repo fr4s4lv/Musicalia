@@ -126,8 +126,8 @@ function preparaEsecuzione() {
     }
   }
   eventi.sort((a, b) => a.t - b.t);
-  stato.eventi = eventi;
-  stato.durata = eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);
+  stato.eventi = window.Ornamenti ? Ornamenti.espandiAbbellimenti(tk, eventi) : eventi;
+  stato.durata = stato.eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);
   // battiti del metronomo (a semiminime)
   const tm = stato.timemap;
   const inizioBattute = new Set(tm.filter((x) => x.measureOn).map((x) => x.qstamp));
