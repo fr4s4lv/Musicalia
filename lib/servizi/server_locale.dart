@@ -1,7 +1,10 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
+
+import 'motore_onnx.dart';
 import 'package:path/path.dart' as p;
 
 import 'biblioteca.dart';
@@ -85,6 +88,34 @@ class ServerLocale {
     final r = req.response;
     try {
       if (percorso.contains('..')) throw const FileSystemException('percorso non valido');
+      // calcoli dei modelli per la lettura dei PDF (iPhone e iPad)
+      if (req.method == 'POST' && percorso.startsWith('/onnx/')) {
+        final corpo = BytesBuilder(copy: false);
+        await for (final pezzo in req) {
+          corpo.add(pezzo);
+        }
+        Uint8List risposta;
+        try {
+          if (percorso == '/onnx/libera') {
+            await MotoreOnnx.istanza.libera();
+            risposta = Uint8List(0);
+          } else {
+            risposta = await MotoreOnnx.istanza.esegui(corpo.takeBytes());
+          }
+        } catch (e) {
+          r.statusCode = 500;
+          r.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+          r.write('$e');
+          await r.close();
+          return;
+        }
+        r.statusCode = 200;
+        r.headers.set(HttpHeaders.contentTypeHeader, 'application/octet-stream');
+        r.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+        r.add(risposta);
+        await r.close();
+        return;
+      }
       List<int>? dati;
       if (percorso.startsWith('/composizioni/')) {
         final nome = percorso.substring('/composizioni/'.length);

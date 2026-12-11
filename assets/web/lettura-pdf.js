@@ -38,7 +38,9 @@ async function pagineDelPdf(url) {
     stato(`Preparazione della pagina ${i} di ${doc.numPages}…`, null);
     const pag = await doc.getPage(i);
     // 300 dpi come il programma per computer, entro i limiti delle tele di iPhone e iPad
-    let scala = 300 / 72;
+    // homr lavora con pagine larghe 1920 punti: disegnarle già a una larghezza vicina
+    // risparmia molta memoria (su iPhone conta)
+    let scala = (+parametri.get('dpi') || 300) / 72;
     const base = pag.getViewport({ scale: 1 });
     const massimo = 16e6;
     if (base.width * base.height * scala * scala > massimo) scala = Math.sqrt(massimo / (base.width * base.height));
@@ -62,7 +64,7 @@ async function avvia() {
     const pagine = await pagineDelPdf(parametri.get('pdf'));
     const xml = await riconosci(pagine, ({ fatte, totali, messaggio }) => {
       stato(messaggio, totali ? Math.min(0.98, (fatte + 0.15) / totali) : null);
-    });
+    }, { nativo: parametri.get('motore') === 'nativo' });
     stato('Spartito pronto', 1);
     invia('fatto', xml);
   } catch (e) {

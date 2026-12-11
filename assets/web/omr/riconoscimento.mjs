@@ -1,7 +1,7 @@
 // Musicalia — riconoscimento degli spartiti sul dispositivo:
 // homr (Python, in Pyodide) + modelli ONNX in onnxruntime-web.
 import * as ort from './ort/ort.wasm.min.mjs';
-import { creaPonte } from './ponte.mjs';
+import { creaPonte, creaPonteNativo } from './ponte.mjs';
 
 const BASE = new URL('.', import.meta.url);
 let pronto = null;
@@ -12,12 +12,12 @@ async function carica(url) {
   return new Uint8Array(await r.arrayBuffer());
 }
 
-export function prepara(avvisa = () => {}) {
+export function prepara(avvisa = () => {}, nativo = false) {
   if (pronto) return pronto;
   pronto = (async () => {
     ort.env.wasm.wasmPaths = new URL('ort/', BASE).href;
-    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
-    globalThis.ponteOnnx = creaPonte(ort, (nome) => carica(`modelli/${nome}`), ['wasm']);
+    ort.env.wasm.numThreads = globalThis.MUSICALIA_FILI ?? (self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1);
+    globalThis.ponteOnnx = nativo ? creaPonteNativo(new URL('/onnx/esegui', location.href).href) : creaPonte(ort, (nome) => carica(`modelli/${nome}`), ['wasm']);
     avvisa('Avvio del motore di lettura…');
     const { loadPyodide } = await import(new URL('pyodide/pyodide.mjs', BASE).href);
     const py = await loadPyodide({ indexURL: new URL('pyodide/', BASE).href });
@@ -31,8 +31,8 @@ export function prepara(avvisa = () => {}) {
 }
 
 /** pagine: immagini PNG (Uint8Array) a 300 dpi. Restituisce il MusicXML. */
-export async function riconosci(pagine, avanzamento = () => {}) {
-  const py = await prepara((m) => avanzamento({ fatte: 0, totali: pagine.length, messaggio: m }));
+export async function riconosci(pagine, avanzamento = () => {}, { nativo = false } = {}) {
+  const py = await prepara((m) => avanzamento({ fatte: 0, totali: pagine.length, messaggio: m }), nativo);
   let fatte = 0;
   const totali = pagine.length;
   py.setStderr({ batched: (riga) => {
@@ -53,6 +53,8 @@ export async function riconosci(pagine, avanzamento = () => {}) {
   });
   py.globals.set('percorsi', py.toPy(percorsi));
   await py.runPythonAsync("import musicalia_omr\nawait musicalia_omr.riconosci(percorsi, '/lavoro/uscita.musicxml')");
+  globalThis.__memoria = { pyodide: py._module.HEAPU8.length };
+  if (nativo) fetch(new URL('/onnx/libera', location.href).href, { method: 'POST' }).catch(() => {});
   avanzamento({ fatte: totali, totali, messaggio: 'Fatto' });
   return py.FS.readFile('/lavoro/uscita.musicxml', { encoding: 'utf8' });
 }

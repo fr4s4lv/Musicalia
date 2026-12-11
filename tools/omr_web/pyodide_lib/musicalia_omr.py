@@ -18,7 +18,23 @@ def prepara_pagine(percorsi):
         cv2.imwrite(p, autocrop(img))
 
 
+def _risparmia_memoria():
+    """La segmentazione elabora la pagina a riquadri: due alla volta invece di otto,
+    per stare nella memoria di iPhone e iPad (i riquadri sono indipendenti: stesso risultato)."""
+    from homr.segmentation import inference_segnet as seg
+    if getattr(seg, '_musicalia', False):
+        return
+    originale = seg.inference
+
+    async def inference(image_org, use_gpu_inference, batch_size, step_size, win_size):
+        return await originale(image_org, use_gpu_inference, min(batch_size, 2), step_size, win_size)
+
+    seg.inference = inference
+    seg._musicalia = True
+
+
 async def riconosci(percorsi, uscita):
+    _risparmia_memoria()
     prepara_pagine(percorsi)
     cfg = homr_main.ProcessingConfig(False, False, False, False, -1, False, False, False, False)
     await homr_main.run_homr(list(percorsi), cfg, XmlGeneratorArguments(False, None, None))

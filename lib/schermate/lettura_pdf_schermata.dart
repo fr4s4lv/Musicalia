@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../servizi/biblioteca.dart';
+import '../servizi/motore_onnx.dart';
 import '../servizi/server_locale.dart';
 import '../widget/pagina_web.dart';
 
@@ -26,6 +27,7 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
   String? _servito;
   bool _finito = false;
   bool _errore = false;
+  String? _interrotta;
 
   @override
   void initState() {
@@ -37,6 +39,7 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
   @override
   void dispose() {
     WakelockPlus.disable().catchError((_) {});
+    MotoreOnnx.istanza.libera();
     super.dispose();
   }
 
@@ -98,11 +101,40 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
             },
           ),
         ),
-        body: _servito == null
+        body: _interrotta != null
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(Icons.memory, size: 48, color: Theme.of(context).colorScheme.error),
+                    const SizedBox(height: 16),
+                    Text('Lettura interrotta', style: Theme.of(context).textTheme.headlineSmall),
+                    const SizedBox(height: 10),
+                    Text(_interrotta!, textAlign: TextAlign.center),
+                    const SizedBox(height: 20),
+                    FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Chiudere')),
+                  ]),
+                ),
+              )
+            : _servito == null
             ? const Center(child: CircularProgressIndicator())
             : PaginaWeb(
                 percorso: '/app/lettura-pdf.html',
-                parametri: {'pdf': _servito!, 'titolo': p.basenameWithoutExtension(widget.pdf), 'tema': scuro ? 'scuro' : 'chiaro'},
+                parametri: {
+                  'pdf': _servito!,
+                  'titolo': p.basenameWithoutExtension(widget.pdf),
+                  'tema': scuro ? 'scuro' : 'chiaro',
+                  if (Platform.isIOS) 'motore': 'nativo',
+                  'dpi': '240',
+                },
+                onTerminata: () {
+                  _errore = true;
+                  MotoreOnnx.istanza.libera();
+                  if (mounted) {
+                    setState(() => _interrotta = 'Il sistema ha chiuso il motore di lettura, quasi certamente per mancanza di memoria. '
+                        'Chiudere le altre app aperte e riprovare; con spartiti di molte pagine può aiutare dividerli in PDF più brevi.');
+                  }
+                },
                 onCreata: (c) {
                   c.addJavaScriptHandler(
                     handlerName: 'fatto',

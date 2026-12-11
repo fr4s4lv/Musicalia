@@ -80,6 +80,11 @@ jobs:
         run: |
           flutter create --platforms=windows --org it.musicalia --project-name musicalia .
           rm -f test/widget_test.dart
+          # ONNX Runtime nativo (lettura dei PDF su iPhone e iPad) richiede iOS 16
+          # (CocoaPods prende la versione minima dal progetto se il Podfile non la fissa)
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 16.0;/g' ios/Runner.xcodeproj/project.pbxproj
+          if [ -f ios/Podfile ]; then sed -i '' "s/^# *platform :ios.*/platform :ios, '16.0'/" ios/Podfile; fi
+          grep -c "IPHONEOS_DEPLOYMENT_TARGET = 16.0" ios/Runner.xcodeproj/project.pbxproj
           sed -i 's/L"musicalia"/L"Musicalia"/' windows/runner/main.cpp
           # flutter_inappwebview usa le coroutine sperimentali, rifiutate dai compilatori recenti
           sed -i '/^project(/a add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)' windows/CMakeLists.txt

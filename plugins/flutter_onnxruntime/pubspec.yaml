@@ -1,0 +1,20 @@
+name: flutter_onnxruntime
+description: "Copia di flutter_onnxruntime 1.10.0 (MASIC AI, licenza MIT) ridotta al solo iOS, per Musicalia."
+version: 1.10.0
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.5
+  plugin_platform_interface: ^2.0.2
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: FlutterOnnxruntimePlugin

@@ -18,6 +18,8 @@ dependencies:
   wakelock_plus: ^1.2.8
   cartella_condivisa:
     path: plugins/cartella_condivisa
+  flutter_onnxruntime:
+    path: plugins/flutter_onnxruntime
 
 dev_dependencies:
   flutter_test:

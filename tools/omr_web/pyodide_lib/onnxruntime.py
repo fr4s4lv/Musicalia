@@ -92,7 +92,8 @@ class InferenceSession:
 
     async def run(self, nomi_uscite, ingressi, *args, **kwargs):
         u = await self._esegui(ingressi, nomi_uscite)
-        nomi = list(nomi_uscite) if nomi_uscite else [str(x) for x in ponteOnnx.nomiUscite(self.id)]
+        from js import Object
+        nomi = list(nomi_uscite) if nomi_uscite else [str(x) for x in Object.keys(u)]
         return [OrtValue(js=getattr(u, n)).numpy() for n in nomi]
 
     async def run_with_iobinding(self, b=None, *args, iobinding=None, **kwargs):

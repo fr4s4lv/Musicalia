@@ -7,11 +7,14 @@ import '../servizi/server_locale.dart';
 /// Prima di aprirla verifica che il server risponda; se la pagina non si carica
 /// mostra un messaggio con «Riprova» invece di uno spazio vuoto.
 class PaginaWeb extends StatefulWidget {
-  const PaginaWeb({super.key, required this.percorso, this.parametri = const {}, this.trasparente = true, this.onCreata});
+  const PaginaWeb({super.key, required this.percorso, this.parametri = const {}, this.trasparente = true, this.onCreata, this.onTerminata});
   final String percorso;
   final Map<String, String> parametri;
   final bool trasparente;
   final void Function(InAppWebViewController)? onCreata;
+
+  /// iOS ha chiuso il motore web (di solito per mancanza di memoria).
+  final void Function()? onTerminata;
 
   @override
   State<PaginaWeb> createState() => _PaginaWebState();
@@ -71,6 +74,13 @@ class _PaginaWebState extends State<PaginaWeb> {
         isInspectable: true,
       ),
       onWebViewCreated: widget.onCreata,
+      onWebContentProcessDidTerminate: (c) {
+        if (widget.onTerminata != null) {
+          widget.onTerminata!();
+        } else {
+          c.reload();
+        }
+      },
       onReceivedError: (c, richiesta, errore) {
         if (richiesta.isForMainFrame ?? true) setState(() => _errore = errore.description);
       },
