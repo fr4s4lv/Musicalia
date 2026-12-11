@@ -49,6 +49,9 @@ def filtra(percorsi):
     return scelte or list(percorsi)
 
 
+annotato = False
+
+
 def installa(homr_main):
     """Fa passare le pagine dal filtro prima che homr le unisca."""
     if getattr(homr_main, '_musicalia_pagine', False):
@@ -56,7 +59,33 @@ def installa(homr_main):
     unisci = homr_main.process_concat
 
     def process_concat(percorsi, *a, **k):
-        return unisci(filtra(list(percorsi)), *a, **k)
+        scelte = filtra(list(percorsi))
+        risultato = unisci(scelte, *a, **k)
+        try:
+            import testi
+            from homr.relieur import get_file_list
+            global annotato
+            testi.annota(risultato[0], get_file_list(scelte))
+            annotato = True
+        except Exception as e:  # noqa: BLE001
+            print('Testi non aggiunti:', e, file=sys.stderr, flush=True)
+        return risultato
 
     homr_main.process_concat = process_concat
     homr_main._musicalia_pagine = True
+
+
+def annota_pagina_singola(percorso_xml):
+    """Con una sola pagina homr non unisce nulla: i testi si aggiungono qui."""
+    global annotato
+    if annotato or not percorso_xml:
+        return
+    try:
+        import testi
+        import xml.etree.ElementTree as ET
+        albero = ET.parse(percorso_xml, parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
+        testi.annota(albero.getroot(), [percorso_xml])
+        albero.write(percorso_xml, encoding='UTF-8', xml_declaration=True)
+        annotato = True
+    except Exception as e:  # noqa: BLE001
+        print('Testi non aggiunti:', e, file=sys.stderr, flush=True)

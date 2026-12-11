@@ -4,7 +4,9 @@ import os
 import sys
 import cv2
 
-from homr.autocrop import autocrop
+import json
+
+from homr.autocrop import autocrop_with_offset
 from homr import main as homr_main
 from homr.music_xml_generator import XmlGeneratorArguments
 
@@ -15,7 +17,16 @@ def prepara_pagine(percorsi):
         img = cv2.imread(p)
         if img is None:
             raise RuntimeError(f'pagina illeggibile: {p}')
-        cv2.imwrite(p, autocrop(img))
+        ritaglio, (ox, oy) = autocrop_with_offset(img)
+        cv2.imwrite(p, ritaglio)
+        # i testi sono stati letti sulla pagina intera: si ricorda di quanto è stata ritagliata
+        testi = os.path.splitext(p)[0] + '.ocr.json'
+        if os.path.exists(testi):
+            with open(testi, encoding='utf-8') as f:
+                d = json.load(f)
+            d['scarto'] = [int(ox), int(oy)]
+            with open(testi, 'w', encoding='utf-8') as f:
+                json.dump(d, f)
 
 
 def _risparmia_memoria():
@@ -37,10 +48,12 @@ async def riconosci(percorsi, uscita):
     _risparmia_memoria()
     import pagine
     pagine.installa(homr_main)
+    pagine.annotato = False
     prepara_pagine(percorsi)
     cfg = homr_main.ProcessingConfig(False, False, False, False, -1, False, False, False, False)
     await homr_main.run_homr(list(percorsi), cfg, XmlGeneratorArguments(False, None, None))
     prodotto = os.path.splitext(percorsi[0])[0] + '.musicxml'
+    pagine.annota_pagina_singola(prodotto)
     import correzione
     n = correzione.correggi_file(prodotto, uscita)
     return n

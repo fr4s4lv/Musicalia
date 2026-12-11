@@ -30,6 +30,7 @@ function stato(messaggio, frazione) {
 }
 
 const datiPdf = { titolo: '', autore: '' };
+const testi = [];
 
 async function pagineDelPdf(url) {
   const pdfjs = await import('./pdfjs/pdf.min.mjs');
@@ -58,7 +59,16 @@ async function pagineDelPdf(url) {
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, tela.width, tela.height);
     await pag.render({ canvasContext: ctx, viewport: vp }).promise;
     const blob = await new Promise((ok) => tela.toBlob(ok, 'image/png'));
-    pagine.push(new Uint8Array(await blob.arrayBuffer()));
+    const png = new Uint8Array(await blob.arrayBuffer());
+    pagine.push(png);
+    // scritte della pagina (titolo, tempo, diciture), lette dal sistema
+    let righe = [];
+    try {
+      stato(`Lettura dei testi della pagina ${i} di ${doc.numPages}…`, null);
+      const r = await fetch('/ocr', { method: 'POST', body: png });
+      if (r.ok) righe = (await r.json()).righe || [];
+    } catch (e) { /* senza testi */ }
+    testi.push({ larghezza: tela.width, altezza: tela.height, righe });
     tela.width = tela.height = 0;
     pag.cleanup();
   }
@@ -71,7 +81,7 @@ async function avvia() {
     const pagine = await pagineDelPdf(parametri.get('pdf'));
     const xml = await riconosci(pagine, ({ fatte, totali, messaggio }) => {
       stato(messaggio, totali ? Math.min(0.98, (fatte + 0.15) / totali) : null);
-    }, { nativo: parametri.get('motore') === 'nativo' });
+    }, { nativo: parametri.get('motore') === 'nativo', testi });
     stato('Spartito pronto', 1);
     invia('fatto', xml, datiPdf.titolo, datiPdf.autore);
   } catch (e) {

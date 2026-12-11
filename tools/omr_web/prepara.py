@@ -55,6 +55,7 @@ def main():
                     z.write(p, os.path.relpath(p, base))
         z.write(os.path.join(RADICE, 'omr', 'correzione.py'), 'correzione.py')
         z.write(os.path.join(RADICE, 'omr', 'pagine.py'), 'pagine.py')
+        z.write(os.path.join(RADICE, 'omr', 'testi.py'), 'testi.py')
     shutil.rmtree(tmp)
     # 3. Pyodide (solo i file necessari)
     pdir = os.path.join(DEST, 'pyodide')

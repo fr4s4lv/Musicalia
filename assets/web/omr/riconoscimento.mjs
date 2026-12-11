@@ -31,7 +31,7 @@ export function prepara(avvisa = () => {}, nativo = false) {
 }
 
 /** pagine: immagini PNG (Uint8Array) a 300 dpi. Restituisce il MusicXML. */
-export async function riconosci(pagine, avanzamento = () => {}, { nativo = false } = {}) {
+export async function riconosci(pagine, avanzamento = () => {}, { nativo = false, testi = [] } = {}) {
   const py = await prepara((m) => avanzamento({ fatte: 0, totali: pagine.length, messaggio: m }), nativo);
   let fatte = 0;
   const totali = pagine.length;
@@ -49,6 +49,7 @@ export async function riconosci(pagine, avanzamento = () => {}, { nativo = false
   const percorsi = pagine.map((png, i) => {
     const p = `/lavoro/spartito${i ? '_' + i : ''}.png`;
     py.FS.writeFile(p, png);
+    if (testi[i]) py.FS.writeFile(p.replace(/\.png$/, '.ocr.json'), JSON.stringify(testi[i]));
     return p;
   });
   py.globals.set('percorsi', py.toPy(percorsi));

@@ -20,6 +20,8 @@ dependencies:
     path: plugins/cartella_condivisa
   flutter_onnxruntime:
     path: plugins/flutter_onnxruntime
+  testo_pagina:
+    path: plugins/testo_pagina
 
 dev_dependencies:
   flutter_test:

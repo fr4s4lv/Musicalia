@@ -1,8 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
+
+import 'package:testo_pagina/testo_pagina.dart';
 
 import 'motore_onnx.dart';
 import 'package:path/path.dart' as p;
@@ -88,6 +91,28 @@ class ServerLocale {
     final r = req.response;
     try {
       if (percorso.contains('..')) throw const FileSystemException('percorso non valido');
+      // testi di una pagina (titolo, tempo, diciture) con il riconoscimento del sistema
+      if (req.method == 'POST' && percorso == '/ocr') {
+        final corpo = BytesBuilder(copy: false);
+        await for (final pezzo in req) {
+          corpo.add(pezzo);
+        }
+        var righe = <Map<String, dynamic>>[];
+        if (Platform.isIOS) {
+          try {
+            final f = File(p.join((await cartellaLavoro()).path, 'ocr-${DateTime.now().microsecondsSinceEpoch}.png'));
+            await f.writeAsBytes(corpo.takeBytes());
+            righe = await TestoPagina.leggi(f.path);
+            await f.delete();
+          } catch (_) {}
+        }
+        r.statusCode = 200;
+        r.headers.set(HttpHeaders.contentTypeHeader, 'application/json; charset=utf-8');
+        r.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+        r.write(jsonEncode({'righe': righe}));
+        await r.close();
+        return;
+      }
       // calcoli dei modelli per la lettura dei PDF (iPhone e iPad)
       if (req.method == 'POST' && percorso.startsWith('/onnx/')) {
         final corpo = BytesBuilder(copy: false);
