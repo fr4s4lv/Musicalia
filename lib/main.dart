@@ -8,6 +8,7 @@ import 'schermate/lettura_schermata.dart';
 import 'schermate/scrittura_schermata.dart';
 import 'schermate/strumenti_schermata.dart';
 import 'servizi/biblioteca.dart';
+import 'servizi/rete_omr.dart';
 import 'servizi/server_locale.dart';
 import 'servizi/strumenti.dart';
 import 'tema.dart';
@@ -22,6 +23,8 @@ Future<void> main() async {
     Biblioteca.istanza.carica(),
   ]);
   runApp(const Musicalia());
+  // sul computer: riattiva la lettura per iPhone e iPad se era accesa
+  ServizioLettura.istanza.avvio();
 }
 
 /// Su iPhone e iPad l'app suona anche con l'interruttore silenzioso attivo,

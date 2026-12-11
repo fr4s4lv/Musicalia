@@ -10,6 +10,8 @@ import '../tema.dart';
 import '../widget/ornamenti.dart';
 import 'archivio_schermata.dart';
 import 'leggio_schermata.dart';
+import 'lettura_rete.dart';
+import '../servizi/rete_omr.dart';
 
 class BibliotecaSchermata extends StatelessWidget {
   const BibliotecaSchermata({super.key});
@@ -37,17 +39,12 @@ class BibliotecaSchermata extends StatelessWidget {
     }
     if (pdfs.isNotEmpty && context.mounted) {
       if (!Riconoscimento.istanza.disponibile) {
-        await showDialog<void>(
-          context: context,
-          builder: (c) => AlertDialog(
-            title: const Text('Lettura dei PDF'),
-            content: const Text(
-              'La lettura automatica degli spartiti in PDF è disponibile nella versione per Mac e Windows di Musicalia.\n\n'
-              'Su iPhone e iPad si possono aprire file MusicXML (.musicxml, .xml, .mxl) oppure cercare il brano nell\'archivio di spartiti.',
-            ),
-            actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Ho capito'))],
-          ),
-        );
+        // iPhone e iPad: legge il computer di casa
+        for (final pdf in pdfs) {
+          if (!context.mounted) break;
+          final brano = await riconosciInRete(context, pdf);
+          if (brano != null && context.mounted) _apri(context, brano);
+        }
       } else {
         for (final pdf in pdfs) {
           if (!context.mounted) break;
@@ -168,6 +165,16 @@ class BibliotecaSchermata extends StatelessWidget {
                             ],
                           ),
                         ),
+                        if (ServizioLettura.istanza.disponibile)
+                          ValueListenableBuilder<bool>(
+                            valueListenable: ServizioLettura.istanza.attivo,
+                            builder: (_, on, __) => IconButton(
+                              tooltip: 'Lettura per iPhone e iPad',
+                              isSelected: on,
+                              icon: const Icon(Icons.devices_rounded),
+                              onPressed: () => mostraServizioLettura(context),
+                            ),
+                          ),
                         if (!largo) const PulsanteTema(),
                         IconButton(tooltip: 'Informazioni', icon: const Icon(Icons.info_outline), onPressed: () => mostraInformazioni(context)),
                       ],
@@ -351,7 +358,7 @@ class _Vuoto extends StatelessWidget {
               children: [
                 Text('La tua biblioteca è ancora vuota', style: t.titleLarge),
                 const SizedBox(height: 4),
-                Text('Importare uno spartito PDF (su Mac e Windows) o MusicXML, oppure cercarlo nell\'archivio.', style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant)),
+                Text('Importare uno spartito PDF o MusicXML, oppure cercarlo nell\'archivio.', style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant)),
               ],
             ),
           ),

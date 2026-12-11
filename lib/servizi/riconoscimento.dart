@@ -22,6 +22,10 @@ class Riconoscimento {
   static final Riconoscimento istanza = Riconoscimento._();
 
   Process? _processo;
+
+  /// Vero mentre un riconoscimento è in corso (sul computer se ne fa uno alla volta).
+  bool get occupato => _inCorso;
+  bool _inCorso = false;
   bool _annullato = false;
 
   String? get percorsoProgramma {
@@ -49,6 +53,30 @@ class Riconoscimento {
 
   /// Riconosce il PDF e aggiunge il risultato alla biblioteca.
   Future<Brano> riconosci(String pdf, void Function(Avanzamento) avanzamento) async {
+    final r = await leggi(pdf, avanzamento);
+    try {
+      avanzamento(const Avanzamento(1, 1, 'Aggiunta alla biblioteca…'));
+      return await Biblioteca.istanza.importa(r.path, dettaglio: 'Riconosciuto da PDF', pdfOriginale: pdf);
+    } finally {
+      try {
+        await r.parent.delete(recursive: true);
+      } catch (_) {}
+    }
+  }
+
+  /// Riconosce il PDF e restituisce il file MusicXML prodotto, in una cartella
+  /// temporanea che il chiamante deve cancellare.
+  Future<File> leggi(String pdf, void Function(Avanzamento) avanzamento) async {
+    if (_inCorso) throw StateError('È già in corso la lettura di un altro spartito: riprovare tra poco.');
+    _inCorso = true;
+    try {
+      return await _leggi(pdf, avanzamento);
+    } finally {
+      _inCorso = false;
+    }
+  }
+
+  Future<File> _leggi(String pdf, void Function(Avanzamento) avanzamento) async {
     final programma = percorsoProgramma;
     if (programma == null || !File(programma).existsSync()) {
       throw StateError('Il riconoscimento dei PDF è disponibile su Mac e Windows.');
@@ -94,12 +122,12 @@ class Riconoscimento {
         final coda = errori.toString().split('\n').where((r) => r.trim().isNotEmpty).toList();
         throw StateError('Riconoscimento non riuscito ($motivo).${coda.isNotEmpty ? '\n${coda.last}' : ''}');
       }
-      avanzamento(Avanzamento(totali, totali, 'Aggiunta alla biblioteca…'));
-      return Biblioteca.istanza.importa(uscita, dettaglio: 'Riconosciuto da PDF', pdfOriginale: pdf);
-    } finally {
+      return File(uscita);
+    } catch (_) {
       try {
         await lavoro.delete(recursive: true);
       } catch (_) {}
+      rethrow;
     }
   }
 }
