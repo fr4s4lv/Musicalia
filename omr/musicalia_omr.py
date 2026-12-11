@@ -32,6 +32,7 @@ def main():
         if not risultati:
             print('ERRORE nessun pentagramma riconosciuto', flush=True)
             sys.exit(1)
+        pagine.annota_pagina_singola(risultati[0])  # una sola pagina: allineamento e testi qui
         n = correggi_file(risultati[0], uscita)
         print(f'CORRETTE {n}', flush=True)
         print(f'FATTO {uscita}', flush=True)

@@ -52,6 +52,16 @@ def filtra(percorsi):
 annotato = False
 
 
+def allinea(percorsi):
+    """Correzione del ritmo con le posizioni delle note, pagina per pagina (prima dell'unione)."""
+    try:
+        import allineamento
+        n = sum(allineamento.allinea_file(p) for p in percorsi)
+        print(f'Battute riallineate: {n}', file=sys.stderr, flush=True)
+    except Exception as e:  # noqa: BLE001
+        print('Allineamento non riuscito:', e, file=sys.stderr, flush=True)
+
+
 def installa(homr_main):
     """Fa passare le pagine dal filtro prima che homr le unisca."""
     if getattr(homr_main, '_musicalia_pagine', False):
@@ -60,6 +70,7 @@ def installa(homr_main):
 
     def process_concat(percorsi, *a, **k):
         scelte = filtra(list(percorsi))
+        allinea(scelte)
         risultato = unisci(scelte, *a, **k)
         try:
             import testi
@@ -80,6 +91,7 @@ def annota_pagina_singola(percorso_xml):
     global annotato
     if annotato or not percorso_xml:
         return
+    allinea([percorso_xml])
     try:
         import testi
         import xml.etree.ElementTree as ET
