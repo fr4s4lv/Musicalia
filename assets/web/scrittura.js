@@ -14,6 +14,8 @@ const GM = {
   alto_sax: 65, tenor_sax: 66, baritone_sax: 67, oboe: 68, english_horn: 69, bassoon: 70, clarinet: 71,
   piccolo: 72, flute: 73, recorder: 74, pan_flute: 75, ocarina: 79, pad_2_warm: 89, sitar: 104, banjo: 105,
   shamisen: 106, koto: 107, kalimba: 108, bagpipe: 109, shanai: 111, steel_drums: 114, taiko_drum: 116,
+  reed_organ: 20, tango_accordion: 23, distortion_guitar: 30, fretless_bass: 35, choir_aahs: 52, voice_oohs: 53,
+  shakuhachi: 77, fiddle: 110, melodic_tom: 117,
 };
 const TONALITA = {
   7: 'Do♯ maggiore / La♯ minore', 6: 'Fa♯ maggiore / Re♯ minore', 5: 'Si maggiore / Sol♯ minore',

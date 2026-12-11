@@ -1,68 +1,799 @@
 {
-  "classi": [
-    {"id": "cordofoni", "nome": "Cordofoni", "sottotitolo": "Il suono nasce da corde tese"},
-    {"id": "aerofoni", "nome": "Aerofoni", "sottotitolo": "Il suono nasce da una colonna d'aria"},
-    {"id": "idiofoni", "nome": "Idiofoni", "sottotitolo": "Vibra il corpo stesso dello strumento"},
-    {"id": "membranofoni", "nome": "Membranofoni", "sottotitolo": "Vibra una membrana tesa"},
-    {"id": "elettrofoni", "nome": "Elettrofoni", "sottotitolo": "Il suono nasce o si amplifica con l'elettricità"}
-  ],
-  "strumenti": [
-    {"id": "pianoforte", "nome": "Pianoforte", "classe": "cordofoni", "famiglia": "Tastiere a corde percosse", "suono": "acoustic_grand_piano", "min": 21, "max": 108},
-    {"id": "clavicembalo", "nome": "Clavicembalo", "classe": "cordofoni", "famiglia": "Tastiere a corde pizzicate", "suono": "harpsichord", "min": 29, "max": 89},
-    {"id": "violino", "nome": "Violino", "classe": "cordofoni", "famiglia": "Archi", "suono": "violin", "min": 55, "max": 103},
-    {"id": "viola", "nome": "Viola", "classe": "cordofoni", "famiglia": "Archi", "suono": "viola", "min": 48, "max": 88},
-    {"id": "violoncello", "nome": "Violoncello", "classe": "cordofoni", "famiglia": "Archi", "suono": "cello", "min": 36, "max": 76},
-    {"id": "contrabbasso", "nome": "Contrabbasso", "classe": "cordofoni", "famiglia": "Archi", "suono": "contrabass", "min": 28, "max": 67},
-    {"id": "arpa", "nome": "Arpa", "classe": "cordofoni", "famiglia": "Corde pizzicate", "suono": "orchestral_harp", "min": 24, "max": 103},
-    {"id": "chitarra-classica", "nome": "Chitarra classica", "classe": "cordofoni", "famiglia": "Corde pizzicate", "suono": "acoustic_guitar_nylon", "min": 40, "max": 83},
-    {"id": "chitarra-acustica", "nome": "Chitarra acustica", "classe": "cordofoni", "famiglia": "Corde pizzicate", "suono": "acoustic_guitar_steel", "min": 40, "max": 83},
-    {"id": "mandolino", "nome": "Mandolino", "classe": "cordofoni", "famiglia": "Corde pizzicate", "suono": "acoustic_guitar_steel", "min": 55, "max": 88, "provvisorio": true},
-    {"id": "banjo", "nome": "Banjo", "classe": "cordofoni", "famiglia": "Corde pizzicate", "suono": "banjo", "min": 48, "max": 84},
-    {"id": "sitar", "nome": "Sitar", "classe": "cordofoni", "famiglia": "Corde pizzicate", "suono": "sitar", "min": 48, "max": 84},
-    {"id": "koto", "nome": "Koto", "classe": "cordofoni", "famiglia": "Corde pizzicate", "suono": "koto", "min": 43, "max": 88},
-    {"id": "shamisen", "nome": "Shamisen", "classe": "cordofoni", "famiglia": "Corde pizzicate", "suono": "shamisen", "min": 50, "max": 84},
-    {"id": "salterio", "nome": "Salterio", "classe": "cordofoni", "famiglia": "Corde percosse", "suono": "dulcimer", "min": 48, "max": 84},
-
-    {"id": "flauto", "nome": "Flauto traverso", "classe": "aerofoni", "famiglia": "Legni", "suono": "flute", "min": 60, "max": 96},
-    {"id": "ottavino", "nome": "Ottavino", "classe": "aerofoni", "famiglia": "Legni", "suono": "piccolo", "min": 74, "max": 108},
-    {"id": "flauto-dolce", "nome": "Flauto dolce", "classe": "aerofoni", "famiglia": "Legni", "suono": "recorder", "min": 72, "max": 98},
-    {"id": "oboe", "nome": "Oboe", "classe": "aerofoni", "famiglia": "Legni", "suono": "oboe", "min": 58, "max": 91},
-    {"id": "corno-inglese", "nome": "Corno inglese", "classe": "aerofoni", "famiglia": "Legni", "suono": "english_horn", "min": 52, "max": 81},
-    {"id": "clarinetto", "nome": "Clarinetto", "classe": "aerofoni", "famiglia": "Legni", "suono": "clarinet", "min": 50, "max": 94},
-    {"id": "fagotto", "nome": "Fagotto", "classe": "aerofoni", "famiglia": "Legni", "suono": "bassoon", "min": 34, "max": 75},
-    {"id": "sax-soprano", "nome": "Sassofono soprano", "classe": "aerofoni", "famiglia": "Sassofoni", "suono": "soprano_sax", "min": 56, "max": 88},
-    {"id": "sax-contralto", "nome": "Sassofono contralto", "classe": "aerofoni", "famiglia": "Sassofoni", "suono": "alto_sax", "min": 49, "max": 81},
-    {"id": "sax-tenore", "nome": "Sassofono tenore", "classe": "aerofoni", "famiglia": "Sassofoni", "suono": "tenor_sax", "min": 44, "max": 76},
-    {"id": "sax-baritono", "nome": "Sassofono baritono", "classe": "aerofoni", "famiglia": "Sassofoni", "suono": "baritone_sax", "min": 36, "max": 69},
-    {"id": "tromba", "nome": "Tromba", "classe": "aerofoni", "famiglia": "Ottoni", "suono": "trumpet", "min": 54, "max": 86},
-    {"id": "corno", "nome": "Corno", "classe": "aerofoni", "famiglia": "Ottoni", "suono": "french_horn", "min": 34, "max": 77},
-    {"id": "trombone", "nome": "Trombone", "classe": "aerofoni", "famiglia": "Ottoni", "suono": "trombone", "min": 40, "max": 72},
-    {"id": "tuba", "nome": "Tuba", "classe": "aerofoni", "famiglia": "Ottoni", "suono": "tuba", "min": 26, "max": 65},
-    {"id": "organo", "nome": "Organo a canne", "classe": "aerofoni", "famiglia": "Tastiere ad aria", "suono": "church_organ", "min": 24, "max": 96},
-    {"id": "fisarmonica", "nome": "Fisarmonica", "classe": "aerofoni", "famiglia": "Ance libere", "suono": "accordion", "min": 41, "max": 89},
-    {"id": "armonica", "nome": "Armonica a bocca", "classe": "aerofoni", "famiglia": "Ance libere", "suono": "harmonica", "min": 60, "max": 96},
-    {"id": "flauto-di-pan", "nome": "Flauto di Pan", "classe": "aerofoni", "famiglia": "Flauti popolari", "suono": "pan_flute", "min": 60, "max": 96},
-    {"id": "ocarina", "nome": "Ocarina", "classe": "aerofoni", "famiglia": "Flauti popolari", "suono": "ocarina", "min": 60, "max": 84},
-    {"id": "cornamusa", "nome": "Cornamusa", "classe": "aerofoni", "famiglia": "Ance popolari", "suono": "bagpipe", "min": 55, "max": 74},
-    {"id": "shehnai", "nome": "Shehnai", "classe": "aerofoni", "famiglia": "Ance popolari", "suono": "shanai", "min": 60, "max": 84},
-
-    {"id": "celesta", "nome": "Celesta", "classe": "idiofoni", "famiglia": "Tastiere a lamine", "suono": "celesta", "min": 60, "max": 108},
-    {"id": "glockenspiel", "nome": "Glockenspiel", "classe": "idiofoni", "famiglia": "Percussioni a lamine", "suono": "glockenspiel", "min": 79, "max": 108},
-    {"id": "vibrafono", "nome": "Vibrafono", "classe": "idiofoni", "famiglia": "Percussioni a lamine", "suono": "vibraphone", "min": 53, "max": 89},
-    {"id": "marimba", "nome": "Marimba", "classe": "idiofoni", "famiglia": "Percussioni a lamine", "suono": "marimba", "min": 45, "max": 96},
-    {"id": "xilofono", "nome": "Xilofono", "classe": "idiofoni", "famiglia": "Percussioni a lamine", "suono": "xylophone", "min": 65, "max": 108},
-    {"id": "campane-tubolari", "nome": "Campane tubolari", "classe": "idiofoni", "famiglia": "Campane", "suono": "tubular_bells", "min": 60, "max": 77},
-    {"id": "carillon", "nome": "Carillon", "classe": "idiofoni", "famiglia": "Campane", "suono": "music_box", "min": 60, "max": 96},
-    {"id": "kalimba", "nome": "Kalimba", "classe": "idiofoni", "famiglia": "Lamelle", "suono": "kalimba", "min": 60, "max": 88},
-    {"id": "steel-drum", "nome": "Steel drum", "classe": "idiofoni", "famiglia": "Percussioni intonate", "suono": "steel_drums", "min": 55, "max": 84},
-
-    {"id": "timpani", "nome": "Timpani", "classe": "membranofoni", "famiglia": "Tamburi intonati", "suono": "timpani", "min": 40, "max": 57},
-    {"id": "taiko", "nome": "Taiko", "classe": "membranofoni", "famiglia": "Tamburi", "suono": "taiko_drum", "min": 36, "max": 60},
-
-    {"id": "chitarra-elettrica", "nome": "Chitarra elettrica", "classe": "elettrofoni", "famiglia": "Amplificati", "suono": "electric_guitar_clean", "min": 40, "max": 86},
-    {"id": "basso-elettrico", "nome": "Basso elettrico", "classe": "elettrofoni", "famiglia": "Amplificati", "suono": "electric_bass_finger", "min": 28, "max": 67},
-    {"id": "piano-elettrico", "nome": "Pianoforte elettrico", "classe": "elettrofoni", "famiglia": "Tastiere elettriche", "suono": "electric_piano_1", "min": 28, "max": 103},
-    {"id": "organo-hammond", "nome": "Organo Hammond", "classe": "elettrofoni", "famiglia": "Tastiere elettriche", "suono": "drawbar_organ", "min": 36, "max": 96},
-    {"id": "sintetizzatore", "nome": "Sintetizzatore", "classe": "elettrofoni", "famiglia": "Strumenti elettronici", "suono": "pad_2_warm", "min": 36, "max": 96}
-  ]
+ "classi": [
+  {
+   "id": "cordofoni",
+   "nome": "Cordofoni",
+   "sottotitolo": "Il suono nasce da corde tese"
+  },
+  {
+   "id": "aerofoni",
+   "nome": "Aerofoni",
+   "sottotitolo": "Il suono nasce da una colonna d'aria"
+  },
+  {
+   "id": "idiofoni",
+   "nome": "Idiofoni",
+   "sottotitolo": "Vibra il corpo stesso dello strumento"
+  },
+  {
+   "id": "membranofoni",
+   "nome": "Membranofoni",
+   "sottotitolo": "Vibra una membrana tesa"
+  },
+  {
+   "id": "elettrofoni",
+   "nome": "Elettrofoni",
+   "sottotitolo": "Il suono nasce o si amplifica con l'elettricità"
+  }
+ ],
+ "strumenti": [
+  {
+   "id": "pianoforte",
+   "nome": "Pianoforte",
+   "classe": "cordofoni",
+   "famiglia": "Tastiere a corde percosse",
+   "suono": "acoustic_grand_piano",
+   "min": 21,
+   "max": 108
+  },
+  {
+   "id": "clavicembalo",
+   "nome": "Clavicembalo",
+   "classe": "cordofoni",
+   "famiglia": "Tastiere a corde pizzicate",
+   "suono": "harpsichord",
+   "min": 29,
+   "max": 89
+  },
+  {
+   "id": "clavicordo",
+   "nome": "Clavicordo",
+   "classe": "cordofoni",
+   "famiglia": "Tastiere a corde pizzicate",
+   "suono": "harpsichord",
+   "min": 36,
+   "max": 84,
+   "provvisorio": true
+  },
+  {
+   "id": "spinetta",
+   "nome": "Spinetta",
+   "classe": "cordofoni",
+   "famiglia": "Tastiere a corde pizzicate",
+   "suono": "harpsichord",
+   "min": 41,
+   "max": 89,
+   "provvisorio": true
+  },
+  {
+   "id": "violino",
+   "nome": "Violino",
+   "classe": "cordofoni",
+   "famiglia": "Archi",
+   "suono": "violin",
+   "min": 55,
+   "max": 103
+  },
+  {
+   "id": "viola",
+   "nome": "Viola",
+   "classe": "cordofoni",
+   "famiglia": "Archi",
+   "suono": "viola",
+   "min": 48,
+   "max": 88
+  },
+  {
+   "id": "violoncello",
+   "nome": "Violoncello",
+   "classe": "cordofoni",
+   "famiglia": "Archi",
+   "suono": "cello",
+   "min": 36,
+   "max": 76
+  },
+  {
+   "id": "contrabbasso",
+   "nome": "Contrabbasso",
+   "classe": "cordofoni",
+   "famiglia": "Archi",
+   "suono": "contrabass",
+   "min": 28,
+   "max": 67
+  },
+  {
+   "id": "viola-da-gamba",
+   "nome": "Viola da gamba",
+   "classe": "cordofoni",
+   "famiglia": "Archi",
+   "suono": "cello",
+   "min": 36,
+   "max": 74,
+   "provvisorio": true
+  },
+  {
+   "id": "violino-popolare",
+   "nome": "Violino popolare (fiddle)",
+   "classe": "cordofoni",
+   "famiglia": "Archi",
+   "suono": "fiddle",
+   "min": 55,
+   "max": 96
+  },
+  {
+   "id": "ghironda",
+   "nome": "Ghironda",
+   "classe": "cordofoni",
+   "famiglia": "Archi",
+   "suono": "fiddle",
+   "min": 55,
+   "max": 84,
+   "provvisorio": true
+  },
+  {
+   "id": "arpa",
+   "nome": "Arpa",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "orchestral_harp",
+   "min": 24,
+   "max": 103
+  },
+  {
+   "id": "chitarra-classica",
+   "nome": "Chitarra classica",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_nylon",
+   "min": 40,
+   "max": 83
+  },
+  {
+   "id": "chitarra-acustica",
+   "nome": "Chitarra acustica",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_steel",
+   "min": 40,
+   "max": 83
+  },
+  {
+   "id": "mandolino",
+   "nome": "Mandolino",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_steel",
+   "min": 55,
+   "max": 88,
+   "provvisorio": true
+  },
+  {
+   "id": "banjo",
+   "nome": "Banjo",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "banjo",
+   "min": 48,
+   "max": 84
+  },
+  {
+   "id": "sitar",
+   "nome": "Sitar",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "sitar",
+   "min": 48,
+   "max": 84
+  },
+  {
+   "id": "koto",
+   "nome": "Koto",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "koto",
+   "min": 43,
+   "max": 88
+  },
+  {
+   "id": "shamisen",
+   "nome": "Shamisen",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "shamisen",
+   "min": 50,
+   "max": 84
+  },
+  {
+   "id": "ukulele",
+   "nome": "Ukulele",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_nylon",
+   "min": 60,
+   "max": 81,
+   "provvisorio": true
+  },
+  {
+   "id": "liuto",
+   "nome": "Liuto",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_nylon",
+   "min": 40,
+   "max": 77,
+   "provvisorio": true
+  },
+  {
+   "id": "tiorba",
+   "nome": "Tiorba",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_nylon",
+   "min": 31,
+   "max": 74,
+   "provvisorio": true
+  },
+  {
+   "id": "chitarra-12",
+   "nome": "Chitarra a 12 corde",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_steel",
+   "min": 40,
+   "max": 83,
+   "provvisorio": true
+  },
+  {
+   "id": "balalaika",
+   "nome": "Balalaika",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_steel",
+   "min": 52,
+   "max": 86,
+   "provvisorio": true
+  },
+  {
+   "id": "bouzouki",
+   "nome": "Bouzouki",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_steel",
+   "min": 48,
+   "max": 86,
+   "provvisorio": true
+  },
+  {
+   "id": "oud",
+   "nome": "Oud",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "acoustic_guitar_nylon",
+   "min": 40,
+   "max": 77,
+   "provvisorio": true
+  },
+  {
+   "id": "arpa-celtica",
+   "nome": "Arpa celtica",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "orchestral_harp",
+   "min": 36,
+   "max": 91
+  },
+  {
+   "id": "cetra",
+   "nome": "Cetra",
+   "classe": "cordofoni",
+   "famiglia": "Corde pizzicate",
+   "suono": "koto",
+   "min": 41,
+   "max": 89,
+   "provvisorio": true
+  },
+  {
+   "id": "salterio",
+   "nome": "Salterio",
+   "classe": "cordofoni",
+   "famiglia": "Corde percosse",
+   "suono": "dulcimer",
+   "min": 48,
+   "max": 84
+  },
+  {
+   "id": "flauto",
+   "nome": "Flauto traverso",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "flute",
+   "min": 60,
+   "max": 96
+  },
+  {
+   "id": "ottavino",
+   "nome": "Ottavino",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "piccolo",
+   "min": 74,
+   "max": 108
+  },
+  {
+   "id": "flauto-dolce",
+   "nome": "Flauto dolce",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "recorder",
+   "min": 72,
+   "max": 98
+  },
+  {
+   "id": "oboe",
+   "nome": "Oboe",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "oboe",
+   "min": 58,
+   "max": 91
+  },
+  {
+   "id": "corno-inglese",
+   "nome": "Corno inglese",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "english_horn",
+   "min": 52,
+   "max": 81
+  },
+  {
+   "id": "clarinetto",
+   "nome": "Clarinetto",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "clarinet",
+   "min": 50,
+   "max": 94
+  },
+  {
+   "id": "fagotto",
+   "nome": "Fagotto",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "bassoon",
+   "min": 34,
+   "max": 75
+  },
+  {
+   "id": "flauto-contralto",
+   "nome": "Flauto contralto",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "flute",
+   "min": 55,
+   "max": 91,
+   "provvisorio": true
+  },
+  {
+   "id": "clarinetto-basso",
+   "nome": "Clarinetto basso",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "clarinet",
+   "min": 34,
+   "max": 77,
+   "provvisorio": true
+  },
+  {
+   "id": "controfagotto",
+   "nome": "Controfagotto",
+   "classe": "aerofoni",
+   "famiglia": "Legni",
+   "suono": "bassoon",
+   "min": 22,
+   "max": 55,
+   "provvisorio": true
+  },
+  {
+   "id": "sax-soprano",
+   "nome": "Sassofono soprano",
+   "classe": "aerofoni",
+   "famiglia": "Sassofoni",
+   "suono": "soprano_sax",
+   "min": 56,
+   "max": 88
+  },
+  {
+   "id": "sax-contralto",
+   "nome": "Sassofono contralto",
+   "classe": "aerofoni",
+   "famiglia": "Sassofoni",
+   "suono": "alto_sax",
+   "min": 49,
+   "max": 81
+  },
+  {
+   "id": "sax-tenore",
+   "nome": "Sassofono tenore",
+   "classe": "aerofoni",
+   "famiglia": "Sassofoni",
+   "suono": "tenor_sax",
+   "min": 44,
+   "max": 76
+  },
+  {
+   "id": "sax-baritono",
+   "nome": "Sassofono baritono",
+   "classe": "aerofoni",
+   "famiglia": "Sassofoni",
+   "suono": "baritone_sax",
+   "min": 36,
+   "max": 69
+  },
+  {
+   "id": "tromba",
+   "nome": "Tromba",
+   "classe": "aerofoni",
+   "famiglia": "Ottoni",
+   "suono": "trumpet",
+   "min": 54,
+   "max": 86
+  },
+  {
+   "id": "corno",
+   "nome": "Corno",
+   "classe": "aerofoni",
+   "famiglia": "Ottoni",
+   "suono": "french_horn",
+   "min": 34,
+   "max": 77
+  },
+  {
+   "id": "trombone",
+   "nome": "Trombone",
+   "classe": "aerofoni",
+   "famiglia": "Ottoni",
+   "suono": "trombone",
+   "min": 40,
+   "max": 72
+  },
+  {
+   "id": "tuba",
+   "nome": "Tuba",
+   "classe": "aerofoni",
+   "famiglia": "Ottoni",
+   "suono": "tuba",
+   "min": 26,
+   "max": 65
+  },
+  {
+   "id": "cornetta",
+   "nome": "Cornetta",
+   "classe": "aerofoni",
+   "famiglia": "Ottoni",
+   "suono": "trumpet",
+   "min": 52,
+   "max": 82,
+   "provvisorio": true
+  },
+  {
+   "id": "flicorno",
+   "nome": "Flicorno soprano",
+   "classe": "aerofoni",
+   "famiglia": "Ottoni",
+   "suono": "trumpet",
+   "min": 52,
+   "max": 82,
+   "provvisorio": true
+  },
+  {
+   "id": "eufonio",
+   "nome": "Eufonio",
+   "classe": "aerofoni",
+   "famiglia": "Ottoni",
+   "suono": "trombone",
+   "min": 34,
+   "max": 70,
+   "provvisorio": true
+  },
+  {
+   "id": "organo",
+   "nome": "Organo a canne",
+   "classe": "aerofoni",
+   "famiglia": "Tastiere ad aria",
+   "suono": "church_organ",
+   "min": 24,
+   "max": 96
+  },
+  {
+   "id": "fisarmonica",
+   "nome": "Fisarmonica",
+   "classe": "aerofoni",
+   "famiglia": "Ance libere",
+   "suono": "accordion",
+   "min": 41,
+   "max": 89
+  },
+  {
+   "id": "armonica",
+   "nome": "Armonica a bocca",
+   "classe": "aerofoni",
+   "famiglia": "Ance libere",
+   "suono": "harmonica",
+   "min": 60,
+   "max": 96
+  },
+  {
+   "id": "armonium",
+   "nome": "Armonium",
+   "classe": "aerofoni",
+   "famiglia": "Ance libere",
+   "suono": "reed_organ",
+   "min": 36,
+   "max": 96
+  },
+  {
+   "id": "bandoneon",
+   "nome": "Bandoneón",
+   "classe": "aerofoni",
+   "famiglia": "Ance libere",
+   "suono": "tango_accordion",
+   "min": 36,
+   "max": 89
+  },
+  {
+   "id": "melodica",
+   "nome": "Melodica",
+   "classe": "aerofoni",
+   "famiglia": "Ance libere",
+   "suono": "harmonica",
+   "min": 53,
+   "max": 89,
+   "provvisorio": true
+  },
+  {
+   "id": "flauto-di-pan",
+   "nome": "Flauto di Pan",
+   "classe": "aerofoni",
+   "famiglia": "Flauti popolari",
+   "suono": "pan_flute",
+   "min": 60,
+   "max": 96
+  },
+  {
+   "id": "ocarina",
+   "nome": "Ocarina",
+   "classe": "aerofoni",
+   "famiglia": "Flauti popolari",
+   "suono": "ocarina",
+   "min": 60,
+   "max": 84
+  },
+  {
+   "id": "shakuhachi",
+   "nome": "Shakuhachi",
+   "classe": "aerofoni",
+   "famiglia": "Flauti popolari",
+   "suono": "shakuhachi",
+   "min": 55,
+   "max": 88
+  },
+  {
+   "id": "cornamusa",
+   "nome": "Cornamusa",
+   "classe": "aerofoni",
+   "famiglia": "Ance popolari",
+   "suono": "bagpipe",
+   "min": 55,
+   "max": 74
+  },
+  {
+   "id": "shehnai",
+   "nome": "Shehnai",
+   "classe": "aerofoni",
+   "famiglia": "Ance popolari",
+   "suono": "shanai",
+   "min": 60,
+   "max": 84
+  },
+  {
+   "id": "coro",
+   "nome": "Coro",
+   "classe": "aerofoni",
+   "famiglia": "Voci",
+   "suono": "choir_aahs",
+   "min": 40,
+   "max": 84
+  },
+  {
+   "id": "voce",
+   "nome": "Voce",
+   "classe": "aerofoni",
+   "famiglia": "Voci",
+   "suono": "voice_oohs",
+   "min": 48,
+   "max": 79
+  },
+  {
+   "id": "celesta",
+   "nome": "Celesta",
+   "classe": "idiofoni",
+   "famiglia": "Tastiere a lamine",
+   "suono": "celesta",
+   "min": 60,
+   "max": 108
+  },
+  {
+   "id": "glockenspiel",
+   "nome": "Glockenspiel",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni a lamine",
+   "suono": "glockenspiel",
+   "min": 79,
+   "max": 108
+  },
+  {
+   "id": "vibrafono",
+   "nome": "Vibrafono",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni a lamine",
+   "suono": "vibraphone",
+   "min": 53,
+   "max": 89
+  },
+  {
+   "id": "marimba",
+   "nome": "Marimba",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni a lamine",
+   "suono": "marimba",
+   "min": 45,
+   "max": 96
+  },
+  {
+   "id": "xilofono",
+   "nome": "Xilofono",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni a lamine",
+   "suono": "xylophone",
+   "min": 65,
+   "max": 108
+  },
+  {
+   "id": "campane-tubolari",
+   "nome": "Campane tubolari",
+   "classe": "idiofoni",
+   "famiglia": "Campane",
+   "suono": "tubular_bells",
+   "min": 60,
+   "max": 77
+  },
+  {
+   "id": "carillon",
+   "nome": "Carillon",
+   "classe": "idiofoni",
+   "famiglia": "Campane",
+   "suono": "music_box",
+   "min": 60,
+   "max": 96
+  },
+  {
+   "id": "kalimba",
+   "nome": "Kalimba",
+   "classe": "idiofoni",
+   "famiglia": "Lamelle",
+   "suono": "kalimba",
+   "min": 60,
+   "max": 88
+  },
+  {
+   "id": "steel-drum",
+   "nome": "Steel drum",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni intonate",
+   "suono": "steel_drums",
+   "min": 55,
+   "max": 84
+  },
+  {
+   "id": "handpan",
+   "nome": "Handpan",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni intonate",
+   "suono": "steel_drums",
+   "min": 50,
+   "max": 77,
+   "provvisorio": true
+  },
+  {
+   "id": "timpani",
+   "nome": "Timpani",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi intonati",
+   "suono": "timpani",
+   "min": 40,
+   "max": 57
+  },
+  {
+   "id": "tom",
+   "nome": "Tom",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi intonati",
+   "suono": "melodic_tom",
+   "min": 40,
+   "max": 64
+  },
+  {
+   "id": "taiko",
+   "nome": "Taiko",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi",
+   "suono": "taiko_drum",
+   "min": 36,
+   "max": 60
+  },
+  {
+   "id": "chitarra-elettrica",
+   "nome": "Chitarra elettrica",
+   "classe": "elettrofoni",
+   "famiglia": "Amplificati",
+   "suono": "electric_guitar_clean",
+   "min": 40,
+   "max": 86
+  },
+  {
+   "id": "basso-elettrico",
+   "nome": "Basso elettrico",
+   "classe": "elettrofoni",
+   "famiglia": "Amplificati",
+   "suono": "electric_bass_finger",
+   "min": 28,
+   "max": 67
+  },
+  {
+   "id": "chitarra-distorta",
+   "nome": "Chitarra elettrica distorta",
+   "classe": "elettrofoni",
+   "famiglia": "Amplificati",
+   "suono": "distortion_guitar",
+   "min": 40,
+   "max": 86
+  },
+  {
+   "id": "basso-fretless",
+   "nome": "Basso fretless",
+   "classe": "elettrofoni",
+   "famiglia": "Amplificati",
+   "suono": "fretless_bass",
+   "min": 28,
+   "max": 67
+  },
+  {
+   "id": "piano-elettrico",
+   "nome": "Pianoforte elettrico",
+   "classe": "elettrofoni",
+   "famiglia": "Tastiere elettriche",
+   "suono": "electric_piano_1",
+   "min": 28,
+   "max": 103
+  },
+  {
+   "id": "organo-hammond",
+   "nome": "Organo Hammond",
+   "classe": "elettrofoni",
+   "famiglia": "Tastiere elettriche",
+   "suono": "drawbar_organ",
+   "min": 36,
+   "max": 96
+  },
+  {
+   "id": "sintetizzatore",
+   "nome": "Sintetizzatore",
+   "classe": "elettrofoni",
+   "famiglia": "Strumenti elettronici",
+   "suono": "pad_2_warm",
+   "min": 36,
+   "max": 96
+  }
+ ]
 }

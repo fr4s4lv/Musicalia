@@ -94,3 +94,12 @@ flutter:
     - assets/suoni/viola/
     - assets/suoni/violin/
     - assets/suoni/xylophone/
+    - assets/suoni/choir_aahs/
+    - assets/suoni/distortion_guitar/
+    - assets/suoni/fiddle/
+    - assets/suoni/fretless_bass/
+    - assets/suoni/melodic_tom/
+    - assets/suoni/reed_organ/
+    - assets/suoni/shakuhachi/
+    - assets/suoni/tango_accordion/
+    - assets/suoni/voice_oohs/
