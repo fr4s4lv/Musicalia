@@ -81,7 +81,10 @@ class _GuscioState extends State<Guscio> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState stato) {
-    if (stato == AppLifecycleState.resumed) ServerLocale.istanza.verifica();
+    if (stato == AppLifecycleState.resumed) {
+      ServerLocale.istanza.verifica();
+      Sincronia.istanza.sincronizza();
+    }
   }
   final Set<int> _visitate = {0};
 
