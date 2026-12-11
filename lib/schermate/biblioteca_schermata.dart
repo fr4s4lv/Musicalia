@@ -12,8 +12,7 @@ import 'archivio_schermata.dart';
 import '../servizi/composizioni.dart';
 import 'scrittura_schermata.dart';
 import 'leggio_schermata.dart';
-import 'lettura_rete.dart';
-import '../servizi/rete_omr.dart';
+import 'lettura_pdf_schermata.dart';
 
 class BibliotecaSchermata extends StatelessWidget {
   const BibliotecaSchermata({super.key});
@@ -44,24 +43,11 @@ class BibliotecaSchermata extends StatelessWidget {
     }
     if (pdfs.isNotEmpty && context.mounted) {
       if (!Riconoscimento.istanza.disponibile) {
-        // iPhone e iPad: legge il computer di casa
+        // iPad e iPhone: la lettura avviene sul dispositivo
         for (final pdf in pdfs) {
           if (!context.mounted) break;
-          try {
-            final brano = await riconosciInRete(context, pdf);
-            if (brano != null && context.mounted) _apri(context, brano);
-          } catch (e) {
-            if (context.mounted) {
-              await showDialog<void>(
-                context: context,
-                builder: (c) => AlertDialog(
-                  title: const Text('Lettura non riuscita'),
-                  content: Text('$e'.replaceFirst('Bad state: ', '')),
-                  actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Chiudi'))],
-                ),
-              );
-            }
-          }
+          final brano = await LetturaPdfSchermata.apri(context, pdf);
+          if (brano != null && context.mounted) _apri(context, brano);
         }
       } else {
         for (final pdf in pdfs) {
@@ -183,16 +169,6 @@ class BibliotecaSchermata extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if (ServizioLettura.istanza.disponibile)
-                          ValueListenableBuilder<bool>(
-                            valueListenable: ServizioLettura.istanza.attivo,
-                            builder: (_, on, __) => IconButton(
-                              tooltip: 'Lettura per iPhone e iPad',
-                              isSelected: on,
-                              icon: const Icon(Icons.devices_rounded),
-                              onPressed: () => mostraServizioLettura(context),
-                            ),
-                          ),
                         if (!largo) const PulsanteTema(),
                         IconButton(tooltip: 'Informazioni', icon: const Icon(Icons.info_outline), onPressed: () => mostraInformazioni(context)),
                       ],

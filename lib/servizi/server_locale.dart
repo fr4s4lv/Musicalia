@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 
 import 'biblioteca.dart';
@@ -33,7 +34,18 @@ class ServerLocale {
     '.mxl': 'application/octet-stream',
     '.mei': 'application/xml',
     '.pdf': 'application/pdf',
+    '.wasm': 'application/wasm',
+    '.zip': 'application/zip',
+    '.whl': 'application/zip',
+    '.onnx': 'application/octet-stream',
   };
+
+  /// Cartella dei file temporanei serviti alle pagine (es. il PDF da leggere).
+  static Future<Directory> cartellaLavoro() async {
+    final d = Directory(p.join((await getTemporaryDirectory()).path, 'musicalia-lettura'));
+    if (!await d.exists()) await d.create(recursive: true);
+    return d;
+  }
 
   /// Controlla che il server risponda; se il sistema lo ha chiuso (succede su iPhone
   /// e iPad quando l'app va in secondo piano) lo riavvia.
@@ -78,6 +90,9 @@ class ServerLocale {
         final nome = percorso.substring('/composizioni/'.length);
         final f = File(p.join((await Composizioni.istanza.cartella()).path, nome));
         if (await f.exists()) dati = await f.readAsBytes();
+      } else if (percorso.startsWith('/lavoro/')) {
+        final f = File(p.join((await cartellaLavoro()).path, percorso.substring('/lavoro/'.length)));
+        if (await f.exists()) dati = await f.readAsBytes();
       } else if (percorso.startsWith('/brani/importati/')) {
         final nome = percorso.substring('/brani/importati/'.length);
         final cartella = await Biblioteca.istanza.cartellaImportati();
@@ -95,6 +110,13 @@ class ServerLocale {
       } else {
         r.headers.set(HttpHeaders.contentTypeHeader, _tipi[p.extension(percorso).toLowerCase()] ?? 'application/octet-stream');
         r.headers.set(HttpHeaders.cacheControlHeader, 'no-cache');
+        // la lettura dei PDF usa più processori (WebAssembly a thread): pagina isolata
+        if (percorso.startsWith('/app/lettura-pdf') || percorso.startsWith('/app/omr/') || percorso.startsWith('/app/pdfjs/') ||
+            percorso.startsWith('/lavoro/') || (percorso.startsWith('/app/') && req.headers.value('sec-fetch-dest') == 'worker')) {
+          r.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+          r.headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+          r.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+        }
         r.add(dati);
       }
     } catch (_) {

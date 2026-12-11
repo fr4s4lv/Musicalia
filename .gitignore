@@ -8,3 +8,9 @@ pubspec.lock
 .idea/
 .DS_Store
 
+
+# riconoscimento nell'app: generati da tools/omr_web/prepara.py
+assets/web/omr/modelli/
+assets/web/omr/pyodide/
+assets/web/omr/ort/
+assets/web/omr/omr.zip

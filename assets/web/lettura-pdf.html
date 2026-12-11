@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Musicalia — Lettura del PDF</title>
+<script src="diagnosi.js"></script>
+<link rel="stylesheet" href="stile.css">
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  .scheda { width: min(560px, calc(100vw - 40px)); padding: 34px 34px 28px; border-radius: 26px;
+    background: var(--vetro); border: 1px solid var(--bordo); box-shadow: var(--ombra); text-align: center; }
+  .chiave { height: 74px; margin-bottom: 8px; }
+  h1 { font-family: 'Cormorant', serif; font-weight: 600; font-size: 32px; margin: 0 0 4px; }
+  .titolo-brano { font-family: 'Cormorant', serif; font-style: italic; font-size: 21px; color: var(--tenue); margin: 0 0 22px; overflow-wrap: anywhere; }
+  .avanz { height: 8px; border-radius: 999px; background: var(--bordo); overflow: hidden; }
+  .avanz > div { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--oro-chiaro), var(--oro)); transition: width .5s ease; }
+  .avanz.indeterminata > div { width: 30%; animation: scorri 1.4s ease-in-out infinite; }
+  @keyframes scorri { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
+  .messaggio { margin-top: 14px; font-size: 16px; min-height: 1.4em; }
+  .nota { margin-top: 18px; font-size: 13px; color: var(--tenue); line-height: 1.45; }
+  .errore { color: var(--porpora); }
+  .pentagramma { position: relative; height: 34px; margin: 0 auto 18px; width: 70%; }
+  .pentagramma i { position: absolute; left: 0; right: 0; height: 1px; background: var(--bordo); }
+  .pentagramma b { position: absolute; width: 11px; height: 8px; border-radius: 50%; background: var(--oro); transform: rotate(-20deg); animation: nota 2.4s ease-in-out infinite; opacity: 0; }
+  @keyframes nota { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="scheda">
+  <img class="chiave" src="chiave.svg" alt="">
+  <h1>Lettura dello spartito</h1>
+  <p class="titolo-brano" id="titolo"></p>
+  <div class="pentagramma" id="pentagramma"></div>
+  <div class="avanz indeterminata" id="barra"><div></div></div>
+  <div class="messaggio" id="messaggio">Preparazione…</div>
+  <div class="nota" id="nota">La lettura avviene su questo dispositivo e richiede da mezzo minuto a un paio di minuti per pagina. Tenere Musicalia aperta fino alla fine.</div>
+</div>
+<script type="module" src="lettura-pdf.js"></script>
+</body>
+</html>

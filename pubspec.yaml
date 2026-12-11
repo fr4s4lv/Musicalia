@@ -15,7 +15,7 @@ dependencies:
   path: ^1.9.0
   archive: ^3.6.1
   audio_session: '>=0.1.21 <0.3.0'
-  nsd: ^4.0.3
+  wakelock_plus: ^1.2.8
 
 dev_dependencies:
   flutter_test:
@@ -37,6 +37,10 @@ flutter:
   assets:
     - assets/web/
     - assets/web/pdfjs/
+    - assets/web/omr/
+    - assets/web/omr/ort/
+    - assets/web/omr/pyodide/
+    - assets/web/omr/modelli/
     - assets/fonts/
     - assets/dati/
     - assets/brani/
