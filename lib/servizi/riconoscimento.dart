@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'biblioteca.dart';
+import 'strumenti.dart';
 
 /// Avanzamento del riconoscimento: pagine fatte su pagine totali (0 se non ancora note).
 class Avanzamento {
@@ -92,7 +93,7 @@ class Riconoscimento {
 
       _annullato = false;
       avanzamento(const Avanzamento(0, 0, 'Preparazione…'));
-      final proc = await Process.start(programma, [entrata, uscita], workingDirectory: lavoro.path);
+      final proc = await Process.start(programma, [entrata, uscita, '${Impostazioni.istanza.letture.value}'], workingDirectory: lavoro.path);
       _processo = proc;
       var totali = 0, fatte = 0;
       String? esito;
@@ -102,7 +103,9 @@ class Riconoscimento {
         final m = RegExp(r'Merging (\d+) files').firstMatch(riga);
         if (m != null) totali = int.parse(m.group(1)!);
         if (riga.startsWith('Downloading')) avanzamento(Avanzamento(fatte, totali, 'Preparazione dei modelli…'));
-        if (riga.startsWith('Finished') || riga.startsWith('Skipping empty page')) {
+        if (riga.startsWith('Rilettura della pagina')) {
+          avanzamento(Avanzamento(fatte, totali, 'Pagina ${fatte + 1} di $totali: battute dubbie, nuova lettura'));
+        } else if (riga.startsWith('Finished') || riga.startsWith('Skipping empty page')) {
           fatte++;
           avanzamento(Avanzamento(fatte, totali, 'Pagina $fatte di $totali'));
         } else if (totali > 0 && fatte == 0) {

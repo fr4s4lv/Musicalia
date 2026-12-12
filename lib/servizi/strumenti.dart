@@ -88,6 +88,9 @@ class Impostazioni {
 
   final tema = ValueNotifier<ThemeMode>(ThemeMode.system);
 
+  /// Letture di ogni pagina dubbia nel riconoscimento dei PDF: 1 normale, 2 accurata, 3 massima.
+  final letture = ValueNotifier<int>(2);
+
   Future<File> get _file async {
     final d = await getApplicationSupportDirectory();
     final c = Directory(p.join(d.path, 'Musicalia'));
@@ -101,14 +104,25 @@ class Impostazioni {
       if (await f.exists()) {
         final j = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
         tema.value = ThemeMode.values.firstWhere((m) => m.name == j['tema'], orElse: () => ThemeMode.system);
+        final l = j['letture'];
+        if (l is int && l >= 1 && l <= 3) letture.value = l;
       }
     } catch (_) {}
   }
 
   Future<void> impostaTema(ThemeMode m) async {
     tema.value = m;
+    await _salva();
+  }
+
+  Future<void> impostaLetture(int n) async {
+    letture.value = n.clamp(1, 3);
+    await _salva();
+  }
+
+  Future<void> _salva() async {
     try {
-      await (await _file).writeAsString(jsonEncode({'tema': m.name}));
+      await (await _file).writeAsString(jsonEncode({'tema': tema.value.name, 'letture': letture.value}));
     } catch (_) {}
   }
 }

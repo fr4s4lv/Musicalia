@@ -51,6 +51,35 @@ class ImpostazioniSchermata extends StatelessWidget {
                   ),
                 ),
               ]),
+              titolo('Lettura dei PDF'),
+              scheda([
+                ValueListenableBuilder<int>(
+                  valueListenable: Impostazioni.istanza.letture,
+                  builder: (_, n, __) => Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      SegmentedButton<int>(
+                        segments: const [
+                          ButtonSegment(value: 1, label: Text('Normale'), icon: Icon(Icons.bolt_outlined)),
+                          ButtonSegment(value: 2, label: Text('Accurata'), icon: Icon(Icons.done_all)),
+                          ButtonSegment(value: 3, label: Text('Massima'), icon: Icon(Icons.verified_outlined)),
+                        ],
+                        selected: {n},
+                        onSelectionChanged: (s) => Impostazioni.istanza.impostaLetture(s.first),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        switch (n) {
+                          1 => 'Una sola lettura per pagina: il modo più rapido.',
+                          2 => 'Le pagine con battute dubbie vengono rilette e, battuta per battuta, si tiene la versione migliore. Più lento solo sulle pagine difficili.',
+                          _ => 'Le pagine dubbie vengono lette tre volte. Il risultato più preciso, ma sulle pagine difficili richiede circa il triplo del tempo.',
+                        },
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ]),
+                  ),
+                ),
+              ]),
               titolo('Cartella condivisa'),
               const _Sincronizzazione(),
               titolo('Musicalia'),

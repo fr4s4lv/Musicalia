@@ -44,10 +44,13 @@ def _risparmia_memoria():
     seg._musicalia = True
 
 
-async def riconosci(percorsi, uscita):
+async def riconosci(percorsi, uscita, letture=1):
     _risparmia_memoria()
     import pagine
+    import rilettura
     pagine.installa(homr_main)
+    rilettura.letture = int(letture)
+    rilettura.installa(homr_main)
     pagine.annotato = False
     prepara_pagine(percorsi)
     cfg = homr_main.ProcessingConfig(False, False, False, False, -1, False, False, False, False)

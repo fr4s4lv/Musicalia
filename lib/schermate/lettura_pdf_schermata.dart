@@ -7,6 +7,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../servizi/biblioteca.dart';
 import '../servizi/motore_onnx.dart';
 import '../servizi/server_locale.dart';
+import '../servizi/strumenti.dart';
 import '../widget/pagina_web.dart';
 
 /// Lettura di uno spartito PDF direttamente sul dispositivo (iPad, iPhone…):
@@ -136,6 +137,7 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
                   'tema': scuro ? 'scuro' : 'chiaro',
                   if (Platform.isIOS) 'motore': 'nativo',
                   'dpi': '240',
+                  'letture': '${Impostazioni.istanza.letture.value}',
                 },
                 onTerminata: () {
                   _errore = true;

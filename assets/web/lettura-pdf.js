@@ -81,7 +81,7 @@ async function avvia() {
     const pagine = await pagineDelPdf(parametri.get('pdf'));
     const xml = await riconosci(pagine, ({ fatte, totali, messaggio }) => {
       stato(messaggio, totali ? Math.min(0.98, (fatte + 0.15) / totali) : null);
-    }, { nativo: parametri.get('motore') === 'nativo', testi });
+    }, { nativo: parametri.get('motore') === 'nativo', testi, letture: +parametri.get('letture') || 1 });
     stato('Spartito pronto', 1);
     invia('fatto', xml, datiPdf.titolo, datiPdf.autore);
   } catch (e) {

@@ -31,16 +31,20 @@ export function prepara(avvisa = () => {}, nativo = false) {
 }
 
 /** pagine: immagini PNG (Uint8Array) a 300 dpi. Restituisce il MusicXML. */
-export async function riconosci(pagine, avanzamento = () => {}, { nativo = false, testi = [] } = {}) {
+export async function riconosci(pagine, avanzamento = () => {}, { nativo = false, testi = [], letture = 1 } = {}) {
   const py = await prepara((m) => avanzamento({ fatte: 0, totali: pagine.length, messaggio: m }), nativo);
   let fatte = 0;
   const totali = pagine.length;
+  let rilettura = '';
   py.setStderr({ batched: (riga) => {
-    if (riga.startsWith('Finished /lavoro') || riga.startsWith('Skipping empty page')) fatte++;
-    if (/^Processing /.test(riga)) avanzamento({ fatte, totali, messaggio: `Lettura della pagina ${fatte + 1} di ${totali}` });
+    if (riga.startsWith('Finished /lavoro') || riga.startsWith('Skipping empty page')) { fatte++; rilettura = ''; }
+    if (riga.startsWith('Rilettura della pagina')) {
+      rilettura = riga.includes('sottile') ? ' (terza lettura)' : ' (seconda lettura)';
+      avanzamento({ fatte, totali, messaggio: `Pagina ${fatte + 1} di ${totali}: ci sono battute dubbie, nuova lettura` });
+    } else if (/^Processing /.test(riga) && !rilettura) avanzamento({ fatte, totali, messaggio: `Lettura della pagina ${fatte + 1} di ${totali}` });
     else if (/^Running TrOmr inference on staff image (\d+)/.test(riga)) {
       const n = +RegExp.$1 + 1;
-      avanzamento({ fatte, totali, messaggio: `Pagina ${fatte + 1} di ${totali}: rigo ${n}` });
+      avanzamento({ fatte, totali, messaggio: `Pagina ${fatte + 1} di ${totali}${rilettura}: rigo ${n}` });
     }
   } });
   py.setStdout({ batched: () => {} });
@@ -53,7 +57,8 @@ export async function riconosci(pagine, avanzamento = () => {}, { nativo = false
     return p;
   });
   py.globals.set('percorsi', py.toPy(percorsi));
-  await py.runPythonAsync("import musicalia_omr\nawait musicalia_omr.riconosci(percorsi, '/lavoro/uscita.musicxml')");
+  py.globals.set('letture', Math.max(1, Math.min(3, letture | 0)));
+  await py.runPythonAsync("import musicalia_omr\nawait musicalia_omr.riconosci(percorsi, '/lavoro/uscita.musicxml', letture)");
   globalThis.__memoria = { pyodide: py._module.HEAPU8.length };
   if (nativo) fetch(new URL('/onnx/libera', location.href).href, { method: 'POST' }).catch(() => {});
   avanzamento({ fatte: totali, totali, messaggio: 'Fatto' });
