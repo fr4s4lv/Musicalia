@@ -88,10 +88,39 @@ class Biblioteca extends ChangeNotifier {
     return d;
   }
 
+  Directory? _importati;
+
+  /// Spartiti riconosciuti o importati, con i PDF originali. Su iPhone e iPad stanno
+  /// nella cartella dell'app visibile in File («Sul mio iPad › Musicalia › Spartiti»).
   Future<Directory> cartellaImportati() async {
-    final d = Directory(p.join((await _cartellaDati()).path, 'brani'));
+    if (_importati != null) return _importati!;
+    final interna = Directory(p.join((await _cartellaDati()).path, 'brani'));
+    Directory d = interna;
+    if (Platform.isIOS) {
+      d = Directory(p.join((await getApplicationDocumentsDirectory()).path, 'Spartiti'));
+      if (!await d.exists()) await d.create(recursive: true);
+      // spostamento, una volta, dalla cartella interna usata dalle versioni precedenti
+      if (await interna.exists()) {
+        await for (final f in interna.list()) {
+          if (f is File) {
+            final dest = p.join(d.path, p.basename(f.path));
+            if (!await File(dest).exists()) {
+              try {
+                await f.rename(dest);
+              } catch (_) {
+                await f.copy(dest);
+                await f.delete();
+              }
+            }
+          }
+        }
+        try {
+          await interna.delete(recursive: true);
+        } catch (_) {}
+      }
+    }
     if (!await d.exists()) await d.create(recursive: true);
-    return d;
+    return _importati = d;
   }
 
   Future<File> get _fileIndice async => File(p.join((await _cartellaDati()).path, 'biblioteca.json'));

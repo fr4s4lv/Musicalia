@@ -141,6 +141,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" ios/Runner/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" ios/Runner/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" ios/Runner/Info.plist || true
+          # «Apri con Musicalia» per PDF, MusicXML, MEI, Humdrum e composizioni
+          python tools/tipi_documento.py ios/Runner/Info.plist macos/Runner/Info.plist
           # macOS: rete locale e file scelti dall'utente
           for f in macos/Runner/DebugProfile.entitlements macos/Runner/Release.entitlements; do
             /usr/libexec/PlistBuddy -c "Add :com.apple.security.network.server bool true" $f || /usr/libexec/PlistBuddy -c "Set :com.apple.security.network.server true" $f

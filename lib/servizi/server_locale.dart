@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:apri_file/apri_file.dart';
+
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 
@@ -92,6 +94,15 @@ class ServerLocale {
     try {
       if (percorso.contains('..')) throw const FileSystemException('percorso non valido');
       // testi di una pagina (titolo, tempo, diciture) con il riconoscimento del sistema
+      // un secondo avvio dell'app (Windows, «Apri con») consegna i file a questa
+      if (req.method == 'POST' && percorso == '/apri' && req.headers.value('X-Musicalia') == '1') {
+        final testo = await utf8.decoder.bind(req).join();
+        final lista = (jsonDecode(testo) as List).cast<String>();
+        ApriFile.istanza.consegna(lista);
+        r.statusCode = 200;
+        await r.close();
+        return;
+      }
       if (req.method == 'POST' && percorso == '/ocr') {
         final corpo = BytesBuilder(copy: false);
         await for (final pezzo in req) {

@@ -102,7 +102,8 @@ def _griglia(t, q):
 
 
 def allinea_parte(parte):
-    divisioni = battiti = unita = None
+    divisioni = None
+    battiti, unita = _metro_presunto(parte)
     corrette = 0
     for mis in parte.findall('measure'):
         a = mis.find('attributes')
@@ -295,8 +296,152 @@ def allinea_parte(parte):
     return corrette
 
 
+def _metro_presunto(parte):
+    """Metro di una pagina senza indicazione di tempo (homr lo scrive solo dove è stampato):
+    la lunghezza più frequente delle battute, in quarti, come (battiti, 4)."""
+    divisioni, lunghezze = None, Counter()
+    for mis in parte.findall('measure'):
+        a = mis.find('attributes')
+        if a is not None:
+            divisioni = _int(a, 'divisions', divisioni)
+        pos, fine = 0, 0
+        for el in mis:
+            if el.tag == 'backup':
+                pos -= _int(el, 'duration', 0)
+            elif el.tag == 'forward':
+                pos += _int(el, 'duration', 0)
+            elif el.tag == 'note' and el.find('chord') is None and el.find('grace') is None:
+                pos += _int(el, 'duration', 0)
+                fine = max(fine, pos)
+        if divisioni and fine:
+            lunghezze[Fraction(fine, divisioni)] += 1
+    if not lunghezze:
+        return None, None
+    q, n = lunghezze.most_common(1)[0]
+    if n * 2 < sum(lunghezze.values()) or q.denominator not in (1, 2):
+        return None, None
+    return (int(q), 4) if q.denominator == 1 else (int(q * 2), 8)
+
+
+def dividi_battute(parte):
+    """Divide le battute lunghe esattamente due o tre volte il metro: succede quando homr
+    non vede una stanghetta, e le due battute ne diventano una sola (che poi suona sbagliata
+    e sposta la numerazione). Si divide solo se tutte le voci hanno un attacco su ogni confine."""
+    divisioni = None
+    battiti, unita = _metro_presunto(parte)
+    divise = 0
+    for mis in list(parte.findall('measure')):
+        a = mis.find('attributes')
+        if a is not None:
+            divisioni = _int(a, 'divisions', divisioni)
+            tm = a.find('time')
+            if tm is not None:
+                battiti = _int(tm, 'beats', battiti)
+                unita = _int(tm, 'beat-type', unita)
+        if not divisioni or not battiti or not unita:
+            continue
+        L = Fraction(battiti * 4 * divisioni, unita)
+        voci, ordine = {}, []
+        pos, ultimo, grazie = 0, None, []
+        altri_inizio, altri_fine = [], []
+        visto_nota = False
+        for el in list(mis):
+            if el.tag == 'backup':
+                pos -= _int(el, 'duration', 0)
+            elif el.tag == 'forward':
+                pos += _int(el, 'duration', 0)
+            elif el.tag == 'note':
+                visto_nota = True
+                if el.find('grace') is not None:
+                    grazie.append(el)
+                    continue
+                if el.find('chord') is not None and ultimo is not None:
+                    ultimo[3].append(el)
+                    continue
+                k = (el.findtext('staff') or '1', el.findtext('voice') or '1')
+                if k not in voci:
+                    voci[k] = []
+                    ordine.append(k)
+                ev = [pos, _int(el, 'duration', 0), el, [], grazie]
+                grazie = []
+                voci[k].append(ev)
+                ultimo = ev
+                pos += ev[1]
+            elif el.tag == 'barline' and el.get('location') != 'left':
+                altri_fine.append(el)
+            elif el.tag in ('attributes', 'print') or not visto_nota:
+                altri_inizio.append(el)
+            else:
+                altri_inizio.append(el)  # indicazioni: restano all'inizio
+        if not voci or grazie:
+            continue
+        fini = {e[0] + e[1] for ev in voci.values() for e in [ev[-1]]}
+        if len(fini) != 1:
+            continue
+        fine = fini.pop()
+        k_parti = fine / L if L else 0
+        if k_parti not in (2, 3):
+            continue
+        confini = [L * j for j in range(1, int(k_parti))]
+        if not all(all(any(e[0] == c for e in ev) for c in confini) for ev in voci.values()):
+            continue
+        # nuove battute
+        nuove = []
+        for j in range(int(k_parti)):
+            m = ET.Element('measure', dict(mis.attrib))
+            if j == 0:
+                for el in altri_inizio:
+                    m.append(el)
+            inizio, fine_j = L * j, L * (j + 1)
+            primo = True
+            for k in ordine:
+                evs = [e for e in voci[k] if inizio <= e[0] < fine_j]
+                if not evs:
+                    continue
+                if not primo:
+                    b = ET.SubElement(m, 'backup')
+                    ET.SubElement(b, 'duration').text = str(int(L))
+                primo = False
+                t = inizio
+                for e in evs:
+                    if e[0] > t:
+                        fw = ET.SubElement(m, 'forward')
+                        ET.SubElement(fw, 'duration').text = str(int(e[0] - t))
+                    for g in e[4]:
+                        m.append(g)
+                    m.append(e[2])
+                    for c in e[3]:
+                        m.append(c)
+                    t = e[0] + e[1]
+                if t < fine_j:
+                    fw = ET.SubElement(m, 'forward')
+                    ET.SubElement(fw, 'duration').text = str(int(fine_j - t))
+            if j == int(k_parti) - 1:
+                for el in altri_fine:
+                    m.append(el)
+            nuove.append(m)
+        posto = list(parte).index(mis)
+        parte.remove(mis)
+        for j, m in enumerate(nuove):
+            parte.insert(posto + j, m)
+        divise += 1
+    if divise:
+        misure = parte.findall('measure')
+        try:
+            primo = int(misure[0].get('number', '1'))
+        except ValueError:
+            primo = 1
+        for i, m in enumerate(misure):
+            m.set('number', str(primo + i))
+    return divise
+
+
 def allinea_file(percorso, uscita=None):
     albero = ET.parse(percorso, parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
+    for p in albero.getroot().findall('part'):
+        n_div = dividi_battute(p)
+        if n_div:
+            MOTIVI['battute divise'] += n_div
     n = sum(allinea_parte(p) for p in albero.getroot().findall('part'))
     albero.write(uscita or percorso, encoding='UTF-8', xml_declaration=True)
     return n

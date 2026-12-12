@@ -14,3 +14,4 @@ assets/web/omr/modelli/
 assets/web/omr/pyodide/
 assets/web/omr/ort/
 assets/web/omr/omr.zip
+__pycache__/

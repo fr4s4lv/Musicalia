@@ -1,9 +1,13 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
 import '../main.dart' show PulsanteTema;
 import '../servizi/biblioteca.dart';
+import '../servizi/salvataggio.dart';
 import '../servizi/riconoscimento.dart';
 import '../servizi/strumenti.dart';
 import '../tema.dart';
@@ -22,21 +26,44 @@ class BibliotecaSchermata extends StatelessWidget {
     final messaggi = ScaffoldMessenger.of(context);
     final r = await FilePicker.platform.pickFiles(type: FileType.any, allowMultiple: true);
     if (r == null) return;
-    var importati = 0;
-    final pdfs = <String>[];
+    final percorsi = <String>[];
     for (final f in r.files) {
-      final percorso = f.path;
-      if (percorso == null) {
+      if (f.path == null) {
         messaggi.showSnackBar(SnackBar(content: Text('Non è stato possibile aprire «${f.name}».')));
+      } else {
+        percorsi.add(f.path!);
+      }
+    }
+    if (context.mounted) await apriPercorsi(context, percorsi);
+  }
+
+  /// Apre file arrivati dal selettore o dal sistema («Apri con Musicalia»):
+  /// i PDF vengono letti, gli spartiti aggiunti alla biblioteca, le composizioni aperte in Scrittura.
+  Future<void> apriPercorsi(BuildContext context, List<String> percorsi) async {
+    final messaggi = ScaffoldMessenger.of(context);
+    var importati = 0;
+    Brano? ultimo;
+    final pdfs = <String>[];
+    for (final percorso in percorsi) {
+      final est = p.extension(percorso).toLowerCase();
+      if (est == '.musicalia') {
+        try {
+          final id = await Composizioni.istanza.importa(percorso);
+          if (context.mounted) {
+            await Navigator.of(context).push(MaterialPageRoute(builder: (_) => EditorSchermata(id: id)));
+            Composizioni.istanza.carica();
+          }
+        } catch (_) {
+          messaggi.showSnackBar(SnackBar(content: Text('«${p.basename(percorso)}» non è una composizione di Musicalia.')));
+        }
         continue;
       }
-      final est = p.extension(percorso).toLowerCase();
       if (est == '.pdf') {
         pdfs.add(percorso);
         continue;
       }
       try {
-        await Biblioteca.istanza.importa(percorso);
+        ultimo = await Biblioteca.istanza.importa(percorso);
         importati++;
       } catch (_) {
         messaggi.showSnackBar(SnackBar(content: Text('«${p.basename(percorso)}» non è un file MusicXML.')));
@@ -58,7 +85,9 @@ class BibliotecaSchermata extends StatelessWidget {
         }
       }
     }
-    if (importati > 0) {
+    if (importati == 1 && percorsi.length == 1 && ultimo != null && context.mounted) {
+      _apri(context, ultimo);
+    } else if (importati > 0) {
       messaggi.showSnackBar(SnackBar(content: Text(importati == 1 ? 'Spartito aggiunto alla biblioteca.' : '$importati spartiti aggiunti alla biblioteca.')));
     }
   }
@@ -244,6 +273,13 @@ class _SchedaBranoState extends State<_SchedaBrano> {
           ListTile(leading: const Icon(Icons.edit_outlined), title: const Text('Rinominare'), onTap: () => Navigator.pop(c, 'rinomina')),
           if (b.correggibile)
             ListTile(leading: const Icon(Icons.edit_note_rounded), title: const Text('Correggere in Scrittura'), onTap: () => Navigator.pop(c, 'correggi')),
+          ListTile(leading: const Icon(Icons.save_alt_outlined), title: const Text('Salvare una copia del file…'), subtitle: Text(b.file), onTap: () => Navigator.pop(c, 'salva')),
+          if (Platform.isMacOS || Platform.isWindows)
+            ListTile(
+              leading: const Icon(Icons.folder_open_outlined),
+              title: Text(Platform.isMacOS ? 'Mostrare nel Finder' : 'Mostrare in Esplora file'),
+              onTap: () => Navigator.pop(c, 'mostra'),
+            ),
           ListTile(leading: const Icon(Icons.delete_outline), title: const Text('Rimuovere dalla biblioteca'), onTap: () => Navigator.pop(c, 'rimuovi')),
           const SizedBox(height: 8),
         ]),
@@ -257,6 +293,18 @@ class _SchedaBranoState extends State<_SchedaBrano> {
       ));
     }
     if (scelta == 'rimuovi') await _rimuovi();
+    if (scelta == 'salva' || scelta == 'mostra') {
+      final percorso = p.join((await Biblioteca.istanza.cartellaImportati()).path, b.file);
+      if (scelta == 'mostra') {
+        if (Platform.isMacOS) {
+          await Process.run('open', ['-R', percorso]);
+        } else {
+          await Process.run('explorer', ['/select,', percorso]);
+        }
+      } else {
+        await salvaFileConNome(b.file, base64Encode(await File(percorso).readAsBytes()));
+      }
+    }
   }
 
   Future<void> _rinomina() async {

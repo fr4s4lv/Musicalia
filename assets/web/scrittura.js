@@ -190,6 +190,7 @@ function evidenzia() {
   }
   disegnaCursore();
   aggiornaStato();
+  barraNota();
 }
 function disegnaCursore() {
   document.querySelectorAll('.cursore-scrittura, .battuta-cursore').forEach((e) => e.remove());
@@ -241,6 +242,7 @@ function aggiornaStato() {
     const t = P.trova(S.comp, S.sel[0]);
     if (t) parti.push(t.ev.pausa ? `selezionata: pausa di ${P.NOMI_DURATE[t.ev.d].toLowerCase()}` : `selezionata: ${t.ev.note.map(P.nomeNota).join(' – ')}`);
   } else if (S.sel.length > 1) parti.push(`${S.sel.length} elementi selezionati`);
+  else if (S.correzione && !S.toccoInserisce) parti.push('toccare una nota per correggerla');
   $('stato').textContent = parti.join(' · ');
   aggiornaControllo();
 }
@@ -371,6 +373,91 @@ function muovi(d) {
   evidenzia();
 }
 
+// ---------------------------------------------------------------- barra sopra la nota selezionata
+function passoDiatonico(dir) {
+  suSelezione((ev, t) => noteDi(ev).forEach((n) => {
+    Object.assign(n, P.daIndiceDiatonico(P.indiceDiatonico(n) + dir, P.armaturaDi(S.comp, t.b)));
+    delete n.cortesia;
+  }));
+  const t = selezionati()[0];
+  if (t && !t.ev.pausa) suonaNote(noteDi(t.ev));
+}
+function alterazione(a) {
+  suSelezione((ev, t) => noteDi(ev).forEach((n) => {
+    n.alt = a === 'arm' ? P.altDaArmatura(n.passo, P.armaturaDi(S.comp, t.b)) : a;
+  }));
+  const t = selezionati()[0];
+  if (t && !t.ev.pausa) suonaNote(noteDi(t.ev));
+}
+function barraNota() {
+  document.querySelectorAll('.barra-nota').forEach((e) => e.remove());
+  const sel = selezionati();
+  if (!sel.length || S.esec) return;
+  const t = sel[sel.length - 1];
+  let el = elementoEvento(t.ev);
+  if (S.selNota != null && !t.ev.pausa && t.ev.note.length > 1) el = document.getElementById(`${t.ev.id}-${S.selNota}`) || el;
+  if (!el) return;
+  const pagina = el.closest('.pagina');
+  if (!pagina) return;
+  const pr = pagina.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const barra = document.createElement('div');
+  barra.className = 'barra-nota';
+  barra.addEventListener('click', (e) => e.stopPropagation());
+  barra.addEventListener('pointerdown', (e) => e.stopPropagation());
+  const bt = (html, azione, titolo, classe) => {
+    const b = document.createElement('button');
+    b.innerHTML = html; b.title = titolo || '';
+    if (classe) b.className = classe;
+    b.addEventListener('click', (e) => { e.stopPropagation(); azione(); });
+    barra.appendChild(b);
+    return b;
+  };
+  const div = () => { const d = document.createElement('span'); d.className = 'div'; barra.appendChild(d); };
+  const pausa = sel.every((x) => x.ev.pausa);
+  if (!pausa) {
+    const nome = sel.length === 1 && !t.ev.pausa ? noteDi(t.ev).map((n) => P.nomeNota(n)).join(' · ') : `${sel.length} note`;
+    const et = document.createElement('span'); et.className = 'nome'; et.textContent = nome; barra.appendChild(et);
+    if (sel.length === 1 && !t.ev.pausa && t.ev.note.length > 1) {
+      bt(S.selNota == null ? 'Una nota sola' : 'Tutto l\'accordo', () => {
+        S.selNota = S.selNota == null ? 0 : null; evidenzia(); costruisciScheda();
+      }, S.selNota == null ? 'Correggere una nota sola dell\'accordo (poi toccarla)' : 'Correggere tutte le note dell\'accordo insieme', 'testo');
+    }
+    div();
+    bt('▲', () => passoDiatonico(1), 'Un grado sopra');
+    bt('▼', () => passoDiatonico(-1), 'Un grado sotto');
+    div();
+    [[1, 'Diesis'], [0, 'Bequadro'], [-1, 'Bemolle']].forEach(([a, nome]) => bt(glifo([{ g: ALT_GLIFI[a] }], { h: 22 }), () => alterazione(a), nome));
+    bt('arm.', () => alterazione('arm'), 'Come indica l\'armatura', 'testo');
+    div();
+  }
+  [2, 4, 8, 16, 32].forEach((d) => bt(iconaNota(d), () => { suSelezione((e) => { e.d = d; }); S.durata = d; }, P.NOMI_DURATE[d], sel.every((x) => x.ev.d === d) ? 'on' : ''));
+  bt(glifo([{ cerchio: [0, 0, 60] }], { h: 8 }), () => suSelezione((e) => { e.p = e.p ? 0 : 1; }), 'Punto di valore', sel.every((x) => x.ev.p) ? 'on' : '');
+  div();
+  if (!pausa) bt('Pausa', () => suSelezione((e) => { e.pausa = true; delete e.note; delete e.art; delete e.orn; }), 'Trasformare in pausa', 'testo');
+  bt('Elimina', eliminaSelezione, 'Eliminare (Canc)', 'testo rosso');
+  const bat = S.comp.battute[t.b];
+  if (bat && bat.cambio && bat.cambio.armatura != null) {
+    div();
+    bt('Togli cambio di tonalità', () => modifica(() => {
+      delete bat.cambio.armatura;
+      if (!bat.cambio.metro) delete bat.cambio;
+    }), `Battuta ${t.b + 1}: la tonalità resta quella precedente`, 'testo');
+  }
+  bt('✕', () => { S.sel = []; S.selNota = null; S.modo = 'inserisci'; evidenzia(); costruisciScheda(); }, 'Chiudere', 'chiudi');
+  pagina.appendChild(barra);
+  requestAnimationFrame(() => {
+    adattaGlifi(barra);
+    const w = barra.offsetWidth, h = barra.offsetHeight;
+    let x = r.left + r.width / 2 - pr.left - w / 2;
+    x = Math.max(4, Math.min(x, pr.width - w - 4));
+    const staff = rigoSvg(t.b, t.r);
+    const alto = staff ? lineeRigo(staff).y0 - pr.top - (lineeRigo(staff).s * 3) : r.top - pr.top - 20;
+    let y = alto - h;
+    if (y + pr.top < 70) y = (staff ? lineeRigo(staff).y4 - pr.top + lineeRigo(staff).s * 3 : r.bottom - pr.top + 20);
+    Object.assign(barra.style, { left: `${x}px`, top: `${y}px` });
+  });
+}
+
 // ---------------------------------------------------------------- tocchi sul foglio
 function rigoSottoIlPunto(x, y) {
   let migliore = null, dist = 1e9;
@@ -385,6 +472,18 @@ function rigoSottoIlPunto(x, y) {
       const d = Math.abs(y - (y0 + y4) / 2);
       if (d < dist) { dist = d; migliore = { b, r, st, y0, y4, s }; }
     });
+  });
+  return migliore;
+}
+function notaVicina(x, y, info, spazi) {
+  const s = info ? info.s : 12;
+  let migliore = null, dist = s * spazi;
+  document.querySelectorAll('#spartito g.note, #spartito g.rest').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width) return;
+    const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom);
+    const d = Math.hypot(dx, dy * 1.4);
+    if (d < dist) { dist = d; migliore = el.matches('g.rest') ? el : (el.querySelector('use, path') || el); }
   });
   return migliore;
 }
@@ -414,6 +513,9 @@ function suTocco(e) {
     return;
   }
   const info = rigoSottoIlPunto(e.clientX, e.clientY);
+  // tocco vicino a una nota (le teste sono piccole sul tablet): si seleziona la più vicina
+  const vicina = notaVicina(e.clientX, e.clientY, info, S.toccoInserisce ? 0.9 : 2.2);
+  if (vicina) { suTocco({ target: vicina, shiftKey: e.shiftKey }); return; }
   if (!info) { if (S.sel.length) { S.sel = []; S.modo = 'inserisci'; evidenzia(); } return; }
   const stessa = info.b === S.cursore.b && info.r === S.cursore.r;
   const v = info.r === S.cursore.r ? (S.cursore.v || 0) : 0;
@@ -913,6 +1015,10 @@ async function caricaComposizione() {
   }
   if (!comp) comp = P.nuova({ pianoforte: true });
   S.comp = comp;
+  if (comp.originale || comp.fonte) {
+    S.toccoInserisce = false;   // in correzione un tocco seleziona, non scrive
+    S.correzione = true;
+  }
 }
 function collega() {
   $('suona').onclick = () => (S.esec ? fermaEsecuzione() : avviaEsecuzione());

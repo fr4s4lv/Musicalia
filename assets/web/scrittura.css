@@ -167,3 +167,18 @@ body.con-originale .originale {
   body.con-originale .controllo { margin-left: auto; transform: none; }
   body.con-originale .originale { top: var(--alto-testata, 64px); bottom: auto; height: 36vh; width: 100%; border-left: 0; border-bottom: 1px solid var(--bordo); z-index: 4; }
 }
+
+/* barra sopra la nota selezionata */
+.barra-nota { position: absolute; z-index: 30; display: flex; align-items: center; gap: 2px; padding: 5px 6px;
+  background: var(--carta, #fffdf8); color: #231D18; border: 1px solid rgba(0,0,0,.12); border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(0,0,0,.18); white-space: nowrap; font-family: inherit; }
+.barra-nota button { min-width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent;
+  color: inherit; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; cursor: pointer; }
+.barra-nota button:active, .barra-nota button.on { background: rgba(47,111,176,.16); }
+.barra-nota button.testo { font-size: 14px; padding: 0 10px; }
+.barra-nota button.rosso { color: #b3261e; }
+.barra-nota button.chiudi { font-size: 15px; opacity: .6; }
+.barra-nota .nome { font-size: 14px; font-weight: 600; padding: 0 8px; }
+.barra-nota .div { width: 1px; height: 24px; background: rgba(0,0,0,.12); margin: 0 3px; }
+.barra-nota svg { height: 22px; width: auto; }
+[data-tema="scuro"] .barra-nota { background: var(--fondo2); color: var(--inchiostro); border-color: rgba(255,255,255,.14); }

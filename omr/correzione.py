@@ -148,11 +148,107 @@ def correggi_parte(parte):
     return corrette
 
 
+DIESIS = 'FCGDAEB'
+
+
+def _alt_armatura(passo, quinte):
+    if quinte > 0 and passo in DIESIS[:quinte]:
+        return 1
+    if quinte < 0 and passo in DIESIS[::-1][:-quinte]:
+        return -1
+    return 0
+
+
+def _inizio_sistema(mis):
+    for p in mis.findall('print'):
+        if p.get('new-system') == 'yes' or p.get('new-page') == 'yes':
+            return True
+    return False
+
+
+def armature_e_chiavi(parte):
+    """Toglie i cambi di tonalità letti male e le chiavi ripetute.
+
+    homr legge l'armatura all'inizio di ogni rigo: se un solo sistema ne ha una diversa
+    da quella dei sistemi prima e dopo, è quasi sempre un errore di lettura (succede con
+    arpeggi o note vicine all'armatura). In quel caso l'armatura torna quella giusta e le
+    note del sistema riprendono le alterazioni dell'armatura. Le chiavi uguali a quella
+    già in vigore (ripetute a ogni rigo nell'originale) vengono tolte: nel leggio, dove i
+    sistemi vanno a capo altrove, comparirebbero a metà pentagramma."""
+    misure = parte.findall('measure')
+    cambi = []  # (indice battuta, elemento key, quinte)
+    for i, m in enumerate(misure):
+        for att in m.findall('attributes'):
+            k = att.find('key')
+            if k is not None and k.find('fifths') is not None:
+                cambi.append((i, att, k, int(k.findtext('fifths'))))
+    tolti = 0
+    # tonalità effettive: si eliminano i cambi che non cambiano nulla
+    corrente, utili = None, []
+    for c in cambi:
+        if c[3] == corrente:
+            c[1].remove(c[2])
+            continue
+        corrente = c[3]
+        utili.append(c)
+    tolte = set()
+    for n in range(1, len(utili) - 1):
+        prima, questo, dopo = utili[n - 1], utili[n], utili[n + 1]
+        if n in tolte or (n - 1) in tolte or prima[3] != dopo[3]:
+            continue
+        i, j = questo[0], dopo[0]
+        if any(_inizio_sistema(misure[x]) for x in range(i + 1, j)):
+            continue  # dura più di un sistema: cambio vero
+        if not (_inizio_sistema(misure[i]) or i == 0):
+            continue
+        giusta, letta = prima[3], questo[3]
+        questo[1].remove(questo[2])
+        dopo[1].remove(dopo[2])
+        tolte.update((n, n + 1))
+        for x in range(i, j):
+            for nota in misure[x].iter('note'):
+                pitch = nota.find('pitch')
+                if pitch is None:
+                    continue
+                passo = pitch.findtext('step')
+                el = pitch.find('alter')
+                alt = int(float(el.text)) if el is not None else 0
+                if alt != _alt_armatura(passo, letta):
+                    continue  # alterazione scritta: resta
+                nuovo = _alt_armatura(passo, giusta)
+                if el is None and nuovo:
+                    el = ET.Element('alter')
+                    pitch.insert(1, el)
+                if nuovo:
+                    el.text = str(nuovo)
+                elif el is not None:
+                    pitch.remove(el)
+        tolti += 1
+    # chiavi ripetute
+    chiave = {}
+    for m in misure:
+        for att in m.findall('attributes'):
+            for c in att.findall('clef'):
+                rigo = c.get('number', '1')
+                firma = (c.findtext('sign'), c.findtext('line'), c.findtext('clef-octave-change'))
+                if chiave.get(rigo) == firma:
+                    att.remove(c)
+                else:
+                    chiave[rigo] = firma
+    # attributi rimasti vuoti
+    for m in misure:
+        for att in m.findall('attributes'):
+            if len(att) == 0:
+                m.remove(att)
+    return tolti
+
+
 def correggi_file(entrata, uscita):
     albero = ET.parse(entrata)
     radice = albero.getroot()
     totale = 0
     for parte in radice.findall('part'):
+        armature_e_chiavi(parte)
         totale += correggi_parte(parte)
     albero.write(uscita, encoding='UTF-8', xml_declaration=True)
     return totale

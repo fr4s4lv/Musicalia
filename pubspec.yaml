@@ -18,6 +18,8 @@ dependencies:
   wakelock_plus: ^1.2.8
   cartella_condivisa:
     path: plugins/cartella_condivisa
+  apri_file:
+    path: plugins/apri_file
   flutter_onnxruntime:
     path: plugins/flutter_onnxruntime
   testo_pagina:

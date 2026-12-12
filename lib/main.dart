@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:apri_file/apri_file.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/material.dart';
 
@@ -14,8 +15,12 @@ import 'servizi/server_locale.dart';
 import 'servizi/strumenti.dart';
 import 'tema.dart';
 
-Future<void> main() async {
+/// Navigatore principale, per aprire i file che arrivano dal sistema.
+final chiaveNavigatore = GlobalKey<NavigatorState>();
+
+Future<void> main(List<String> argomenti) async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (Platform.isWindows && await ApriFile.passaAllaPrima(argomenti)) exit(0);
   await _preparaAudio();
   await Future.wait([
     ServerLocale.istanza.avvia(),
@@ -25,6 +30,20 @@ Future<void> main() async {
   ]);
   runApp(const Musicalia());
   Sincronia.istanza.avvio();
+  WidgetsBinding.instance.addPostFrameCallback((_) => _fileDalSistema(argomenti));
+}
+
+/// File aperti con Musicalia: all'avvio (anche come argomenti su Windows) e mentre l'app è aperta.
+Future<void> _fileDalSistema(List<String> argomenti) async {
+  Future<void> apri(List<String> percorsi) async {
+    final ctx = chiaveNavigatore.currentState?.overlay?.context;
+    if (ctx == null || percorsi.isEmpty) return;
+    await const BibliotecaSchermata().apriPercorsi(ctx, percorsi);
+  }
+
+  ApriFile.istanza.file.listen(apri);
+  final iniziali = await ApriFile.istanza.avvia(argomenti: argomenti);
+  await apri(iniziali);
 }
 
 /// Su iPhone e iPad l'app suona anche con l'interruttore silenzioso attivo,
@@ -51,6 +70,7 @@ class Musicalia extends StatelessWidget {
         theme: temaMusicalia(Brightness.light),
         darkTheme: temaMusicalia(Brightness.dark),
         themeMode: modo,
+        navigatorKey: chiaveNavigatore,
         home: const Guscio(),
       ),
     );
