@@ -197,9 +197,10 @@ def armature_e_chiavi(parte):
         if n in tolte or (n - 1) in tolte or prima[3] != dopo[3]:
             continue
         i, j = questo[0], dopo[0]
-        if any(_inizio_sistema(misure[x]) for x in range(i + 1, j)):
-            continue  # dura più di un sistema: cambio vero
-        if not (_inizio_sistema(misure[i]) or i == 0):
+        # homr legge l'armatura solo all'inizio dei righi: un cambio che dura al massimo
+        # due sistemi (o 8 battute) e poi torna alla tonalità di prima è un errore di lettura
+        sistemi = sum(1 for x in range(i + 1, j) if _inizio_sistema(misure[x]))
+        if sistemi > 1 and j - i > 8:
             continue
         giusta, letta = prima[3], questo[3]
         questo[1].remove(questo[2])

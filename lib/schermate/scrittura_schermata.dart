@@ -208,6 +208,18 @@ class EditorSchermata extends StatefulWidget {
 
   @override
   State<EditorSchermata> createState() => _EditorSchermataState();
+
+  /// Apre la correzione di uno spartito della biblioteca: riprende quella già iniziata,
+  /// altrimenti importa lo spartito. Le modifiche vengono scritte nello spartito.
+  static Future<void> correggi(BuildContext context, Brano b) async {
+    final gia = b.correzione != null && await (await Composizioni.istanza.file(b.correzione!)).exists();
+    if (!context.mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => gia
+          ? EditorSchermata(id: b.correzione!, originale: b.originaleServer, brano: b)
+          : EditorSchermata(id: Composizioni.istanza.nuovoId(), da: b.percorsoServer, originale: b.originaleServer, brano: b),
+    ));
+  }
 }
 
 class _EditorSchermataState extends State<EditorSchermata> {

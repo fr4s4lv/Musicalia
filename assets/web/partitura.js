@@ -179,12 +179,17 @@
 
   // ---------- inserimento ----------
   // cursore: {b, r, i}. Ritorna il nuovo cursore.
-  function inserisci(comp, cursore, ev) {
+  // libero: la nota resta nella battuta scelta anche se la riempie troppo (correzione)
+  function inserisci(comp, cursore, ev, libero = false) {
     let { b, r, i } = cursore;
     const v = cursore.v || 0;
     const durata = ticks(ev);
     let cap = capacita(metroDi(comp, b));
     let occ = occupato(voce(comp.battute[b], r, v));
+    if (libero) {
+      voce(comp.battute[b], r, v).splice(i, 0, ev);
+      return { b, r, v, i: i + 1 };
+    }
     if (occ + durata > cap && occ > 0) {
       // nella battuta non c'è più posto: si passa alla successiva
       b += 1;

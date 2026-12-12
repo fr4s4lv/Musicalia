@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../servizi/biblioteca.dart';
-import '../servizi/composizioni.dart';
 import 'scrittura_schermata.dart';
 import '../widget/pagina_web.dart';
 
@@ -62,11 +61,11 @@ class LeggioSchermata extends StatelessWidget {
     );
   }
 
-  void _correggi(BuildContext context) => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => EditorSchermata(
-          id: Composizioni.istanza.nuovoId(),
-          da: brano.percorsoServer,
-          originale: brano.originaleServer,
-        ),
-      ));
+  Future<void> _correggi(BuildContext context) async {
+    await EditorSchermata.correggi(context, brano);
+    // si riapre il leggio con lo spartito corretto
+    if (context.mounted) {
+      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => LeggioSchermata(brano: brano)));
+    }
+  }
 }

@@ -297,14 +297,7 @@ class _SchedaBranoState extends State<_SchedaBrano> {
     if (!mounted) return;
     if (scelta == 'rinomina') await _rinomina();
     if (scelta == 'correggi') {
-      // si riprende la correzione già iniziata, se c'è
-      final gia = b.correzione != null && await (await Composizioni.istanza.file(b.correzione!)).exists();
-      if (!mounted) return;
-      await Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => gia
-            ? EditorSchermata(id: b.correzione!, originale: b.originaleServer, brano: b)
-            : EditorSchermata(id: Composizioni.istanza.nuovoId(), da: b.percorsoServer, originale: b.originaleServer, brano: b),
-      ));
+      await EditorSchermata.correggi(context, b);
     }
     if (scelta == 'ripristina') {
       final ok = await showDialog<bool>(

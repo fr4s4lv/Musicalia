@@ -111,6 +111,19 @@ def _fini_voci(mis):
     return fini
 
 
+def armature(radice):
+    """Tonalità (quinte) in vigore a ogni battuta, dalla prima parte."""
+    out, q = [], 0
+    parti = _parti(radice)
+    if not parti:
+        return out
+    for mis in parti[0].findall('measure'):
+        for k in mis.iter('key'):
+            q = _int(k, 'fifths', q)
+        out.append(q)
+    return out
+
+
 def coerenza(radice):
     """Per ogni battuta (indice), la quota di voci che riempiono esattamente il metro."""
     per = {}
@@ -238,6 +251,9 @@ def scegli(percorsi, uscita):
     for i in buone:
         _scala_durate(radici[i], comune // divs[i])
     notes = {i: note(radici[i]) for i in buone}
+    # le alterazioni delle note dipendono dall'armatura letta: si prende una battuta da
+    # un'altra lettura solo se lì la tonalità letta è la stessa
+    arm = {i: armature(radici[i]) for i in buone}
     coer = {i: coerenza(radici[i]) for i in buone}
     mappe = {0: {k: k for k in range(len(notes[0]))}}
     for i in buone[1:]:
@@ -246,7 +262,8 @@ def scegli(percorsi, uscita):
     misure = {i: [p.findall('measure') for p in parti[i]] for i in buone}
     prese = 0
     for k in range(len(notes[0])):
-        versioni = [(i, mappe[i][k]) for i in buone if k in mappe[i]]
+        versioni = [(i, mappe[i][k]) for i in buone if k in mappe[i]
+                    and k < len(arm[0]) and mappe[i][k] < len(arm[i]) and arm[i][mappe[i][k]] == arm[0][k]]
         if len(versioni) < 2:
             continue
 

@@ -258,6 +258,14 @@ function aggiornaStato() {
     if (t) parti.push(t.ev.pausa ? `selezionata: pausa di ${P.NOMI_DURATE[t.ev.d].toLowerCase()}` : `selezionata: ${t.ev.note.map(P.nomeNota).join(' – ')}`);
   } else if (S.sel.length > 1) parti.push(`${S.sel.length} elementi selezionati`);
   else if (S.correzione && !S.toccoInserisce) parti.push('toccare una nota per correggerla');
+  // durata della battuta del cursore rispetto al tempo
+  const bat = S.comp.battute[b];
+  if (bat) {
+    const cap = P.capacita(P.metroDi(S.comp, b));
+    const durate = bat.righi.map((x) => P.occupato(x)).concat((bat.v2 || []).filter((x) => x && x.length).map((x) => P.occupato(x)));
+    if (durate.some((d) => d > cap)) parti.push('⚠ battuta troppo lunga per il tempo');
+    else if (S.correzione && durate.some((d) => d > 0 && d < cap) && b < S.comp.battute.length - 1) parti.push('⚠ battuta incompleta');
+  }
   $('stato').textContent = parti.join(' · ');
   aggiornaControllo();
 }
@@ -299,7 +307,7 @@ function aggiungiEvento(ev) {
     S.terzina -= 1;
     if (S.terzina === 0) ev.fineTerzina = true;
   }
-  S.cursore = P.inserisci(S.comp, S.cursore, ev);
+  S.cursore = P.inserisci(S.comp, S.cursore, ev, !!S.correzione);
   S.sel = [ev.id];
   S.selNota = null;
   S.modo = 'inserisci';
@@ -407,7 +415,7 @@ function incolla() {
     for (const ev of S.appunti) {
       const copia = JSON.parse(JSON.stringify(ev));
       copia.id = P.nuovoId();
-      c = P.inserisci(S.comp, c, copia);
+      c = P.inserisci(S.comp, c, copia, !!S.correzione);
       nuovi.push(copia.id);
     }
     S.cursore = c;
@@ -484,6 +492,12 @@ function barraNota() {
     [[1, 'Diesis'], [0, 'Bequadro'], [-1, 'Bemolle']].forEach(([a, nome]) => bt(glifo([{ g: ALT_GLIFI[a] }], { h: 22 }), () => alterazione(a), nome));
     bt('arm.', () => alterazione('arm'), 'Come indica l\'armatura', 'testo');
     div();
+    bt('8va ▲', () => { suSelezione((ev) => noteDi(ev).forEach((n) => { n.ott += 1; })); }, 'Un\'ottava sopra', 'testo');
+    bt('8va ▼', () => { suSelezione((ev) => noteDi(ev).forEach((n) => { n.ott -= 1; })); }, 'Un\'ottava sotto', 'testo');
+    div();
+    bt('⁀ valore', () => suSelezione((e) => noteDi(e).forEach((n) => { n.leg = !n.leg; })), 'Legatura di valore con la nota successiva', 'testo');
+    bt('⁀ portamento', legaturaPortamento, 'Legatura di portamento fino alla nota successiva (o sulle note selezionate)', 'testo');
+    div();
   }
   [2, 4, 8, 16, 32].forEach((d) => bt(iconaNota(d), () => { suSelezione((e) => { e.d = d; }); S.durata = d; }, P.NOMI_DURATE[d], sel.every((x) => x.ev.d === d) ? 'on' : ''));
   bt(glifo([{ cerchio: [0, 0, 60] }], { h: 8 }), () => suSelezione((e) => { e.p = e.p ? 0 : 1; }), 'Punto di valore', sel.every((x) => x.ev.p) ? 'on' : '');
@@ -492,6 +506,11 @@ function barraNota() {
   bt('Duplica', duplica, 'Ripetere subito dopo (Ctrl+D)', 'testo');
   if (!pausa) bt('Pausa', () => suSelezione((e) => { e.pausa = true; delete e.note; delete e.art; delete e.orn; }), 'Trasformare in pausa', 'testo');
   bt('Elimina', eliminaSelezione, 'Eliminare (Canc)', 'testo rosso');
+  bt('+ battuta', () => modifica(() => {
+    S.comp.battute.splice(t.b + 1, 0, P.nuovaBattuta(S.comp.righi.length));
+    S.cursore = { b: t.b + 1, r: t.r, v: 0, i: 0 };
+    S.sel = [];
+  }), 'Inserire una battuta vuota dopo questa', 'testo');
   const bat = S.comp.battute[t.b];
   if (bat && bat.cambio && bat.cambio.armatura != null) {
     div();
@@ -1078,7 +1097,7 @@ async function caricaComposizione() {
   if (!comp) comp = P.nuova({ pianoforte: true });
   S.comp = comp;
   if (comp.originale || comp.fonte) {
-    S.toccoInserisce = false;   // in correzione un tocco seleziona, non scrive
+    // in correzione le note restano dove si mettono: le battute che non tornano vengono segnalate
     S.correzione = true;
   }
 }
