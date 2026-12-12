@@ -154,7 +154,10 @@ body.con-originale .pannello { left: 27.5%; width: calc(55% - 16px); }
 body.con-originale .originale {
   display: flex; flex-direction: column; position: fixed; right: 0; top: 0; bottom: 0; width: 45%; z-index: 7;
   background: var(--carta, #f6f1e6); border-left: 1px solid var(--bordo); box-shadow: -8px 0 30px rgba(0,0,0,0.08);
+  color: #231D18;
 }
+/* sul fondo chiaro del pannello titolo e pulsanti devono restare scuri anche nel tema scuro */
+body.con-originale .originale .icona { color: #231D18; border-color: rgba(35,29,24,.25); background: rgba(255,255,255,.6); opacity: 1; }
 .originale-testata { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--bordo); }
 .originale-testata b { font-family: 'Cormorant', serif; font-size: 20px; font-weight: 600; }
 .originale-pagine { flex: 1; overflow: auto; padding: 8px; -webkit-overflow-scrolling: touch; }

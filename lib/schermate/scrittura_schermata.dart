@@ -276,7 +276,21 @@ class _EditorSchermataState extends State<EditorSchermata> {
             c.addJavaScriptHandler(
               handlerName: 'salvaBrano',
               callback: (a) async {
-                if (brano != null && a.isNotEmpty) await Biblioteca.istanza.salvaCorrezione(brano, a[0] as String, widget.id);
+                if (a.isEmpty) return false;
+                // lo spartito da aggiornare: quello passato, altrimenti quello da cui la composizione
+                // è stata importata (vale anche aprendo la correzione dall'elenco di Scrittura)
+                final fonte = a.length > 1 ? a[1] as String? : null;
+                final pdf = a.length > 2 ? a[2] as String? : null;
+                Brano? b = brano;
+                for (final x in Biblioteca.istanza.importati) {
+                  if (b != null) break;
+                  if ((fonte != null && fonte.isNotEmpty && x.percorsoServer == fonte) ||
+                      (pdf != null && pdf.isNotEmpty && x.originaleServer == pdf)) {
+                    b = x;
+                  }
+                }
+                if (b == null) return false;
+                await Biblioteca.istanza.salvaCorrezione(b, a[0] as String, widget.id);
                 return true;
               },
             );

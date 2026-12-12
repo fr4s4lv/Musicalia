@@ -59,10 +59,10 @@ function salvaOra() {
   if (flutter()) {
     flutter().callHandler('salva', S.id, json);
     // correzione di uno spartito della biblioteca: lo spartito stesso viene aggiornato
-    if (parametri.get('brano')) {
+    if (parametri.get('brano') || S.comp.fonte || S.comp.originale) {
       try {
         const st = strumento();
-        flutter().callHandler('salvaBrano', P.aMusicXml(S.comp, { programma: GM[st && st.suono] ?? 0, nomeStrumento: st ? st.nome : '' }));
+        flutter().callHandler('salvaBrano', P.aMusicXml(S.comp, { programma: GM[st && st.suono] ?? 0, nomeStrumento: st ? st.nome : '' }), S.comp.fonte || '', S.comp.originale || '');
       } catch (e) { console.warn('salvataggio dello spartito', e); }
     }
   } else try { localStorage.setItem(`musicalia-${S.id}`, json); } catch (e) { /* niente */ }

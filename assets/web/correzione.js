@@ -48,6 +48,7 @@ async function importaBrano(indirizzo, originale) {
   const xml = /\.mxl$/i.test(indirizzo) ? await testoDaMxl(await r.arrayBuffer()) : await r.text();
   const { comp, rapporto } = P.daMusicXml(xml);
   if (originale) comp.originale = originale;
+  comp.fonte = indirizzo;   // spartito della biblioteca da cui viene: le correzioni vi vengono scritte
   comp.fonte = indirizzo;
   return { comp, rapporto };
 }
