@@ -69,6 +69,7 @@
       legature: [],   // {da, a}
       forcelle: [],   // {da, a, tipo: 'cres'|'dim'}
       ottave: [],     // {da, a, tipo: '8va'|'8vb'|'15ma'|'15mb'}
+      linee: [],      // {da, a}: linea che unisce due note (anche di voci o righi diversi)
     };
   }
   function nuovaBattuta(nRighi) {
@@ -217,6 +218,7 @@
     comp.legature = comp.legature.filter((l) => l.da !== id && l.a !== id);
     comp.forcelle = comp.forcelle.filter((l) => l.da !== id && l.a !== id);
     if (comp.ottave) comp.ottave = comp.ottave.filter((l) => l.da !== id && l.a !== id);
+    if (comp.linee) comp.linee = comp.linee.filter((l) => l.da !== id && l.a !== id);
     return { b: t.b, r: t.r, v: t.v, i: t.i };
   }
   // toglie battute vuote in coda (ne lascia una)
@@ -440,6 +442,12 @@
         if (!a || !d) return;
         controlli.push(`<hairpin form="${l.tipo === 'dim' ? 'dim' : 'cres'}" startid="#${puntoDi(d.ev)}" endid="#${puntoDi(a.ev)}" staff="${d.r + 1}" place="below"/>`);
       });
+      (comp.linee || []).filter((l) => inBattuta(l.da)).forEach((l) => {
+        const a = trova(comp, l.a), d = trova(comp, l.da);
+        if (!a || !d || d.ev.pausa || a.ev.pausa) return;
+        // si unisce la nota più bassa dell'uno alla più alta dell'altro (o la nota scelta)
+        controlli.push(`<gliss startid="#${d.ev.id}-${l.jda ?? 0}" endid="#${a.ev.id}-${l.ja ?? 0}" lform="solid"/>`);
+      });
       (comp.ottave || []).filter((l) => inBattuta(l.da)).forEach((l) => {
         const a = trova(comp, l.a), d = trova(comp, l.da);
         if (!a || !d || !OTTAVE[l.tipo]) return;
@@ -525,6 +533,8 @@
     comp.legature.forEach((l, k) => { slurInizio.set(l.da, k + 1); slurFine.set(l.a, k + 1); });
     const fInizio = new Map(), fFine = new Map();
     comp.forcelle.forEach((l) => { fInizio.set(l.da, l.tipo); fFine.set(l.a, true); });
+    const lineaDa = new Map(), lineaA = new Map();
+    (comp.linee || []).forEach((l, k) => { lineaDa.set(`${l.da}-${l.jda ?? 0}`, k + 1); lineaA.set(`${l.a}-${l.ja ?? 0}`, k + 1); });
     const ottInizio = new Map(), ottFine = new Map();
     (comp.ottave || []).forEach((l) => { if (OTTAVE[l.tipo]) { ottInizio.set(l.da, l.tipo); ottFine.set(l.a, l.tipo); } });
 
@@ -607,6 +617,8 @@
             const nots = [];
             if (tieStop.has(idn)) nots.push('<tied type="stop"/>');
             if (tieStart.has(idn)) nots.push('<tied type="start"/>');
+            if (lineaA.has(idn)) nots.push(`<glissando type="stop" number="${lineaA.get(idn) % 6 + 1}"/>`);
+            if (lineaDa.has(idn)) nots.push(`<glissando type="start" line-type="solid" number="${lineaDa.get(idn) % 6 + 1}"/>`);
             if (j === 0) {
               if (slurFine.has(ev.id)) nots.push(`<slur type="stop" number="${slurFine.get(ev.id) % 6 + 1}"/>`);
               if (slurInizio.has(ev.id)) nots.push(`<slur type="start" number="${slurInizio.get(ev.id) % 6 + 1}"/>`);

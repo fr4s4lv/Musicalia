@@ -175,7 +175,7 @@ function livello(b, r, v = 0) { return P.voce(S.comp.battute[b], r, v || 0); }
 // Cambiando voce il cursore resta nello stesso istante della battuta: se la nuova voce
 // non arriva fin lì, la si riempie di pause (così una nota della voce 2 si sovrappone
 // alla nota della voce 1 sotto cui si trova il cursore).
-function cambiaVoce(v) {
+function cambiaVoce(v, avvisaOccupata = false) {
   const { b, r } = S.cursore;
   const da = livello(b, r, S.cursore.v || 0);
   let t = 0;
@@ -187,10 +187,41 @@ function cambiaVoce(v) {
     t = 0;
     for (let k = 0; k < sel.i; k++) t += P.ticks(ev[k]);
   }
+  {
+    // se nell'altra voce c'è una nota che copre questo istante, lì non si può scrivere
+    const a = livello(b, r, v);
+    let pos = 0, i = 0;
+    while (i < a.length && pos + 0.5 < t) { pos += P.ticks(a[i]); i++; }
+    const occupata = pos <= t + 0.5 && pos >= t - 0.5 && a[i] && !a[i].pausa;
+    if (occupata && S.correzione !== undefined && avvisaOccupata) {
+      avviso(`In questo punto la voce ${v + 1} ha già una nota: toccare quella nota per modificarla, o aggiungere la nuova nota al suo accordo`);
+      return;
+    }
+    if (pos > t + 0.5) {
+      const ev = a[i - 1];
+      if (ev && ev.pausa) {
+        // una pausa che copre l'istante si spezza in due
+      } else {
+        avviso(`In questo punto la voce ${v + 1} ha già una nota lunga: toccare quella nota e cambiarne la durata, oppure scrivere nell'altra voce`);
+        return;
+      }
+    }
+  }
   modifica(() => {
     const a = livello(b, r, v);
     let pos = 0, i = 0;
     while (i < a.length && pos + 0.5 < t) { pos += P.ticks(a[i]); i++; }
+    if (pos > t + 0.5 && a[i - 1] && a[i - 1].pausa) {
+      // pausa che copre l'istante: si sostituisce con pause fino all'istante e dopo
+      const inizio = pos - P.ticks(a[i - 1]);
+      a.splice(i - 1, 1);
+      i -= 1;
+      const pause = (durata) => { const out = []; for (const d of [1, 2, 4, 8, 16, 32]) { const tk = (4 / d) * 96; while (durata + 0.5 >= tk) { out.push({ id: P.nuovoId(), d, p: 0, pausa: true }); durata -= tk; } } return out; };
+      const primaP = pause(t - inizio), dopoP = pause(pos - t);
+      a.splice(i, 0, ...primaP, ...dopoP);
+      i += primaP.length;
+      pos = t;
+    }
     if (pos + 0.5 < t) {
       // pause fino all'istante del cursore
       let resto = t - pos;
@@ -549,6 +580,20 @@ function barraNota() {
   [2, 4, 8, 16, 32].forEach((d) => bt(iconaNota(d), () => { suSelezione((e) => { e.d = d; }); S.durata = d; }, P.NOMI_DURATE[d], sel.every((x) => x.ev.d === d) ? 'on' : ''));
   bt(glifo([{ cerchio: [0, 0, 60] }], { h: 8 }), () => suSelezione((e) => { e.p = e.p ? 0 : 1; }), 'Punto di valore', sel.every((x) => x.ev.p) ? 'on' : '');
   div();
+  if (!pausa && sel.length === 1) {
+    bt('＋ altra durata', () => {
+      // la nota di durata diversa va in un'altra voce, nello stesso istante di questa
+      const altra = (t.v || 0) ? 0 : 1;
+      cambiaVoce(altra, true);
+      if ((S.cursore.v || 0) !== altra) return;
+      S.inserisciQui = true;   // il prossimo tocco sul rigo sceglie solo l'altezza
+      avviso('Scegliere la durata qui sotto e toccare l\'altezza sul rigo: la nota si sovrappone a questa');
+    }, 'Aggiungere qui una nota di durata diversa (va nell\'altra voce, con il gambo opposto)', 'testo');
+    bt('Linea →', () => {
+      S.attesaLinea = { id: t.ev.id, j: S.selNota ?? 0 };
+      avviso('Toccare la nota a cui collegarla');
+    }, 'Linea che unisce questa nota a un\'altra (per esempio quando la voce passa da una mano all\'altra)', 'testo');
+  }
   bt('◀ scrivere prima', () => {
     S.cursore = { b: t.b, r: t.r, v: t.v || 0, i: t.i };
     S.sel = []; S.selNota = null; S.modo = 'inserisci';
@@ -623,6 +668,17 @@ function altezzaDaY(info, y) {
 }
 function suTocco(e) {
   if (e.target.closest('.pannello, .testata')) return;
+  if (S.inserisciQui) {
+    const info = rigoSottoIlPunto(e.clientX, e.clientY);
+    if (S.inserisciQui && info && info.b === S.cursore.b && info.r === S.cursore.r) {
+      // nota di durata diversa nello stesso istante: conta solo l'altezza toccata
+      S.inserisciQui = false;
+      S._daTocco = true;
+      try { inserisciAltezza(altezzaDaY(info, e.clientY)); } finally { S._daTocco = false; }
+      return;
+    }
+    S.inserisciQui = false;
+  }
   const nota = e.target.closest('g.note');
   const ev = nota ? null : e.target.closest('g.rest, g.chord');
   if (nota || ev) {
@@ -634,6 +690,13 @@ function suTocco(e) {
     } else id = ev.id;
     const t = P.trova(S.comp, id);
     if (!t) return;
+    if (S.attesaLinea && !t.ev.pausa && id !== S.attesaLinea.id) {
+      const da = S.attesaLinea;
+      S.attesaLinea = null;
+      modifica(() => { (S.comp.linee = S.comp.linee || []).push({ da: da.id, jda: da.j ?? 0, a: id, ja: j ?? 0 }); });
+      avviso('Linea aggiunta');
+      return;
+    }
     S.selNota = t.ev.pausa || t.ev.note.length < 2 ? null : j;
     seleziona(id, e.shiftKey || S.estendi);
     if (!t.ev.pausa) suonaNote(S.selNota != null ? [t.ev.note[S.selNota]] : t.ev.note);
@@ -816,6 +879,7 @@ function costruisciScheda() {
     metti(tasto(glifo([{ g: 'E048' }], { h: 24 }), () => suSelezione((e) => { e.rip = e.rip === 'coda' ? null : 'coda'; }), { on: ev && ev.rip === 'coda', titolo: 'Coda' }));
     metti(tasto('Togli segni', () => suSelezione((e) => {
       e.art = []; e.orn = []; e.din = null; e.esp = null; e.diciTempo = null; e.grazia = null; e.ped = null; e.dita = null; e.rip = null; e.trem = null;
+      S.comp.linee = (S.comp.linee || []).filter((l) => l.da !== e.id && l.a !== e.id);
       S.comp.legature = S.comp.legature.filter((l) => l.da !== e.id && l.a !== e.id);
       S.comp.forcelle = S.comp.forcelle.filter((l) => l.da !== e.id && l.a !== e.id);
     })));

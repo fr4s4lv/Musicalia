@@ -179,6 +179,21 @@ def _f1(a, b):
     return 2 * p * r / (p + r)
 
 
+def _uguali_in_ordine(a, b):
+    """Somiglianza fra due sequenze di altezze (sottosequenza comune più lunga)."""
+    if not a and not b:
+        return 1.0
+    if not a or not b:
+        return 0.0
+    prec = [0] * (len(b) + 1)
+    for x in a:
+        cor = [0]
+        for j, y in enumerate(b):
+            cor.append(prec[j] + 1 if x == y else max(prec[j + 1], cor[j]))
+        prec = cor
+    return 2 * prec[-1] / (len(a) + len(b))
+
+
 def allinea(a, b):
     """Corrispondenza fra le battute di due letture (confronto delle altezze)."""
     n, m = len(a), len(b)
@@ -255,6 +270,7 @@ def scegli(percorsi, uscita):
     # un'altra lettura solo se lì la tonalità letta è la stessa
     arm = {i: armature(radici[i]) for i in buone}
     coer = {i: coerenza(radici[i]) for i in buone}
+    dominante = Counter(arm[0]).most_common(1)[0][0] if arm[0] else 0
     mappe = {0: {k: k for k in range(len(notes[0]))}}
     for i in buone[1:]:
         mappe[i] = allinea(notes[0], notes[i])
@@ -262,8 +278,36 @@ def scegli(percorsi, uscita):
     misure = {i: [p.findall('measure') for p in parti[i]] for i in buone}
     prese = 0
     for k in range(len(notes[0])):
-        versioni = [(i, mappe[i][k]) for i in buone if k in mappe[i]
-                    and k < len(arm[0]) and mappe[i][k] < len(arm[i]) and arm[i][mappe[i][k]] == arm[0][k]]
+        def stessa_tonalita(i, j):
+            if k >= len(arm[0]) or j >= len(arm[i]):
+                return False
+            if arm[i][j] == arm[0][k]:
+                return True
+            # la prima lettura ha sbagliato l'armatura qui (diversa da quella del resto della pagina)
+            # e l'altra lettura ha quella giusta
+            return arm[0][k] != dominante and arm[i][j] == dominante
+
+        versioni = [(i, mappe[i][k]) for i in buone if k in mappe[i] and stessa_tonalita(i, mappe[i][k])]
+        # una battuta di un'altra lettura vale solo se è davvero la stessa battuta: le stesse
+        # altezze, in buona parte, nello stesso ordine (le battute di un tema ripetuto si somigliano)
+        alt = lambda x: [h for _, h in sorted(x)]  # noqa: E731
+        vicine = [alt(notes[0][q]) for q in (k - 1, k + 1) if 0 <= q < len(notes[0])]
+
+        def stessa(i, j):
+            if i == 0:
+                return True
+            c = alt(notes[i][j])
+            qui = _uguali_in_ordine(alt(notes[0][k]), c)
+            accanto = [_uguali_in_ordine(v, c) for v in vicine]
+            # è quasi identica a una battuta vicina della prima lettura: è quella, non questa
+            if any(x >= 0.95 and x > qui for x in accanto):
+                return False
+            # battuta della prima lettura del tutto sbagliata nel ritmo: si accetta l'altra lettura
+            if k < len(coer[0]) and coer[0][k] == 0:
+                return True
+            return qui >= 0.75 or all(qui > x for x in accanto)
+
+        versioni = [(i, j) for i, j in versioni if stessa(i, j)]
         if len(versioni) < 2:
             continue
 
