@@ -185,3 +185,5 @@ body.con-originale .originale .icona { color: #231D18; border-color: rgba(35,29,
 .barra-nota .div { width: 1px; height: 24px; background: rgba(0,0,0,.12); margin: 0 3px; }
 .barra-nota svg { height: 22px; width: auto; }
 [data-tema="scuro"] .barra-nota { background: var(--fondo2); color: var(--inchiostro); border-color: rgba(255,255,255,.14); }
+
+.tasto .dita { font-family: 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 17px; }

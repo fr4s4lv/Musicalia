@@ -41,7 +41,11 @@
     stacc: 'Staccato', stacciss: 'Staccatissimo', acc: 'Accento', ten: 'Tenuto',
     marc: 'Marcato', 'ten-stacc': 'Portato', spicc: 'Spiccato',
   };
-  const ORNAMENTI = { corona: 'Corona', trillo: 'Trillo', mordente: 'Mordente', gruppetto: 'Gruppetto', arpeggio: 'Arpeggio' };
+  const ORNAMENTI = {
+    corona: 'Corona', trillo: 'Trillo', mordente: 'Mordente inferiore', mordenteSup: 'Mordente superiore',
+    gruppetto: 'Gruppetto', gruppettoInv: 'Gruppetto rovesciato', arpeggio: 'Arpeggio', respiro: 'Respiro', cesura: 'Cesura',
+  };
+  const PEDALI = { giu: 'Ped. (abbassare il pedale)', su: '✱ (alzare il pedale)', cambio: 'Cambio di pedale' };
 
   const NOMI_DURATE = { 1: 'Semibreve', 2: 'Minima', 4: 'Semiminima', 8: 'Croma', 16: 'Semicroma', 32: 'Biscroma', 64: 'Semibiscroma' };
   const NOMI_PASSI = { c: 'Do', d: 'Re', e: 'Mi', f: 'Fa', g: 'Sol', a: 'La', b: 'Si' };
@@ -259,6 +263,32 @@
     return `<clef shape="${k.segno}" line="${k.riga}"${k.dis ? ` dis="${k.dis}" dis.place="below"` : ''}/>`;
   }
 
+  // travature automatiche: per ogni evento 'begin' | 'continue' | 'end' | null.
+  // Crome e valori più brevi dello stesso movimento vengono unite.
+  function travi(comp, b, eventi) {
+    const metro = metroDi(comp, b);
+    const composto = metro.d === 8 && metro.n % 3 === 0;
+    const movimento = composto ? TPQ * 1.5 : metro.d === 2 ? TPQ * 2 : TPQ;
+    const inizi = [];
+    let pos = 0;
+    eventi.forEach((ev) => { inizi.push(pos); pos += ticks(ev); });
+    const unibile = (k) => {
+      const ev = eventi[k];
+      return !!ev && !ev.pausa && !ev.grazia && !ev.terzina && ev.d >= 8 && !ev.noTrave;
+    };
+    const mov = (t) => Math.floor((t + 0.001) / movimento);
+    const lega = (k) => unibile(k) && unibile(k + 1) && mov(inizi[k]) === mov(inizi[k + 1])
+      && mov(inizi[k] + ticks(eventi[k]) - 0.002) === mov(inizi[k]);
+    return eventi.map((_, k) => {
+      const prima = k > 0 && lega(k - 1);
+      const dopo = lega(k);
+      if (prima && dopo) return 'continue';
+      if (dopo) return 'begin';
+      if (prima) return 'end';
+      return null;
+    });
+  }
+
   function aMei(comp, opz = {}) {
     const programma = opz.programma ?? 0;
     // legature di valore: dalla nota con leg alla stessa altezza nell'evento successivo
@@ -322,25 +352,40 @@
           righe.push(nLivello === 1 ? `<mRest xml:id="${bat.id}-vuoto${r}"/>` : '');
         }
         let inTerzina = false;
-        eventi.forEach((ev) => {
+        const tr = travi(comp, b, eventi);
+        let inTrave = false;
+        eventi.forEach((ev, k) => {
           if (ev.terzina && !inTerzina) { righe.push('<tuplet num="3" numbase="2" bracket.visible="true" num.visible="true">'); inTerzina = true; }
+          if (!inTrave && !inTerzina && tr[k] === 'begin') { righe.push('<beam>'); inTrave = true; }
           righe.push(eventoMei(ev, arm, visibili));
+          if (inTrave && tr[k] === 'end') { righe.push('</beam>'); inTrave = false; }
           if (inTerzina && (ev.fineTerzina || !ev.terzina)) { righe.push('</tuplet>'); inTerzina = false; }
           // segni di controllo
           const dove = ev.pausa ? ev.id : (ev.note.length > 1 ? ev.id : `${ev.id}-0`);
           if (ev.din) controlli.push(`<dynam startid="#${dove}" staff="${r + 1}" place="below">${esc(ev.din)}</dynam>`);
           if (ev.esp) controlli.push(`<dir startid="#${dove}" staff="${r + 1}" place="above"><rend fontstyle="italic">${esc(ev.esp)}</rend></dir>`);
           if (ev.diciTempo) controlli.push(`<tempo startid="#${dove}" staff="${r + 1}" place="above" midi.bpm="${ev.diciTempo.bpm}" mm="${ev.diciTempo.bpm}" mm.unit="4"><rend fontweight="bold">${esc(ev.diciTempo.dicitura || '')}</rend></tempo>`);
+          if (ev.ped) {
+            const dir = { giu: 'down', su: 'up', cambio: 'bounce' }[ev.ped];
+            if (dir) controlli.push(`<pedal startid="#${dove}" staff="${r + 1}" dir="${dir}" form="pedstar" place="below"/>`);
+          }
+          if (ev.dita && !ev.pausa) controlli.push(`<fing startid="#${dove}" staff="${r + 1}" place="${r === 0 ? 'above' : 'below'}">${esc(ev.dita)}</fing>`);
+          if (ev.rip === 'segno' || ev.rip === 'coda') controlli.push(`<repeatMark startid="#${dove}" staff="1" place="above" func="${ev.rip}"/>`);
           if (ev.orn) {
             for (const o of ev.orn) {
               if (o === 'corona') controlli.push(`<fermata startid="#${dove}" place="${r === 1 ? 'below' : 'above'}"/>`);
               if (o === 'trillo') controlli.push(`<trill startid="#${dove}" place="above"/>`);
               if (o === 'mordente') controlli.push(`<mordent startid="#${dove}" place="above"/>`);
               if (o === 'gruppetto') controlli.push(`<turn startid="#${dove}" place="above"/>`);
+              if (o === 'mordenteSup') controlli.push(`<mordent startid="#${dove}" place="above" form="upper"/>`);
+              if (o === 'gruppettoInv') controlli.push(`<turn startid="#${dove}" place="above" form="lower"/>`);
+              if (o === 'respiro') controlli.push(`<breath tstamp="${'0'}" startid="#${dove}" staff="${r + 1}"/>`.replace(' tstamp="0"', ''));
+              if (o === 'cesura') controlli.push(`<caesura startid="#${dove}" staff="${r + 1}"/>`);
               if (o === 'arpeggio' && !ev.pausa) controlli.push(`<arpeg plist="${ev.note.map((_, j) => `#${ev.id}-${j}`).join(' ')}"/>`);
             }
           }
         });
+        if (inTrave) righe.push('</beam>');
         if (inTerzina) righe.push('</tuplet>');
         righe.push('</layer>');
       };
@@ -481,11 +526,15 @@
         }
         posizione = occupato(eventi);
         let terz = 0;
-        eventi.forEach((ev) => {
+        const tr = travi(comp, b, eventi);
+        eventi.forEach((ev, kEv) => {
           const dirs = [];
           if (ev.diciTempo) dirs.push(`<direction placement="above"><direction-type><words font-weight="bold">${esc(ev.diciTempo.dicitura || '')}</words></direction-type><sound tempo="${ev.diciTempo.bpm}"/></direction>`);
           if (ev.din) dirs.push(`<direction placement="below"><direction-type><dynamics>${DIN_XML.has(ev.din) ? `<${ev.din}/>` : `<other-dynamics>${esc(ev.din)}</other-dynamics>`}</dynamics></direction-type></direction>`);
           if (ev.esp) dirs.push(`<direction placement="above"><direction-type><words font-style="italic">${esc(ev.esp)}</words></direction-type></direction>`);
+          if (ev.ped) dirs.push(`<direction placement="below"><direction-type><pedal type="${{ giu: 'start', su: 'stop', cambio: 'change' }[ev.ped]}" line="no"/></direction-type></direction>`);
+          if (ev.rip === 'segno') dirs.push('<direction placement="above"><direction-type><segno/></direction-type></direction>');
+          if (ev.rip === 'coda') dirs.push('<direction placement="above"><direction-type><coda/></direction-type></direction>');
           if (fInizio.has(ev.id)) dirs.push(`<direction placement="below"><direction-type><wedge type="${fInizio.get(ev.id) === 'dim' ? 'diminuendo' : 'crescendo'}"/></direction-type></direction>`);
           const staffTag = comp.righi.length > 1 ? `<staff>${r + 1}</staff>` : '';
           dirs.forEach((d) => out.push(d.replace('</direction>', `${staffTag}</direction>`)));
@@ -507,6 +556,7 @@
             parti.push(`<voice>${numVoce}</voice>`, tipo);
             if (n && visibili.has(idn)) parti.push(`<accidental>${{ '-2': 'flat-flat', '-1': 'flat', 0: 'natural', 1: 'sharp', 2: 'double-sharp' }[n.alt || 0]}</accidental>`);
             parti.push(tm, staffTag);
+            if (tr[kEv]) parti.push(`<beam number="1">${tr[kEv]}</beam>`);
             const nots = [];
             if (tieStop.has(idn)) nots.push('<tied type="stop"/>');
             if (tieStart.has(idn)) nots.push('<tied type="start"/>');
@@ -523,6 +573,11 @@
               if (o.includes('trillo')) orn.push('<trill-mark/>');
               if (o.includes('mordente')) orn.push('<mordent/>');
               if (o.includes('gruppetto')) orn.push('<turn/>');
+              if (o.includes('mordenteSup')) orn.push('<inverted-mordent/>');
+              if (o.includes('gruppettoInv')) orn.push('<inverted-turn/>');
+              if (o.includes('respiro')) nots.push('<articulations><breath-mark/></articulations>');
+              if (o.includes('cesura')) nots.push('<articulations><caesura/></articulations>');
+              if (ev.dita) nots.push(`<technical><fingering>${esc(ev.dita)}</fingering></technical>`);
               if (orn.length) nots.push(`<ornaments>${orn.join('')}</ornaments>`);
             }
             if (o2(ev) && n) nots.push('<arpeggiate/>');
@@ -800,7 +855,7 @@
 
   const api = {
     TPQ, PASSI, CHIAVI, DICITURE_TEMPO, ESPRESSIONI, DINAMICHE, ARTICOLAZIONI, ORNAMENTI, NOMI_DURATE, NOMI_PASSI,
-    nuova, nuovaBattuta, nuovoId, ticks, capacita, metroDi, armaturaDi, occupato,
+    PEDALI, nuova, nuovaBattuta, nuovoId, ticks, capacita, metroDi, armaturaDi, occupato,
     altDaArmatura, midiDi, daIndiceDiatonico, indiceDiatonico, daMidi, enarmonia, nomeNota,
     alterazioniVisibili, voce, haVoce2, vociDi, trova, sequenza, inserisci, elimina, pulisciCoda, aMei, aMusicXml, daMusicXml, intensita, puntoDi,
   };

@@ -138,7 +138,7 @@ const PAUSE = { 1: 'E4E3', 2: 'E4E4', 4: 'E4E5', 8: 'E4E6', 16: 'E4E7', 32: 'E4E
 const iconaPausa = (d) => glifo([{ g: PAUSE[d] }], { h: d <= 2 ? 12 : 28 });
 const ALT_GLIFI = { 1: 'E262', '-1': 'E260', 0: 'E261', 2: 'E263', '-2': 'E264' };
 const ARTIC_GLIFI = { acc: 'E4A1', stacc: 'E4A3', ten: 'E4A5', stacciss: 'E4A7', marc: 'E4AC', spicc: 'E4A9' };
-const ORN_GLIFI = { corona: 'E4C0', trillo: 'E566', mordente: 'E56D', gruppetto: 'E567' };
+const ORN_GLIFI = { corona: 'E4C0', trillo: 'E566', mordente: 'E56D', mordenteSup: 'E56C', gruppetto: 'E567', gruppettoInv: 'E568', respiro: 'E4CE', cesura: 'E4D1' };
 
 // ---------------------------------------------------------------- disegno
 function opzioniSchermo() {
@@ -172,9 +172,35 @@ function disegna() {
   segnaSospette();
 }
 function livello(b, r, v = 0) { return P.voce(S.comp.battute[b], r, v || 0); }
+// Cambiando voce il cursore resta nello stesso istante della battuta: se la nuova voce
+// non arriva fin lì, la si riempie di pause (così una nota della voce 2 si sovrappone
+// alla nota della voce 1 sotto cui si trova il cursore).
 function cambiaVoce(v) {
   const { b, r } = S.cursore;
-  S.cursore = { b, r, v, i: livello(b, r, v).length };
+  const da = livello(b, r, S.cursore.v || 0);
+  let t = 0;
+  for (let k = 0; k < Math.min(S.cursore.i, da.length); k++) t += P.ticks(da[k]);
+  // se è selezionata una nota, conta il suo inizio
+  const sel = selezionati()[0];
+  if (sel && sel.b === b && sel.r === r) {
+    const ev = livello(b, r, sel.v || 0);
+    t = 0;
+    for (let k = 0; k < sel.i; k++) t += P.ticks(ev[k]);
+  }
+  modifica(() => {
+    const a = livello(b, r, v);
+    let pos = 0, i = 0;
+    while (i < a.length && pos + 0.5 < t) { pos += P.ticks(a[i]); i++; }
+    if (pos + 0.5 < t) {
+      // pause fino all'istante del cursore
+      let resto = t - pos;
+      for (const d of [1, 2, 4, 8, 16, 32]) {
+        const tk = (4 / d) * 96;
+        while (resto + 0.5 >= tk) { a.splice(i, 0, { id: P.nuovoId(), d, p: 0, pausa: true }); i++; resto -= tk; }
+      }
+    }
+    S.cursore = { b, r, v, i };
+  });
   S.sel = []; S.selNota = null; S.modo = 'inserisci';
   evidenzia(); costruisciScheda();
 }
@@ -307,7 +333,24 @@ function aggiungiEvento(ev) {
     S.terzina -= 1;
     if (S.terzina === 0) ev.fineTerzina = true;
   }
-  S.cursore = P.inserisci(S.comp, S.cursore, ev, !!S.correzione);
+  // come sulla carta: una nota scritta sopra delle pause le sostituisce
+  // (invece di spingere avanti il resto della battuta)
+  const lv = livello(S.cursore.b, S.cursore.r, S.cursore.v || 0);
+  let serve = P.ticks(ev), k = S.cursore.i, tolte = 0;
+  while (serve > 0.5 && lv[k] && lv[k].pausa && !ev.grazia) {
+    serve -= P.ticks(lv[k]);
+    k++; tolte++;
+  }
+  const sopraPause = tolte > 0 && serve <= 0.5;
+  if (sopraPause) lv.splice(S.cursore.i, tolte);
+  S.cursore = P.inserisci(S.comp, S.cursore, ev, !!S.correzione || sopraPause);
+  if (sopraPause) {
+    let resto = -serve, dopo = S.cursore.i;
+    for (const d of [1, 2, 4, 8, 16, 32]) {
+      const tk = (4 / d) * 96;
+      while (resto + 0.5 >= tk) { lv.splice(dopo, 0, { id: P.nuovoId(), d, p: 0, pausa: true }); dopo++; resto -= tk; }
+    }
+  }
   S.sel = [ev.id];
   S.selNota = null;
   S.modo = 'inserisci';
@@ -502,6 +545,12 @@ function barraNota() {
   [2, 4, 8, 16, 32].forEach((d) => bt(iconaNota(d), () => { suSelezione((e) => { e.d = d; }); S.durata = d; }, P.NOMI_DURATE[d], sel.every((x) => x.ev.d === d) ? 'on' : ''));
   bt(glifo([{ cerchio: [0, 0, 60] }], { h: 8 }), () => suSelezione((e) => { e.p = e.p ? 0 : 1; }), 'Punto di valore', sel.every((x) => x.ev.p) ? 'on' : '');
   div();
+  bt('◀ scrivere prima', () => {
+    S.cursore = { b: t.b, r: t.r, v: t.v || 0, i: t.i };
+    S.sel = []; S.selNota = null; S.modo = 'inserisci';
+    evidenzia(); costruisciScheda();
+    avviso('La prossima nota andrà prima di questa');
+  }, 'Scrivere una nota prima di questa (anche a inizio battuta)', 'testo');
   bt('Copia', copia, 'Copiare (Ctrl+C), poi incollare dove si trova il cursore (Ctrl+V)', 'testo');
   bt('Duplica', duplica, 'Ripetere subito dopo (Ctrl+D)', 'testo');
   if (!pausa) bt('Pausa', () => suSelezione((e) => { e.pausa = true; delete e.note; delete e.art; delete e.orn; }), 'Trasformare in pausa', 'testo');
@@ -539,7 +588,7 @@ function rigoSottoIlPunto(x, y) {
   let migliore = null, dist = 1e9;
   document.querySelectorAll('#spartito g.measure').forEach((m) => {
     const rm = m.getBoundingClientRect();
-    if (x < rm.left - 4 || x > rm.right + 4) return;
+    if (x < rm.left || x > rm.right) return;
     const b = S.comp.battute.findIndex((bt) => bt.id === m.id);
     if (b < 0) return;
     m.querySelectorAll(':scope > g.staff').forEach((st, r) => {
@@ -590,12 +639,21 @@ function suTocco(e) {
   }
   const info = rigoSottoIlPunto(e.clientX, e.clientY);
   // tocco vicino a una nota (le teste sono piccole sul tablet): si seleziona la più vicina
-  const vicina = notaVicina(e.clientX, e.clientY, info, S.toccoInserisce ? 0.9 : 2.2);
+  const vicina = notaVicina(e.clientX, e.clientY, info, S.toccoInserisce ? 0.35 : 2.2);
   if (vicina) { suTocco({ target: vicina, shiftKey: e.shiftKey }); return; }
   if (!info) { if (S.sel.length) { S.sel = []; S.modo = 'inserisci'; evidenzia(); } return; }
-  const stessa = info.b === S.cursore.b && info.r === S.cursore.r;
   const v = info.r === S.cursore.r ? (S.cursore.v || 0) : 0;
-  if (!stessa) S.cursore = { b: info.b, r: info.r, v, i: livello(info.b, info.r, v).length };
+  // la nuova nota va nel punto toccato: prima delle note che stanno più a destra
+  const evs = livello(info.b, info.r, v);
+  let i = 0;
+  for (const x of evs) {
+    const el = elementoEvento(x);
+    if (!el) { i++; continue; }
+    const rr = el.getBoundingClientRect();
+    if (rr.left + rr.width / 2 < e.clientX) i++;
+    else break;
+  }
+  S.cursore = { b: info.b, r: info.r, v, i };
   S.sel = [];
   if (S.toccoInserisce) inserisciAltezza(altezzaDaY(info, e.clientY));
   else evidenzia();
@@ -731,8 +789,19 @@ function costruisciScheda() {
     metti(tasto('Legatura di portamento', legaturaPortamento, { titolo: 'Selezionare dalla prima all\'ultima nota (S)' }));
     metti(tasto('Acciaccatura', () => suSelezione((e) => { e.grazia = e.grazia === 'unacc' ? null : 'unacc'; if (e.grazia) e.d = 8; })));
     metti(tasto('Appoggiatura', () => suSelezione((e) => { e.grazia = e.grazia === 'acc' ? null : 'acc'; if (e.grazia) e.d = 8; })));
+    metti(sep());
+    // pedale di risonanza (si sente anche in riproduzione)
+    metti(tasto(glifo([{ g: 'E650' }], { h: 22 }), () => suSelezione((e) => { e.ped = e.ped === 'giu' ? null : 'giu'; }), { on: ev && ev.ped === 'giu', titolo: 'Abbassare il pedale su questa nota' }));
+    metti(tasto(glifo([{ g: 'E655' }], { h: 20 }), () => suSelezione((e) => { e.ped = e.ped === 'su' ? null : 'su'; }), { on: ev && ev.ped === 'su', titolo: 'Alzare il pedale su questa nota' }));
+    metti(tasto('Cambio ped.', () => suSelezione((e) => { e.ped = e.ped === 'cambio' ? null : 'cambio'; }), { on: ev && ev.ped === 'cambio', titolo: 'Alzare e riabbassare subito il pedale' }));
+    metti(sep());
+    // diteggiatura
+    ['1', '2', '3', '4', '5'].forEach((d) => metti(tasto(`<span class="dita">${d}</span>`, () => suSelezione((e) => { e.dita = e.dita === d ? null : d; }), { on: ev && ev.dita === d, titolo: `Diteggiatura ${d}` })));
+    metti(sep());
+    metti(tasto(glifo([{ g: 'E047' }], { h: 24 }), () => suSelezione((e) => { e.rip = e.rip === 'segno' ? null : 'segno'; }), { on: ev && ev.rip === 'segno', titolo: 'Segno (dal segno)' }));
+    metti(tasto(glifo([{ g: 'E048' }], { h: 24 }), () => suSelezione((e) => { e.rip = e.rip === 'coda' ? null : 'coda'; }), { on: ev && ev.rip === 'coda', titolo: 'Coda' }));
     metti(tasto('Togli segni', () => suSelezione((e) => {
-      e.art = []; e.orn = []; e.din = null; e.esp = null; e.diciTempo = null; e.grazia = null;
+      e.art = []; e.orn = []; e.din = null; e.esp = null; e.diciTempo = null; e.grazia = null; e.ped = null; e.dita = null; e.rip = null;
       S.comp.legature = S.comp.legature.filter((l) => l.da !== e.id && l.a !== e.id);
       S.comp.forcelle = S.comp.forcelle.filter((l) => l.da !== e.id && l.a !== e.id);
     })));
@@ -893,6 +962,28 @@ async function avviaEsecuzione() {
     eventi.push({ t: x.time, d: x.duration, p: x.pitch, id, v: vel.get(id) ?? 0.68 });
   }
   eventi.sort((a, b) => a.t - b.t);
+  // pedale di risonanza: le note suonate a pedale abbassato durano fino a quando lo si alza
+  const pedali = [];
+  S.comp.battute.forEach((bat) => bat.righi.concat(bat.v2 || []).forEach((lv) => (lv || []).forEach((e) => {
+    if (!e.ped) return;
+    const x = eventi.find((q) => q.id === `${e.id}-0` || q.id === e.id);
+    if (x) pedali.push({ t: x.t, ped: e.ped });
+  })));
+  if (pedali.length) {
+    pedali.sort((a, b) => a.t - b.t);
+    const fineBrano = Math.max(...eventi.map((q) => q.t + q.d));
+    const tratti = [];
+    let giu = null;
+    for (const p of pedali) {
+      if ((p.ped === 'su' || p.ped === 'cambio') && giu != null) { tratti.push([giu, p.t]); giu = null; }
+      if (p.ped === 'giu' || p.ped === 'cambio') giu = p.t;
+    }
+    if (giu != null) tratti.push([giu, fineBrano]);
+    for (const q of eventi) {
+      const tr = tratti.find(([a, z]) => q.t >= a - 1 && q.t < z);
+      if (tr) q.d = Math.max(q.d, tr[1] - q.t);
+    }
+  }
   // (la funzione può restituire lo stesso elenco: si copia prima di svuotarlo)
   const abbelliti = Ornamenti.espandiAbbellimenti(tk, eventi).slice();
   eventi.length = 0;
