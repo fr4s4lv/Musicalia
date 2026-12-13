@@ -1,0 +1,271 @@
+{
+  "flauto": {
+    "descrizione": [
+      "Il flauto traverso moderno è un tubo cilindrico di metallo (argento, oro, o lega di nichel argentato) lungo circa 67 centimetri, che si tiene orizzontalmente verso destra. È diviso in tre parti: la testata, con il foro di imboccatura e la piastra su cui poggia il labbro inferiore; il corpo, con la maggior parte delle chiavi; il trombino, con le chiavi delle note più gravi.",
+      "Il flauto non ha ancia: il suonatore soffia un sottile getto d'aria contro lo spigolo del foro di imboccatura, che lo divide facendo vibrare la colonna d'aria nel tubo. Le chiavi, collegate fra loro da un complesso sistema di assi e molle, aprono e chiudono i fori per cambiare la lunghezza della colonna d'aria."
+    ],
+    "suono": [
+      "Il suono è limpido, agile e luminoso. L'estensione va dal Do4 (o dal Si3 con il trombino lungo) al Do7 e oltre. Il registro grave è morbido e velato, quello medio dolce e cantabile, quello acuto brillante e penetrante, capace di emergere sopra tutta l'orchestra."
+    ],
+    "tecnica": [
+      "Il flautista controlla l'intonazione e il timbro con la forma delle labbra, la direzione e la velocità dell'aria. Le note acute si ottengono «spingendo» l'aria più veloce, così che la colonna vibri su armonici superiori. Tra le tecniche moderne ci sono il frullato (facendo vibrare la lingua come una «r»), i suoni armonici, i multifonici e il soffio sonoro."
+    ],
+    "storia": [
+      "Il flauto è fra gli strumenti più antichi dell'umanità: flauti ricavati da ossa di avvoltoio e da avorio di mammut, trovati nelle grotte della Germania meridionale, hanno circa 40.000 anni. Il flauto traverso compare in Europa nel Medioevo; nel Rinascimento si suonava in famiglie di diverse taglie.",
+      "Alla corte di Luigi XIV la famiglia Hotteterre creò il traverso barocco, di legno, conico e con una sola chiave, per cui scrissero Bach, Telemann, Vivaldi e Federico il Grande, re di Prussia e flautista, con il suo maestro Johann Joachim Quantz. Nel 1847 l'orafo e flautista bavarese Theobald Böhm brevettò il flauto moderno, cilindrico, in metallo e con un sistema di chiavi che permetteva fori grandi nella posizione acusticamente corretta.",
+      "Il flauto apre il «Preludio al pomeriggio di un fauno» di Debussy (1894), uno dei brani che hanno inaugurato la musica moderna, e ha un repertorio solistico vastissimo, da Mozart a Varèse."
+    ],
+    "curiosita": [
+      "Il flauto è uno dei pochi fiati a non avere un'ancia: tecnicamente è un «aerofono a spigolo», come il flauto dolce e il flauto di Pan.",
+      "Böhm era anche un esperto di metallurgia: fece molte prove sull'effetto del materiale del tubo sul suono, una questione che i flautisti discutono ancora oggi."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tappo", "descrizione": "chiude la testata; la sua posizione influisce sull'intonazione."},
+      {"n": 2, "nome": "Foro d'imboccatura e piastra", "descrizione": "dove nasce il suono."},
+      {"n": 3, "nome": "Testata", "descrizione": "leggermente conica, si regola sfilandola per accordare."},
+      {"n": 4, "nome": "Corpo", "descrizione": "la parte centrale con le chiavi principali."},
+      {"n": 5, "nome": "Chiavi", "descrizione": "tamponi che chiudono i fori, aperti o «a piattello»."},
+      {"n": 6, "nome": "Meccanica", "descrizione": "assi, molle e leve che collegano le chiavi."},
+      {"n": 7, "nome": "Trombino", "descrizione": "con le chiavi delle note più gravi."}
+    ]
+  },
+  "ottavino": {
+    "descrizione": [
+      "L'ottavino è un piccolo flauto traverso, lungo circa la metà del flauto, che suona un'ottava sopra. Può essere di metallo, di legno (spesso di granatiglia) o di materiali sintetici. La sua musica si scrive un'ottava sotto i suoni reali, per evitare troppi tagli addizionali.",
+      "Il meccanismo è quello del flauto Böhm, in versione miniaturizzata: le chiavi sono più piccole e vicine tra loro."
+    ],
+    "suono": [
+      "È lo strumento più acuto dell'orchestra: arriva fino al Do8, la stessa nota più alta del pianoforte. Il suono è squillante e penetrante, capace di superare un'intera orchestra in fortissimo, ma nel registro grave sa essere sorprendentemente dolce e misterioso."
+    ],
+    "tecnica": [
+      "Si suona come il flauto, ma l'imboccatura è più piccola e richiede grande precisione: un minimo errore di intonazione nel registro acuto si sente moltissimo. Di solito è il secondo o terzo flautista dell'orchestra a passare all'ottavino quando serve."
+    ],
+    "storia": [
+      "Piccoli flauti acuti esistono da secoli nella musica militare, accanto al tamburo (il «piffero»). Nel Settecento in partiture come quelle di Vivaldi e Händel compare il «flautino», spesso un piccolo flauto dolce. L'ottavino entrò stabilmente nell'orchestra sinfonica con Beethoven, che lo usò nel finale della Quinta sinfonia (1808) per illuminare il trionfo conclusivo.",
+      "Nell'Ottocento divenne indispensabile per i colori brillanti, le tempeste e le scene militari: lo usarono Berlioz, Verdi, Čajkovskij (nello scherzo della Quarta sinfonia) e Šostakovič. Nella banda è celebre l'assolo dell'ottavino nella marcia «Stars and Stripes Forever» di John Philip Sousa."
+    ],
+    "curiosita": [
+      "Il nome italiano «ottavino» indica proprio il fatto che suona all'ottava sopra il flauto; in inglese si chiama «piccolo»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Foro d'imboccatura", "descrizione": "più piccolo di quello del flauto."},
+      {"n": 2, "nome": "Testata", "descrizione": "spesso conica."},
+      {"n": 3, "nome": "Corpo", "descrizione": "di legno o metallo."},
+      {"n": 4, "nome": "Chiavi", "descrizione": "sistema Böhm in miniatura."}
+    ]
+  },
+  "flauto-contralto": {
+    "descrizione": [
+      "Il flauto contralto è un flauto traverso più grande, intonato in Sol: suona una quarta sotto il flauto in Do. Il tubo è più largo e lungo, circa 86 centimetri; per renderlo più comodo esistono testate curve, che riportano le mani vicino al corpo.",
+      "La sua musica si scrive come se fosse un flauto normale e suona una quarta sotto: è quindi uno strumento traspositore."
+    ],
+    "suono": [
+      "Il suono è caldo, scuro e vellutato, soprattutto nel registro grave e medio, dove ha un fascino misterioso. Nel registro acuto perde invece brillantezza, ed è per questo che viene usato soprattutto per melodie basse e morbide."
+    ],
+    "tecnica": [
+      "Richiede molto più fiato del flauto e un'imboccatura più rilassata. Le chiavi sono le stesse del flauto, ma le distanze tra le dita sono maggiori."
+    ],
+    "storia": [
+      "Flauti traversi di diverse taglie esistevano già nel Rinascimento. Il flauto contralto moderno fu messo a punto dallo stesso Theobald Böhm verso il 1855, che lo considerava il suo strumento preferito.",
+      "Nel Novecento i compositori lo hanno usato per colori particolari: Ravel in «Daphnis et Chloé», Stravinskij nella «Sagra della primavera», Holst nei «Pianeti». È molto usato anche nelle orchestre di flauti e nella musica da film."
+    ],
+    "curiosita": [
+      "Esistono flauti ancora più gravi: il flauto basso, un'ottava sotto il flauto, e perfino il flauto contrabbasso, alto oltre due metri."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Foro d'imboccatura", "descrizione": "più ampio di quello del flauto."},
+      {"n": 2, "nome": "Testata", "descrizione": "dritta o curva."},
+      {"n": 3, "nome": "Corpo", "descrizione": "più largo e lungo."},
+      {"n": 4, "nome": "Chiavi", "descrizione": "sistema Böhm."},
+      {"n": 5, "nome": "Trombino", "descrizione": "con le chiavi delle note gravi."}
+    ]
+  },
+  "flauto-dolce": {
+    "descrizione": [
+      "Il flauto dolce si suona dritto davanti a sé, soffiando in un becco: l'aria passa in un canale stretto e si infrange su uno spigolo affilato, il labbro, visibile nella finestra sul davanti dello strumento. Ha sette fori davanti e uno dietro per il pollice, senza chiavi (tranne che nelle taglie grandi).",
+      "Esiste in una famiglia di taglie: sopranino, soprano, contralto, tenore, basso e oltre. Il contralto, in Fa, è quello solistico più importante; il soprano, in Do, è quello usato nelle scuole."
+    ],
+    "suono": [
+      "Il suono è dolce, puro e chiaro, con pochi armonici: da qui il nome. Il volume può variare poco, perché soffiare più forte fa crescere l'intonazione; l'espressione si ottiene con l'articolazione e gli ornamenti."
+    ],
+    "tecnica": [
+      "Le note si ottengono chiudendo i fori con i polpastrelli; il pollice sinistro, aprendo parzialmente il foro posteriore, permette di salire all'ottava superiore. La lingua articola le note con sillabe come «tu», «du» o «ru», e i diteggiature «a forcella» danno i semitoni."
+    ],
+    "storia": [
+      "Flauti a becco sono documentati in Europa dal Medioevo; il più antico esemplare quasi completo, trovato a Dordrecht nei Paesi Bassi, risale al Trecento. Nel Rinascimento si suonava in consort di diverse taglie; nel Barocco la famiglia Hotteterre lo rinnovò costruendolo in tre pezzi, con un suono più ricco.",
+      "Nel Settecento Händel, Telemann, Vivaldi e Bach scrissero per lui sonate e concerti; poi fu soppiantato dal flauto traverso. Lo riportò in vita Arnold Dolmetsch, che dal 1919 ne costruì nuovi esemplari; nel Novecento è diventato lo strumento musicale scolastico per eccellenza, mentre virtuosi come Frans Brüggen ne hanno rivelato tutte le possibilità."
+    ],
+    "curiosita": [
+      "In inglese si chiama «recorder», da un antico verbo che significava «cantare come un uccello»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Becco", "descrizione": "dove si soffia; contiene il canale dell'aria."},
+      {"n": 2, "nome": "Finestra e labbro", "descrizione": "lo spigolo su cui si forma il suono."},
+      {"n": 3, "nome": "Testata", "descrizione": "si sfila per accordare."},
+      {"n": 4, "nome": "Fori digitali", "descrizione": "sette fori sul davanti."},
+      {"n": 5, "nome": "Foro del pollice", "descrizione": "sul retro, serve anche per le note acute."},
+      {"n": 6, "nome": "Piede", "descrizione": "parte finale, girevole per comodità del mignolo."}
+    ]
+  },
+  "oboe": {
+    "descrizione": [
+      "L'oboe è un legno ad ancia doppia: due sottili lamelle di canna, legate su un piccolo tubo di metallo, vibrano l'una contro l'altra quando il suonatore vi soffia. Il corpo, di legno di granatiglia (ebano africano), ha una cameratura conica e termina con una piccola campana. È diviso in tre parti: corpo superiore, corpo inferiore e campana, con un elaborato sistema di chiavi.",
+      "Ogni oboista costruisce o rifinisce da sé le proprie ance, raschiando la canna con un coltello: è un lavoro paziente da cui dipende gran parte del suono."
+    ],
+    "suono": [
+      "Il suono è penetrante, nasale e molto espressivo, ricco di armonici: ha una qualità «vocale» che lo rende adatto alle melodie pastorali e malinconiche. L'estensione va dal Si♭3 al La6 circa. Per la sua intonazione stabile e il suono riconoscibile, in orchestra è l'oboe a dare il La per accordare."
+    ],
+    "tecnica": [
+      "L'ancia si tiene fra le labbra, che la stringono e la sostengono; la pressione del fiato è alta ma il flusso d'aria è piccolo, per cui l'oboista deve spesso espirare l'aria in eccesso prima di respirare di nuovo. Alcuni virtuosi usano la respirazione circolare per suonare senza interruzioni."
+    ],
+    "storia": [
+      "L'oboe deriva dalla ciaramella (o bombarda), un aerofono ad ancia doppia molto potente, usato nel Medioevo all'aperto. Verso il 1650, alla corte di Luigi XIV, musicisti come Jean Hotteterre e Michel Philidor crearono l'«hautbois» (legno alto, cioè acuto), più dolce e adatto all'interno, che si diffuse rapidamente in tutta Europa.",
+      "Nel Barocco l'oboe fu tra gli strumenti più amati: Bach gli affidò splendidi assoli nelle cantate, Vivaldi e Albinoni lo usarono nei concerti, e il concerto in Re minore di Alessandro Marcello è ancora oggi tra i più eseguiti. Mozart scrisse un concerto e un quartetto, Richard Strauss nel 1945 un celebre concerto. Ennio Morricone gli ha dedicato «Gabriel's Oboe», tema del film «Mission» (1986)."
+    ],
+    "curiosita": [
+      "Il nome «oboe» viene dal francese «hautbois», legno alto.",
+      "Un'ancia ben fatta dura solo qualche settimana di uso intenso: gli oboisti ne hanno sempre diverse pronte."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ancia doppia", "descrizione": "due lamelle di canna legate su un tubetto."},
+      {"n": 2, "nome": "Chiavi", "descrizione": "sistema complesso di leve e tamponi."},
+      {"n": 3, "nome": "Corpo inferiore", "descrizione": "con le chiavi per la mano destra."},
+      {"n": 4, "nome": "Corpo superiore", "descrizione": "con le chiavi per la mano sinistra."},
+      {"n": 5, "nome": "Campana", "descrizione": "piccola, svasata."}
+    ]
+  },
+  "corno-inglese": {
+    "descrizione": [
+      "Il corno inglese è l'oboe contralto: intonato in Fa, suona una quinta sotto l'oboe. È più lungo, ha l'ancia inserita su un tubetto di metallo ricurvo, l'esse, e soprattutto una campana a forma di pera, quasi chiusa, che gli dà il timbro velato caratteristico.",
+      "Nonostante il nome, non è inglese e non è un corno: l'origine del nome è incerta. Forse deriva da «cor anglé», corno angolato, per la forma piegata dei primi esemplari, poi frainteso in «anglais»."
+    ],
+    "suono": [
+      "Il suono è malinconico, scuro e intimo, più morbido e rotondo di quello dell'oboe: è la voce della nostalgia e della solitudine in tante pagine dell'Ottocento."
+    ],
+    "tecnica": [
+      "Si suona come l'oboe, ma l'ancia è più grande e l'aria necessaria maggiore. La musica è scritta come per un oboe e suona una quinta sotto: è uno strumento traspositore."
+    ],
+    "storia": [
+      "Il corno inglese nacque nel primo Settecento in Germania o in Austria, forse dall'oboe da caccia ricurvo usato da Bach nelle cantate. Divenne stabile nell'orchestra dell'Ottocento, quando i compositori cercavano colori nuovi.",
+      "È protagonista di pagine indimenticabili: il dialogo pastorale con l'oboe nella «Sinfonia fantastica» di Berlioz, il canto del pastore nel terzo atto del «Tristano e Isotta» di Wagner, l'introduzione del «Guglielmo Tell» di Rossini e il Largo della Sinfonia «Dal Nuovo Mondo» di Dvořák (1893), forse la melodia più famosa per corno inglese."
+    ],
+    "curiosita": [
+      "La melodia del Largo di Dvořák è diventata in America una canzone popolare, «Goin' Home», al punto che molti la credono uno spiritual tradizionale."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ancia doppia", "descrizione": "più grande di quella dell'oboe."},
+      {"n": 2, "nome": "Esse", "descrizione": "tubetto metallico ricurvo che porta l'ancia."},
+      {"n": 3, "nome": "Chiavi", "descrizione": "simili a quelle dell'oboe."},
+      {"n": 4, "nome": "Corpo", "descrizione": "più lungo di quello dell'oboe."},
+      {"n": 5, "nome": "Giunzione", "descrizione": "tra corpo superiore e inferiore."},
+      {"n": 6, "nome": "Campana a pera", "descrizione": "quasi chiusa, dà il timbro velato."}
+    ]
+  },
+  "clarinetto": {
+    "descrizione": [
+      "Il clarinetto è un legno ad ancia semplice: una lamella di canna, fissata con una legatura al bocchino, vibra contro di esso. Il corpo, in granatiglia, ha una cameratura cilindrica, ed è composto da cinque parti: bocchino, barilotto, corpo superiore, corpo inferiore e campana. I clarinetti più usati sono in Si♭ e in La.",
+      "Il tubo cilindrico chiuso a un'estremità fa sì che il clarinetto, quando si «salta» al registro superiore, salga di una dodicesima invece che di un'ottava: per questo ha una chiave apposita, la chiave di registro, e una diteggiatura diversa da quella degli altri legni."
+    ],
+    "suono": [
+      "Ha una delle estensioni più ampie fra i fiati, circa quattro ottave, e una grande varietà di colori. Il registro grave, detto «chalumeau», è scuro e caldo; quello medio, il «clarinetto» o clarino, è luminoso e cantabile; gli acuti sono brillanti e squillanti. Può suonare pianissimo quasi dal nulla: il suo «pianissimo» è tra i più delicati dell'orchestra."
+    ],
+    "tecnica": [
+      "Il labbro inferiore copre i denti e sostiene l'ancia, quello superiore si chiude sul bocchino. Il clarinetto si presta a passaggi agili, arpeggi su tutta l'estensione e a effetti come il glissando, celebre nell'attacco della «Rhapsody in Blue» di Gershwin (1924)."
+    ],
+    "storia": [
+      "Il clarinetto fu inventato verso il 1700 a Norimberga dal costruttore Johann Christoph Denner, che perfezionò lo «chalumeau», un semplice strumento ad ancia semplice, aggiungendo la chiave di registro. Il nome viene da «clarino», la tromba acuta barocca, di cui imitava il suono nel registro alto.",
+      "Mozart se ne innamorò e scrisse per il clarinettista Anton Stadler il Quintetto K 581 e il Concerto K 622, capolavori del repertorio. Nell'Ottocento il sistema di chiavi fu perfezionato da Hyacinthe Klosé e Louis-Auguste Buffet adattando le idee di Böhm. Weber, Brahms e Debussy scrissero per lui pagine fondamentali; nel Novecento fu tra i protagonisti del jazz e dello swing, con Benny Goodman e Artie Shaw, e della musica klezmer."
+    ],
+    "curiosita": [
+      "Nelle bande italiane il clarinetto ha il ruolo che in orchestra spetta ai violini: porta le melodie principali.",
+      "Esiste una famiglia intera di clarinetti, dal piccolo clarinetto in Mi♭ al clarinetto contrabbasso."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ancia", "descrizione": "lamella di canna che vibra contro il bocchino."},
+      {"n": 2, "nome": "Bocchino e legatura", "descrizione": "la legatura fissa l'ancia al bocchino."},
+      {"n": 3, "nome": "Barilotto", "descrizione": "si sfila leggermente per accordare."},
+      {"n": 4, "nome": "Corpo superiore", "descrizione": "per la mano sinistra, con la chiave di registro."},
+      {"n": 5, "nome": "Corpo inferiore", "descrizione": "per la mano destra."},
+      {"n": 6, "nome": "Campana", "descrizione": "irradia soprattutto le note più gravi."}
+    ]
+  },
+  "clarinetto-basso": {
+    "descrizione": [
+      "Il clarinetto basso suona un'ottava sotto il clarinetto in Si♭. Il tubo, lungo quasi il doppio, è ripiegato in alto con un collo metallico ricurvo che porta il bocchino, e in basso termina con una campana di metallo rivolta verso l'alto, come quella di un sassofono. Si suona seduti, appoggiandolo a terra con un puntale.",
+      "Molti strumenti moderni scendono fino al Do grave, un'ottava sotto la nota più bassa del clarinetto in Si♭."
+    ],
+    "suono": [
+      "Il suono è profondo, cupo e vellutato nel registro grave, misterioso e scuro, e diventa caldo e cantabile salendo. È capace di sonorità quasi impercettibili e di bassi potenti."
+    ],
+    "tecnica": [
+      "Si suona con la stessa diteggiatura del clarinetto, ma richiede più aria e un'imboccatura più morbida. Nel jazz si usano anche effetti espressivi come i suoni multipli e i salti molto ampi."
+    ],
+    "storia": [
+      "I primi tentativi di clarinetti gravi risalgono al Settecento. Il modello moderno si deve in gran parte ad Adolphe Sax, che nel 1838 brevettò un clarinetto basso migliorato, prima di inventare il sassofono. Meyerbeer lo usò in un celebre assolo nell'opera «Gli Ugonotti» (1836), e Wagner ne fece una voce importante della sua orchestra.",
+      "Nel Novecento compositori come Stravinskij, Schönberg e Šostakovič lo hanno usato spesso, e nel jazz Eric Dolphy lo ha reso uno strumento solista dalle possibilità sorprendenti."
+    ],
+    "curiosita": [
+      "Nella «Danza della fata confetto» dello Schiaccianoci di Čajkovskij, il clarinetto basso risponde alla celesta con brevi scale discendenti."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino e ancia", "descrizione": "più grandi di quelli del clarinetto."},
+      {"n": 2, "nome": "Collo ricurvo", "descrizione": "tubo metallico che porta il bocchino verso il suonatore."},
+      {"n": 3, "nome": "Corpo con chiavi", "descrizione": "lungo, con chiavi a piattello."},
+      {"n": 4, "nome": "Campana", "descrizione": "di metallo, rivolta verso l'alto."},
+      {"n": 5, "nome": "Puntale", "descrizione": "appoggia lo strumento a terra."}
+    ]
+  },
+  "fagotto": {
+    "descrizione": [
+      "Il fagotto è il basso della famiglia dei legni. Il suo tubo conico, lungo circa 2,5 metri, è ripiegato su se stesso: parte dall'ancia doppia, montata su un tubetto metallico curvo (l'esse), scende nell'ala, arriva al piede (detto anche «stivale»), dove il tubo fa un'inversione a U, risale nella canna lunga e termina nella campana in alto.",
+      "È di legno d'acero e ha oltre venti chiavi, ma alcune note si ottengono ancora chiudendo i fori direttamente con le dita."
+    ],
+    "suono": [
+      "L'estensione va dal Si♭1 al Mi5 circa. Il suono è caldo e scuro nel registro grave, nobile e cantabile nel medio, teso e struggente negli acuti. Ha anche una vena comica, con gli staccati e i salti grotteschi che molti compositori hanno sfruttato."
+    ],
+    "tecnica": [
+      "Si suona seduti, con lo strumento sostenuto da una cinghia o da un appoggio. Il pollice della mano sinistra gestisce da solo nove chiavi, uno dei compiti più complessi di tutti i fiati. Come l'oboista, il fagottista costruisce da sé le proprie ance."
+    ],
+    "storia": [
+      "Il fagotto deriva dalla dulciana, uno strumento rinascimentale ricavato da un solo blocco di legno in cui erano scavati due canali paralleli. Verso la metà del Seicento, in Francia, fu costruito in più pezzi, e prese forma il fagotto barocco.",
+      "Vivaldi gli dedicò ben 39 concerti e Mozart, a diciotto anni, un concerto K 191. Nell'Ottocento due sistemi si contesero il primato: quello francese (Buffet) e quello tedesco perfezionato da Heckel, oggi il più diffuso. Nel Novecento l'assolo acutissimo che apre la «Sagra della primavera» di Stravinskij (1913) ne ha mostrato un volto nuovo, e in «Pierino e il lupo» di Prokof'ev il fagotto è la voce del nonno."
+    ],
+    "curiosita": [
+      "Nell'«Apprendista stregone» di Paul Dukas, reso celebre dal film «Fantasia» di Disney, il fagotto dà voce alle scope incantate."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ancia doppia", "descrizione": "più grande di quella dell'oboe."},
+      {"n": 2, "nome": "Esse", "descrizione": "tubetto metallico curvo."},
+      {"n": 3, "nome": "Ala", "descrizione": "la canna più corta, per la mano sinistra."},
+      {"n": 4, "nome": "Canna lunga", "descrizione": "la parte che risale verso la campana."},
+      {"n": 5, "nome": "Campana", "descrizione": "in cima allo strumento."},
+      {"n": 6, "nome": "Piede", "descrizione": "lo «stivale», dove il tubo si ripiega."}
+    ]
+  },
+  "controfagotto": {
+    "descrizione": [
+      "Il controfagotto suona un'ottava sotto il fagotto ed è lo strumento più grave dell'orchestra. Il suo tubo conico, lungo quasi sei metri, è ripiegato quattro volte; la campana è rivolta verso il basso e lo strumento poggia a terra su un puntale. La nota più grave è il Si♭0 (o il La0 nei modelli più estesi), la stessa del tasto più basso del pianoforte."
+    ],
+    "suono": [
+      "Il suono è profondissimo, scuro e un po' ruvido: nelle note più gravi si sente quasi più come una vibrazione che come una nota. Dà fondamenta all'orchestra e può avere effetti grotteschi o minacciosi."
+    ],
+    "tecnica": [
+      "Richiede un grande volume d'aria ma una pressione moderata; la musica si scrive un'ottava sopra i suoni reali. In genere è affidato a un fagottista dell'orchestra."
+    ],
+    "storia": [
+      "Fagotti doppi esistevano già nel Seicento. Händel li usò in alcune opere celebrative, e Haydn nell'«Oratorio della Creazione». Beethoven lo scelse per il finale della Quinta e per la Nona sinfonia, Brahms nella Prima sinfonia. Il modello moderno fu messo a punto dalla ditta tedesca Heckel negli anni Settanta-Ottanta dell'Ottocento.",
+      "Ravel gli affidò la voce della Bestia nel dialogo con la Bella in «Ma mère l'Oye», e nel Concerto per la mano sinistra lo fece emergere all'inizio dal profondo dell'orchestra."
+    ],
+    "curiosita": [
+      "Se lo si raddrizzasse, il tubo del controfagotto sarebbe alto quanto una casa di due piani."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ancia doppia", "descrizione": "grande, montata sull'esse."},
+      {"n": 2, "nome": "Esse", "descrizione": "tubetto metallico curvo."},
+      {"n": 3, "nome": "Tubi ripiegati", "descrizione": "quattro tratti paralleli di legno."},
+      {"n": 4, "nome": "Chiavi", "descrizione": "molto distanti fra loro."},
+      {"n": 5, "nome": "Campana", "descrizione": "rivolta verso il basso."},
+      {"n": 6, "nome": "Puntale", "descrizione": "appoggia lo strumento a terra."}
+    ]
+  }
+}

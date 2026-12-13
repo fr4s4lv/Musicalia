@@ -1,0 +1,190 @@
+{
+  "tromba": {
+    "descrizione": [
+      "La tromba è il più acuto degli ottoni dell'orchestra. È un tubo di ottone lungo circa 1,48 metri (nella tromba in Si♭), in gran parte cilindrico, ripiegato in un anello allungato e terminante in una campana svasata. Il suono nasce dalle labbra del trombettista, che vibrano dentro un bocchino a coppa.",
+      "Tre pistoni, premuti dalle dita della mano destra, deviano l'aria in tratti di tubo aggiuntivi, allungando il percorso e abbassando la nota di un semitono, un tono o un tono e mezzo; combinandoli si ottengono tutte le note della scala."
+    ],
+    "suono": [
+      "Il suono è brillante, squillante ed eroico, adatto ai segnali e alle fanfare, ma la tromba sa anche essere morbida e lirica. Con le sordine (coni che si infilano nella campana) cambia colore: dal suono metallico della sordina «straight» al «wah-wah» della sordina «harmon» tipica del jazz."
+    ],
+    "tecnica": [
+      "Senza premere i pistoni, la tromba produce solo la serie degli armonici naturali: il trombettista sceglie quale suonare variando la tensione delle labbra e la pressione dell'aria. I pistoni riempiono gli spazi fra un armonico e l'altro. Le note acute richiedono labbra forti e allenate; la lingua articola staccati semplici, doppi e tripli."
+    ],
+    "storia": [
+      "Trombe di bronzo e d'argento furono trovate nella tomba di Tutankhamon e risuonarono di nuovo in una trasmissione radio nel 1939. Per secoli la tromba, senza pistoni, fu lo strumento delle cerimonie, delle corti e delle battaglie. Nel Barocco i trombettisti specializzati nel registro acutissimo (il «clarino») suonavano parti virtuosistiche, come nel Secondo concerto brandeburghese di Bach.",
+      "Nel 1796 Haydn scrisse il suo Concerto per una tromba a chiavi inventata da Anton Weidinger. Nel 1818 Heinrich Stölzel e Friedrich Blühmel brevettarono i pistoni, che resero la tromba uno strumento cromatico. Nel Novecento divenne la regina del jazz, con Louis Armstrong, Dizzy Gillespie, Miles Davis e Chet Baker."
+    ],
+    "curiosita": [
+      "Per suonare la tromba si usa solo l'1–2% dell'aria che si mette nei polmoni: la difficoltà non è il fiato, ma la forza e il controllo delle labbra."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino", "descrizione": "a coppa, dove vibrano le labbra."},
+      {"n": 2, "nome": "Canneggio d'imboccatura", "descrizione": "il primo tratto di tubo."},
+      {"n": 3, "nome": "Pistoni", "descrizione": "tre valvole che allungano il tubo."},
+      {"n": 4, "nome": "Pompa d'accordatura", "descrizione": "si sfila per intonare lo strumento."},
+      {"n": 5, "nome": "Campana", "descrizione": "irradia il suono in avanti."},
+      {"n": 6, "nome": "Ritorte", "descrizione": "le curve del tubo."}
+    ]
+  },
+  "cornetta": {
+    "descrizione": [
+      "La cornetta somiglia a una tromba più corta e compatta: ha lo stesso numero di pistoni e la stessa intonazione in Si♭, ma il tubo è avvolto più strettamente ed è in proporzione più conico, con un bocchino più profondo.",
+      "Queste differenze le danno un suono più morbido e un'emissione più agile."
+    ],
+    "suono": [
+      "Il suono è caldo, rotondo e cantabile, meno squillante di quello della tromba: è adatto alle melodie liriche e ai passaggi veloci e brillanti."
+    ],
+    "tecnica": [
+      "Si suona come la tromba. La sua leggerezza la rende particolarmente agile, ed è stata a lungo lo strumento preferito dei virtuosi dell'Ottocento per variazioni e pezzi di bravura."
+    ],
+    "storia": [
+      "La cornetta nacque in Francia negli anni Venti dell'Ottocento, aggiungendo i pistoni al corno di posta, il piccolo corno usato dai postiglioni. Per gran parte dell'Ottocento fu più popolare della tromba, nelle bande e nei teatri: il francese Jean-Baptiste Arban, virtuoso e didatta, pubblicò nel 1864 un metodo ancora oggi usato da tutti i trombettisti.",
+      "Nel jazz delle origini fu lo strumento di King Oliver, del giovane Louis Armstrong e di Bix Beiderbecke. È tuttora la voce principale delle brass band inglesi."
+    ],
+    "curiosita": [
+      "Stravinskij usò la cornetta nell'«Histoire du soldat» (1918) e nella prima versione di «Petruška»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino", "descrizione": "più profondo di quello della tromba."},
+      {"n": 2, "nome": "Canneggio d'imboccatura", "descrizione": "il primo tratto di tubo."},
+      {"n": 3, "nome": "Pistoni", "descrizione": "tre valvole."},
+      {"n": 4, "nome": "Pompa d'accordatura", "descrizione": "per intonare."},
+      {"n": 5, "nome": "Campana", "descrizione": "più piccola di quella della tromba."},
+      {"n": 6, "nome": "Ritorte", "descrizione": "tubo avvolto in modo compatto."}
+    ]
+  },
+  "flicorno": {
+    "descrizione": [
+      "Il flicorno soprano (in inglese flugelhorn) è un ottone in Si♭ con la stessa estensione della tromba, ma con un tubo nettamente conico e una campana molto più ampia. Ha tre pistoni e un bocchino profondo, a forma di imbuto.",
+      "In Italia «flicorno» indica una famiglia intera di ottoni conici usati nelle bande: soprano, contralto, tenore, baritono e basso."
+    ],
+    "suono": [
+      "Il suono è morbido, scuro e vellutato, molto più dolce di quello della tromba: è ideale per le ballate e le melodie intime."
+    ],
+    "tecnica": [
+      "Si suona come la tromba, con un'emissione più morbida; non è adatto agli acuti estremi e agli attacchi aggressivi, ma eccelle nel legato e nelle sfumature."
+    ],
+    "storia": [
+      "Il flicorno deriva dal «Bügelhorn», il corno da segnale usato dalla fanteria tedesca. Con l'invenzione dei pistoni, negli anni Trenta dell'Ottocento, divenne uno strumento cromatico e si diffuse nelle bande militari. In Italia la famiglia dei flicorni fu perfezionata nell'Ottocento e divenne la base delle bande musicali.",
+      "Nel jazz è stato usato da Art Farmer, Clark Terry e Miles Davis; il suo brano più famoso è «Feels So Good» di Chuck Mangione (1977). Vaughan Williams lo inserì nella Nona sinfonia."
+    ],
+    "curiosita": [
+      "Il nome deriva dal tedesco «Flügel», ala: si dice perché i suonatori di segnali stavano alle ali dello schieramento."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino", "descrizione": "profondo, a imbuto."},
+      {"n": 2, "nome": "Canneggio d'imboccatura", "descrizione": "il primo tratto di tubo."},
+      {"n": 3, "nome": "Pistoni", "descrizione": "tre valvole."},
+      {"n": 4, "nome": "Pompa d'accordatura", "descrizione": "per intonare."},
+      {"n": 5, "nome": "Campana", "descrizione": "molto ampia."},
+      {"n": 6, "nome": "Ritorte", "descrizione": "tubo conico avvolto."}
+    ]
+  },
+  "trombone": {
+    "descrizione": [
+      "Il trombone è l'unico ottone dell'orchestra che cambia la lunghezza del tubo senza valvole: usa una coulisse, due tubi a U che scorrono uno dentro l'altro. Allungando il braccio, il trombonista allunga il tubo e abbassa la nota. Le posizioni della coulisse sono sette, ciascuna mezzo tono sotto la precedente.",
+      "Il trombone tenore è in Si♭; il trombone basso ha un tubo più largo e una o due valvole aggiuntive per le note più gravi. Spesso anche il tenore ha una valvola che ne estende i bassi."
+    ],
+    "suono": [
+      "Il suono è nobile, pieno e solenne: può essere caldo e vellutato nel piano o maestoso e potente nel forte. Grazie alla coulisse il trombone può scivolare con continuità da una nota all'altra, il glissando, effetto molto usato nel jazz e nella musica da film."
+    ],
+    "tecnica": [
+      "La mano sinistra sostiene lo strumento, la destra muove la coulisse. Come negli altri ottoni, per ogni posizione si possono suonare diversi armonici variando la tensione delle labbra. Il legato richiede abilità: la lingua deve articolare leggermente per evitare glissandi involontari fra le note."
+    ],
+    "storia": [
+      "Il trombone nacque nel Quattrocento in Borgogna, da una tromba a coulisse; il nome italiano significa semplicemente «grande tromba». Nel Rinascimento e nel Barocco il «sackbut» accompagnava le voci nelle chiese e nelle cerimonie civiche, e Monteverdi lo usò per evocare gli Inferi nell'«Orfeo».",
+      "Per secoli fu legato alla musica sacra: Mozart gli affidò il celebre assolo del «Tuba mirum» nel Requiem. Beethoven lo portò nella sinfonia con il finale della Quinta (1808), e da allora è stato una presenza costante dell'orchestra. Nel jazz Kid Ory, Tommy Dorsey e J. J. Johnson ne hanno mostrato l'agilità e la cantabilità."
+    ],
+    "curiosita": [
+      "La coulisse del trombone è l'antenato più diretto dei tromboni a pistoni, che si usavano un tempo nelle bande italiane."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino", "descrizione": "a coppa, più grande di quello della tromba."},
+      {"n": 2, "nome": "Coulisse", "descrizione": "i due tubi mobili che allungano lo strumento."},
+      {"n": 3, "nome": "Tiranti", "descrizione": "le traverse per impugnare la coulisse."},
+      {"n": 4, "nome": "Curva della coulisse", "descrizione": "l'estremità a U, spesso con una chiave per l'acqua di condensa."},
+      {"n": 5, "nome": "Pompa d'accordatura", "descrizione": "nella sezione della campana."},
+      {"n": 6, "nome": "Campana", "descrizione": "ampia, rivolta in avanti."}
+    ]
+  },
+  "corno": {
+    "descrizione": [
+      "Il corno è un ottone con un lungo tubo conico, circa 3,7 metri nel corno in Fa, avvolto in spirale e terminante in una campana molto ampia. Oggi si usa soprattutto il corno doppio in Fa e Si♭, inventato nel 1897 dal tedesco Fritz Kruspe: una quarta valvola, azionata dal pollice, passa da un sistema di tubi all'altro.",
+      "Le valvole sono di solito rotative, mosse da palette, e il bocchino è a forma di imbuto. Il cornista tiene la mano destra dentro la campana, che usa per correggere l'intonazione e modificare il timbro."
+    ],
+    "suono": [
+      "Il suono è rotondo, morbido e nobile, capace di fondersi sia con i legni sia con gli ottoni: per questo il corno fa parte anche del quintetto di fiati. Nel forte diventa squillante ed eroico; con la mano chiusa nella campana si ottiene un suono «chiuso» e metallico, molto suggestivo."
+    ],
+    "tecnica": [
+      "Il corno suona nella regione alta della serie degli armonici, dove le note sono molto vicine fra loro: centrare la nota giusta è difficile, ed è per questo che il corno è considerato uno degli strumenti più ardui. La mano nella campana, se usata con abilità, permette di correggere l'intonazione di ogni nota."
+    ],
+    "storia": [
+      "Il corno deriva dai corni da caccia, che nel Seicento si avvolsero in grandi spirali per poterli portare a tracolla. Il corno naturale, senza valvole, poteva suonare solo gli armonici: verso il 1750 il cornista di Dresda Anton Joseph Hampel scoprì che, inserendo la mano nella campana, poteva ottenere anche le altre note.",
+      "Mozart scrisse quattro concerti per l'amico cornista Joseph Leutgeb, punteggiando le partiture di scherzi. Le valvole, inventate verso il 1814, resero il corno pienamente cromatico; Wagner, Brahms, Mahler e Richard Strauss (figlio di un cornista) ne fecero una delle voci più caratteristiche dell'orchestra romantica. Il tema del corno in «Till Eulenspiegel» di Strauss è fra i passi più celebri."
+    ],
+    "curiosita": [
+      "In inglese si chiama «French horn», ma i francesi lo chiamano semplicemente «cor».",
+      "Ricordo della caccia: in molte opere il corno evoca ancora boschi, battute di caccia e paesaggi lontani."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino", "descrizione": "a imbuto."},
+      {"n": 2, "nome": "Canneggio d'imboccatura", "descrizione": "il primo tratto di tubo."},
+      {"n": 3, "nome": "Valvole rotative", "descrizione": "deviano l'aria nei tubi aggiuntivi."},
+      {"n": 4, "nome": "Palette", "descrizione": "le leve delle valvole, mosse dalla mano sinistra."},
+      {"n": 5, "nome": "Tubi avvolti", "descrizione": "quasi quattro metri di tubo conico."},
+      {"n": 6, "nome": "Campana", "descrizione": "molto ampia; ospita la mano destra."}
+    ]
+  },
+  "tuba": {
+    "descrizione": [
+      "La tuba è il più grave degli ottoni. Ha un tubo largo e conico, lungo da 4 a 6 metri secondo il modello (in Fa, Mi♭, Do o Si♭), avvolto in forma ovale, con una grande campana rivolta verso l'alto. Ha da tre a sei valvole, a pistoni o rotative, e un grande bocchino.",
+      "In orchestra di solito c'è una sola tuba, che fa da basso alla sezione degli ottoni."
+    ],
+    "suono": [
+      "Il suono è profondo, rotondo e morbido, sorprendentemente agile per uno strumento così grande. Nel forte è potente e solenne, nel piano dolce e quasi vellutato; a volte i compositori l'hanno usata con effetti comici o grotteschi."
+    ],
+    "tecnica": [
+      "Si suona seduti, con lo strumento appoggiato sulle ginocchia o su un supporto. Richiede un grande volume d'aria e labbra morbide. Le valvole aggiuntive servono a migliorare l'intonazione e a scendere nel registro più grave."
+    ],
+    "storia": [
+      "La tuba fu brevettata a Berlino nel 1835 da Wilhelm Wieprecht, direttore delle bande militari prussiane, e dal costruttore Johann Gottfried Moritz. Sostituì gradualmente l'oficleide, un ottone a chiavi usato da Berlioz e Mendelssohn. Wagner ne fece largo uso e fece costruire anche le «tube wagneriane», ibride fra corno e tuba.",
+      "Nel Novecento Ravel le affidò l'assolo di «Bydło», il carro di buoi, nell'orchestrazione dei «Quadri di un'esposizione», e Vaughan Williams nel 1954 le dedicò un concerto. Nelle bande americane si usa il sousafono, una tuba avvolta intorno al corpo, ideato per le marce di John Philip Sousa."
+    ],
+    "curiosita": [
+      "Il nome «tuba» in latino indicava la tromba diritta degli antichi Romani."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino", "descrizione": "grande e profondo."},
+      {"n": 2, "nome": "Valvole", "descrizione": "da tre a sei, a pistoni o rotative."},
+      {"n": 3, "nome": "Pompa d'accordatura", "descrizione": "per intonare lo strumento."},
+      {"n": 4, "nome": "Corpo conico", "descrizione": "tubo largo avvolto in forma ovale."},
+      {"n": 5, "nome": "Campana", "descrizione": "grande, rivolta verso l'alto."}
+    ]
+  },
+  "eufonio": {
+    "descrizione": [
+      "L'eufonio è una piccola tuba tenore in Si♭, con un tubo conico lungo circa 2,7 metri, tre o quattro pistoni e la campana rivolta verso l'alto. Ha la stessa estensione del trombone tenore, ma un tubo più largo e conico che gli dà un suono più morbido.",
+      "Nelle bande italiane la famiglia comprende il flicorno baritono e il flicorno tenore, strumenti molto simili."
+    ],
+    "suono": [
+      "Il suono è caldo, rotondo e dolcissimo: il nome stesso viene dal greco «euphonos», dalla bella voce. È molto agile e cantabile, adatto sia alle melodie sia ai passaggi virtuosistici."
+    ],
+    "tecnica": [
+      "Si suona tenendolo in braccio, con la campana verso l'alto. Il quarto pistone, quando c'è, serve a migliorare l'intonazione dei bassi e ad allargare l'estensione verso il grave."
+    ],
+    "storia": [
+      "L'eufonio nacque a metà dell'Ottocento in Germania e in Austria, nella grande stagione degli ottoni a pistoni per le bande. Divenne fondamentale nelle bande militari e nelle brass band inglesi, dove ha spesso il ruolo che in orchestra ha il violoncello.",
+      "In orchestra compare raramente, a volte con il nome di «tuba tenore»: Holst lo usò in «Marte» dei «Pianeti», e Richard Strauss in «Don Chisciotte»."
+    ],
+    "curiosita": [
+      "In molte bande italiane l'eufonio è chiamato affettuosamente «bombardino»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino", "descrizione": "simile a quello del trombone."},
+      {"n": 2, "nome": "Pistoni", "descrizione": "tre o quattro."},
+      {"n": 3, "nome": "Pompa d'accordatura", "descrizione": "per intonare."},
+      {"n": 4, "nome": "Corpo conico", "descrizione": "tubo largo avvolto."},
+      {"n": 5, "nome": "Campana", "descrizione": "rivolta verso l'alto."}
+    ]
+  }
+}

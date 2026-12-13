@@ -1,0 +1,105 @@
+{
+  "sax-soprano": {
+    "descrizione": [
+      "Il sassofono soprano è il più acuto dei sassofoni comunemente usati. Intonato in Si♭, ha di solito la forma dritta di un clarinetto, anche se esistono modelli ricurvi. Come tutti i sassofoni ha un corpo conico di ottone, un'ancia semplice fissata a un bocchino e un sistema di una ventina di chiavi con grandi tamponi.",
+      "Pur essendo di metallo è classificato fra i legni, perché il suono nasce da un'ancia di canna, come nel clarinetto."
+    ],
+    "suono": [
+      "Il suono è brillante, penetrante e un po' nasale, vicino a quello dell'oboe nel registro acuto. È molto espressivo ma difficile da intonare: anche piccole variazioni del labbro ne cambiano l'altezza."
+    ],
+    "tecnica": [
+      "Si suona tenendolo in avanti, quasi verticale. Il sassofonista controlla timbro e intonazione con la pressione delle labbra e la forma della bocca; nel jazz si usano molto il vibrato, i glissandi e gli armonici sovracuti."
+    ],
+    "storia": [
+      "Il soprano fa parte della famiglia brevettata da Adolphe Sax nel 1846. Rimasto a lungo poco usato, fu reso celebre nel jazz delle origini da Sidney Bechet negli anni Venti, e poi da John Coltrane, che nel 1961 registrò con il soprano la sua versione di «My Favorite Things». In orchestra lo si ascolta nel «Bolero» di Ravel."
+    ],
+    "curiosita": [
+      "Esiste anche un sassofono sopranino, ancora più acuto, anch'esso usato da Ravel nella partitura originale del «Bolero»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ancia", "descrizione": "di canna, fissata al bocchino."},
+      {"n": 2, "nome": "Bocchino e legatura", "descrizione": "in ebanite o metallo."},
+      {"n": 3, "nome": "Chiavi", "descrizione": "con grandi tamponi di pelle."},
+      {"n": 4, "nome": "Corpo conico", "descrizione": "di ottone laccato o argentato."},
+      {"n": 5, "nome": "Campana", "descrizione": "svasata, irradia il suono."}
+    ]
+  },
+  "sax-contralto": {
+    "descrizione": [
+      "Il sassofono contralto, in Mi♭, è il più diffuso dei sassofoni e quello con cui di solito si comincia a studiare. Il corpo conico di ottone parte da un collo ricurvo che porta il bocchino, scende verso il basso, piega in una curva a U (la culatta) e risale nella campana, rivolta in avanti.",
+      "Le chiavi, mosse da leve comode per le dita, coprono fori molto grandi: è questo che rende il sassofono potente e agile al tempo stesso."
+    ],
+    "suono": [
+      "Il suono è caldo, flessibile ed espressivo, capace di passare dal sussurro all'urlo. Nel jazz ha un colore brillante e tagliente; nella musica classica è più morbido e rotondo, vicino a quello di un violoncello."
+    ],
+    "tecnica": [
+      "Si sostiene con una cinghia al collo. Le diteggiature sono simili a quelle del flauto e dell'oboe e cambiano poco fra i registri, cosa che rende lo strumento relativamente facile da imparare. Vibrato, glissandi, «growl» (suonare cantando con la gola) e suoni sovracuti sono parte del linguaggio jazz."
+    ],
+    "storia": [
+      "Adolphe Sax, costruttore belga stabilitosi a Parigi, brevettò nel 1846 una famiglia di sassofoni pensata per unire la potenza degli ottoni all'agilità dei legni, destinata soprattutto alle bande militari. Bizet lo usò nell'«Arlesiana» (1872) e Ravel gli affidò la malinconica melodia del «Vecchio castello» nella sua orchestrazione dei «Quadri di un'esposizione» di Musorgskij.",
+      "Il contralto è diventato una delle voci principali del jazz: Johnny Hodges con Duke Ellington, Charlie Parker che con il bebop rivoluzionò il linguaggio jazzistico, e poi Paul Desmond, Cannonball Adderley e Ornette Coleman."
+    ],
+    "curiosita": [
+      "Sax fu molto osteggiato dai costruttori rivali, che gli fecero causa più volte; morì povero nel 1894, pochi anni prima che il suo strumento conquistasse il mondo."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino con ancia", "descrizione": "dove nasce il suono."},
+      {"n": 2, "nome": "Collo", "descrizione": "tubo ricurvo smontabile."},
+      {"n": 3, "nome": "Chiavi", "descrizione": "grandi tamponi sui fori."},
+      {"n": 4, "nome": "Leve laterali", "descrizione": "per le note acute e i trilli."},
+      {"n": 5, "nome": "Culatta", "descrizione": "la curva a U in fondo allo strumento."},
+      {"n": 6, "nome": "Campana", "descrizione": "rivolta in avanti."}
+    ]
+  },
+  "sax-tenore": {
+    "descrizione": [
+      "Il sassofono tenore, in Si♭, suona un'ottava sotto il soprano. È più grande del contralto e ha un collo con una piccola curva a S vicino al bocchino. La forma e il meccanismo sono quelli di tutta la famiglia: corpo conico di ottone, chiavi con grandi tamponi, curva e campana rivolta in avanti."
+    ],
+    "suono": [
+      "Il suono è pieno, caldo e virile, ricco di sfumature: può essere morbido e sussurrato o ruvido e potente. È la voce più tipica del jazz e del rock'n'roll."
+    ],
+    "tecnica": [
+      "Si suona come il contralto, ma richiede più aria e un'imboccatura più rilassata. I tenoristi jazz hanno sviluppato suoni molto personali: è uno strumento in cui ogni musicista si riconosce dal timbro."
+    ],
+    "storia": [
+      "Nato con la famiglia di Adolphe Sax nel 1846, il tenore divenne la voce principale del jazz grazie a Coleman Hawkins, la cui registrazione di «Body and Soul» (1939) è una pietra miliare. Lester Young, Ben Webster, Stan Getz, Sonny Rollins e John Coltrane ne hanno scritto la storia.",
+      "Negli anni Cinquanta il tenore fu protagonista del rhythm and blues e del rock'n'roll; in orchestra compare nel «Bolero» di Ravel e in molte partiture di Prokof'ev e Šostakovič."
+    ],
+    "curiosita": [
+      "«Giant Steps» di Coltrane (1960) è considerato uno dei brani più difficili da improvvisare di tutto il jazz."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino con ancia", "descrizione": "più grande di quello del contralto."},
+      {"n": 2, "nome": "Collo", "descrizione": "con una piccola curva vicino al bocchino."},
+      {"n": 3, "nome": "Chiavi", "descrizione": "grandi tamponi sui fori."},
+      {"n": 4, "nome": "Leve laterali", "descrizione": "per le note acute e i trilli."},
+      {"n": 5, "nome": "Culatta", "descrizione": "la curva a U."},
+      {"n": 6, "nome": "Campana", "descrizione": "rivolta in avanti."}
+    ]
+  },
+  "sax-baritono": {
+    "descrizione": [
+      "Il sassofono baritono, in Mi♭, suona un'ottava sotto il contralto. È grande e pesante: il tubo, lungo circa 2,3 metri, ha un collo ripiegato ad anello sopra il corpo per portare il bocchino all'altezza della bocca. Molti modelli scendono fino al La grave grazie a una chiave aggiuntiva."
+    ],
+    "suono": [
+      "Il suono è profondo, robusto e corposo, con un attacco incisivo. In big band e nelle sezioni di fiati sostiene i bassi e dà spessore all'insieme; da solista può essere sorprendentemente lirico."
+    ],
+    "tecnica": [
+      "Si suona con una cinghia robusta o con un supporto a terra. Richiede molto fiato e un'imboccatura ampia; la diteggiatura è la stessa degli altri sassofoni."
+    ],
+    "storia": [
+      "Parte della famiglia di Adolphe Sax, il baritono ha trovato nel jazz la sua casa: Harry Carney lo suonò nell'orchestra di Duke Ellington per oltre quarant'anni, e Gerry Mulligan ne fece negli anni Cinquanta la voce principale del «cool jazz». È molto usato anche nel rhythm and blues, nel funk e nelle sezioni di fiati della musica pop."
+    ],
+    "curiosita": [
+      "Esistono sassofoni ancora più gravi: il basso e il contrabbasso, alti quasi due metri, e perfino il raro subcontrabbasso."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bocchino con ancia", "descrizione": "grande, per i suoni gravi."},
+      {"n": 2, "nome": "Collo ad anello", "descrizione": "ripiegato sopra il corpo."},
+      {"n": 3, "nome": "Chiavi", "descrizione": "con tamponi molto grandi."},
+      {"n": 4, "nome": "Leve laterali", "descrizione": "per acuti e trilli."},
+      {"n": 5, "nome": "Culatta", "descrizione": "la curva a U."},
+      {"n": 6, "nome": "Campana", "descrizione": "ampia, rivolta in avanti."}
+    ]
+  }
+}
