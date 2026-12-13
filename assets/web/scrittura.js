@@ -441,6 +441,17 @@ function sposta(semitoni) {
 }
 function eliminaSelezione() {
   const sel = selezionati();
+  // nota toccata dentro un accordo: si toglie solo quella
+  if (sel.length === 1 && S.selNota != null && !sel[0].ev.pausa && sel[0].ev.note.length > 1) {
+    const ev = sel[0].ev, j = S.selNota;
+    modifica(() => {
+      ev.note.splice(j, 1);
+      S.comp.linee = (S.comp.linee || []).filter((l) => !((l.da === ev.id && (l.jda ?? 0) === j) || (l.a === ev.id && (l.ja ?? 0) === j)))
+        .map((l) => ({ ...l, jda: l.da === ev.id && (l.jda ?? 0) > j ? l.jda - 1 : l.jda, ja: l.a === ev.id && (l.ja ?? 0) > j ? l.ja - 1 : l.ja }));
+      S.selNota = null;
+    });
+    return;
+  }
   if (sel.length) {
     modifica(() => {
       let c = null;
@@ -603,7 +614,8 @@ function barraNota() {
   bt('Copia', copia, 'Copiare (Ctrl+C), poi incollare dove si trova il cursore (Ctrl+V)', 'testo');
   bt('Duplica', duplica, 'Ripetere subito dopo (Ctrl+D)', 'testo');
   if (!pausa) bt('Pausa', () => suSelezione((e) => { e.pausa = true; delete e.note; delete e.art; delete e.orn; }), 'Trasformare in pausa', 'testo');
-  bt('Elimina', eliminaSelezione, 'Eliminare (Canc)', 'testo rosso');
+  const unaDellAccordo = sel.length === 1 && S.selNota != null && !t.ev.pausa && t.ev.note.length > 1;
+  bt(unaDellAccordo ? 'Elimina nota' : 'Elimina', eliminaSelezione, unaDellAccordo ? 'Togliere solo questa nota dall\'accordo (Canc)' : 'Eliminare (Canc)', 'testo rosso');
   bt('+ battuta', () => modifica(() => {
     S.comp.battute.splice(t.b + 1, 0, P.nuovaBattuta(S.comp.righi.length));
     S.cursore = { b: t.b + 1, r: t.r, v: 0, i: 0 };
