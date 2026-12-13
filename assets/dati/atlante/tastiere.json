@@ -1,0 +1,155 @@
+{
+  "pianoforte": {
+    "descrizione": [
+      "Il pianoforte è uno strumento a tastiera a corde percosse: premendo un tasto, un sistema di leve chiamato meccanica lancia un martelletto rivestito di feltro contro una, due o tre corde accordate all'unisono, che subito dopo restano libere di vibrare finché il tasto è abbassato. Le vibrazioni passano attraverso il ponticello alla tavola armonica, una grande lastra sottile di abete di risonanza che amplifica il suono e gli dà corpo.",
+      "Il modello moderno ha 88 tasti, dal La più grave (La0, circa 27,5 Hz) al Do più acuto (Do8, circa 4186 Hz): un'estensione di poco più di sette ottave, la più ampia fra gli strumenti acustici d'orchestra. Le corde sono circa 230 e la loro tensione complessiva supera le 18–20 tonnellate, per questo sono tese su un telaio in ghisa fusa. Esistono due forme principali: il pianoforte a coda, con le corde orizzontali, e il pianoforte verticale, più compatto, con corde e tavola armonica in piedi contro il muro."
+    ],
+    "suono": [
+      "Il timbro è pieno e rotondo nel registro centrale, scuro e risonante nei bassi, brillante e un po' secco negli acuti, dove le corde sono corte e il suono si spegne in fretta. A differenza del clavicembalo, l'intensità dipende dalla velocità con cui il martelletto colpisce la corda: è proprio questa possibilità di suonare «piano» e «forte» che ha dato il nome allo strumento. Una volta colpita, però, la nota può solo decadere: il pianista non può crescere né vibrare un suono già emesso, e per questo l'arte del legato al pianoforte è in gran parte un'illusione costruita con il tocco e con il pedale."
+    ],
+    "tecnica": [
+      "Si suona con le dieci dita, sfruttando il peso del braccio più che la forza della mano. Il pedale destro, detto di risonanza, solleva tutti gli smorzatori: le corde continuano a vibrare anche dopo aver lasciato il tasto e risuonano per simpatia, creando l'alone sonoro tipico della musica romantica. Il pedale sinistro (una corda) sposta la tastiera in modo che i martelletti colpiscano meno corde, con un suono più velato; quello centrale, il tonale, prolunga soltanto le note già tenute nel momento in cui lo si preme.",
+      "La meccanica a doppio scappamento permette di ribattere una nota prima che il tasto sia tornato del tutto su: è ciò che rende possibili trilli rapidissimi e note ribattute virtuosistiche."
+    ],
+    "storia": [
+      "Il pianoforte nasce a Firenze intorno al 1700 nella bottega di Bartolomeo Cristofori, cembalaro al servizio del principe Ferdinando de' Medici. Un inventario mediceo di quell'anno descrive un «arpicembalo che fa il piano e il forte»; Cristofori lo chiamava «gravicembalo col piano e forte». Dei suoi strumenti ne sopravvivono tre, il più antico datato 1720 e oggi al Metropolitan Museum di New York. L'idea geniale era lo scappamento: il martelletto, dopo aver colpito, ricade subito lasciando libera la corda.",
+      "L'invenzione ebbe poca fortuna in Italia ma fu ripresa in Germania da Gottfried Silbermann, i cui strumenti furono provati da Johann Sebastian Bach, inizialmente critico. Nella seconda metà del Settecento a Vienna (con la meccanica leggera di Stein e Walter, amata da Mozart) e a Londra (con quella più robusta di Broadwood, usata da Haydn e Beethoven) il fortepiano soppiantò il clavicembalo. Nel 1821 il francese Sébastien Érard brevettò il doppio scappamento; negli anni Venti dell'Ottocento comparvero i telai in ghisa, e nel 1859 Henry Steinway brevettò la disposizione delle corde incrociate, che allungava i bassi in uno spazio ridotto.",
+      "Nell'Ottocento il pianoforte divenne lo strumento della musica romantica e dei salotti borghesi: Chopin, Liszt, Schumann e Brahms ne fecero il protagonista di un repertorio immenso. Nel Novecento entrò nel jazz, nella canzone e nella musica da film, e fu esplorato in modi nuovi, come il «pianoforte preparato» di John Cage, con viti e gomme inserite fra le corde."
+    ],
+    "curiosita": [
+      "Un pianoforte a coda da concerto è composto da oltre 10.000 parti, quasi tutte regolate a mano.",
+      "I tasti bianchi erano un tempo rivestiti d'avorio e quelli neri d'ebano; oggi l'avorio è vietato e si usano materiali sintetici.",
+      "Nei primi strumenti viennesi i colori dei tasti erano spesso invertiti: bianchi i diesis, neri i tasti naturali."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tastiera", "descrizione": "88 tasti, 52 bianchi e 36 neri, ciascuno collegato alla propria meccanica."},
+      {"n": 2, "nome": "Smorzatori", "descrizione": "tamponi di feltro che si appoggiano sulle corde e le zittiscono quando si lascia il tasto."},
+      {"n": 3, "nome": "Somiere e caviglie", "descrizione": "blocco di legno a strati in cui sono piantate le caviglie che tendono e accordano le corde."},
+      {"n": 4, "nome": "Corde", "descrizione": "di acciaio, rivestite di rame nei bassi; due o tre per nota nel registro medio e acuto."},
+      {"n": 5, "nome": "Telaio in ghisa", "descrizione": "la «piastra» che sopporta le tonnellate di tensione delle corde."},
+      {"n": 6, "nome": "Cassa e tavola armonica", "descrizione": "la cassa a coda contiene la tavola di abete che amplifica le vibrazioni."},
+      {"n": 7, "nome": "Ponticello", "descrizione": "listello incollato sulla tavola su cui poggiano le corde: trasmette loro la vibrazione."},
+      {"n": 8, "nome": "Coperchio", "descrizione": "aperto, proietta il suono verso il pubblico."},
+      {"n": 9, "nome": "Pedali", "descrizione": "una corda, tonale e di risonanza, montati sulla lira."}
+    ]
+  },
+  "clavicembalo": {
+    "descrizione": [
+      "Il clavicembalo è uno strumento a tastiera a corde pizzicate. Ogni tasto spinge verso l'alto un'asticella di legno, il salterello, che porta un piccolo plettro: salendo, il plettro pizzica la corda; ridiscendendo, grazie a una linguetta mobile, la sfiora senza pizzicarla di nuovo e un piccolo smorzatore di feltro la zittisce.",
+      "La cassa ha la caratteristica forma ad ala, simile a quella del pianoforte a coda ma più leggera e slanciata. Molti strumenti hanno due tastiere (manuali) e più file di corde, chiamate registri: un registro «di otto piedi» suona all'altezza normale, uno «di quattro piedi» un'ottava sopra. Accoppiando i manuali e scegliendo i registri, il cembalista cambia colore e volume del suono."
+    ],
+    "suono": [
+      "Il suono è brillante, nitido e ricco di armonici, con un attacco netto e una breve risonanza. Poiché il plettro pizzica la corda sempre allo stesso modo, la forza con cui si preme il tasto non cambia il volume: le sfumature si ottengono con la scelta dei registri, con l'articolazione (staccando o legando le note) e con l'arpeggio degli accordi. Alcuni strumenti hanno un registro «liuto», che appoggia un panno alle corde e imita il timbro del liuto."
+    ],
+    "tecnica": [
+      "Il tocco è leggero e preciso: serve controllare con esattezza il momento in cui ogni nota inizia e finisce. Gli ornamenti (trilli, mordenti, appoggiature) non sono un decoro ma una parte essenziale dell'espressione, perché danno accento e durata a note che altrimenti si spegnerebbero subito. Nel basso continuo barocco il cembalista realizzava all'impronta gli accordi indicati dai numeri scritti sopra la linea del basso."
+    ],
+    "storia": [
+      "La prima menzione di un «clavicembalum» risale al 1397, quando un giurista padovano scrisse che Hermann Poll, studente viennese, ne aveva inventato uno. Il più antico clavicembalo datato giunto fino a noi fu costruito a Roma nel 1521 da Girolamo da Bologna ed è conservato al Victoria and Albert Museum di Londra. Nel Cinquecento la scuola italiana produceva strumenti leggeri a un solo manuale, mentre ad Anversa la famiglia Ruckers, fra fine Cinquecento e metà Seicento, creò modelli robusti a due manuali che divennero un riferimento per tutta Europa.",
+      "Il Sei e Settecento furono la sua epoca d'oro: per il clavicembalo scrissero Frescobaldi, Couperin, Rameau, Scarlatti (oltre 550 sonate), Händel e Bach, che vi dedicò le Variazioni Goldberg e i preludi e fughe del Clavicembalo ben temperato. Nella seconda metà del Settecento il fortepiano, capace di variare l'intensità, lo sostituì rapidamente.",
+      "Il clavicembalo tornò in vita nel Novecento grazie alla clavicembalista polacca Wanda Landowska, che dal 1912 suonò su uno strumento costruito per lei da Pleyel, e poi al movimento per la musica antica, che a partire dagli anni Cinquanta riprese la costruzione di copie fedeli degli strumenti storici."
+    ],
+    "curiosita": [
+      "I plettri erano tradizionalmente ricavati da penne di corvo; oggi si usano spesso materiali plastici più durevoli.",
+      "Molti clavicembali storici avevano coperchi dipinti con paesaggi e motti latini, come «Musica laetitiae comes, medicina dolorum» (la musica è compagna della gioia e medicina del dolore).",
+      "Nel Novecento compositori come Manuel de Falla, Poulenc e Ligeti scrissero nuovi pezzi per lo strumento riscoperto."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Manuale inferiore", "descrizione": "di solito il più sonoro, comanda i registri principali."},
+      {"n": 2, "nome": "Manuale superiore", "descrizione": "per i passaggi in eco o con un registro diverso; i due manuali si possono accoppiare."},
+      {"n": 3, "nome": "Salterelli", "descrizione": "asticelle con il plettro che pizzicano le corde."},
+      {"n": 4, "nome": "Corde", "descrizione": "di ottone o ferro, una o più file (registri)."},
+      {"n": 5, "nome": "Rosa", "descrizione": "foro decorato nella tavola armonica, spesso con lo stemma del costruttore."},
+      {"n": 6, "nome": "Tavola armonica", "descrizione": "sottile lastra di abete, spesso dipinta con fiori e uccelli."},
+      {"n": 7, "nome": "Ponticello", "descrizione": "porta le corde e trasmette la vibrazione alla tavola."},
+      {"n": 8, "nome": "Coperchio", "descrizione": "talvolta decorato con dipinti di grande pregio."}
+    ]
+  },
+  "clavicordo": {
+    "descrizione": [
+      "Il clavicordo è la più semplice e intima delle tastiere a corde. È una cassa rettangolare con la tastiera su un lato lungo; all'estremità di ogni tasto è fissata una piccola lamina di ottone, la tangente. Premendo il tasto, la tangente colpisce la corda e resta appoggiata a essa: divide così la corda in due parti, una smorzata da una striscia di panno, l'altra libera di vibrare.",
+      "Poiché la tangente rimane a contatto con la corda finché il dito tiene giù il tasto, il suono dipende direttamente dal tocco in ogni istante: è l'unica tastiera antica capace di un vero vibrato."
+    ],
+    "suono": [
+      "Il suono è molto delicato, argentino e intimo: si sente bene solo da vicino, in una stanza silenziosa. Proprio per questo era lo strumento preferito per lo studio e per la musica domestica. Variando la pressione del dito si ottiene il «Bebung», un leggero vibrato, e si possono fare piccole sfumature dinamiche, cosa impossibile al clavicembalo."
+    ],
+    "tecnica": [
+      "Richiede un controllo finissimo: premere troppo forte fa crescere l'intonazione, premere troppo poco fa ronzare la corda. Nei clavicordi «legati» la stessa corda serve a due o tre tasti vicini (le tangenti la colpiscono in punti diversi), quindi certe note adiacenti non si possono suonare insieme; nei clavicordi «liberi», più tardi, ogni tasto ha le sue corde."
+    ],
+    "storia": [
+      "Il clavicordo deriva dal monocordo, lo strumento usato fin dall'antichità per studiare i rapporti fra le note. Compare in documenti e immagini del Trecento e del Quattrocento; il più antico esemplare sopravvissuto, costruito in Italia, risale al 1543 ed è conservato a Lipsia.",
+      "Fu molto diffuso in Germania e nei paesi scandinavi fino alla fine del Settecento. Carl Philipp Emanuel Bach lo considerava lo strumento ideale per l'espressione dei sentimenti, e anche il giovane Mozart vi si esercitava in viaggio. Con l'affermarsi del pianoforte venne abbandonato, per essere riscoperto nel Novecento insieme alla musica antica."
+    ],
+    "curiosita": [
+      "Il suono è così debole che lo si poteva suonare di notte senza disturbare i vicini: per questo era lo strumento da studio di molti organisti.",
+      "Il nome viene dal latino «clavis» (chiave, tasto) e dal greco «chordé» (corda)."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tastiera", "descrizione": "lungo il lato lungo della cassa."},
+      {"n": 2, "nome": "Tangenti", "descrizione": "lamine di ottone che colpiscono la corda e restano appoggiate."},
+      {"n": 3, "nome": "Panno smorzatore", "descrizione": "striscia di stoffa intrecciata fra le corde che smorza la parte inattiva."},
+      {"n": 4, "nome": "Ponticello", "descrizione": "trasmette la vibrazione alla tavola armonica."},
+      {"n": 5, "nome": "Corde", "descrizione": "di ottone, spesso doppie per ogni nota."},
+      {"n": 6, "nome": "Caviglie", "descrizione": "servono ad accordare ogni corda."},
+      {"n": 7, "nome": "Tavola armonica", "descrizione": "piccola, nella parte destra della cassa."}
+    ]
+  },
+  "spinetta": {
+    "descrizione": [
+      "La spinetta è un piccolo strumento a corde pizzicate della famiglia del clavicembalo, con un solo manuale e una sola fila di corde. Le corde non corrono nella stessa direzione dei tasti, come nel clavicembalo, ma in diagonale o perpendicolari a essi: questo permette una cassa compatta, pentagonale nei modelli italiani o a forma di ala obliqua in quelli inglesi.",
+      "Il meccanismo è lo stesso del clavicembalo: ogni tasto solleva un salterello munito di plettro, che pizzica la corda."
+    ],
+    "suono": [
+      "Ha un suono chiaro e vivace, più leggero e meno risonante di quello del clavicembalo, adatto alle stanze di casa. Come il clavicembalo, non permette di variare il volume con il tocco."
+    ],
+    "tecnica": [
+      "Si suona come il clavicembalo, con un tocco leggero e una cura particolare per l'articolazione e gli ornamenti. Per il suo repertorio domestico (danze, variazioni, trascrizioni di canzoni) era spesso suonata da dilettanti, anche giovanissimi."
+    ],
+    "storia": [
+      "Secondo il teorico Adriano Banchieri (1608), il nome deriverebbe da Giovanni Spinetti, costruttore veneziano attivo intorno al 1500; altri lo collegano alle «spine», cioè ai plettri. Nel Cinquecento e nel Seicento in Italia si costruivano spinette pentagonali, spesso preziosamente decorate. In Inghilterra il termine «virginal» indicava strumenti simili a forma rettangolare, per i quali i virginalisti come William Byrd e John Bull scrissero un repertorio raffinato.",
+      "Fra Sei e Settecento in Inghilterra si diffuse la spinetta ad ala obliqua, economica e popolare nelle case borghesi. Il nome «spinetta» passò poi, nel Novecento, a indicare anche i piccoli pianoforti verticali."
+    ],
+    "curiosita": [
+      "Nel celebre Fitzwilliam Virginal Book, raccolta inglese di inizio Seicento, ci sono quasi 300 brani per questi strumenti."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tastiera", "descrizione": "un solo manuale, spesso sporgente dalla cassa."},
+      {"n": 2, "nome": "Salterelli", "descrizione": "con i plettri che pizzicano le corde."},
+      {"n": 3, "nome": "Corde", "descrizione": "una per nota, tese in diagonale."},
+      {"n": 4, "nome": "Rosa", "descrizione": "foro decorato della tavola armonica."},
+      {"n": 5, "nome": "Ponticello", "descrizione": "trasmette la vibrazione alla tavola."},
+      {"n": 6, "nome": "Cassa", "descrizione": "pentagonale o ad ala obliqua, appoggiata su un tavolo o su gambe."}
+    ]
+  },
+  "organo": {
+    "descrizione": [
+      "L'organo è uno strumento a tastiera ad aria: ogni nota è prodotta da una canna in cui un mantice, oggi azionato da un elettroventilatore, soffia aria a pressione costante. Le canne sono raggruppate in registri, file di canne con lo stesso timbro, una per ogni tasto; azionando i pomelli o le placchette dei registri l'organista sceglie quali file fare suonare.",
+      "Le canne sono di due tipi. Le canne labiali (o ad anima) funzionano come un flauto: l'aria si infrange contro un labbro tagliato nella canna. Le canne ad ancia contengono una linguetta di ottone che vibra contro un'apertura, come nel clarinetto, e danno timbri squillanti come la tromba o l'oboe. L'altezza di un registro si indica in piedi: un registro di 8 piedi suona all'altezza normale, uno di 16 un'ottava sotto, uno di 4 un'ottava sopra."
+    ],
+    "suono": [
+      "Il suono è continuo: finché il tasto è premuto la canna suona con intensità costante, senza decadere. L'organo può passare dal sussurro di un registro flautato al pieno grandioso di centinaia di canne, con note profondissime nei registri di 32 piedi (sotto i 20 Hz, più percepite col corpo che con l'orecchio). Nella tradizione italiana il «ripieno» è la sovrapposizione di registri a ottave e quinte che dà allo strumento la sua voce brillante."
+    ],
+    "tecnica": [
+      "L'organista suona su una o più tastiere manuali e su una pedaliera azionata dai piedi, che porta di solito la linea del basso. Poiché il suono non decade, il legato si ottiene tenendo le note e talvolta scambiando le dita su un tasto senza rilasciarlo. Prima di suonare l'organista sceglie la «registrazione», cioè la combinazione di registri, che cambia nel corso del brano."
+    ],
+    "storia": [
+      "L'antenato dell'organo è l'hydraulis, inventato nel III secolo a.C. ad Alessandria d'Egitto da Ctesibio, in cui la pressione dell'aria era stabilizzata dall'acqua. Usato nei circhi romani, sopravvisse a Bisanzio; nel 757 l'imperatore bizantino ne donò uno a Pipino il Breve, re dei Franchi, e da allora l'organo si diffuse nelle chiese dell'Occidente.",
+      "Fra il Rinascimento e il Barocco l'organo raggiunse la piena maturità: in Italia con gli Antegnati e poi con i Serassi e Gaetano Callido, in Germania con Arp Schnitger e Gottfried Silbermann, sugli strumenti dei quali risuonò la musica di Buxtehude e di Johann Sebastian Bach. Nell'Ottocento il francese Aristide Cavaillé-Coll creò l'organo sinfonico, capace di imitare l'orchestra, per cui scrissero Franck, Widor e Vierne.",
+      "Nel Novecento le trasmissioni elettriche permisero consolle staccate dalle canne e strumenti enormi. Nel 2017 l'UNESCO ha riconosciuto l'arte organaria e la musica per organo della Germania come patrimonio culturale immateriale."
+    ],
+    "curiosita": [
+      "L'organo della Boardwalk Hall di Atlantic City ha oltre 33.000 canne ed è considerato il più grande del mondo.",
+      "Nella chiesa di Sankt Burchardi, ad Halberstadt, è in corso un'esecuzione di «Organ²/ASLSP» di John Cage che durerà 639 anni, fino al 2640.",
+      "La canna più grande di un registro di 32 piedi è alta circa dieci metri."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Canne di facciata", "descrizione": "le canne visibili, spesso del registro principale."},
+      {"n": 2, "nome": "Bocca", "descrizione": "l'apertura con il labbro dove nasce il suono delle canne labiali."},
+      {"n": 3, "nome": "Piede", "descrizione": "parte conica da cui entra l'aria."},
+      {"n": 4, "nome": "Somiere", "descrizione": "la cassa dell'aria su cui poggiano le canne, con le valvole comandate dai tasti."},
+      {"n": 5, "nome": "Manuali", "descrizione": "le tastiere per le mani, ognuna con i propri registri."},
+      {"n": 6, "nome": "Registri", "descrizione": "pomelli o placchette che inseriscono le file di canne."},
+      {"n": 7, "nome": "Pedaliera", "descrizione": "tastiera per i piedi, per le note più gravi."}
+    ]
+  }
+}

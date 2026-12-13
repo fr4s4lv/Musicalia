@@ -16,6 +16,7 @@ dependencies:
   archive: ^3.6.1
   audio_session: '>=0.1.21 <0.3.0'
   wakelock_plus: ^1.2.8
+  flutter_svg: ^2.0.10
   cartella_condivisa:
     path: plugins/cartella_condivisa
   apri_file:
@@ -51,8 +52,10 @@ flutter:
     - assets/web/omr/modelli/
     - assets/fonts/
     - assets/dati/
+    - assets/dati/atlante/
     - assets/brani/
     - assets/img/
+    - assets/img/strumenti/
     # suoni (una cartella per strumento, generate da tools/scarica_suoni.py)
     - assets/suoni/accordion/
     - assets/suoni/acoustic_grand_piano/

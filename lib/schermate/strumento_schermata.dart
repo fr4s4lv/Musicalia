@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
+import '../servizi/atlante.dart';
 import '../servizi/strumenti.dart';
 import '../tema.dart';
 import '../widget/ornamenti.dart';
@@ -68,26 +70,7 @@ class StrumentoSchermata extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 18),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        color: scuro ? Colori.noceCarta : Colori.carta,
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: schema.outline),
-                        boxShadow: ombraCarta(context),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Descrizione e storia', style: t.headlineMedium?.copyWith(fontSize: 28)),
-                          const SizedBox(height: 8),
-                          Text('Questa voce dell\'atlante è in preparazione: presto qui troveranno posto la descrizione dello strumento, '
-                              'la sua storia, il modo di suonarlo e alcuni ascolti consigliati.',
-                              style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant)),
-                        ],
-                      ),
-                    ),
+                    _Scheda(strumento: s),
                   ],
                 ),
               ),
@@ -95,6 +78,121 @@ class StrumentoSchermata extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Scheda dell'atlante: disegno con le parti numerate, descrizione, suono, tecnica, storia.
+class _Scheda extends StatelessWidget {
+  const _Scheda({required this.strumento});
+  final Strumento strumento;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final schema = Theme.of(context).colorScheme;
+    final scuro = Theme.of(context).brightness == Brightness.dark;
+    final inchiostro = scuro ? Colori.avorioTesto : Colori.inchiostro;
+
+    Widget carta(Widget figlio) => Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 18),
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: scuro ? Colori.noceCarta : Colori.carta,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: schema.outline),
+            boxShadow: ombraCarta(context),
+          ),
+          child: figlio,
+        );
+    Widget titolo(String x) => Padding(
+          padding: const EdgeInsets.only(bottom: 10, top: 4),
+          child: Text(x, style: t.headlineMedium?.copyWith(fontSize: 28)),
+        );
+    List<Widget> paragrafi(List<String> p) => [
+          for (final x in p)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(x, style: t.bodyLarge?.copyWith(height: 1.55, fontSize: 16.5)),
+            ),
+        ];
+
+    return FutureBuilder<(VoceAtlante?, String?)>(
+      future: () async => (await Atlante.istanza.voce(strumento.id), await Atlante.istanza.disegno(strumento.id))(),
+      builder: (context, snap) {
+        if (!snap.hasData) return const SizedBox(height: 120);
+        final (v, svg) = snap.data!;
+        if (v == null) {
+          return carta(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            titolo('Descrizione e storia'),
+            Text('Questa voce dell\'atlante è in preparazione.', style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant)),
+          ]));
+        }
+        final legenda = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final p in v.parti)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Container(
+                    width: 26,
+                    height: 26,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(color: Colori.oro, shape: BoxShape.circle),
+                    child: Text('${p.numero}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text.rich(TextSpan(children: [
+                      TextSpan(text: p.nome, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      if (p.descrizione.isNotEmpty) TextSpan(text: ' — ${p.descrizione}'),
+                    ]), style: t.bodyMedium?.copyWith(height: 1.4)),
+                  ),
+                ]),
+              ),
+          ],
+        );
+        final disegno = svg == null
+            ? const SizedBox.shrink()
+            : SvgPicture.string(svg, theme: SvgTheme(currentColor: inchiostro), fit: BoxFit.contain);
+        return Column(children: [
+          carta(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            titolo('Com\'è fatto'),
+            LayoutBuilder(builder: (context, c) {
+              final largo = c.maxWidth > 680;
+              if (!largo) {
+                return Column(children: [SizedBox(height: 380, child: disegno), const SizedBox(height: 16), legenda]);
+              }
+              return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(width: c.maxWidth * 0.46, height: 460, child: disegno),
+                const SizedBox(width: 24),
+                Expanded(child: legenda),
+              ]);
+            }),
+          ])),
+          carta(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            titolo('Lo strumento'),
+            ...paragrafi(v.descrizione),
+            if (v.suono.isNotEmpty) ...[titolo('Il suono'), ...paragrafi(v.suono)],
+            if (v.tecnica.isNotEmpty) ...[titolo('Come si suona'), ...paragrafi(v.tecnica)],
+          ])),
+          if (v.storia.isNotEmpty) carta(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [titolo('Storia'), ...paragrafi(v.storia)])),
+          if (v.curiosita.isNotEmpty)
+            carta(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              titolo('Curiosità'),
+              for (final x in v.curiosita)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Padding(padding: const EdgeInsets.only(top: 7, right: 10), child: Icon(Icons.circle, size: 6, color: Colori.oro)),
+                    Expanded(child: Text(x, style: t.bodyLarge?.copyWith(height: 1.5, fontSize: 16))),
+                  ]),
+                ),
+            ])),
+        ]);
+      },
     );
   }
 }

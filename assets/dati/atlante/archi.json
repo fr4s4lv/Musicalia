@@ -1,0 +1,231 @@
+{
+  "violino": {
+    "descrizione": [
+      "Il violino è il più piccolo e il più acuto degli archi della famiglia moderna. Ha quattro corde accordate per quinte: Sol3, Re4, La4 e Mi5. La cassa, lunga circa 35,5 centimetri, ha il fondo e le fasce di acero e la tavola armonica di abete; all'interno, sotto il piede destro del ponticello, un sottile cilindro di abete, l'anima, collega tavola e fondo e trasmette le vibrazioni a tutto lo strumento. Sotto il piede sinistro, incollata alla tavola, corre la catena, che la rinforza e distribuisce i bassi.",
+      "Le corde passano sopra il ponticello, un'elegante lamina d'acero traforata, e sono fissate alla cordiera da una parte e ai piroli del cavigliere dall'altra. Sulla tastiera di ebano non ci sono tasti: il violinista trova l'intonazione esatta a orecchio, spostando le dita della mano sinistra."
+    ],
+    "suono": [
+      "È lo strumento che più si avvicina alla voce umana: può cantare, sussurrare, graffiare, sostenere una nota a lungo crescendo e diminuendo. La corda di Mi ha un timbro brillante e penetrante, quella di Sol è calda e scura. L'estensione va dal Sol3 a oltre il Mi7 grazie alle posizioni acute e agli armonici, suoni flautati ottenuti sfiorando la corda in punti precisi."
+    ],
+    "tecnica": [
+      "Si tiene appoggiato sulla spalla sinistra, sostenuto dal mento grazie alla mentoniera. La mano destra guida l'archetto, la cui velocità, pressione e punto di contatto determinano volume e colore; la sinistra preme le corde e produce il vibrato, una leggera oscillazione dell'intonazione che dà vita al suono. Fra le tecniche particolari ci sono il pizzicato (con le dita), le doppie corde, il col legno (con la bacchetta dell'archetto), il sul ponticello (vicino al ponticello, dal suono vitreo) e la sordina, un pettine appoggiato sul ponticello che vela il suono."
+    ],
+    "storia": [
+      "Il violino nasce nell'Italia settentrionale nella prima metà del Cinquecento, probabilmente fra Cremona e Brescia, come evoluzione della viella medievale, della lira da braccio e del rebec. Il primo grande costruttore documentato è Andrea Amati di Cremona: i più antichi violini superstiti, verso il 1560, appartenevano a un gruppo commissionato per la corte di Carlo IX di Francia.",
+      "Fra Sei e Settecento Cremona visse la sua epoca d'oro con Nicola Amati, Antonio Stradivari (1644–1737) e Giuseppe Guarneri «del Gesù», i cui strumenti sono ancora oggi considerati insuperati. Nello stesso periodo Corelli, Vivaldi e Tartini fecero del violino il re della musica strumentale italiana. Il violino moderno differisce un po' da quello barocco: il manico è più lungo e inclinato, le corde (in budello, poi in metallo o sintetiche) sono più tese, e l'archetto attuale, incurvato verso le crini e in legno di pernambuco, fu messo a punto a Parigi da François Tourte verso il 1785.",
+      "Nell'Ottocento Paganini portò la tecnica violinistica a livelli virtuosistici fino ad allora impensabili. Oggi il violino è il cuore dell'orchestra, è protagonista della musica da camera e vive anche nelle tradizioni popolari di tutto il mondo. Dal 2012 il saper fare liutario di Cremona è patrimonio immateriale dell'UNESCO."
+    ],
+    "curiosita": [
+      "Un violino è formato da circa settanta pezzi di legno, incollati con colla animale che permette di aprirlo per le riparazioni.",
+      "Dei circa 1100 strumenti costruiti da Stradivari ne sopravvivono intorno a 650; alcuni hanno nomi propri, come il «Messia» o il «Lady Blunt».",
+      "Le crini dell'archetto sono di coda di cavallo e vanno sfregate con la colofonia, una resina che le rende ruvide e capaci di mettere in vibrazione la corda."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Riccio", "descrizione": "la voluta intagliata in cima al manico, firma artistica del liutaio."},
+      {"n": 2, "nome": "Cavigliere e piroli", "descrizione": "i piroli di ebano tendono le corde e servono ad accordarle."},
+      {"n": 3, "nome": "Capotasto", "descrizione": "listello che sostiene le corde all'inizio della tastiera."},
+      {"n": 4, "nome": "Tastiera", "descrizione": "in ebano, senza tasti: l'intonazione la trova il violinista."},
+      {"n": 5, "nome": "Tavola armonica", "descrizione": "in abete, bombata, vibra e irradia il suono."},
+      {"n": 6, "nome": "Effe", "descrizione": "i due fori di risonanza a forma di f."},
+      {"n": 7, "nome": "Ponticello", "descrizione": "in acero, sostiene le corde e trasmette la vibrazione; sotto, all'interno, stanno anima e catena."},
+      {"n": 8, "nome": "Cordiera", "descrizione": "trattiene le corde; spesso porta i tiracantini per l'accordatura fine."},
+      {"n": 9, "nome": "Mentoniera", "descrizione": "appoggio per il mento."},
+      {"n": 10, "nome": "Fasce e controfasce", "descrizione": "le pareti laterali in acero; le «C» ai fianchi lasciano spazio all'archetto."},
+      {"n": 11, "nome": "Archetto", "descrizione": "bacchetta di pernambuco con circa 150–200 crini di cavallo."}
+    ]
+  },
+  "viola": {
+    "descrizione": [
+      "La viola ha la stessa forma del violino ma è un po' più grande, con una cassa lunga in genere fra 38 e 43 centimetri. Le sue quattro corde sono accordate una quinta sotto quelle del violino: Do3, Sol3, Re4 e La4. La sua musica si scrive soprattutto in chiave di contralto, che mette al centro del rigo il Do centrale.",
+      "Le dimensioni della viola sono un compromesso: per le sue note gravi l'acustica richiederebbe una cassa lunga più di 50 centimetri, impossibile da tenere sotto il mento. Per questo non esiste una misura standard e ogni strumento ha un carattere proprio."
+    ],
+    "suono": [
+      "Il timbro è caldo, velato e malinconico, più scuro di quello del violino e meno potente del violoncello. Nella corda di Do ha un colore profondo e nasale, mentre in quella di La acquista una dolcezza particolare. In orchestra riempie le armonie centrali, ma nei momenti solistici sa essere struggente."
+    ],
+    "tecnica": [
+      "Si suona come il violino, appoggiata sulla spalla, con l'archetto leggermente più pesante. Le distanze fra le note sulla tastiera sono maggiori, per cui la mano sinistra deve aprirsi di più e il vibrato è più ampio. Le tecniche particolari (pizzicato, doppie corde, armonici, sordina) sono le stesse del violino."
+    ],
+    "storia": [
+      "La viola nacque insieme al violino, nell'Italia del Cinquecento, e nei primi secoli esisteva in due taglie, contralto e tenore. Per molto tempo fu relegata a parti di accompagnamento, spesso affidate a violinisti meno abili. Già nel Settecento, però, Telemann le dedicò un concerto e Mozart le diede un ruolo da protagonista nella Sinfonia concertante K 364 e nei quintetti.",
+      "Nell'Ottocento Berlioz la scelse come voce del protagonista nella sinfonia «Aroldo in Italia», commissionata da Paganini. Il Novecento è stato il suo secolo: Paul Hindemith, grande violista, scrisse per lei molta musica, mentre Bartók, Walton e Šostakovič (la cui ultima opera è una sonata per viola) le dedicarono pagine importanti. Il violista britannico Lionel Tertis contribuì a farne riconoscere le qualità solistiche."
+    ],
+    "curiosita": [
+      "Nelle orchestre circola un'intera tradizione di barzellette sui violisti, segno affettuoso del ruolo un tempo considerato minore dello strumento.",
+      "Mozart, quando suonava quartetti con gli amici, preferiva prendere proprio la viola, per stare «al centro» dell'armonia."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Riccio", "descrizione": "la voluta in cima al manico."},
+      {"n": 2, "nome": "Cavigliere e piroli", "descrizione": "per tendere e accordare le corde."},
+      {"n": 3, "nome": "Capotasto", "descrizione": "sostiene le corde all'inizio della tastiera."},
+      {"n": 4, "nome": "Tastiera", "descrizione": "in ebano, senza tasti."},
+      {"n": 5, "nome": "Tavola armonica", "descrizione": "in abete, più ampia di quella del violino."},
+      {"n": 6, "nome": "Effe", "descrizione": "fori di risonanza."},
+      {"n": 7, "nome": "Ponticello", "descrizione": "sostiene le corde e trasmette le vibrazioni."},
+      {"n": 8, "nome": "Cordiera", "descrizione": "trattiene le corde."},
+      {"n": 9, "nome": "Mentoniera", "descrizione": "appoggio per il mento."},
+      {"n": 10, "nome": "Fasce", "descrizione": "pareti laterali della cassa."},
+      {"n": 11, "nome": "Archetto", "descrizione": "un po' più pesante di quello del violino."}
+    ]
+  },
+  "violoncello": {
+    "descrizione": [
+      "Il violoncello è l'arco basso-tenore della famiglia del violino. Si suona seduti, tenendolo fra le ginocchia, appoggiato a terra grazie a un'asta metallica regolabile, il puntale. Le quattro corde sono accordate un'ottava sotto quelle della viola: Do2, Sol2, Re3 e La3. La cassa è lunga circa 75–76 centimetri, più del doppio di quella del violino, e ha fasce molto più alte in proporzione.",
+      "La costruzione segue gli stessi principi del violino: tavola di abete, fondo e fasce di acero, anima e catena all'interno, ponticello, tastiera in ebano senza tasti."
+    ],
+    "suono": [
+      "Ha una delle voci più amate dell'orchestra: calda, profonda e cantabile, con un'estensione che dal Do2 sale per oltre quattro ottave. Nei bassi è solenne e robusto, nel registro tenore canta come una voce umana, negli acuti diventa intenso e luminoso. Per le note alte la musica si scrive anche in chiave di tenore e di violino."
+    ],
+    "tecnica": [
+      "La mano sinistra si muove lungo il manico per «posizioni»; nel registro acuto il pollice esce dal manico e si appoggia sulla corda, nella cosiddetta posizione del capotasto. L'archetto è più corto e pesante di quello del violino e si muove orizzontalmente. Oltre alle tecniche comuni a tutti gli archi, il violoncello è molto usato in pizzicato, soprattutto nell'accompagnamento."
+    ],
+    "storia": [
+      "Nel Cinquecento e nel Seicento esistevano diversi bassi della famiglia del violino, più grandi e con accordature varie. Il nome «violoncello», cioè «piccolo violone», compare a Bologna negli anni Sessanta del Seicento, quando l'invenzione delle corde di budello rivestite di metallo permise di ottenere note gravi con uno strumento più piccolo e maneggevole. Bologna fu anche la culla del suo primo repertorio solistico, con i ricercari di Domenico Gabrielli.",
+      "Nel Settecento il violoncello abbandonò progressivamente il solo ruolo di basso continuo: Vivaldi gli dedicò decine di concerti e Bach scrisse le sei Suite per violoncello solo, riscoperte all'inizio del Novecento dal catalano Pau Casals. Luigi Boccherini, grande violoncellista, gli affidò parti brillanti nei suoi quintetti. Il puntale, che permette di appoggiare lo strumento a terra, si diffuse solo nell'Ottocento, grazie al belga Adrien-François Servais; prima lo si teneva stretto fra i polpacci.",
+      "Haydn, Schumann, Dvořák, Elgar e Šostakovič hanno scritto per lui concerti fondamentali; nel Novecento interpreti come Mstislav Rostropovič hanno ispirato decine di nuove opere."
+    ],
+    "curiosita": [
+      "L'estensione del violoncello è molto vicina a quella della voce maschile, ed è per questo che il suo suono ci sembra così «umano».",
+      "Rostropovič suonò le Suite di Bach ai piedi del Muro di Berlino nel novembre 1989, pochi giorni dopo la sua caduta."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Riccio", "descrizione": "la voluta in cima al manico."},
+      {"n": 2, "nome": "Cavigliere e piroli", "descrizione": "per tendere e accordare le corde."},
+      {"n": 3, "nome": "Tastiera", "descrizione": "lunga e senza tasti."},
+      {"n": 4, "nome": "Cassa", "descrizione": "tavola di abete e fondo di acero, con fasce alte."},
+      {"n": 5, "nome": "Effe", "descrizione": "fori di risonanza."},
+      {"n": 6, "nome": "Ponticello", "descrizione": "più alto e massiccio di quello del violino."},
+      {"n": 7, "nome": "Cordiera", "descrizione": "trattiene le corde."},
+      {"n": 8, "nome": "Puntale", "descrizione": "asta regolabile che appoggia lo strumento a terra."},
+      {"n": 9, "nome": "Archetto", "descrizione": "più corto e pesante di quello del violino."}
+    ]
+  },
+  "contrabbasso": {
+    "descrizione": [
+      "Il contrabbasso è il più grande e il più grave degli archi: è alto circa 1,80 metri e si suona in piedi o seduti su uno sgabello alto. A differenza degli altri archi moderni, le sue quattro corde sono accordate per quarte: Mi1, La1, Re2 e Sol2. La sua musica si scrive un'ottava sopra i suoni reali, per evitare troppi tagli addizionali sotto il rigo. Alcuni strumenti hanno una quinta corda grave o una prolunga meccanica che porta la corda di Mi fino al Do.",
+      "La forma conserva tratti della famiglia delle viole da gamba: spalle spioventi, fondo spesso piatto e meccaniche metalliche al posto dei piroli, necessarie per la grande tensione delle corde."
+    ],
+    "suono": [
+      "Il suono è profondo e avvolgente: dà fondamenta a tutta l'orchestra, e spesso si percepisce più come peso e presenza che come nota distinta. Con l'archetto può essere scuro e cantabile; in pizzicato è morbido e rotondo, e proprio il pizzicato ne ha fatto la spina dorsale del jazz."
+    ],
+    "tecnica": [
+      "Esistono due tipi di archetto: quello «francese», tenuto come quello del violoncello, e quello «tedesco», con un tallone alto impugnato quasi come una sega, a palmo in su, erede della tradizione delle viole da gamba. Nel jazz e nella musica popolare si suona soprattutto in pizzicato, con due dita della mano destra; il rockabilly usa lo «slap», in cui la corda viene tirata e lasciata sbattere sulla tastiera."
+    ],
+    "storia": [
+      "Il contrabbasso discende dal violone, il basso più grave della famiglia delle viole da gamba, usato nel Cinque e Seicento per raddoppiare all'ottava inferiore la linea del basso. Nel corso del Settecento si fissò una forma intermedia fra viola da gamba e violino, con un numero di corde che variava da tre a sei; in Italia fu a lungo diffuso il contrabbasso a tre corde.",
+      "Fra Sette e Ottocento grandi virtuosi ne mostrarono le possibilità solistiche: Domenico Dragonetti, amico di Beethoven, e soprattutto Giovanni Bottesini, detto il «Paganini del contrabbasso», compositore e direttore d'orchestra che diresse anche la prima dell'Aida al Cairo nel 1871. Nel Novecento il contrabbasso è diventato il basso del jazz, con musicisti come Jimmy Blanton, Charles Mingus e Ron Carter."
+    ],
+    "curiosita": [
+      "In orchestra il contrabbasso suona spesso la stessa linea del violoncello, ma un'ottava sotto: è quello che dà profondità al suono degli archi.",
+      "Il più grande contrabbasso mai costruito, l'«octobasse» del francese Jean-Baptiste Vuillaume (1850), è alto circa 3,5 metri e si suona con leve e pedali."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Riccio", "descrizione": "la voluta in cima al manico."},
+      {"n": 2, "nome": "Cavigliere con meccaniche", "descrizione": "ingranaggi metallici al posto dei piroli."},
+      {"n": 3, "nome": "Tastiera", "descrizione": "lunga, in ebano."},
+      {"n": 4, "nome": "Spalle spioventi", "descrizione": "eredità della famiglia delle viole da gamba."},
+      {"n": 5, "nome": "Cassa", "descrizione": "con fondo spesso piatto."},
+      {"n": 6, "nome": "Effe", "descrizione": "fori di risonanza."},
+      {"n": 7, "nome": "Ponticello", "descrizione": "spesso regolabile in altezza."},
+      {"n": 8, "nome": "Cordiera", "descrizione": "trattiene le corde."},
+      {"n": 9, "nome": "Puntale", "descrizione": "appoggia lo strumento a terra."},
+      {"n": 10, "nome": "Archetto", "descrizione": "di tipo francese o tedesco."}
+    ]
+  },
+  "viola-da-gamba": {
+    "descrizione": [
+      "La viola da gamba è uno strumento ad arco del Rinascimento e del Barocco, che si suona tenendolo fra le gambe (da cui il nome) o appoggiato sulle ginocchia nelle taglie più piccole. Ha di solito sei corde (sette nella tradizione francese) accordate per quarte con una terza al centro, come il liuto, e una tastiera con legacci: tasti di budello annodati intorno al manico.",
+      "Esisteva in una famiglia completa di taglie, dal soprano (pardessus) al basso e al violone, e con esse si formavano i «consort», gruppi da camera in cui ogni strumento suonava una voce. Rispetto al violino ha spalle spioventi, fondo piatto, fori di risonanza a forma di C e una costruzione più leggera."
+    ],
+    "suono": [
+      "Il suono è dolce, nasale e riservato, ricco di armonici ma meno potente di quello del violoncello. I legacci fanno risuonare le note tastate quasi come corde libere, dando allo strumento una sonorità limpida e risonante, ideale per la polifonia."
+    ],
+    "tecnica": [
+      "L'archetto si tiene a palmo in su, con le dita che regolano direttamente la tensione dei crini; il colpo principale è quello tirato verso destra. Grazie ai sei registri e all'accordatura per quarte si suonano con facilità accordi e passaggi polifonici."
+    ],
+    "storia": [
+      "La viola da gamba nasce nel regno di Valencia alla fine del Quattrocento, quando i suonatori di vihuela, una sorta di chitarra, cominciarono a suonarla con un arco. Attraverso i Borgia arrivò in Italia, dove si sviluppò rapidamente, e da lì in tutta Europa. In Inghilterra i consort di viole ebbero un repertorio splendido, da William Byrd a Henry Purcell.",
+      "In Francia la viola da gamba basso divenne lo strumento nobile per eccellenza: Monsieur de Sainte-Colombe aggiunse la settima corda e il suo allievo Marin Marais pubblicò oltre 550 pezzi per lo strumento. In Germania Bach le affidò parti memorabili nelle Passioni e tre sonate con clavicembalo. Alla fine del Settecento fu soppiantata dal violoncello e quasi dimenticata.",
+      "La riscoperta iniziò a fine Ottocento con Arnold Dolmetsch e proseguì nel Novecento con interpreti come August Wenzinger e Jordi Savall, che suonò la colonna sonora del film «Tutte le mattine del mondo» (1991), dedicato a Sainte-Colombe e Marais."
+    ],
+    "curiosita": [
+      "La testa della viola da gamba è spesso intagliata a forma di volto umano o di animale invece che di riccio.",
+      "Le corde di budello e i legacci annodati dovevano essere sostituiti di frequente: un buon gambista sapeva rifarli da sé."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Testa", "descrizione": "a riccio o scolpita a forma di volto."},
+      {"n": 2, "nome": "Cavigliere con sei piroli", "descrizione": "uno per ogni corda."},
+      {"n": 3, "nome": "Legacci", "descrizione": "tasti di budello annodati intorno al manico."},
+      {"n": 4, "nome": "Spalle spioventi", "descrizione": "tipiche della famiglia delle viole."},
+      {"n": 5, "nome": "Fori a C", "descrizione": "fori di risonanza a forma di C."},
+      {"n": 6, "nome": "Rosa", "descrizione": "talvolta intagliata nella tavola sotto la tastiera."},
+      {"n": 7, "nome": "Ponticello", "descrizione": "più basso e piatto di quello del violoncello."},
+      {"n": 8, "nome": "Cordiera", "descrizione": "trattiene le sei corde."},
+      {"n": 9, "nome": "Archetto", "descrizione": "convesso, tenuto a palmo in su."}
+    ]
+  },
+  "violino-popolare": {
+    "descrizione": [
+      "Il violino popolare (in inglese «fiddle») è lo stesso strumento del violino classico, usato però nelle tradizioni musicali popolari di tutto il mondo: dalle danze irlandesi e scozzesi al bluegrass americano, dalla musica klezmer a quella balcanica, fino ai balli tradizionali dell'Appennino e delle valli alpine.",
+      "Cambia soprattutto il modo di suonarlo: spesso si usano accordature diverse (scordature), si preferisce un ponticello più piatto per suonare facilmente due corde insieme e si tiene lo strumento più basso, talvolta appoggiato al petto anziché sotto il mento."
+    ],
+    "suono": [
+      "Il suono è diretto, ritmico e pieno di energia: conta meno la bellezza del timbro e più la spinta della danza. I bordoni, cioè corde libere suonate insieme alla melodia, arricchiscono il suono come in una cornamusa."
+    ],
+    "tecnica": [
+      "Si impara spesso a orecchio, da musicista a musicista. Gli abbellimenti sono caratteristici di ogni stile: i «cut» e i «roll» irlandesi, le «shuffle» del fiddle americano, gli scivolamenti della musica balcanica. Il ritmo dell'arco, con accenti e brevi colpi ripetuti, è l'anima del ballo."
+    ],
+    "storia": [
+      "Già nel Seicento il violino era lo strumento dei suonatori ambulanti e delle feste di paese, accanto a cornamuse e tamburi. In molte regioni si sono sviluppate varianti locali: in Norvegia l'hardingfele ha quattro o cinque corde di risonanza sotto la tastiera; in Svezia è nata la nyckelharpa, un violino a tasti; negli Stati Uniti gli emigranti irlandesi e scozzesi hanno dato origine all'old-time e al bluegrass.",
+      "In Italia il violino ha accompagnato per secoli le danze tradizionali, spesso insieme a fisarmonica, chitarra e organetto, e i suonatori popolari hanno tramandato repertori di monferrine, saltarelli e tarantelle."
+    ],
+    "curiosita": [
+      "Si dice scherzando che la differenza fra violino e fiddle è che sul fiddle «non si piange se ci cade sopra la birra».",
+      "Nelle sessioni irlandesi si suona tutti insieme la stessa melodia, ognuno con i propri abbellimenti."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Riccio", "descrizione": "la voluta in cima al manico."},
+      {"n": 2, "nome": "Cavigliere e piroli", "descrizione": "per accordare, anche in scordature particolari."},
+      {"n": 3, "nome": "Capotasto", "descrizione": "sostiene le corde all'inizio della tastiera."},
+      {"n": 4, "nome": "Tastiera", "descrizione": "senza tasti."},
+      {"n": 5, "nome": "Tavola armonica", "descrizione": "in abete."},
+      {"n": 6, "nome": "Effe", "descrizione": "fori di risonanza."},
+      {"n": 7, "nome": "Ponticello", "descrizione": "spesso più piatto, per suonare due corde insieme."},
+      {"n": 8, "nome": "Cordiera", "descrizione": "trattiene le corde."},
+      {"n": 9, "nome": "Mentoniera", "descrizione": "talvolta assente."},
+      {"n": 10, "nome": "Fasce", "descrizione": "pareti laterali della cassa."},
+      {"n": 11, "nome": "Archetto", "descrizione": "impugnato spesso più vicino al centro."}
+    ]
+  },
+  "ghironda": {
+    "descrizione": [
+      "La ghironda è uno strumento a corde sfregate in cui l'arco è sostituito da una ruota di legno, spalmata di colofonia, che il suonatore fa girare con una manovella. Le corde melodiche passano dentro una cassetta e vengono accorciate da tasti a scorrimento che premono su di esse delle piccole tangenti di legno; altre corde, i bordoni, suonano sempre la stessa nota come in una cornamusa.",
+      "La cassa ha spesso forma di liuto o di chitarra; la testa, talvolta scolpita a forma di volto, porta i piroli. Una delle corde poggia su un ponticello mobile, il «cane», che vibra contro la tavola producendo un ronzio ritmico."
+    ],
+    "suono": [
+      "Il suono è continuo, ronzante e potente, molto simile a quello della cornamusa: la melodia si staglia su un tappeto di bordoni. Accelerando di colpo la rotazione della ruota, il cane si mette a battere e produce un «colpo» secco che sottolinea il ritmo della danza."
+    ],
+    "tecnica": [
+      "La mano destra gira la manovella e governa il ritmo con piccoli impulsi (il «coup de poignet», colpo di polso); la sinistra preme i tasti dal basso. Prima di suonare, le corde vanno avvolte con un po' di cotone nel punto di contatto con la ruota, per rendere il suono morbido e regolare."
+    ],
+    "storia": [
+      "L'antenato della ghironda è l'organistrum, uno strumento lungo quasi due metri usato nel X–XII secolo nelle chiese e nei monasteri, che richiedeva due suonatori: uno girava la ruota e l'altro tirava i tasti. Lo si vede scolpito nel Portico della Gloria della cattedrale di Santiago de Compostela, del 1188. Nel Duecento divenne più piccolo e maneggevole, con il nome di «symphonia».",
+      "Fra Rinascimento e Barocco la ghironda fu soprattutto lo strumento dei mendicanti e dei suonatori ambulanti, ma nel Settecento conobbe un'improvvisa voga alla corte di Francia, dove gli aristocratici amavano travestirsi da pastori: per la «vielle à roue» scrissero Boismortier, Corrette e un'opera falsamente attribuita a Vivaldi, «Il pastor fido».",
+      "Oggi la ghironda vive nelle tradizioni popolari di Francia (Berry, Auvergne), Galizia, Ungheria e Piemonte, ed è tornata di moda nella musica folk e perfino in quella rock e metal."
+    ],
+    "curiosita": [
+      "Il nome deriva dal latino «gyrare», girare, per la ruota che si fa ruotare.",
+      "In Ungheria la ghironda si chiama «tekerőlant», cioè «liuto da girare»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Cassetta dei tasti", "descrizione": "contiene le corde melodiche e i tasti a scorrimento."},
+      {"n": 2, "nome": "Tasti", "descrizione": "spinti dalle dita, portano le tangenti che accorciano le corde."},
+      {"n": 3, "nome": "Ruota", "descrizione": "di legno con colofonia, protetta da un coperchio ad arco."},
+      {"n": 4, "nome": "Manovella", "descrizione": "fa girare la ruota."},
+      {"n": 5, "nome": "Cavigliere", "descrizione": "con i piroli, spesso con una testa scolpita."},
+      {"n": 6, "nome": "Ponticello", "descrizione": "sostiene corde melodiche e bordoni."},
+      {"n": 7, "nome": "Cane", "descrizione": "ponticello mobile che vibra e dà il ronzio ritmico."},
+      {"n": 8, "nome": "Fori di risonanza", "descrizione": "nella tavola armonica."},
+      {"n": 9, "nome": "Corde", "descrizione": "melodiche, bordoni e corda del cane."}
+    ]
+  }
+}
