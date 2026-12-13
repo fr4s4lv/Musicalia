@@ -270,6 +270,7 @@ def scegli(percorsi, uscita):
     # un'altra lettura solo se lì la tonalità letta è la stessa
     arm = {i: armature(radici[i]) for i in buone}
     coer = {i: coerenza(radici[i]) for i in buone}
+    doppie = {i: _doppioni([n for n in note(radici[i])]) for i in buone}
     dominante = Counter(arm[0]).most_common(1)[0][0] if arm[0] else 0
     mappe = {0: {k: k for k in range(len(notes[0]))}}
     for i in buone[1:]:
@@ -303,7 +304,7 @@ def scegli(percorsi, uscita):
             if any(x >= 0.95 and x > qui for x in accanto):
                 return False
             # battuta della prima lettura del tutto sbagliata nel ritmo: si accetta l'altra lettura
-            if k < len(coer[0]) and coer[0][k] == 0:
+            if (k < len(coer[0]) and coer[0][k] == 0) or k in doppie[0]:
                 return True
             return qui >= 0.75 or all(qui > x for x in accanto)
 
@@ -315,7 +316,11 @@ def scegli(percorsi, uscita):
             i, j = v
             sostegno = sum(_f1(notes[i][j], notes[i2][j2]) for i2, j2 in versioni if (i2, j2) != v)
             c = coer[i][j] if j < len(coer[i]) else 0.0
-            return (PESO_COERENZA * c + sostegno, i == 0)
+            # una battuta identica a quella accanto è con ogni probabilità una ripetizione sbagliata
+            doppia = -PESO_COERENZA if j in doppie[i] else 0.0
+            # un'armatura diversa da quella della pagina è con ogni probabilità sbagliata
+            fuori = -1.0 if j < len(arm[i]) and arm[i][j] != dominante else 0.0
+            return (PESO_COERENZA * c + sostegno + doppia + fuori, i == 0)
 
         i, j = max(versioni, key=valore)
         if i == 0:
@@ -339,8 +344,22 @@ def scegli(percorsi, uscita):
     return prese
 
 
+def _doppioni(notes):
+    """Indici delle battute identiche alla precedente (il motore a volte legge due volte
+    la stessa battuta e perde quella vera)."""
+    out = set()
+    for k in range(1, len(notes)):
+        # stesse altezze nello stesso ordine (i valori possono essere letti diversi)
+        a = [h for _, h in sorted(notes[k - 1])]
+        if len(a) >= 6 and a == [h for _, h in sorted(notes[k])]:
+            out.add(k - 1)
+            out.add(k)
+    return out
+
+
 def dubbia(percorso_xml):
-    """Battute in cui il ritmo non torna (dopo l'allineamento)."""
+    """Battute sospette: ritmo che non torna (dopo l'allineamento), battute lette due
+    volte, cambi d'armatura dentro la pagina (quasi sempre letture sbagliate)."""
     import shutil
     import tempfile
     try:
@@ -351,7 +370,11 @@ def dubbia(percorso_xml):
         radice = ET.parse(prova).getroot()
     except Exception:  # noqa: BLE001
         radice = ET.parse(percorso_xml).getroot()
-    return sum(1 for c in coerenza(radice) if c < 1)
+    n = sum(1 for c in coerenza(radice) if c < 1)
+    n += len(_doppioni(note(radice)))
+    arm = armature(radice)
+    n += sum(1 for k in range(1, len(arm)) if arm[k] != arm[k - 1])
+    return n
 
 
 def _prepara_letture(xml_base, immagini):
