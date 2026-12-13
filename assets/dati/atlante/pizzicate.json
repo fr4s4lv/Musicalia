@@ -1,0 +1,498 @@
+{
+  "arpa": {
+    "descrizione": [
+      "L'arpa da concerto è uno strumento a corde pizzicate formato da tre elementi che disegnano un triangolo: la cassa armonica obliqua, da cui partono le corde; la mensola (o modiglione) curva in alto, dove le corde sono fissate alle caviglie; la colonna, che sostiene la tensione complessiva delle corde, vicina a una tonnellata. Ha 47 corde, dal Do♭1 al Sol♯7, di budello, nylon e, nei bassi, di metallo rivestito. Le corde dei Do sono rosse e quelle dei Fa nere o blu, per orientarsi.",
+      "Le corde sono accordate sulla scala di Do♭ maggiore. Sette pedali alla base, uno per ogni nota della scala, agiscono su dischi rotanti nella mensola: ogni pedale ha tre posizioni e alza la nota di un semitono o di due, rendendo possibili tutte le tonalità. È il sistema «a doppia azione»."
+    ],
+    "suono": [
+      "Il suono è limpido, luminoso e risonante, con un'estensione di quasi sette ottave. Arpeggi e glissandi (lo scivolare delle dita su tutte le corde) sono il suo gesto più riconoscibile; gli armonici, ottenuti sfiorando il centro della corda con il palmo, danno note di campana delicate. Suonate vicino alla cassa («près de la table»), le corde hanno un timbro secco e metallico."
+    ],
+    "tecnica": [
+      "L'arpista tiene lo strumento appoggiato sulla spalla destra e pizzica le corde con i polpastrelli di quattro dita per mano (il mignolo non si usa). Mentre le mani suonano, i piedi cambiano continuamente i pedali per seguire le alterazioni. Con la stessa disposizione dei pedali si possono ottenere effetti come i glissandi su accordi o le «enarmonie», due corde vicine accordate sulla stessa nota."
+    ],
+    "storia": [
+      "L'arpa è uno degli strumenti più antichi: arpe arcuate compaiono in Mesopotamia e in Egitto già nel terzo millennio avanti Cristo, e nelle tombe reali di Ur sono state trovate lire e arpe decorate d'oro. Nel Medioevo l'arpa a telaio triangolare si diffuse in tutta Europa; nel Rinascimento in Italia si suonava l'«arpa doppia», con due file di corde per avere anche i semitoni, usata da Monteverdi nell'Orfeo (1607).",
+      "Verso il 1720 in Baviera si costruirono le prime arpe a pedali, ancora a semplice azione. Nel 1810 a Londra il francese Sébastien Érard brevettò la doppia azione, che diede all'arpa la sua forma moderna. Nell'Ottocento entrò stabilmente in orchestra, e nel Novecento Debussy (Danses sacrée et profane), Ravel (Introduction et Allegro) e Britten le dedicarono pagine celebri."
+    ],
+    "curiosita": [
+      "Un'arpa da concerto pesa intorno ai 35–40 chilogrammi ed è alta circa 1,80 metri.",
+      "L'arpa è il simbolo nazionale dell'Irlanda, ma quella irlandese è l'arpa celtica, non quella a pedali."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Capitello", "descrizione": "la decorazione in cima alla colonna."},
+      {"n": 2, "nome": "Colonna", "descrizione": "contiene le aste che collegano i pedali ai dischi della mensola."},
+      {"n": 3, "nome": "Mensola", "descrizione": "porta le caviglie e i dischi che accorciano le corde."},
+      {"n": 4, "nome": "Cassa armonica", "descrizione": "in abete o acero, amplifica il suono."},
+      {"n": 5, "nome": "Corde", "descrizione": "47, con i Do rossi e i Fa neri o blu."},
+      {"n": 6, "nome": "Pedali", "descrizione": "sette, a doppia azione, per alterare le note."}
+    ]
+  },
+  "arpa-celtica": {
+    "descrizione": [
+      "L'arpa celtica è un'arpa più piccola di quella da concerto, senza pedali, con 22–38 corde. Si appoggia su un tavolo, sulle ginocchia o su un supporto. Per cambiare tonalità ha delle levette sulla mensola: girandole, la corda viene accorciata di un semitono.",
+      "La cassa è in legno massello, spesso acero, ciliegio o noce, e la colonna è più robusta e curva di quella dell'arpa da concerto."
+    ],
+    "suono": [
+      "Ha un suono dolce, intimo e brillante, adatto alle melodie tradizionali, alle ballate e all'accompagnamento del canto. Le arpe antiche irlandesi e scozzesi avevano corde di metallo e un suono cristallino e prolungato, simile a una campana."
+    ],
+    "tecnica": [
+      "Si suona con le dita come l'arpa da concerto. Le levette si spostano prima del brano o nelle pause; per i cambi frequenti di tonalità il suonatore deve scegliere bene l'accordatura iniziale. Nelle arpe a corde metalliche si usavano le unghie."
+    ],
+    "storia": [
+      "In Irlanda e in Scozia l'arpa (clàrsach) era lo strumento dei bardi già nel Medioevo, e i suonatori godevano di grande prestigio presso i capi dei clan. La più antica arpa irlandese conservata, la cosiddetta arpa di Brian Boru, risale al XIV–XV secolo ed è custodita al Trinity College di Dublino; il suo disegno è il simbolo dell'Irlanda sulle monete e sui passaporti.",
+      "Con il declino della cultura gaelica la tradizione si interruppe nell'Ottocento; il più celebre arpista dell'età d'oro fu Turlough O'Carolan (1670–1738), le cui melodie si suonano ancora. Il revival del Novecento, soprattutto grazie al bretone Alan Stivell negli anni Settanta, ha riportato l'arpa celtica al centro della musica folk."
+    ],
+    "curiosita": [
+      "Il marchio della birra irlandese Guinness è un'arpa, ma girata al contrario rispetto a quella dello stemma nazionale."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Colonna", "descrizione": "ricurva e robusta."},
+      {"n": 2, "nome": "Mensola", "descrizione": "con le caviglie di accordatura."},
+      {"n": 3, "nome": "Cassa armonica", "descrizione": "in legno massello."},
+      {"n": 4, "nome": "Corde", "descrizione": "di nylon, budello o metallo."},
+      {"n": 5, "nome": "Levette", "descrizione": "alzano di un semitono la singola corda."}
+    ]
+  },
+  "chitarra-classica": {
+    "descrizione": [
+      "La chitarra classica ha sei corde di nylon (un tempo di budello) accordate Mi2, La2, Re3, Sol3, Si3, Mi4; la sua musica si scrive in chiave di violino un'ottava sopra i suoni reali. La cassa ha la caratteristica forma a otto, con tavola armonica di abete o cedro e fondo e fasce di palissandro; il manico, largo e piatto, porta 19 tasti metallici che dividono le note in semitoni.",
+      "All'interno della tavola un sistema di sottili listelli disposti a ventaglio, detto «catenatura», rinforza il legno senza soffocarne la vibrazione. Le corde sono annodate al ponticello e tese dalle meccaniche della paletta."
+    ],
+    "suono": [
+      "Il suono è caldo, morbido e molto vario: cambiando il punto in cui si pizzica la corda si passa da un timbro dolce e rotondo, vicino alla tastiera, a uno metallico e brillante vicino al ponticello. È uno strumento polifonico, capace di suonare insieme melodia, basso e armonia, come un piccolo pianoforte."
+    ],
+    "tecnica": [
+      "Si suona seduti, con lo strumento appoggiato sulla gamba sinistra sollevata da un poggiapiede o da un supporto. Le dita della mano destra pizzicano le corde con i polpastrelli e le unghie: il «tirando» sfiora la corda e passa oltre, l'«appoggiando» si ferma sulla corda vicina per un suono più pieno. La sinistra preme le corde dietro i tasti; il «barré» blocca più corde con il dito indice disteso."
+    ],
+    "storia": [
+      "Strumenti simili alla chitarra si trovano in Europa fin dal Medioevo. Nel Rinascimento la Spagna conobbe la vihuela, raffinato strumento di corte, e la chitarra a quattro cori; nel Seicento si impose la chitarra barocca a cinque cori, amata in Italia, Spagna e Francia, per la quale scrissero Francesco Corbetta e Gaspar Sanz.",
+      "Alla fine del Settecento si passò alle sei corde semplici e la chitarra conobbe un'età d'oro: in Italia con Mauro Giuliani, Ferdinando Carulli e Matteo Carcassi, in Spagna con Fernando Sor e Dionisio Aguado. La forma moderna si deve al liutaio spagnolo Antonio de Torres (1817–1892), che ingrandì la cassa e perfezionò la catenatura a ventaglio. Francisco Tárrega e poi Andrés Segovia la portarono nelle sale da concerto di tutto il mondo; il Concierto de Aranjuez di Joaquín Rodrigo (1939) è forse il brano più celebre del suo repertorio."
+    ],
+    "curiosita": [
+      "Le corde di nylon furono introdotte negli anni Quaranta del Novecento, quando durante la guerra il budello divenne difficile da trovare: Segovia collaborò alla loro messa a punto con l'azienda Augustine.",
+      "Nel flamenco si usa una chitarra più leggera, con il battipenna per proteggere la tavola dai colpi delle dita."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta e meccaniche", "descrizione": "tendono e accordano le corde."},
+      {"n": 2, "nome": "Capotasto", "descrizione": "guida le corde all'inizio della tastiera."},
+      {"n": 3, "nome": "Manico", "descrizione": "largo e piatto, in cedro o mogano."},
+      {"n": 4, "nome": "Tasti", "descrizione": "listelli metallici che dividono la tastiera in semitoni."},
+      {"n": 5, "nome": "Corde", "descrizione": "sei, in nylon; le tre gravi sono rivestite di metallo."},
+      {"n": 6, "nome": "Buca e rosetta", "descrizione": "il foro di risonanza circondato da un mosaico di legni."},
+      {"n": 7, "nome": "Tavola armonica", "descrizione": "di abete o cedro, rinforzata da catene a ventaglio."},
+      {"n": 8, "nome": "Ponticello", "descrizione": "dove le corde sono annodate; porta l'osso che le sostiene."},
+      {"n": 9, "nome": "Fasce", "descrizione": "pareti laterali curvate a caldo."}
+    ]
+  },
+  "chitarra-acustica": {
+    "descrizione": [
+      "La chitarra acustica, detta anche «folk» o «western», monta corde d'acciaio, più tese di quelle in nylon. Per sopportarne la tensione ha una tavola rinforzata da catene incrociate a X, un manico più stretto e sottile con un'anima metallica regolabile all'interno (il truss rod) e spesso una cassa più grande, come nel modello «dreadnought».",
+      "Sulla tavola è incollato un battipenna, una placca che la protegge dai colpi del plettro. Le corde sono fissate al ponticello con piccoli piroli."
+    ],
+    "suono": [
+      "Il suono è brillante, potente e ricco di armonici acuti, con bassi profondi nelle casse più grandi. È lo strumento ideale per accompagnare la voce con accordi pieni, ma anche per il fingerpicking, lo stile in cui le dita suonano insieme basso e melodia."
+    ],
+    "tecnica": [
+      "Si suona con un plettro (la plettrata o «strumming» per gli accordi ritmici) oppure con le dita, talvolta con plettri da pollice. Si usano spesso accordature aperte e il capotasto mobile, una barra che si fissa sul manico per trasportare gli accordi in un'altra tonalità."
+    ],
+    "storia": [
+      "La chitarra con corde d'acciaio si sviluppò negli Stati Uniti nell'Ottocento, grazie anche a liutai emigrati dall'Europa come il tedesco Christian Frederick Martin, che a metà secolo introdusse la catenatura a X. Nel 1916 la ditta Martin creò per un distributore la grande cassa chiamata «dreadnought», dal nome di una corazzata britannica, che dagli anni Trenta divenne il modello più diffuso.",
+      "La chitarra acustica è lo strumento del blues delle origini, del country, del folk e della canzone d'autore: da Woody Guthrie e Bob Dylan a Joni Mitchell, fino ai cantautori italiani. Negli anni Sessanta divenne il simbolo stesso della musica di protesta e dei raduni giovanili."
+    ],
+    "curiosita": [
+      "Woody Guthrie aveva scritto sulla sua chitarra: «This machine kills fascists», questa macchina uccide i fascisti."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta e meccaniche", "descrizione": "per l'accordatura."},
+      {"n": 2, "nome": "Capotasto", "descrizione": "all'inizio della tastiera."},
+      {"n": 3, "nome": "Manico", "descrizione": "con il truss rod, l'anima metallica regolabile."},
+      {"n": 4, "nome": "Tasti", "descrizione": "di solito 20, con segnaposizioni."},
+      {"n": 5, "nome": "Corde", "descrizione": "d'acciaio, le quattro gravi rivestite di bronzo."},
+      {"n": 6, "nome": "Buca", "descrizione": "foro di risonanza con rosetta."},
+      {"n": 7, "nome": "Battipenna", "descrizione": "protegge la tavola dal plettro."},
+      {"n": 8, "nome": "Ponticello", "descrizione": "con i piroli che fissano le corde."},
+      {"n": 9, "nome": "Tavola armonica", "descrizione": "con catenatura a X."}
+    ]
+  },
+  "chitarra-12": {
+    "descrizione": [
+      "La chitarra a dodici corde è una chitarra acustica con sei coppie di corde. Nelle quattro coppie più gravi la seconda corda è accordata un'ottava sopra, nelle due più acute all'unisono. La paletta, più lunga, porta dodici meccaniche, e il manico è un po' più largo.",
+      "Per sopportare la tensione quasi doppia la costruzione è più robusta, e spesso la si accorda un tono sotto per alleggerire il carico."
+    ],
+    "suono": [
+      "Il suono è pieno, scintillante e corale, come se due chitarre suonassero insieme: le ottave aggiungono un'aura brillante e il leggero battimento fra le corde gemelle crea un effetto simile al chorus. È perfetta per gli accordi arpeggiati e per riempire lo spazio sonoro."
+    ],
+    "tecnica": [
+      "Si suona come la chitarra acustica, ma ogni coppia va premuta e pizzicata come una corda sola, il che richiede una mano sinistra più forte. È meno adatta agli assoli veloci e ai bending che alle ritmiche e agli arpeggi."
+    ],
+    "storia": [
+      "Chitarre con corde doppie esistono da secoli: la chitarra barocca, la vihuela e molte chitarre popolari messicane e portoghesi hanno «cori» di due corde. La dodici corde moderna nacque negli Stati Uniti all'inizio del Novecento e fu resa celebre dal bluesman Lead Belly negli anni Trenta.",
+      "Negli anni Sessanta divenne protagonista del folk e del rock: Pete Seeger, i Byrds con il suono «jingle-jangle» della versione elettrica, e molti gruppi del folk-rock la scelsero per la sua sonorità ricca."
+    ],
+    "curiosita": [
+      "Accordare una dodici corde richiede pazienza: le corde in ottava vanno controllate con cura una per una."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta con 12 meccaniche", "descrizione": "più lunga di quella a sei corde."},
+      {"n": 2, "nome": "Capotasto", "descrizione": "con dodici scanalature."},
+      {"n": 3, "nome": "Manico", "descrizione": "più largo, rinforzato."},
+      {"n": 4, "nome": "Tasti", "descrizione": "uguali a quelli della chitarra acustica."},
+      {"n": 5, "nome": "Corde", "descrizione": "sei coppie, in ottava o all'unisono."},
+      {"n": 6, "nome": "Buca", "descrizione": "foro di risonanza."},
+      {"n": 7, "nome": "Battipenna", "descrizione": "protegge la tavola."},
+      {"n": 8, "nome": "Ponticello", "descrizione": "con dodici piroli."},
+      {"n": 9, "nome": "Tavola armonica", "descrizione": "rinforzata per la tensione maggiore."}
+    ]
+  },
+  "ukulele": {
+    "descrizione": [
+      "L'ukulele è una piccola chitarra a quattro corde nata alle Hawaii. Esiste in quattro taglie: soprano (la più piccola e diffusa), concerto, tenore e baritono. L'accordatura classica è Sol4, Do4, Mi4, La4: la corda di Sol, la più vicina al mento, è più acuta della seconda, un'accordatura detta «rientrante» che dà allo strumento il suo carattere.",
+      "Le corde sono in nylon o in materiali sintetici simili, e la cassa è spesso in mogano o in koa, un legno hawaiano."
+    ],
+    "suono": [
+      "Il suono è leggero, allegro e solare, con poca risonanza nei bassi: per questo è perfetto per accompagnare il canto con ritmi vivaci. Le taglie più grandi hanno un suono più pieno; il baritono è accordato come le quattro corde acute della chitarra."
+    ],
+    "tecnica": [
+      "Si suona con le dita, di solito con l'indice o il pollice che strisciano sulle corde per suonare gli accordi. Molti accordi richiedono uno o due dita soltanto, il che lo rende uno degli strumenti più facili per iniziare. I virtuosi usano anche tecniche di fingerpicking e il «tremolo»."
+    ],
+    "storia": [
+      "Nel 1879 arrivò alle Hawaii la nave Ravenscrag con immigrati dell'isola portoghese di Madeira, venuti a lavorare nelle piantagioni di canna da zucchero. Fra loro c'erano tre falegnami, Manuel Nunes, Augusto Dias e José do Espírito Santo, che iniziarono a costruire una versione del «machete», una piccola chitarra madeirense. Lo strumento piacque al re David Kalākaua, che lo fece suonare a corte, e divenne il simbolo musicale delle isole.",
+      "Negli anni Venti l'ukulele conobbe una moda enorme negli Stati Uniti, legata al jazz e al vaudeville. Dopo un periodo di declino è tornato popolarissimo dagli anni Novanta, anche grazie alla versione di «Over the Rainbow» del musicista hawaiano Israel Kamakawiwoʻole."
+    ],
+    "curiosita": [
+      "In hawaiano «ukulele» significa più o meno «pulce che salta», forse per il movimento rapido delle dita sulle corde."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta", "descrizione": "con quattro meccaniche o piroli."},
+      {"n": 2, "nome": "Capotasto", "descrizione": "all'inizio della tastiera."},
+      {"n": 3, "nome": "Tasti", "descrizione": "da 12 a 19 secondo la taglia."},
+      {"n": 4, "nome": "Buca", "descrizione": "foro di risonanza."},
+      {"n": 5, "nome": "Ponticello", "descrizione": "dove sono annodate le corde."},
+      {"n": 6, "nome": "Cassa", "descrizione": "spesso in mogano o koa."}
+    ]
+  },
+  "mandolino": {
+    "descrizione": [
+      "Il mandolino è uno strumento a pizzico con quattro coppie di corde metalliche, accordate come il violino: Sol3, Re4, La4, Mi5. Nella forma napoletana ha il fondo bombato fatto di doghe di legno, come un mezzo melone, e una tavola armonica piegata all'altezza del ponticello per resistere alla tensione delle corde. Il manico corto ha tasti metallici.",
+      "Le corde sono fissate a una cordiera all'estremità della cassa e passano sopra un ponticello mobile appoggiato alla tavola."
+    ],
+    "suono": [
+      "Il suono è brillante, argentino e un po' pungente, con una breve risonanza. Per sostenere le note lunghe il mandolinista usa il tremolo, una rapidissima alternanza del plettro che dà l'impressione di un suono continuo: è il timbro inconfondibile delle serenate napoletane."
+    ],
+    "tecnica": [
+      "Si suona con un plettro, alternando colpi in giù e in su. La mano sinistra preme le corde con la stessa diteggiatura del violino. Oltre al tremolo si usano arpeggi, accordi e passaggi rapidi; nel bluegrass americano il mandolino ha anche un ruolo ritmico, con accordi secchi sul tempo debole («chop»)."
+    ],
+    "storia": [
+      "Il mandolino deriva dalla mandola, piccolo liuto diffuso in Italia nel Rinascimento. La forma moderna a quattro corde doppie nacque a Napoli nella prima metà del Settecento, nella bottega della famiglia Vinaccia, mentre in Lombardia si suonava il mandolino milanese, a corde di budello.",
+      "Vivaldi gli dedicò un concerto per mandolino e uno per due mandolini, Mozart lo usò per la serenata di Don Giovanni «Deh vieni alla finestra» e Beethoven scrisse per lui alcune sonatine. Nell'Ottocento divenne simbolo della musica napoletana e si formarono orchestre a plettro in tutta Italia. Negli Stati Uniti la ditta Gibson creò un mandolino a fondo piatto e tavola scolpita, il modello F-5 (1922), adottato da Bill Monroe, padre del bluegrass."
+    ],
+    "curiosita": [
+      "Fra Otto e Novecento esistevano orchestre interamente a plettro, con mandolini, mandole, mandoloncelli e chitarre.",
+      "La regina Margherita di Savoia suonava il mandolino, e contribuì a renderlo di moda nell'Italia unita."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta", "descrizione": "con otto meccaniche, una per corda."},
+      {"n": 2, "nome": "Tasti", "descrizione": "metallici, sul manico corto."},
+      {"n": 3, "nome": "Buca", "descrizione": "ovale nei mandolini napoletani."},
+      {"n": 4, "nome": "Piega della tavola", "descrizione": "la tavola si inclina per sopportare la tensione."},
+      {"n": 5, "nome": "Ponticello", "descrizione": "mobile, appoggiato alla tavola."},
+      {"n": 6, "nome": "Battipenna", "descrizione": "protegge la tavola dal plettro."},
+      {"n": 7, "nome": "Cordiera", "descrizione": "fissa le corde all'estremità della cassa."}
+    ]
+  },
+  "banjo": {
+    "descrizione": [
+      "Il banjo è uno strumento a corde pizzicate in cui la cassa armonica è un tamburo: un cerchio di legno e metallo su cui è tesa una pelle (oggi di plastica), regolata da decine di tiranti. Il ponticello appoggia direttamente sulla pelle, che vibra come una membrana e amplifica il suono. Il banjo americano più diffuso ha cinque corde: la quinta, più corta, parte da un pirolo a metà del manico e suona sempre la stessa nota acuta.",
+      "Molti banjo hanno sul retro un risuonatore, una sorta di coperchio di legno che proietta il suono in avanti."
+    ],
+    "suono": [
+      "Il suono è brillante, secco e incisivo, con un attacco forte e un decadimento rapido. La quinta corda dà ai rulli del bluegrass un ronzio acuto costante, mentre il banjo tenore a quattro corde ha un suono più ritmico, adatto al jazz delle origini."
+    ],
+    "tecnica": [
+      "Nello stile bluegrass, detto «Scruggs», si suona con tre dita munite di plettri metallici o di plastica, in rulli continui di arpeggi. Lo stile più antico, il «clawhammer», colpisce le corde con il dorso dell'unghia verso il basso. Il banjo tenore si suona con un plettro."
+    ],
+    "storia": [
+      "Il banjo nasce dagli strumenti a corde con la cassa in zucca e la pelle tesa che gli africani ridotti in schiavitù portarono nelle Americhe, come l'akonting dell'Africa occidentale. Nel Settecento è documentato nelle piantagioni dei Caraibi e del sud degli Stati Uniti.",
+      "Nell'Ottocento lo strumento fu adottato dagli spettacoli itineranti chiamati minstrel show e divenne popolarissimo; si diffusero i banjo industriali con cerchio metallico. Nel Novecento il banjo tenore fu protagonista del jazz di New Orleans e delle orchestre degli anni Venti, mentre Earl Scruggs, negli anni Quaranta, inventò lo stile a tre dita che è la base del bluegrass."
+    ],
+    "curiosita": [
+      "La pelle dei banjo antichi era di animale e il suono cambiava con l'umidità: nelle giornate piovose diventava più cupo."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta", "descrizione": "con le meccaniche delle quattro corde lunghe."},
+      {"n": 2, "nome": "Pirolo della quinta corda", "descrizione": "a metà del manico."},
+      {"n": 3, "nome": "Manico", "descrizione": "con tasti metallici."},
+      {"n": 4, "nome": "Pelle", "descrizione": "membrana tesa che fa da tavola armonica."},
+      {"n": 5, "nome": "Cerchio e tiranti", "descrizione": "regolano la tensione della pelle."},
+      {"n": 6, "nome": "Ponticello", "descrizione": "appoggiato sulla pelle."},
+      {"n": 7, "nome": "Cordiera", "descrizione": "fissa le corde al cerchio."}
+    ]
+  },
+  "liuto": {
+    "descrizione": [
+      "Il liuto è uno strumento a corde pizzicate con la cassa a forma di mezza pera, costruita incollando sottili doghe di legno curvate, e una tavola armonica piatta di abete con una rosa intagliata direttamente nel legno. Il cavigliere è piegato all'indietro quasi ad angolo retto rispetto al manico, che porta tasti di budello annodati.",
+      "Le corde sono riunite a coppie, chiamate cori: il liuto rinascimentale ne aveva sei, quello barocco fino a tredici, con molti cori gravi che suonano a vuoto come bordoni."
+    ],
+    "suono": [
+      "Il suono è delicato, intimo e trasparente, con un attacco dolce e una lunga risonanza fra i cori. È adatto alla polifonia: un solo liutista può intrecciare tre o quattro voci, come in un piccolo coro."
+    ],
+    "tecnica": [
+      "Si suona con i polpastrelli, senza unghie, alternando pollice e indice. La musica si scriveva in intavolatura, un sistema che indica non le note ma il coro e il tasto da premere, con lettere (in Francia e in Inghilterra) o numeri (in Italia e in Spagna)."
+    ],
+    "storia": [
+      "Il liuto discende dall'ʿūd arabo, arrivato in Europa attraverso la Spagna musulmana e la Sicilia; anche il nome viene dall'arabo «al-ʿūd», il legno. Nel Medioevo si suonava con il plettro; verso la fine del Quattrocento si passò alle dita, e il liuto divenne lo strumento principe del Rinascimento.",
+      "Fu lo strumento della corte e del canto: Francesco da Milano, detto «il divino», era il liutista più celebre del suo tempo; in Inghilterra John Dowland vi accompagnò le sue malinconiche canzoni. Nel Seicento in Francia nacque il liuto barocco con accordatura in Re minore, per cui scrissero Denis Gaultier e, in Germania, Silvius Leopold Weiss e Johann Sebastian Bach. Alla fine del Settecento fu dimenticato, per rinascere nel Novecento con il movimento della musica antica."
+    ],
+    "curiosita": [
+      "Il liuto compare in moltissimi dipinti rinascimentali come simbolo dell'armonia e dell'amore.",
+      "Si diceva scherzando che un liutista ottantenne aveva passato sessant'anni ad accordare il suo strumento."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Cavigliere piegato", "descrizione": "quasi ad angolo retto, con i piroli laterali."},
+      {"n": 2, "nome": "Capotasto", "descrizione": "dove iniziano le corde vibranti."},
+      {"n": 3, "nome": "Tasti legati", "descrizione": "di budello annodato intorno al manico."},
+      {"n": 4, "nome": "Rosa", "descrizione": "traforo intagliato nella tavola, spesso a disegno geometrico."},
+      {"n": 5, "nome": "Tavola armonica", "descrizione": "piatta e sottilissima, in abete."},
+      {"n": 6, "nome": "Ponticello", "descrizione": "incollato alla tavola, le corde vi sono annodate."},
+      {"n": 7, "nome": "Fondo a doghe", "descrizione": "listelli curvati e incollati a forma di mezza pera."}
+    ]
+  },
+  "tiorba": {
+    "descrizione": [
+      "La tiorba (o chitarrone) è un grande liuto con un manico lunghissimo: oltre al cavigliere normale ne ha un secondo all'estremità di un prolungamento, che tende lunghe corde gravi, i bordoni o «diapason», non tastati e suonati a vuoto. Può raggiungere quasi due metri di lunghezza.",
+      "Le due corde più acute sono accordate un'ottava sotto, perché sul manico così lungo non sopporterebbero la tensione: questa accordatura «rientrante» rende particolare la scrittura per lo strumento."
+    ],
+    "suono": [
+      "Ha un suono profondo, caldo e avvolgente, con bassi lunghi e risonanti e un registro medio dolce. Era lo strumento ideale per accompagnare la voce sola, sostenendola con armonie morbide."
+    ],
+    "tecnica": [
+      "Si suona con le dita, sostenendo lo strumento in diagonale. Il pollice si occupa dei lunghi bordoni, le altre dita delle corde sul manico. Il tiorbista realizzava all'impronta il basso continuo, improvvisando gli accordi sulle indicazioni numeriche della partitura."
+    ],
+    "storia": [
+      "La tiorba nasce a Firenze alla fine del Cinquecento, negli ambienti della Camerata de' Bardi che stavano inventando il recitar cantando e il melodramma: serviva uno strumento capace di accompagnare la voce con bassi profondi. Divenne subito uno dei protagonisti del basso continuo e compare nell'Orfeo di Monteverdi.",
+      "Johann Hieronymus Kapsberger, chiamato a Roma «il Tedesco della tiorba», pubblicò raccolte di brani solistici. Nel Seicento la tiorba si diffuse in tutta Europa, soprattutto in Francia e in Inghilterra, fino a cedere il passo al clavicembalo e al violoncello nel Settecento."
+    ],
+    "curiosita": [
+      "Per la sua lunghezza era difficile trasportarla: nelle stampe dell'epoca la si vede portata a spalla come una lancia."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Primo cavigliere", "descrizione": "per le corde sul manico."},
+      {"n": 2, "nome": "Secondo cavigliere", "descrizione": "in cima al prolungamento, per i bordoni."},
+      {"n": 3, "nome": "Bordoni", "descrizione": "lunghe corde gravi suonate a vuoto."},
+      {"n": 4, "nome": "Tasti legati", "descrizione": "di budello."},
+      {"n": 5, "nome": "Rosa", "descrizione": "traforo nella tavola."},
+      {"n": 6, "nome": "Ponticello", "descrizione": "incollato alla tavola."},
+      {"n": 7, "nome": "Fondo a doghe", "descrizione": "come quello del liuto, più profondo."}
+    ]
+  },
+  "oud": {
+    "descrizione": [
+      "L'oud è il liuto del mondo arabo, turco e persiano. Ha una grande cassa a forma di mezza pera fatta di doghe, un manico corto senza tasti e il cavigliere piegato all'indietro. Di solito ha undici corde: cinque coppie e una corda grave singola. La tavola armonica ha da una a tre rose intagliate.",
+      "L'assenza di tasti permette di suonare gli intervalli più piccoli del semitono, indispensabili nei maqam, i modi della musica araba e turca."
+    ],
+    "suono": [
+      "Il suono è caldo, profondo e scuro, con un attacco morbido e un'intensa risonanza. Le note possono scivolare l'una nell'altra con glissandi espressivi, e l'improvvisazione (taqsim) ne mette in luce tutta la capacità di canto."
+    ],
+    "tecnica": [
+      "Si suona con un plettro lungo e flessibile, la risha, un tempo ricavata da una penna d'aquila e oggi di plastica. La mano sinistra, senza tasti, trova le note e i microintervalli a orecchio, come sul violino."
+    ],
+    "storia": [
+      "Strumenti simili all'oud esistevano in Mesopotamia e in Persia, dove il barbat ne è il diretto antenato. Nella cultura araba medievale l'oud fu considerato il re degli strumenti e il fondamento della teoria musicale. Nel IX secolo il musicista Ziryab, trasferitosi da Baghdad a Cordova, gli aggiunse un quinto coro e vi fondò una scuola, contribuendo a portarlo in Europa, dove divenne il liuto.",
+      "Oggi l'oud è al centro della musica classica araba, turca, armena e greca. Fra i suoi grandi interpreti ci sono l'iracheno Munir Bashir, l'egiziano Riad al-Sunbati e il tunisino Anouar Brahem, che lo ha portato nel jazz."
+    ],
+    "curiosita": [
+      "La parola «liuto» e quella spagnola «laúd» derivano dall'arabo «al-ʿūd», cioè «il legno»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Cavigliere piegato", "descrizione": "con i piroli."},
+      {"n": 2, "nome": "Manico senza tasti", "descrizione": "per i microintervalli."},
+      {"n": 3, "nome": "Rosa principale", "descrizione": "intagliata nella tavola."},
+      {"n": 4, "nome": "Rose minori", "descrizione": "due piccole rose laterali."},
+      {"n": 5, "nome": "Ponticello", "descrizione": "incollato alla tavola."},
+      {"n": 6, "nome": "Cassa a doghe", "descrizione": "grande e profonda."}
+    ]
+  },
+  "bouzouki": {
+    "descrizione": [
+      "Il bouzouki è uno strumento greco a manico lungo, della famiglia dei liuti, con la cassa bombata fatta di doghe e una tavola piatta. Esiste in due versioni: il «trichordo», a tre coppie di corde, e il «tetrachordo», a quattro, oggi il più diffuso, accordato Do3, Fa3, La3, Re4 con le corde gravi raddoppiate all'ottava.",
+      "Il manico, molto lungo e con tasti metallici, permette melodie veloci e brillanti."
+    ],
+    "suono": [
+      "Il suono è metallico, squillante e un po' nasale, con un tremolo che richiama il mandolino. Nelle melodie del rebetiko ha un carattere malinconico e appassionato."
+    ],
+    "tecnica": [
+      "Si suona con un plettro, con passaggi rapidi, tremoli e ornamenti. Spesso la melodia è suonata in doppie note parallele, una caratteristica dello stile greco."
+    ],
+    "storia": [
+      "Il bouzouki discende dai liuti a manico lungo dell'impero ottomano, come il saz. Arrivò in Grecia con i profughi dell'Asia Minore dopo il 1922 e divenne lo strumento del rebetiko, la musica urbana dei porti e delle taverne, cantata da Markos Vamvakaris e Vassilis Tsitsanis.",
+      "Negli anni Cinquanta Manolis Chiotis aggiunse la quarta coppia di corde, e nel 1964 la colonna sonora di Mikis Theodorakis per il film «Zorba il greco» rese il suono del bouzouki famoso in tutto il mondo. Negli anni Sessanta una versione a fondo piatto fu adottata dalla musica tradizionale irlandese."
+    ],
+    "curiosita": [
+      "Il «sirtaki», la danza di Zorba, non è un ballo tradizionale ma fu ideato appositamente per il film."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta", "descrizione": "con le meccaniche."},
+      {"n": 2, "nome": "Manico con tasti", "descrizione": "lungo, per melodie veloci."},
+      {"n": 3, "nome": "Rosetta", "descrizione": "foro di risonanza decorato."},
+      {"n": 4, "nome": "Ponticello", "descrizione": "mobile, sulla tavola."},
+      {"n": 5, "nome": "Cassa a doghe", "descrizione": "bombata, spesso intarsiata di madreperla."}
+    ]
+  },
+  "balalaika": {
+    "descrizione": [
+      "La balalaika è lo strumento popolare russo per eccellenza, riconoscibile dalla cassa triangolare con la tavola piatta e il fondo formato da tre o più doghe. Ha tre corde: nella balalaika «prima», la più comune, due corde sono accordate all'unisono su Mi4 e la terza su La4.",
+      "Esiste una famiglia completa di balalaike, dalla piccola «piccolo» alla gigantesca «contrabbasso», alta quasi due metri, che si appoggia a terra su un puntale."
+    ],
+    "suono": [
+      "Il suono è chiaro, metallico e vivace, con un tremolo caratteristico. Nelle orchestre di balalaike le diverse taglie creano un insieme ricco, dal brillante al profondo."
+    ],
+    "tecnica": [
+      "La prima si suona con le dita, senza plettro: l'indice colpisce le corde in su e in giù rapidamente (il «bryatsanie»), mentre le taglie più grandi si suonano con il plettro. Si usano tremolo, pizzicati e accordi battuti."
+    ],
+    "storia": [
+      "La balalaika compare nei documenti russi del Seicento come strumento dei menestrelli e dei contadini, e ha probabilmente origine nella domra, uno strumento a cassa rotonda. Alla fine dell'Ottocento Vasilij Andreev la perfezionò con l'aiuto di liutai, fissandone la forma moderna e la famiglia di taglie, e nel 1888 fondò la prima orchestra di balalaike, che ebbe grande successo in tutta Europa.",
+      "In epoca sovietica la balalaika divenne il simbolo della musica popolare russa, studiata nei conservatori e suonata da orchestre nazionali."
+    ],
+    "curiosita": [
+      "Il nome potrebbe derivare dal verbo russo «balakat», chiacchierare, per il suo suono vivace."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta", "descrizione": "con tre meccaniche."},
+      {"n": 2, "nome": "Manico", "descrizione": "con tasti metallici."},
+      {"n": 3, "nome": "Foro di risonanza", "descrizione": "piccolo, spesso decorato."},
+      {"n": 4, "nome": "Ponticello", "descrizione": "mobile, sulla tavola."},
+      {"n": 5, "nome": "Cassa triangolare", "descrizione": "tavola piatta e fondo a doghe."}
+    ]
+  },
+  "sitar": {
+    "descrizione": [
+      "Il sitar è il più noto strumento a corde della musica classica dell'India del nord (hindustani). Ha un lungo manico cavo di legno, una cassa di risonanza ricavata da una zucca essiccata e talvolta una seconda zucca vicino alla testa. Sul manico ci sono una ventina di tasti metallici ricurvi e mobili, legati con il filo, che il musicista sposta secondo il raga da suonare.",
+      "Le corde sono di due tipi: sei o sette corde principali, alcune delle quali per la melodia e altre per il ritmo e i bordoni, e undici-tredici corde «simpatiche» (taraf) che corrono sotto i tasti e vibrano da sole per risonanza."
+    ],
+    "suono": [
+      "Il suono è ricco, vibrante e brillante, con un caratteristico ronzio: il ponticello largo e piatto, chiamato jawari, fa sì che la corda lo sfiori vibrando e generi una nuvola di armonici. Le corde simpatiche aggiungono un'aura che si prolunga dopo ogni nota."
+    ],
+    "tecnica": [
+      "Si suona seduti per terra, con lo strumento appoggiato al piede sinistro. Il dito indice della destra porta il mizrab, un plettro di filo metallico. La sinistra preme le corde sui tasti ricurvi e le tira lateralmente (meend), facendo salire la nota anche di alcuni toni: è così che si ottengono i glissandi e le sfumature tipiche dei raga."
+    ],
+    "storia": [
+      "Il sitar si sviluppò nell'India settentrionale fra Sei e Settecento, durante l'impero Moghul, probabilmente da liuti persiani a manico lungo (il nome viene dal persiano «se-tar», tre corde). Nell'Ottocento assunse la forma attuale con le corde simpatiche.",
+      "Nel Novecento Ravi Shankar lo portò sui palcoscenici di tutto il mondo. Nel 1965 George Harrison dei Beatles lo usò in «Norwegian Wood», aprendo la stagione del rock psichedelico ispirato all'India."
+    ],
+    "curiosita": [
+      "Prima di un concerto l'accordatura delle corde principali e simpatiche può richiedere anche mezz'ora."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Zucca superiore", "descrizione": "risuonatore aggiuntivo vicino alla testa."},
+      {"n": 2, "nome": "Piroli principali", "descrizione": "per le corde suonate."},
+      {"n": 3, "nome": "Tasti ricurvi", "descrizione": "mobili, legati al manico."},
+      {"n": 4, "nome": "Piroli delle corde simpatiche", "descrizione": "lungo il lato del manico."},
+      {"n": 5, "nome": "Ponticello jawari", "descrizione": "largo e piatto, dà il ronzio caratteristico."},
+      {"n": 6, "nome": "Zucca di risonanza", "descrizione": "la cassa, ricavata da una zucca."}
+    ]
+  },
+  "koto": {
+    "descrizione": [
+      "Il koto è la cetra lunga giapponese: una cassa di legno di paulonia lunga circa 1,80 metri su cui sono tese tredici corde. Ogni corda passa sopra un ponticello mobile, il ji, che il musicista sposta per accordarla sulla scala desiderata.",
+      "Le corde erano di seta, oggi spesso di nylon o poliestere. Lo strumento si appoggia per terra o su un supporto basso."
+    ],
+    "suono": [
+      "Il suono è limpido e cristallino, con un attacco netto e una lunga risonanza. Premendo la corda a sinistra del ponticello, il suonatore alza la nota o la fa oscillare, creando inflessioni simili al canto."
+    ],
+    "tecnica": [
+      "Si suona con tre plettri d'avorio o di plastica, i tsume, infilati sul pollice, sull'indice e sul medio della mano destra. La mano sinistra preme le corde dietro i ponticelli per alterare le note, aggiungere vibrato e glissandi."
+    ],
+    "storia": [
+      "Il koto deriva da cetre cinesi come il guzheng e arrivò in Giappone nell'epoca di Nara (VII–VIII secolo), come strumento della musica di corte (gagaku). Nel Seicento il musicista cieco Yatsuhashi Kengyō creò un nuovo repertorio per lo strumento e nuove accordature, componendo brani come «Rokudan no shirabe», ancora oggi tra i più suonati.",
+      "Nel Novecento Michio Miyagi rinnovò il repertorio incontrando la musica occidentale (il suo «Haru no umi», Il mare in primavera, è celebre) e inventò un koto basso a diciassette corde."
+    ],
+    "curiosita": [
+      "Nella tradizione la forma del koto ricorda un drago: le sue parti hanno nomi come «testa del drago» e «coda del drago»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ponticello fisso superiore", "descrizione": "sulla «testa del drago»."},
+      {"n": 2, "nome": "Ponticelli mobili (ji)", "descrizione": "uno per corda, si spostano per accordare."},
+      {"n": 3, "nome": "Corde", "descrizione": "tredici, un tempo di seta."},
+      {"n": 4, "nome": "Cassa di paulonia", "descrizione": "lunga circa 1,80 metri."},
+      {"n": 5, "nome": "Ponticello fisso inferiore", "descrizione": "sulla «coda del drago»."}
+    ]
+  },
+  "shamisen": {
+    "descrizione": [
+      "Lo shamisen è un liuto giapponese a tre corde con un lungo manico senza tasti e una piccola cassa quadrata, il dō, coperta su entrambi i lati da una pelle tesa (un tempo di gatto o cane, oggi spesso sintetica). Le corde, di seta o nylon, passano su un piccolo ponticello, il koma, appoggiato sulla pelle.",
+      "Il manico si smonta in tre pezzi per il trasporto. La corda più grave sfiora una piccola sporgenza vicino alla testa, la sawari, che le dà un ronzio caratteristico."
+    ],
+    "suono": [
+      "Il suono è secco, percussivo e vibrante, perché il plettro colpisce sia la corda sia la pelle. A seconda dello stile può essere delicato, come nella musica da camera, o potente e aggressivo, come nello Tsugaru-jamisen."
+    ],
+    "tecnica": [
+      "Si suona con un grande plettro a forma di ventaglio, il bachi, di legno, avorio o plastica. La mano sinistra scorre sul manico senza tasti, con glissandi e pizzicati. Esistono diverse taglie di shamisen per i diversi generi musicali."
+    ],
+    "storia": [
+      "Lo shamisen deriva dal sanxian cinese, che arrivò alle isole Ryūkyū (Okinawa) diventando il sanshin, con la pelle di serpente. Verso la metà del Cinquecento giunse nel porto di Sakai, vicino a Osaka, dove i suonatori di biwa lo adattarono suonandolo con il plettro.",
+      "Nel periodo Edo divenne lo strumento della musica urbana: accompagna il teatro kabuki, il teatro dei burattini bunraku e le canzoni delle geishe. Nel Novecento lo stile virtuosistico Tsugaru-jamisen, nato nel nord del Giappone, ha conquistato un pubblico giovane, anche grazie a gruppi come gli Yoshida Brothers."
+    ],
+    "curiosita": [
+      "Il nome significa «tre corde di gusto»; il sanshin di Okinawa, invece, «tre fili»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Testa con piroli", "descrizione": "tre piroli per le tre corde."},
+      {"n": 2, "nome": "Manico (sao)", "descrizione": "lungo e senza tasti, smontabile."},
+      {"n": 3, "nome": "Cassa (dō)", "descrizione": "quadrata, con la pelle tesa."},
+      {"n": 4, "nome": "Ponticello (koma)", "descrizione": "appoggiato sulla pelle."},
+      {"n": 5, "nome": "Plettro (bachi)", "descrizione": "a forma di ventaglio."}
+    ]
+  },
+  "cetra": {
+    "descrizione": [
+      "La cetra da tavolo, o cetra alpina, è una cassa piatta di legno su cui sono tese molte corde. Davanti al suonatore c'è una tastiera con tasti metallici sotto cinque corde melodiche; più in là corrono da 24 a 37 corde libere per l'accompagnamento, accordate in modo da formare bassi e accordi.",
+      "Lo strumento si appoggia su un tavolo, che ne amplifica anche il suono."
+    ],
+    "suono": [
+      "Il suono è argentino, dolce e risonante, con le corde di accompagnamento che vibrano a lungo creando un'atmosfera intima e un po' malinconica."
+    ],
+    "tecnica": [
+      "Il pollice destro, con un plettro ad anello, suona la melodia sulle corde con i tasti, mentre le altre dita della destra pizzicano le corde libere per bassi e accordi. La mano sinistra preme le corde melodiche sui tasti."
+    ],
+    "storia": [
+      "Le cetre a tavola discendono da antichi strumenti popolari come lo «Scheitholt» tedesco. La cetra da concerto si sviluppò in Baviera e in Austria all'inizio dell'Ottocento, divenendo lo strumento domestico delle famiglie alpine: era diffusa in Tirolo, in Baviera, in Svizzera e in Alto Adige.",
+      "Nel 1949 la colonna sonora del film «Il terzo uomo», suonata dal viennese Anton Karas, fece conoscere il suono della cetra in tutto il mondo."
+    ],
+    "curiosita": [
+      "Il «Tema di Harry Lime» del film «Il terzo uomo» rimase per settimane in testa alle classifiche internazionali nel 1950."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tastiera con tasti", "descrizione": "sotto le corde melodiche."},
+      {"n": 2, "nome": "Foro di risonanza", "descrizione": "rotondo, nella tavola."},
+      {"n": 3, "nome": "Corde melodiche", "descrizione": "cinque, sopra i tasti."},
+      {"n": 4, "nome": "Corde d'accompagnamento", "descrizione": "libere, per bassi e accordi."},
+      {"n": 5, "nome": "Caviglie", "descrizione": "per l'accordatura di ogni corda."}
+    ]
+  },
+  "salterio": {
+    "descrizione": [
+      "Il salterio è una cassa armonica trapezoidale su cui sono tese molte corde metalliche, spesso a gruppi di due, tre o quattro per nota. Due ponticelli dividono le corde in segmenti che suonano note diverse. Nella versione «a percussione», chiamata anche dulcimer, le corde si colpiscono con due bacchette leggere; in quella «a pizzico» si suonano con le dita o con plettri.",
+      "Grandi parenti del salterio sono il cymbalom ungherese, con pedale di smorzamento, il santur persiano e lo yangqin cinese."
+    ],
+    "suono": [
+      "Il suono è brillante, metallico e scintillante, con una lunga risonanza: le note si sovrappongono creando un'aura simile a quella delle campane. Il cymbalom ha un suono più pieno e scuro."
+    ],
+    "tecnica": [
+      "Le bacchette, spesso rivestite da un lato di feltro e dall'altro di legno nudo, permettono di passare da un suono morbido a uno secco. Si suonano melodie rapide, tremoli e arpeggi; sul cymbalom un pedale permette di smorzare le corde."
+    ],
+    "storia": [
+      "Strumenti a corde tese su una cassa piatta esistono da migliaia di anni in Medio Oriente; il salterio comparve in Europa nel Medioevo, citato spesso nella Bibbia e raffigurato in mano agli angeli. Nel Settecento il salterio era molto apprezzato in Italia, a Napoli e a Venezia, dove si suonava anche nei conservatori femminili e si scrivevano sonate per esso.",
+      "Nell'Europa centrale il salterio a percussione (Hackbrett) è rimasto vivo nella musica popolare. In Ungheria, nel 1874, József Schunda costruì il grande cymbalom da concerto con pedale, usato da Liszt, da Kodály nella suite «Háry János» e da Stravinskij."
+    ],
+    "curiosita": [
+      "Il nome viene dal greco «psaltérion», da «psállein», pizzicare: da qui anche la parola «salmo»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Corde", "descrizione": "metalliche, a gruppi di più corde per nota."},
+      {"n": 2, "nome": "Ponticelli", "descrizione": "dividono le corde in segmenti con note diverse."},
+      {"n": 3, "nome": "Rose", "descrizione": "fori di risonanza decorati."},
+      {"n": 4, "nome": "Cassa trapezoidale", "descrizione": "amplifica la vibrazione."},
+      {"n": 5, "nome": "Bacchette", "descrizione": "leggere, per percuotere le corde."}
+    ]
+  }
+}
