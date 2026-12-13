@@ -104,8 +104,8 @@ class Riconoscimento {
         if (riga.startsWith('Downloading')) avanzamento(Avanzamento(fatte, totali, 'Preparazione dei modelli…'));
         if (riga.startsWith('Rilettura della pagina')) {
           avanzamento(Avanzamento(fatte, totali, 'Pagina ${fatte + 1} di $totali: battute dubbie, nuova lettura'));
-        } else if (riga.startsWith('Finished') || riga.startsWith('Skipping empty page')) {
-          fatte++;
+        } else if ((riga.startsWith('Finished') && !RegExp(r'_(spesso|sottile)\.').hasMatch(riga)) || riga.startsWith('Skipping empty page')) {
+          fatte = totali > 0 && fatte >= totali ? totali : fatte + 1;
           avanzamento(Avanzamento(fatte, totali, 'Pagina $fatte di $totali'));
         } else if (totali > 0 && fatte == 0) {
           avanzamento(Avanzamento(0, totali, 'Lettura della pagina 1 di $totali'));

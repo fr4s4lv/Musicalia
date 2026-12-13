@@ -37,7 +37,9 @@ export async function riconosci(pagine, avanzamento = () => {}, { nativo = false
   const totali = pagine.length;
   let rilettura = '';
   py.setStderr({ batched: (riga) => {
-    if (riga.startsWith('Finished /lavoro') || riga.startsWith('Skipping empty page')) { fatte++; rilettura = ''; }
+    // le riletture (immagini _spesso/_sottile) non sono pagine nuove
+    const variante = /_(spesso|sottile)\./.test(riga);
+    if ((riga.startsWith('Finished /lavoro') && !variante) || riga.startsWith('Skipping empty page')) { fatte = Math.min(fatte + 1, totali); rilettura = ''; }
     if (riga.startsWith('Rilettura della pagina')) {
       rilettura = riga.includes('sottile') ? ' (terza lettura)' : ' (seconda lettura)';
       avanzamento({ fatte, totali, messaggio: `Pagina ${fatte + 1} di ${totali}: ci sono battute dubbie, nuova lettura` });
