@@ -351,6 +351,10 @@ function aggiungiEvento(ev) {
       while (resto + 0.5 >= tk) { lv.splice(dopo, 0, { id: P.nuovoId(), d, p: 0, pausa: true }); dopo++; resto -= tk; }
     }
   }
+  if (S._daTocco && !ev.pausa && ev.note && (S.comp.ottave || []).length) {
+    const sp = P.spostamentiOttava(S.comp).get(ev.id);
+    if (sp) ev.note.forEach((n) => { n.ott -= sp; });
+  }
   S.sel = [ev.id];
   S.selNota = null;
   S.modo = 'inserisci';
@@ -655,7 +659,10 @@ function suTocco(e) {
   }
   S.cursore = { b: info.b, r: info.r, v, i };
   S.sel = [];
-  if (S.toccoInserisce) inserisciAltezza(altezzaDaY(info, e.clientY));
+  if (S.toccoInserisce) {
+    S._daTocco = true;   // altezza letta dal rigo: è quella scritta
+    try { inserisciAltezza(altezzaDaY(info, e.clientY)); } finally { S._daTocco = false; }
+  }
   else evidenzia();
 }
 function anteprima(e) {
@@ -790,6 +797,13 @@ function costruisciScheda() {
     metti(tasto('Acciaccatura', () => suSelezione((e) => { e.grazia = e.grazia === 'unacc' ? null : 'unacc'; if (e.grazia) e.d = 8; })));
     metti(tasto('Appoggiatura', () => suSelezione((e) => { e.grazia = e.grazia === 'acc' ? null : 'acc'; if (e.grazia) e.d = 8; })));
     metti(sep());
+    // tremolo: barrette sul gambo, la nota viene ribattuta
+    [1, 2, 3].forEach((k) => metti(tasto(`<span class="esp">${'/'.repeat(k)}</span>`, () => suSelezione((e) => { if (!e.pausa) e.trem = e.trem === k ? null : k; }), { on: ev && ev.trem === k, titolo: `Tremolo con ${k} barrett${k === 1 ? 'a' : 'e'} (${['crome', 'semicrome', 'biscrome'][k - 1]})` })));
+    metti(sep());
+    // linee d'ottava sulle note selezionate (dalla prima all'ultima)
+    [['8va', '8va'], ['8vb', '8vb'], ['15ma', '15ma'], ['15mb', '15mb']].forEach(([k, nome]) => metti(tasto(`<span class="esp">${nome}</span>`, () => lineaOttava(k), { titolo: `Linea d'ottava ${nome} sulle note selezionate` })));
+    metti(tasto('Togli 8va', () => lineaOttava(null), { titolo: 'Togliere la linea d\'ottava dalle note selezionate' }));
+    metti(sep());
     // pedale di risonanza (si sente anche in riproduzione)
     metti(tasto(glifo([{ g: 'E650' }], { h: 22 }), () => suSelezione((e) => { e.ped = e.ped === 'giu' ? null : 'giu'; }), { on: ev && ev.ped === 'giu', titolo: 'Abbassare il pedale su questa nota' }));
     metti(tasto(glifo([{ g: 'E655' }], { h: 20 }), () => suSelezione((e) => { e.ped = e.ped === 'su' ? null : 'su'; }), { on: ev && ev.ped === 'su', titolo: 'Alzare il pedale su questa nota' }));
@@ -801,7 +815,7 @@ function costruisciScheda() {
     metti(tasto(glifo([{ g: 'E047' }], { h: 24 }), () => suSelezione((e) => { e.rip = e.rip === 'segno' ? null : 'segno'; }), { on: ev && ev.rip === 'segno', titolo: 'Segno (dal segno)' }));
     metti(tasto(glifo([{ g: 'E048' }], { h: 24 }), () => suSelezione((e) => { e.rip = e.rip === 'coda' ? null : 'coda'; }), { on: ev && ev.rip === 'coda', titolo: 'Coda' }));
     metti(tasto('Togli segni', () => suSelezione((e) => {
-      e.art = []; e.orn = []; e.din = null; e.esp = null; e.diciTempo = null; e.grazia = null; e.ped = null; e.dita = null; e.rip = null;
+      e.art = []; e.orn = []; e.din = null; e.esp = null; e.diciTempo = null; e.grazia = null; e.ped = null; e.dita = null; e.rip = null; e.trem = null;
       S.comp.legature = S.comp.legature.filter((l) => l.da !== e.id && l.a !== e.id);
       S.comp.forcelle = S.comp.forcelle.filter((l) => l.da !== e.id && l.a !== e.id);
     })));
@@ -859,6 +873,17 @@ function costruisciScheda() {
     ];
     sbarre.forEach(([k, nome, g]) => metti(tasto(glifo(g, { h: 26 }), () => modifica(() => { S.comp.battute[S.cursore.b].fine = k; }), { on: fine === k, titolo: `Stanghetta: ${nome}` })));
     metti(sep());
+    // prima e seconda volta: si applicano alla battuta del cursore (o alle battute selezionate)
+    const volta = S.comp.battute[S.cursore.b].volta || null;
+    const battuteScelte = () => {
+      const sel = selezionati();
+      if (sel.length > 1) { const a = Math.min(...sel.map((x) => x.b)), z = Math.max(...sel.map((x) => x.b)); return Array.from({ length: z - a + 1 }, (_, k) => a + k); }
+      return [S.cursore.b];
+    };
+    [['1', '1ª volta'], ['2', '2ª volta'], ['3', '3ª volta'], ['1.2', '1ª e 2ª']].forEach(([k, nome]) => metti(tasto(nome, () => modifica(() => {
+      battuteScelte().forEach((b) => { const bt = S.comp.battute[b]; bt.volta = bt.volta === k ? null : k; });
+    }), { on: volta === k, titolo: 'Casella di volta sulla battuta (selezionare più note per coprire più battute)' })));
+    metti(sep());
     metti(etichetta('Cambio di tonalità'));
     const sel = document.createElement('select');
     sel.className = 'strumento';
@@ -913,6 +938,17 @@ function legaturaPortamento() {
     else S.comp.legature.push({ da: da.ev.id, a: a.ev.id });
   });
 }
+// Linea d'ottava: le note restano alla loro altezza reale (si sentono uguali), cambia solo
+// come sono scritte. tipo null = togliere le linee che toccano la selezione.
+function lineaOttava(tipo) {
+  const sel = selezionati();
+  if (!sel.length) { avviso('Selezionare le note sotto cui mettere la linea'); return; }
+  const ids = new Set(sel.map((t) => t.ev.id));
+  modifica(() => {
+    S.comp.ottave = (S.comp.ottave || []).filter((o) => !ids.has(o.da) && !ids.has(o.a));
+    if (tipo) S.comp.ottave.push({ da: sel[0].ev.id, a: sel[sel.length - 1].ev.id, tipo });
+  });
+}
 function forcella(tipo) {
   const sel = selezionati();
   if (sel.length < 2) { avviso('Selezionare almeno due note: attivare «Seleziona più note» (o tenere premuto Maiusc) e toccare la prima e l\'ultima'); return; }
@@ -962,30 +998,8 @@ async function avviaEsecuzione() {
     eventi.push({ t: x.time, d: x.duration, p: x.pitch, id, v: vel.get(id) ?? 0.68 });
   }
   eventi.sort((a, b) => a.t - b.t);
-  // pedale di risonanza: le note suonate a pedale abbassato durano fino a quando lo si alza
-  const pedali = [];
-  S.comp.battute.forEach((bat) => bat.righi.concat(bat.v2 || []).forEach((lv) => (lv || []).forEach((e) => {
-    if (!e.ped) return;
-    const x = eventi.find((q) => q.id === `${e.id}-0` || q.id === e.id);
-    if (x) pedali.push({ t: x.t, ped: e.ped });
-  })));
-  if (pedali.length) {
-    pedali.sort((a, b) => a.t - b.t);
-    const fineBrano = Math.max(...eventi.map((q) => q.t + q.d));
-    const tratti = [];
-    let giu = null;
-    for (const p of pedali) {
-      if ((p.ped === 'su' || p.ped === 'cambio') && giu != null) { tratti.push([giu, p.t]); giu = null; }
-      if (p.ped === 'giu' || p.ped === 'cambio') giu = p.t;
-    }
-    if (giu != null) tratti.push([giu, fineBrano]);
-    for (const q of eventi) {
-      const tr = tratti.find(([a, z]) => q.t >= a - 1 && q.t < z);
-      if (tr) q.d = Math.max(q.d, tr[1] - q.t);
-    }
-  }
   // (la funzione può restituire lo stesso elenco: si copia prima di svuotarlo)
-  const abbelliti = Ornamenti.espandiAbbellimenti(tk, eventi).slice();
+  const abbelliti = Ornamenti.pedaleETremoli(tk, Ornamenti.espandiAbbellimenti(tk, eventi).slice(), tm);
   eventi.length = 0;
   eventi.push(...abbelliti);
   const idBattuta = S.comp.battute[S.cursore.b].id;

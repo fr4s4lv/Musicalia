@@ -68,6 +68,7 @@
       battute: [nuovaBattuta(piano ? 2 : 1)],
       legature: [],   // {da, a}
       forcelle: [],   // {da, a, tipo: 'cres'|'dim'}
+      ottave: [],     // {da, a, tipo: '8va'|'8vb'|'15ma'|'15mb'}
     };
   }
   function nuovaBattuta(nRighi) {
@@ -215,6 +216,7 @@
     voce(comp.battute[t.b], t.r, t.v).splice(t.i, 1);
     comp.legature = comp.legature.filter((l) => l.da !== id && l.a !== id);
     comp.forcelle = comp.forcelle.filter((l) => l.da !== id && l.a !== id);
+    if (comp.ottave) comp.ottave = comp.ottave.filter((l) => l.da !== id && l.a !== id);
     return { b: t.b, r: t.r, v: t.v, i: t.i };
   }
   // toglie battute vuote in coda (ne lascia una)
@@ -289,6 +291,22 @@
     });
   }
 
+  const OTTAVE = { '8va': { dis: 8, posto: 'above', sposta: -1 }, '8vb': { dis: 8, posto: 'below', sposta: 1 }, '15ma': { dis: 15, posto: 'above', sposta: -2 }, '15mb': { dis: 15, posto: 'below', sposta: 2 } };
+  // per ogni evento sotto una linea d'ottava: di quante ottave va spostata la nota scritta
+  function spostamentiOttava(comp) {
+    const out = new Map();
+    for (const o of comp.ottave || []) {
+      const d = trova(comp, o.da), a = trova(comp, o.a);
+      if (!d || !a) continue;
+      const seq = sequenza(comp, d.r, d.v || 0);
+      const i0 = seq.findIndex((x) => x.ev.id === o.da), i1 = seq.findIndex((x) => x.ev.id === o.a);
+      if (i0 < 0 || i1 < i0) continue;
+      for (let k = i0; k <= i1; k++) out.set(seq[k].ev.id, OTTAVE[o.tipo].sposta);
+    }
+    return out;
+  }
+  const TREMOLI = { 1: '1slash', 2: '2slash', 3: '3slash' };
+
   function aMei(comp, opz = {}) {
     const programma = opz.programma ?? 0;
     // legature di valore: dalla nota con leg alla stessa altezza nell'evento successivo
@@ -308,6 +326,7 @@
     }));
 
     const visibili = alterazioniVisibili(comp);
+    const spostOtt = spostamentiOttava(comp);
     const righe = [];
     righe.push('<?xml version="1.0" encoding="UTF-8"?>');
     righe.push('<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">');
@@ -331,6 +350,8 @@
     righe.push('</scoreDef><section>');
 
     comp.battute.forEach((bat, b) => {
+      const prec = comp.battute[b - 1];
+      if (bat.volta && (!prec || prec.volta !== bat.volta)) righe.push(`<ending n="${esc(String(bat.volta))}" xml:id="${bat.id}-volta">`);
       if (b > 0 && bat.cambio && (bat.cambio.armatura != null || bat.cambio.metro)) {
         let s = '<scoreDef>';
         if (bat.cambio.armatura != null) s += `<keySig sig="${sigArmatura(bat.cambio.armatura)}"/>`;
@@ -357,7 +378,14 @@
         eventi.forEach((ev, k) => {
           if (ev.terzina && !inTerzina) { righe.push('<tuplet num="3" numbase="2" bracket.visible="true" num.visible="true">'); inTerzina = true; }
           if (!inTrave && !inTerzina && tr[k] === 'begin') { righe.push('<beam>'); inTrave = true; }
-          righe.push(eventoMei(ev, arm, visibili));
+          let x = eventoMei(ev, arm, visibili);
+          const so = spostOtt.get(ev.id);
+          if (so && !ev.pausa) x = x.replace(/ oct="(-?\d+)"/g, (_, o) => ` oct="${+o + so}" oct.ges="${o}"`);
+          if (ev.trem && !ev.pausa && TREMOLI[ev.trem]) {
+            x = x.replace(/^<(note|chord)( xml:id="[^"]*")/, `<$1$2 stem.mod="${TREMOLI[ev.trem]}"`);
+            x = `<bTrem>${x}</bTrem>`;
+          }
+          righe.push(x);
           if (inTrave && tr[k] === 'end') { righe.push('</beam>'); inTrave = false; }
           if (inTerzina && (ev.fineTerzina || !ev.terzina)) { righe.push('</tuplet>'); inTerzina = false; }
           // segni di controllo
@@ -412,8 +440,15 @@
         if (!a || !d) return;
         controlli.push(`<hairpin form="${l.tipo === 'dim' ? 'dim' : 'cres'}" startid="#${puntoDi(d.ev)}" endid="#${puntoDi(a.ev)}" staff="${d.r + 1}" place="below"/>`);
       });
+      (comp.ottave || []).filter((l) => inBattuta(l.da)).forEach((l) => {
+        const a = trova(comp, l.a), d = trova(comp, l.da);
+        if (!a || !d || !OTTAVE[l.tipo]) return;
+        controlli.push(`<octave startid="#${puntoDi(d.ev)}" endid="#${puntoDi(a.ev)}" staff="${d.r + 1}" dis="${OTTAVE[l.tipo].dis}" dis.place="${OTTAVE[l.tipo].posto}"/>`);
+      });
       righe.push(...controlli);
       righe.push('</measure>');
+      const succ = comp.battute[b + 1];
+      if (bat.volta && (!succ || succ.volta !== bat.volta)) righe.push('</ending>');
     });
     righe.push('</section></score></mdiv></body></music></mei>');
     return righe.join('\n');
@@ -490,10 +525,18 @@
     comp.legature.forEach((l, k) => { slurInizio.set(l.da, k + 1); slurFine.set(l.a, k + 1); });
     const fInizio = new Map(), fFine = new Map();
     comp.forcelle.forEach((l) => { fInizio.set(l.da, l.tipo); fFine.set(l.a, true); });
+    const ottInizio = new Map(), ottFine = new Map();
+    (comp.ottave || []).forEach((l) => { if (OTTAVE[l.tipo]) { ottInizio.set(l.da, l.tipo); ottFine.set(l.a, l.tipo); } });
 
     comp.battute.forEach((bat, b) => {
       out.push(`<measure number="${b + 1}">`);
-      if (bat.inizioRitornello || bat.fine === 'rptstart' || bat.fine === 'rptboth') out.push('<barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>');
+      const precV = comp.battute[b - 1], succV = comp.battute[b + 1];
+      const inizioVolta = bat.volta && (!precV || precV.volta !== bat.volta);
+      const fineVolta = bat.volta && (!succV || succV.volta !== bat.volta);
+      const ripInizio = bat.inizioRitornello || bat.fine === 'rptstart' || bat.fine === 'rptboth';
+      if (ripInizio || inizioVolta) {
+        out.push(`<barline location="left">${ripInizio ? '<bar-style>heavy-light</bar-style>' : ''}${inizioVolta ? `<ending number="${esc(String(bat.volta))}" type="start">${esc(String(bat.volta))}.</ending>` : ''}${ripInizio ? '<repeat direction="forward"/>' : ''}</barline>`);
+      }
       if (b === 0 || (bat.cambio && (bat.cambio.armatura != null || bat.cambio.metro))) {
         out.push('<attributes>');
         if (b === 0) out.push(`<divisions>${div}</divisions>`);
@@ -535,6 +578,10 @@
           if (ev.ped) dirs.push(`<direction placement="below"><direction-type><pedal type="${{ giu: 'start', su: 'stop', cambio: 'change' }[ev.ped]}" line="no"/></direction-type></direction>`);
           if (ev.rip === 'segno') dirs.push('<direction placement="above"><direction-type><segno/></direction-type></direction>');
           if (ev.rip === 'coda') dirs.push('<direction placement="above"><direction-type><coda/></direction-type></direction>');
+          if (ottInizio.has(ev.id)) {
+            const o = OTTAVE[ottInizio.get(ev.id)];
+            dirs.push(`<direction placement="${o.posto}"><direction-type><octave-shift type="${o.posto === 'above' ? 'down' : 'up'}" size="${o.dis}"/></direction-type></direction>`);
+          }
           if (fInizio.has(ev.id)) dirs.push(`<direction placement="below"><direction-type><wedge type="${fInizio.get(ev.id) === 'dim' ? 'diminuendo' : 'crescendo'}"/></direction-type></direction>`);
           const staffTag = comp.righi.length > 1 ? `<staff>${r + 1}</staff>` : '';
           dirs.forEach((d) => out.push(d.replace('</direction>', `${staffTag}</direction>`)));
@@ -574,6 +621,7 @@
               if (o.includes('mordente')) orn.push('<mordent/>');
               if (o.includes('gruppetto')) orn.push('<turn/>');
               if (o.includes('mordenteSup')) orn.push('<inverted-mordent/>');
+              if (ev.trem) orn.push(`<tremolo type="single">${ev.trem}</tremolo>`);
               if (o.includes('gruppettoInv')) orn.push('<inverted-turn/>');
               if (o.includes('respiro')) nots.push('<articulations><breath-mark/></articulations>');
               if (o.includes('cesura')) nots.push('<articulations><caesura/></articulations>');
@@ -588,11 +636,17 @@
           });
           if (ev.terzina) terz = (terz + 1) % 3; else terz = 0;
           if (fFine.has(ev.id)) out.push(`<direction><direction-type><wedge type="stop"/></direction-type>${staffTag}</direction>`);
+          if (ottFine.has(ev.id)) out.push(`<direction><direction-type><octave-shift type="stop" size="${OTTAVE[ottFine.get(ev.id)].dis}"/></direction-type>${staffTag}</direction>`);
         });
       });
       const fine = bat.fine || 'single';
       const bl = { dbl: '<bar-style>light-light</bar-style>', end: '<bar-style>light-heavy</bar-style>', rptend: '<bar-style>light-heavy</bar-style><repeat direction="backward"/>', rptboth: '<bar-style>light-heavy</bar-style><repeat direction="backward"/>' }[fine];
-      if (bl) out.push(`<barline location="right">${bl}</barline>`);
+      const finV = fineVolta ? `<ending number="${esc(String(bat.volta))}" type="${String(bat.volta).startsWith('1') ? 'stop' : 'discontinue'}"/>` : '';
+      if (bl || finV) {
+        const stile = bl ? bl.replace(/<repeat[^>]*\/>/, '') : '';
+        const rip = bl && bl.includes('<repeat') ? '<repeat direction="backward"/>' : '';
+        out.push(`<barline location="right">${stile}${finV}${rip}</barline>`);
+      }
       out.push('</measure>');
     });
     out.push('</part></score-partwise>');
@@ -855,7 +909,7 @@
 
   const api = {
     TPQ, PASSI, CHIAVI, DICITURE_TEMPO, ESPRESSIONI, DINAMICHE, ARTICOLAZIONI, ORNAMENTI, NOMI_DURATE, NOMI_PASSI,
-    PEDALI, nuova, nuovaBattuta, nuovoId, ticks, capacita, metroDi, armaturaDi, occupato,
+    PEDALI, spostamentiOttava, nuova, nuovaBattuta, nuovoId, ticks, capacita, metroDi, armaturaDi, occupato,
     altDaArmatura, midiDi, daIndiceDiatonico, indiceDiatonico, daMidi, enarmonia, nomeNota,
     alterazioniVisibili, voce, haVoce2, vociDi, trova, sequenza, inserisci, elimina, pulisciCoda, aMei, aMusicXml, daMusicXml, intensita, puntoDi,
   };

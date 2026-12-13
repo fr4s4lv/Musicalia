@@ -159,7 +159,90 @@
       return eventi;
     }
   }
-  const api = { espandiAbbellimenti, leggiAbbellimenti, realizza };
+  // ------------------------------------------------------------ pedale e tremoli in riproduzione
+  // Verovio non li fa sentire: si leggono dal MEI del brano caricato.
+  //  - pedale di risonanza: le note suonate a pedale abbassato durano finché lo si alza;
+  //  - tremolo (barrette sul gambo): la nota viene ribattuta con il valore indicato.
+  function pedaleETremoli(tk, eventi, timemap) {
+    let mei;
+    try { mei = new DOMParser().parseFromString(tk.getMEI(), 'application/xml'); } catch (e) { return eventi; }
+    const perId = new Map();
+    for (const e of eventi) if (!perId.has(e.id)) perId.set(e.id, e);
+    const tutti = (tag) => [...mei.getElementsByTagName(tag)];
+    const idDi = (el) => el.getAttribute('xml:id') || el.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'id');
+
+    // istanti delle battute, per i segni posti con tstamp
+    const battute = (timemap || []).filter((x) => x.measureOn);
+    const inizioBattuta = new Map();
+    battute.forEach((x, k) => inizioBattuta.set(x.measureOn, { ms: x.tstamp, q: x.qstamp, msDopo: battute[k + 1] ? battute[k + 1].tstamp : null, qDopo: battute[k + 1] ? battute[k + 1].qstamp : null }));
+    let unita = 4;
+    const istante = (el) => {
+      const start = (el.getAttribute('startid') || '').replace(/^#/, '');
+      if (start) {
+        const e = perId.get(start) || eventi.find((q) => q.id.startsWith(start));
+        if (e) return e.t;
+        // un accordo: si cerca la prima nota dentro l'accordo
+        const acc = mei.querySelector(`[*|id="${start}"]`);
+        const nota = acc && acc.getElementsByTagName('note')[0];
+        if (nota && perId.has(idDi(nota))) return perId.get(idDi(nota)).t;
+      }
+      const ts = parseFloat(el.getAttribute('tstamp'));
+      let m = el.parentNode;
+      while (m && m.localName !== 'measure') m = m.parentNode;
+      const info = m && inizioBattuta.get(idDi(m));
+      if (!info || Number.isNaN(ts)) return null;
+      const quarti = (ts - 1) * (4 / unita);
+      if (info.msDopo == null || info.qDopo == null || info.qDopo === info.q) return info.ms + quarti * 500;
+      return info.ms + (quarti / (info.qDopo - info.q)) * (info.msDopo - info.ms);
+    };
+    const ms = mei.getElementsByTagName('meterSig')[0] || mei.querySelector('[meter\\.unit]');
+    if (ms) unita = parseInt(ms.getAttribute('unit') || ms.getAttribute('meter.unit') || '4', 10) || 4;
+
+    // tremoli
+    const tremoli = new Map();
+    for (const n of tutti('note').concat(tutti('chord'))) {
+      const k = parseInt(n.getAttribute('stem.mod') || '', 10);
+      if (!(k > 0) || n.getAttribute('grace')) continue;
+      if (n.localName === 'chord') [...n.getElementsByTagName('note')].forEach((x) => tremoli.set(idDi(x), { k, dur: parseFloat(n.getAttribute('dur')) }));
+      else tremoli.set(idDi(n), { k, dur: parseFloat(n.getAttribute('dur')) });
+    }
+    let risultato = eventi;
+    if (tremoli.size) {
+    const out = [];
+    for (const e of eventi) {
+      const tr = tremoli.get(e.id);
+      if (!tr) { out.push(e); continue; }
+      // 1 barretta = crome, 2 = semicrome, 3 = biscrome (in proporzione alla semiminima del brano)
+      const quarto = tr.dur ? e.d / (4 / tr.dur) : e.d;
+      const passo = quarto / Math.pow(2, tr.k);
+      const quante = Math.max(1, Math.round(e.d / passo));
+      for (let i = 0; i < quante; i++) out.push({ ...e, t: e.t + i * passo, d: passo * 0.95, id: i ? `${e.id}~t${i}` : e.id });
+    }
+    out.sort((a, b) => a.t - b.t);
+    risultato = out;
+    }
+    // pedale
+    const pedali = tutti('pedal').map((p) => ({ t: istante(p), dir: p.getAttribute('dir') })).filter((p) => p.t != null);
+    if (pedali.length) {
+      pedali.sort((a, b) => a.t - b.t);
+      const fine = eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);
+      const tratti = [];
+      let giu = null;
+      for (const p of pedali) {
+        if ((p.dir === 'up' || p.dir === 'bounce') && giu != null) { tratti.push([giu, p.t]); giu = null; }
+        if (p.dir === 'down' || p.dir === 'bounce') giu = p.t;
+      }
+      if (giu != null) tratti.push([giu, fine]);
+      for (const e of risultato) {
+        const tr = tratti.find(([a, z]) => e.t >= a - 2 && e.t < z - 2);
+        if (tr) e.d = Math.max(e.d, tr[1] - e.t);
+      }
+    }
+
+    return risultato;
+  }
+
+  const api = { espandiAbbellimenti, leggiAbbellimenti, realizza, pedaleETremoli };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else radice.Ornamenti = api;
 })(typeof window !== 'undefined' ? window : globalThis);

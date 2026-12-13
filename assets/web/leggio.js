@@ -126,7 +126,7 @@ function preparaEsecuzione() {
     }
   }
   eventi.sort((a, b) => a.t - b.t);
-  stato.eventi = window.Ornamenti ? Ornamenti.espandiAbbellimenti(tk, eventi) : eventi;
+  stato.eventi = window.Ornamenti ? Ornamenti.pedaleETremoli(tk, Ornamenti.espandiAbbellimenti(tk, eventi).slice(), stato.timemap) : eventi;
   stato.durata = stato.eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);
   // battiti del metronomo (a semiminime)
   const tm = stato.timemap;
