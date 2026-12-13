@@ -187,3 +187,6 @@ body.con-originale .originale .icona { color: #231D18; border-color: rgba(35,29,
 [data-tema="scuro"] .barra-nota { background: var(--fondo2); color: var(--inchiostro); border-color: rgba(255,255,255,.14); }
 
 .tasto .dita { font-family: 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 17px; }
+
+.barra-battuta select.metro-battuta { height: 36px; border-radius: 10px; border: 1px solid rgba(0,0,0,.18); padding: 0 8px; font-size: 15px; background: #fff; color: #231D18; }
+.barra-battuta label.solo { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; }

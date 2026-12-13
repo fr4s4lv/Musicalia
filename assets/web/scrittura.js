@@ -315,6 +315,7 @@ function aggiornaStato() {
     if (t) parti.push(t.ev.pausa ? `selezionata: pausa di ${P.NOMI_DURATE[t.ev.d].toLowerCase()}` : `selezionata: ${t.ev.note.map(P.nomeNota).join(' – ')}`);
   } else if (S.sel.length > 1) parti.push(`${S.sel.length} elementi selezionati`);
   else if (S.correzione && !S.toccoInserisce) parti.push('toccare una nota per correggerla');
+  if (!S.sel.length) parti.push('tenere premuto su una battuta per aggiungerne, eliminarla o cambiarne il tempo');
   // durata della battuta del cursore rispetto al tempo
   const bat = S.comp.battute[b];
   if (bat) {
@@ -338,9 +339,33 @@ function inserisciAltezza(nota) {
   fermaEsecuzione();
   memorizza();
   const { b, r, i } = S.cursore;
-  if (S.accordo && i > 0) {
-    const prec = livello(b, r, S.cursore.v)[i - 1];
-    if (prec && !prec.pausa) {
+  // accordo: la nota si aggiunge alla nota selezionata o a quella prima del cursore
+  let bersaglio = null;
+  if (S.accordo) {
+    const sel = selezionati();
+    if (sel.length === 1 && !sel[0].ev.pausa) bersaglio = sel[0];
+    else if (i > 0) {
+      const ev = livello(b, r, S.cursore.v || 0)[i - 1];
+      if (ev && !ev.pausa) bersaglio = { ev, b, r, v: S.cursore.v || 0, i: i - 1 };
+    }
+  }
+  if (bersaglio && (bersaglio.ev.d !== S.durata || (bersaglio.ev.p || 0) !== (S.punti || 0))) {
+    // durata diversa da quella dell'accordo: la nota va nell'altra voce, nello stesso istante
+    S.sel = [bersaglio.ev.id];
+    const altra = (bersaglio.v || 0) ? 0 : 1;
+    cambiaVoce(altra, true);
+    if ((S.cursore.v || 0) !== altra) return;
+    const ev = { id: P.nuovoId(), d: S.durata, p: S.punti, note: [nota] };
+    aggiungiEvento(ev);
+    S.ultima[r] = nota;
+    suonaNote([nota]);
+    aggiorna();
+    avviso(`Nota di durata diversa scritta nella voce ${altra + 1}`);
+    return;
+  }
+  if (bersaglio) {
+    const prec = bersaglio.ev;
+    {
       if (!prec.note.some((n) => P.midiDi(n) === P.midiDi(nota))) prec.note.push(nota);
       S.sel = [prec.id];
       S.ultima[r] = nota;
@@ -541,9 +566,96 @@ function alterazione(a) {
   const t = selezionati()[0];
   if (t && !t.ev.pausa) suonaNote(noteDi(t.ev));
 }
+// ---------------------------------------------------------------- barra della battuta
+// Compare toccando un punto della battuta senza note: inserire battute prima o dopo,
+// eliminarla, cambiarne il tempo (solo per questa battuta o da qui in avanti).
+const METRI_BATTUTA = [[2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [2, 2], [3, 2], [3, 8], [6, 8], [9, 8], [12, 8], [5, 8], [7, 8]];
+function impostaMetro(b, m, soloQuesta) {
+  modifica(() => {
+    const prima = P.metroDi(S.comp, b);
+    const dopo = b + 1 < S.comp.battute.length ? P.metroDi(S.comp, b + 1) : null;
+    const succ = S.comp.battute[b + 1];
+    const haPropria = succ && succ.cambio && succ.cambio.metro;
+    if (b === 0) S.comp.metro = m;
+    else {
+      const bat = S.comp.battute[b];
+      bat.cambio = { ...(bat.cambio || {}), metro: m };
+      if (prima.n === m.n && prima.d === m.d && b > 0 && P.metroDi(S.comp, b - 1).n === m.n && P.metroDi(S.comp, b - 1).d === m.d) {
+        delete bat.cambio.metro;
+        if (bat.cambio.armatura == null) delete bat.cambio;
+      }
+    }
+    // solo questa battuta: dalla successiva torna il tempo di prima
+    if (soloQuesta && succ && !haPropria && dopo && (dopo.n !== m.n || dopo.d !== m.d || prima)) {
+      const torna = b === 0 ? prima : P.metroDi(S.comp, b - 1);
+      if (torna.n !== m.n || torna.d !== m.d) succ.cambio = { ...(succ.cambio || {}), metro: { n: torna.n, d: torna.d, simbolo: null } };
+    }
+  });
+}
+function barraBattuta(b, r) {
+  document.querySelectorAll('.barra-nota').forEach((e) => e.remove());
+  const m = document.getElementById(S.comp.battute[b] && S.comp.battute[b].id);
+  const pagina = m && m.closest('.pagina');
+  if (!pagina || S.esec) return;
+  const pr = pagina.getBoundingClientRect(), rm = m.getBoundingClientRect();
+  const barra = document.createElement('div');
+  barra.className = 'barra-nota barra-battuta';
+  barra.addEventListener('click', (e) => e.stopPropagation());
+  barra.addEventListener('pointerdown', (e) => e.stopPropagation());
+  const bt = (html, azione, titolo, classe) => {
+    const x = document.createElement('button');
+    x.innerHTML = html; x.title = titolo || ''; if (classe) x.className = classe;
+    x.addEventListener('click', (e) => { e.stopPropagation(); azione(); });
+    barra.appendChild(x); return x;
+  };
+  const div = () => { const d = document.createElement('span'); d.className = 'div'; barra.appendChild(d); };
+  const et = document.createElement('span'); et.className = 'nome'; et.textContent = `Battuta ${b + 1}`; barra.appendChild(et);
+  div();
+  bt('＋ prima', () => modifica(() => { S.comp.battute.splice(b, 0, P.nuovaBattuta(S.comp.righi.length)); S.cursore = { b, r, v: 0, i: 0 }; S.sel = []; }), 'Inserire una battuta vuota prima di questa', 'testo');
+  bt('＋ dopo', () => modifica(() => { S.comp.battute.splice(b + 1, 0, P.nuovaBattuta(S.comp.righi.length)); S.cursore = { b: b + 1, r, v: 0, i: 0 }; S.sel = []; }), 'Inserire una battuta vuota dopo questa', 'testo');
+  bt('Svuota', () => modifica(() => { const nb = P.nuovaBattuta(S.comp.righi.length); const bat = S.comp.battute[b]; bat.righi = nb.righi; delete bat.v2; S.cursore = { b, r, v: 0, i: 0 }; S.sel = []; }), 'Togliere tutte le note della battuta', 'testo');
+  bt('Elimina battuta', () => modifica(() => {
+    if (S.comp.battute.length <= 1) { S.comp.battute[0] = P.nuovaBattuta(S.comp.righi.length); S.cursore = { b: 0, r, v: 0, i: 0 }; return; }
+    const tolta = S.comp.battute[b];
+    // un cambio di tempo o di tonalità della battuta tolta passa alla successiva
+    if (tolta.cambio && S.comp.battute[b + 1] && !S.comp.battute[b + 1].cambio) S.comp.battute[b + 1].cambio = tolta.cambio;
+    S.comp.battute.splice(b, 1);
+    S.cursore = { b: Math.min(b, S.comp.battute.length - 1), r, v: 0, i: 0 }; S.sel = [];
+  }), 'Eliminare la battuta con tutte le sue note', 'testo rosso');
+  div();
+  const cur = P.metroDi(S.comp, b);
+  const scelta = document.createElement('select');
+  scelta.className = 'metro-battuta';
+  scelta.title = 'Tempo di questa battuta';
+  scelta.innerHTML = METRI_BATTUTA.map(([n, d]) => `<option value="${n}/${d}"${cur.n === n && cur.d === d ? ' selected' : ''}>${n}/${d}</option>`).join('');
+  if (!METRI_BATTUTA.some(([n, d]) => n === cur.n && d === cur.d)) scelta.insertAdjacentHTML('afterbegin', `<option selected>${cur.n}/${cur.d}</option>`);
+  barra.appendChild(scelta);
+  const solo = document.createElement('label');
+  solo.className = 'solo';
+  solo.innerHTML = '<input type="checkbox" checked> solo questa';
+  barra.appendChild(solo);
+  scelta.addEventListener('click', (e) => e.stopPropagation());
+  solo.addEventListener('click', (e) => e.stopPropagation());
+  scelta.onchange = () => {
+    const [n, d] = scelta.value.split('/').map(Number);
+    impostaMetro(b, { n, d, simbolo: null }, solo.querySelector('input').checked);
+  };
+  bt('✕', () => barra.remove(), 'Chiudere', 'chiudi');
+  pagina.appendChild(barra);
+  requestAnimationFrame(() => {
+    const w = barra.offsetWidth, h = barra.offsetHeight;
+    let x = rm.left + rm.width / 2 - pr.left - w / 2;
+    x = Math.max(4, Math.min(x, pr.width - w - 4));
+    let y = rm.top - pr.top - h - 6;
+    if (y + pr.top < 70) y = rm.bottom - pr.top + 6;
+    Object.assign(barra.style, { left: `${x}px`, top: `${y}px` });
+  });
+}
+
 function barraNota() {
   document.querySelectorAll('.barra-nota').forEach((e) => e.remove());
   const sel = selezionati();
+  if (S.mostraBarraBattuta != null && !sel.length) { const b = S.mostraBarraBattuta; S.mostraBarraBattuta = null; barraBattuta(b, S.cursore.r); return; }
   if (!sel.length || S.esec) return;
   const t = sel[sel.length - 1];
   let el = elementoEvento(t.ev);
@@ -1079,7 +1191,13 @@ async function avviaEsecuzione() {
   eventi.length = 0;
   eventi.push(...abbelliti);
   const idBattuta = S.comp.battute[S.cursore.b].id;
-  const inizio = (tm.find((v) => v.measureOn === idBattuta) || { tstamp: 0 }).tstamp;
+  let inizio = (tm.find((v) => v.measureOn === idBattuta) || { tstamp: 0 }).tstamp;
+  // se è selezionata una nota si parte proprio da quella
+  const selz = selezionati()[0];
+  if (selz && !selz.ev.pausa) {
+    const x = eventi.find((q) => q.id === `${selz.ev.id}-0` || q.id === selz.ev.id || q.id.startsWith(`${selz.ev.id}-`));
+    if (x) inizio = x.t;
+  }
   const durata = eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);
   const t0 = motore.ctx.currentTime + 0.1;
   let k = eventi.findIndex((e) => e.t >= inizio - 1);
@@ -1298,7 +1416,39 @@ function collega() {
     if (v && v !== 'annulla') esporta(v);
   });
   $('schede').onclick = (e) => { const b = e.target.closest('button'); if (b) { S.scheda = b.dataset.s; costruisciScheda(); } };
-  $('spartito').addEventListener('click', suTocco);
+  $('spartito').addEventListener('click', (e) => {
+    if (S._ignoraClic) { S._ignoraClic = false; return; }
+    suTocco(e);
+  });
+  // tenendo premuto su una battuta compare la barra della battuta
+  let premuto = null;
+  $('spartito').addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.barra-nota, .pannello, .testata')) return;
+    const x = e.clientX, y = e.clientY;
+    clearTimeout(premuto && premuto.t);
+    premuto = { x, y, t: setTimeout(() => {
+      const misure = [...document.querySelectorAll('#spartito g.measure')];
+      const m = misure.find((g) => { const r = g.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top - 30 && y <= r.bottom + 30; });
+      if (!m) return;
+      const b = S.comp.battute.findIndex((bt) => bt.id === m.id);
+      if (b < 0) return;
+      S._ignoraClic = true;
+      const info = rigoSottoIlPunto(x, y);
+      S.cursore = { b, r: info ? info.r : S.cursore.r, v: 0, i: 0 };
+      S.sel = []; S.selNota = null; S.modo = 'inserisci';
+      S.mostraBarraBattuta = b;
+      evidenzia(); costruisciScheda();
+      if (navigator.vibrate) navigator.vibrate(10);
+    }, 550) };
+  });
+  const annullaPressione = (e) => {
+    if (!premuto) return;
+    if (e.type === 'pointermove' && Math.hypot(e.clientX - premuto.x, e.clientY - premuto.y) < 10) return;
+    clearTimeout(premuto.t); premuto = null;
+  };
+  $('spartito').addEventListener('pointerup', annullaPressione);
+  $('spartito').addEventListener('pointercancel', annullaPressione);
+  $('spartito').addEventListener('pointermove', annullaPressione);
   $('spartito').addEventListener('pointermove', anteprima);
   document.addEventListener('keydown', suTasto);
   let t;

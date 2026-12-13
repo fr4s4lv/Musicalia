@@ -350,9 +350,27 @@ function collegaComandi() {
 
   // tocco su una nota o su una battuta: si parte da lì
   $('spartito').addEventListener('click', (e) => {
-    const nota = e.target.closest('g.note');
-    const battuta = e.target.closest('g.measure');
+    let nota = e.target.closest('g.note');
+    let battuta = e.target.closest('g.measure');
     let t = null;
+    if (!nota) {
+      // tocco su uno spazio vuoto: la battuta sotto il dito e la nota più vicina in orizzontale
+      if (!battuta) {
+        battuta = [...document.querySelectorAll('#spartito g.measure')].find((g) => {
+          const r = g.getBoundingClientRect();
+          return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - 40 && e.clientY <= r.bottom + 40;
+        }) || null;
+      }
+      if (battuta) {
+        let meglio = null, dist = Infinity;
+        battuta.querySelectorAll('g.note').forEach((n) => {
+          const r = n.getBoundingClientRect();
+          const d = Math.abs(r.left + r.width / 2 - e.clientX);
+          if (d < dist) { dist = d; meglio = n; }
+        });
+        if (meglio && dist < 60) nota = meglio;
+      }
+    }
     if (nota) {
       t = stato.tk.getTimeForElement(nota.id);
       const ev = stato.eventi.find((x) => x.id === nota.id);
@@ -368,6 +386,9 @@ function collegaComandi() {
       stato.posizione = t;
       aggiornaPosizione(t);
       if (battuta) evidenziaBattuta(battuta.id);
+      // segno ben visibile del punto di partenza
+      document.querySelectorAll('#spartito .partenza').forEach((x) => x.classList.remove('partenza'));
+      if (nota) nota.classList.add('partenza');
     }
   });
 

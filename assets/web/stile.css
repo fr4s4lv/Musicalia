@@ -174,3 +174,5 @@ select.strumento option { color: #231D18; }
 [data-tema="scuro"] .pillola { background: var(--fondo2); color: var(--inchiostro); }
 .pillola:active { transform: scale(0.97); }
 .nota-mostrata { font-family: 'Cormorant', serif; font-size: 30px; color: var(--oro); min-width: 90px; }
+/* punto da cui partirà la riproduzione nel leggio */
+.pagina g.partenza, .pagina g.partenza * { fill: #b07a2a !important; stroke: #b07a2a; }
