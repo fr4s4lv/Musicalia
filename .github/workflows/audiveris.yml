@@ -66,7 +66,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download "$VERSIONE" -R Audiveris/audiveris -p "Audiveris-$VERSIONE-macosx-${{ matrix.arch }}.dmg" -D dmg
-          hdiutil attach -nobrowse -readonly -mountpoint /tmp/audiveris dmg/*.dmg
+          # l'immagine mostra la licenza AGPL da accettare: la conversione la toglie, i file restano identici
+          hdiutil convert dmg/*.dmg -format UDTO -o /tmp/audiveris-img
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/audiveris /tmp/audiveris-img.cdr
           mkdir -p pacchetto
           ditto /tmp/audiveris/Audiveris.app pacchetto/Audiveris.app
           hdiutil detach /tmp/audiveris
