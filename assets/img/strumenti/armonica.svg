@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+<rect x="60.0" y="120.0" width="280.0" height="70.0" rx="10" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.4"/>
+<rect x="70.0" y="190.0" width="260.0" height="26.0" rx="0" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="78.0" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="103.5" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="129.0" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="154.5" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="180.0" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="205.5" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="231.0" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="256.5" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="282.0" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="307.5" y="195.0" width="16.0" height="16.0" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<line x1="84.0" y1="135.0" x2="84.0" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="109.5" y1="135.0" x2="109.5" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="135.0" y1="135.0" x2="135.0" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="160.5" y1="135.0" x2="160.5" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="186.0" y1="135.0" x2="186.0" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="211.5" y1="135.0" x2="211.5" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="237.0" y1="135.0" x2="237.0" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="262.5" y1="135.0" x2="262.5" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="288.0" y1="135.0" x2="288.0" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<line x1="313.5" y1="135.0" x2="313.5" y2="175.0" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-opacity="0.5"/>
+<rect x="120.0" y="300.0" width="160.0" height="120.0" rx="4" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/>
+<line x1="120.0" y1="330.0" x2="280.0" y2="330.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="120.0" y1="390.0" x2="280.0" y2="390.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M 150 330 L 240 322" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 160 390 L 250 398" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 290 360 L 330 360" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 322 354 L 332 360 L 322 366" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="84.0" y1="216.0" x2="120.0" y2="300.0" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.4"/>
+<line x1="110.0" y1="216.0" x2="280.0" y2="300.0" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.4"/>
+<line x1="200.0" y1="140.0" x2="200.0" y2="70.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="140.0" r="2.6" fill="#A8793A"/>
+<circle cx="200.0" cy="70.0" r="11" fill="#A8793A"/>
+<text x="200.0" y="74.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<line x1="85.0" y1="203.0" x2="40.0" y2="260.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="85.0" cy="203.0" r="2.6" fill="#A8793A"/>
+<circle cx="40.0" cy="260.0" r="11" fill="#A8793A"/>
+<text x="40.0" y="264.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<line x1="330.0" y1="205.0" x2="370.0" y2="250.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="330.0" cy="205.0" r="2.6" fill="#A8793A"/>
+<circle cx="370.0" cy="250.0" r="11" fill="#A8793A"/>
+<text x="370.0" y="254.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<line x1="200.0" y1="326.0" x2="340.0" y2="300.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="326.0" r="2.6" fill="#A8793A"/>
+<circle cx="340.0" cy="300.0" r="11" fill="#A8793A"/>
+<text x="340.0" y="304.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<line x1="210.0" y1="395.0" x2="340.0" y2="440.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="210.0" cy="395.0" r="2.6" fill="#A8793A"/>
+<circle cx="340.0" cy="440.0" r="11" fill="#A8793A"/>
+<text x="340.0" y="444.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+</svg>

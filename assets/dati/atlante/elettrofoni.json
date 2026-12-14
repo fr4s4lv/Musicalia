@@ -1,0 +1,189 @@
+{
+  "chitarra-elettrica": {
+    "descrizione": [
+      "La chitarra elettrica ha di solito un corpo di legno pieno, senza cassa di risonanza: da sola suona pochissimo. Il suono viene raccolto dai pickup, piccoli magneti avvolti da migliaia di spire di filo di rame, sistemati sotto le corde. Le corde di acciaio, vibrando nel campo magnetico, generano una debole corrente elettrica che viene mandata all'amplificatore attraverso un cavo.",
+      "Ci sono spesso due o tre pickup in posizioni diverse: vicino al manico il suono è più caldo e pieno, vicino al ponte più brillante e tagliente. Manopole di volume e tono e un selettore permettono di combinarli."
+    ],
+    "suono": [
+      "Il suono dipende moltissimo dall'amplificatore e dagli effetti: può essere pulito e cristallino, caldo e jazzistico, oppure distorto e potente. Grazie all'amplificazione la chitarra può sostenere le note a lungo e competere con un'intera band."
+    ],
+    "tecnica": [
+      "Oltre alle tecniche della chitarra acustica, la chitarra elettrica usa il bending (tirare la corda per alzare la nota), il vibrato con le dita o con la leva del ponte, il tapping sulla tastiera con la mano destra, gli armonici artificiali e il feedback controllato con l'amplificatore."
+    ],
+    "storia": [
+      "I primi pickup furono sviluppati negli anni Trenta per rendere udibile la chitarra nelle orchestre jazz: nel 1931-1932 George Beauchamp e Adolph Rickenbacker costruirono la «Frying Pan», una chitarra hawaiana elettrica. Charlie Christian, con Benny Goodman, fece della chitarra amplificata uno strumento solista.",
+      "Dopo la guerra arrivarono le chitarre a corpo pieno: la Fender Telecaster (1950) e la Stratocaster (1954) di Leo Fender, la Gibson Les Paul (1952), sviluppata con il chitarrista Les Paul. Con il rock'n'roll, Chuck Berry, Jimi Hendrix, Eric Clapton e Jimmy Page la chitarra elettrica è diventata il simbolo della musica giovane del Novecento."
+    ],
+    "curiosita": [
+      "Il pickup «humbucker», con due bobine avvolte in senso opposto, fu inventato alla Gibson da Seth Lover per eliminare il ronzio elettrico: il nome significa proprio «che annulla il ronzio»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta e meccaniche", "descrizione": "per accordare le corde."},
+      {"n": 2, "nome": "Manico e tastiera", "descrizione": "con i tasti metallici."},
+      {"n": 3, "nome": "Pickup", "descrizione": "magneti e bobine che raccolgono la vibrazione."},
+      {"n": 4, "nome": "Ponte", "descrizione": "fissa le corde e ne regola l'altezza."},
+      {"n": 5, "nome": "Controlli", "descrizione": "volume, tono e selettore."},
+      {"n": 6, "nome": "Corpo", "descrizione": "di legno pieno."}
+    ]
+  },
+  "basso-elettrico": {
+    "descrizione": [
+      "Il basso elettrico ha la forma di una chitarra elettrica, ma con un manico più lungo e quattro corde più grosse, accordate come le quattro corde gravi del contrabbasso: Mi, La, Re, Sol, un'ottava sotto la chitarra. Esistono anche bassi a cinque e sei corde, con un Si grave o un Do acuto aggiunto.",
+      "Come la chitarra, ha un corpo pieno e pickup magnetici collegati a un amplificatore."
+    ],
+    "suono": [
+      "Il suono è profondo e potente; nella band unisce la batteria all'armonia, dando sia le note fondamentali degli accordi sia la spinta ritmica. Secondo i pickup e la tecnica può essere rotondo e morbido o percussivo e brillante."
+    ],
+    "tecnica": [
+      "Si suona pizzicando con l'indice e il medio, con il plettro o con la tecnica «slap», che percuote le corde con il pollice e le schiocca con le altre dita, nata nel funk. La mano sinistra usa spesso un dito per tasto per coprire le grandi distanze del manico."
+    ],
+    "storia": [
+      "Negli anni Trenta il costruttore americano Paul Tutmarc aveva provato un basso elettrico, ma il modello che cambiò la musica fu il Fender Precision Bass del 1951. Più piccolo e facile da trasportare del contrabbasso, e con i tasti che lo rendevano «preciso», conquistò rapidamente le band.",
+      "James Jamerson con la Motown, Paul McCartney con i Beatles, Larry Graham e Bootsy Collins con il funk e Jaco Pastorius con il jazz ne hanno fatto uno strumento solista e creativo."
+    ],
+    "curiosita": [
+      "Molti bassisti delle registrazioni Motown, come Jamerson, suonavano con un solo dito, l'indice, che chiamavano «the hook» (l'uncino)."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta e meccaniche", "descrizione": "grandi, per le corde grosse."},
+      {"n": 2, "nome": "Manico e tastiera", "descrizione": "più lungo di quello della chitarra."},
+      {"n": 3, "nome": "Pickup", "descrizione": "raccolgono la vibrazione delle corde."},
+      {"n": 4, "nome": "Ponte", "descrizione": "fissa le quattro corde."},
+      {"n": 5, "nome": "Controlli", "descrizione": "volume e tono."},
+      {"n": 6, "nome": "Corpo", "descrizione": "di legno pieno."}
+    ]
+  },
+  "chitarra-distorta": {
+    "descrizione": [
+      "La chitarra distorta è una chitarra elettrica il cui segnale viene volutamente saturato: l'amplificatore, o un pedale di effetto, amplifica il suono oltre il limite, così che l'onda sonora viene «tagliata» e si arricchisce di molti armonici nuovi.",
+      "Esistono diverse sfumature: l'overdrive, caldo e moderato, simile a un amplificatore a valvole spinto al massimo; la distorsione vera e propria, più compressa; il fuzz, ruvido e ronzante."
+    ],
+    "suono": [
+      "Il suono è denso, aggressivo e sostenuto: le note durano molto più a lungo e la chitarra «canta». È il suono tipico del rock, dell'hard rock e del metal. Poiché la distorsione mescola gli armonici, gli accordi pieni diventano confusi: per questo si usano accordi di due o tre note, i «power chord»."
+    ],
+    "tecnica": [
+      "Con la distorsione il chitarrista usa molto lo smorzamento con il palmo della mano destra sulle corde («palm muting»), per ottenere un suono ritmico e compatto, e controlla il feedback avvicinandosi all'amplificatore."
+    ],
+    "storia": [
+      "All'inizio la distorsione era un difetto: amplificatori troppo deboli o altoparlanti danneggiati. Nel 1958 Link Wray bucò l'altoparlante per il suono di «Rumble», e nel 1964 i Kinks tagliuzzarono il cono di un altoparlante per «You Really Got Me».",
+      "Nel 1962 la Gibson mise in vendita il Maestro Fuzz-Tone, il primo pedale di distorsione di successo, e nel 1965 i Rolling Stones lo usarono nel riff di «(I Can't Get No) Satisfaction». Jimi Hendrix, i Led Zeppelin, i Black Sabbath e poi tutto il rock e il metal hanno costruito il loro suono sulla distorsione."
+    ],
+    "curiosita": [
+      "Gli amplificatori a valvole distorcono in modo «morbido», arrotondando l'onda: molti chitarristi li preferiscono ancora oggi ai circuiti digitali."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta e meccaniche", "descrizione": "per accordare le corde."},
+      {"n": 2, "nome": "Manico e tastiera", "descrizione": "con i tasti metallici."},
+      {"n": 3, "nome": "Pickup", "descrizione": "spesso humbucker, potenti."},
+      {"n": 4, "nome": "Ponte", "descrizione": "fissa le corde."},
+      {"n": 5, "nome": "Controlli", "descrizione": "volume, tono e selettore."},
+      {"n": 6, "nome": "Corpo", "descrizione": "di legno pieno."},
+      {"n": 7, "nome": "Pedale di distorsione", "descrizione": "satura il segnale."}
+    ]
+  },
+  "basso-fretless": {
+    "descrizione": [
+      "Il basso fretless è un basso elettrico senza tasti metallici sulla tastiera: al loro posto ci sono solo segni di riferimento, a volte appena visibili. Il dito preme la corda direttamente sul legno (o su una tastiera rivestita di resina), come nel contrabbasso."
+    ],
+    "suono": [
+      "Il suono è morbido, caldo e quasi vocale, con un caratteristico «mwah» nell'attacco e la possibilità di glissare con continuità fra le note e di fare vibrati espressivi. È molto usato nel jazz-fusion e nelle ballate."
+    ],
+    "tecnica": [
+      "Senza i tasti l'intonazione dipende interamente dall'orecchio e dalla precisione della mano sinistra, che deve premere esattamente nel punto giusto. I bassisti usano molto i glissandi, il vibrato e gli armonici."
+    ],
+    "storia": [
+      "Il primo basso fretless prodotto in serie fu l'Ampeg AUB-1, del 1966. Il bassista che rese celebre il suono fretless fu Jaco Pastorius, che negli anni Settanta tolse i tasti al suo Fender Jazz Bass e ricoprì la tastiera di resina: il suo strumento divenne una leggenda.",
+      "Da allora il fretless è entrato nel pop e nel rock grazie a bassisti come Pino Palladino, Mick Karn e Tony Levin."
+    ],
+    "curiosita": [
+      "Pastorius chiamava il suo basso senza tasti «Bass of Doom», il basso del destino."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Paletta e meccaniche", "descrizione": "per accordare le corde."},
+      {"n": 2, "nome": "Tastiera liscia", "descrizione": "senza tasti, con segni di riferimento."},
+      {"n": 3, "nome": "Pickup", "descrizione": "raccoglie la vibrazione."},
+      {"n": 4, "nome": "Ponte", "descrizione": "fissa le corde."},
+      {"n": 5, "nome": "Controlli", "descrizione": "volume e tono."},
+      {"n": 6, "nome": "Corpo", "descrizione": "di legno pieno."}
+    ]
+  },
+  "piano-elettrico": {
+    "descrizione": [
+      "Il pianoforte elettrico, nella sua forma più celebre (il Rhodes), ha una meccanica simile a quella del pianoforte, ma i martelletti colpiscono sottili barrette di acciaio, le lamelle (in inglese «tines»), ciascuna unita a una barra di risonanza più grossa, in pratica un diapason asimmetrico. Un pickup magnetico vicino a ogni lamella trasforma la vibrazione in segnale elettrico.",
+      "Altri pianoforti elettrici, come il Wurlitzer, usano ance metalliche e pickup elettrostatici."
+    ],
+    "suono": [
+      "Il suono è caldo, morbido e campanellante, con un attacco che diventa ruvido e «abbaiante» quando si suona forte. Con effetti come il tremolo stereo e il phaser è diventato uno dei suoni più riconoscibili del jazz, del soul e del pop degli anni Settanta."
+    ],
+    "tecnica": [
+      "Si suona come un pianoforte, ma la tastiera è più leggera e il suono risponde in modo diverso alla dinamica. I tastieristi sfruttano molto il pedale di risonanza e il contrasto fra tocco leggero e tocco forte."
+    ],
+    "storia": [
+      "Harold Rhodes sviluppò i primi strumenti durante la Seconda guerra mondiale, per insegnare il pianoforte ai soldati feriti negli ospedali, usando anche tubi di alluminio recuperati dagli aerei. Nel 1965 nacque il Fender Rhodes, prodotto in collaborazione con Leo Fender.",
+      "Ray Charles aveva già reso famoso il Wurlitzer con «What'd I Say» (1959). Il Rhodes divenne il suono di Miles Davis in «In a Silent Way» e «Bitches Brew», di Herbie Hancock, Chick Corea, Stevie Wonder e di innumerevoli canzoni soul e pop."
+    ],
+    "curiosita": [
+      "La meccanica a lamelle del Rhodes non perde mai l'accordatura come le corde di un pianoforte: per questo era amato nei tour."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tastiera", "descrizione": "simile a quella del pianoforte."},
+      {"n": 2, "nome": "Martelletto", "descrizione": "con punta di gomma."},
+      {"n": 3, "nome": "Lamella", "descrizione": "sottile barretta d'acciaio che vibra."},
+      {"n": 4, "nome": "Barra di risonanza", "descrizione": "prolunga la vibrazione."},
+      {"n": 5, "nome": "Pickup", "descrizione": "trasforma la vibrazione in segnale."}
+    ]
+  },
+  "organo-hammond": {
+    "descrizione": [
+      "L'organo Hammond è un organo elettromeccanico: il suono nasce da ruote foniche, dischi di metallo con il bordo ondulato che girano, mossi da un motore, davanti a pickup magnetici. Ogni ruota genera una frequenza precisa; il modello classico ne ha 91.",
+      "Due tastiere (manuali) e una pedaliera suonano le note; i tiranti armonici (drawbar), nove per tastiera, dosano come mixer i diversi armonici di ogni nota, dal suono flautato a quello pieno e aspro. Di solito l'Hammond è collegato a un altoparlante Leslie, con trombe e tamburi rotanti che creano l'effetto vibrante e ondeggiante."
+    ],
+    "suono": [
+      "Il suono è caldo, corposo e vibrante, con un caratteristico «click» all'attacco delle note e il «percussion», un breve armonico che rende il suono più incisivo. È la voce del gospel, del jazz soul e del rock progressivo."
+    ],
+    "tecnica": [
+      "L'organista cambia continuamente il timbro muovendo i tiranti armonici mentre suona e cambia la velocità del Leslie per dare movimento al suono. I glissandi con il palmo e gli accordi tenuti in crescendo sono tipici dello stile."
+    ],
+    "storia": [
+      "Laurens Hammond, un inventore americano, presentò il suo organo nel 1935, pensandolo come alternativa economica all'organo a canne per le chiese. Il modello B-3, prodotto dal 1954, è diventato leggendario.",
+      "Jimmy Smith ne fece la voce dell'«organ jazz» negli anni Cinquanta; poi vennero Booker T. Jones, i Procol Harum di «A Whiter Shade of Pale» (1967), Jon Lord dei Deep Purple e Keith Emerson. Nelle chiese afroamericane l'Hammond è ancora oggi il cuore della musica gospel."
+    ],
+    "curiosita": [
+      "Hammond aveva inventato anche un orologio silenzioso e occhiali per il cinema in 3D, prima di dedicarsi all'organo."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tiranti armonici", "descrizione": "dosano gli armonici di ogni nota."},
+      {"n": 2, "nome": "Manuali", "descrizione": "due tastiere."},
+      {"n": 3, "nome": "Ruota fonica", "descrizione": "disco ondulato che genera la frequenza."},
+      {"n": 4, "nome": "Pickup magnetico", "descrizione": "trasforma la rotazione in segnale."},
+      {"n": 5, "nome": "Pedaliera", "descrizione": "per i bassi."}
+    ]
+  },
+  "sintetizzatore": {
+    "descrizione": [
+      "Il sintetizzatore crea il suono elettronicamente, partendo da onde semplici. Nella sintesi sottrattiva, la più classica, un oscillatore (VCO) genera un'onda ricca di armonici: a dente di sega, quadra, triangolare. Un filtro (VCF) ne toglie una parte, rendendo il suono più scuro o più brillante, e un amplificatore (VCA) ne regola il volume.",
+      "Gli inviluppi (ADSR: attacco, decadimento, sostegno, rilascio) disegnano come il suono nasce e si spegne, e gli oscillatori a bassa frequenza (LFO) lo fanno ondeggiare. Le ruote a sinistra della tastiera piegano l'intonazione (pitch bend) e aggiungono modulazione."
+    ],
+    "suono": [
+      "Il sintetizzatore può imitare altri strumenti o, soprattutto, creare suoni che non esistono in natura: bassi profondissimi, archi sognanti, suoni percussivi, effetti spaziali. Ogni modello e ogni tipo di sintesi ha un carattere proprio."
+    ],
+    "tecnica": [
+      "Il musicista suona la tastiera ma, allo stesso tempo, modella il suono girando manopole e cursori in tempo reale. Molti sintetizzatori hanno sequencer e arpeggiatori che ripetono automaticamente schemi di note, e dal 1983 il protocollo MIDI permette di collegarli fra loro e ai computer."
+    ],
+    "storia": [
+      "Strumenti elettronici esistevano da inizio Novecento, come il theremin (1920) e le onde Martenot (1928). Il sintetizzatore moderno nacque negli anni Sessanta con Robert Moog, che nel 1964 presentò i suoi moduli controllati in tensione, e con Don Buchla. Nel 1968 l'album «Switched-On Bach» di Wendy Carlos, musiche di Bach suonate con il Moog, ebbe un successo enorme.",
+      "Nel 1970 il Minimoog rese il sintetizzatore portatile; negli anni Settanta lo usarono i Pink Floyd, i Kraftwerk, Vangelis e Giorgio Moroder, che con «I Feel Love» (1977) di Donna Summer inventò il suono della dance elettronica. Nel 1983 lo Yamaha DX7, a sintesi FM, divenne il suono degli anni Ottanta."
+    ],
+    "curiosita": [
+      "Le sigle VCO, VCF e VCA significano «controllato in tensione»: nei sintetizzatori analogici ogni parametro dipende da una tensione elettrica, e i moduli si collegano fra loro con cavi."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Oscillatori", "descrizione": "generano le onde di base."},
+      {"n": 2, "nome": "Filtro", "descrizione": "toglie o esalta gli armonici."},
+      {"n": 3, "nome": "Inviluppi", "descrizione": "attacco, decadimento, sostegno e rilascio."},
+      {"n": 4, "nome": "Tastiera", "descrizione": "suona le note e invia i comandi."},
+      {"n": 5, "nome": "Ruote di controllo", "descrizione": "pitch bend e modulazione."},
+      {"n": 6, "nome": "LFO", "descrizione": "oscillatore lento che modula filtro e volume."}
+    ]
+  }
+}

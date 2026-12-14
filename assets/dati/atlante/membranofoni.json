@@ -1,0 +1,83 @@
+{
+  "timpani": {
+    "descrizione": [
+      "I timpani sono grandi tamburi intonati: una pelle (di vitello o, più spesso oggi, di plastica) è tesa su una caldaia emisferica di rame o di fibra. A differenza degli altri tamburi producono una nota precisa, che si cambia variando la tensione della pelle.",
+      "Nei timpani moderni la tensione si regola con un pedale, che agisce contemporaneamente su tutti i tiranti intorno al cerchio: il timpanista può cambiare nota anche mentre suona. In orchestra se ne usano di solito quattro, di diverse dimensioni."
+    ],
+    "suono": [
+      "Il suono è profondo, solenne e risonante; va dal rullo pianissimo, quasi un rombo lontano di tuono, ai colpi fortissimi che segnano i momenti culminanti. Con bacchette diverse cambia da morbido e rotondo a secco e incisivo."
+    ],
+    "tecnica": [
+      "Si colpisce la pelle a circa un quarto del diametro dal bordo, dove il suono è più intonato. Le note lunghe si ottengono con il rullo, un rapido alternarsi delle bacchette. Il timpanista deve anche accordare continuamente gli strumenti a orecchio, mentre l'orchestra suona."
+    ],
+    "storia": [
+      "I timpani derivano dai naqqara, piccoli tamburi arabi giunti in Europa al tempo delle crociate, e dai grandi tamburi suonati a cavallo dalla cavalleria ottomana. Per secoli, insieme alle trombe, furono simbolo di potere e accompagnarono re ed eserciti.",
+      "Nel Barocco entrarono nell'orchestra sempre in coppia con le trombe. Beethoven li rese protagonisti, accordandoli all'ottava nell'Ottava e nella Nona sinfonia; Berlioz nel «Requiem» ne chiese sedici. Il timpano a pedale nacque in Germania nella seconda metà dell'Ottocento. È celebre l'inizio di «Così parlò Zarathustra» di Richard Strauss."
+    ],
+    "curiosita": [
+      "Nella «Sinfonia della sorpresa» di Haydn un improvviso colpo di timpano in un passaggio tranquillo doveva, secondo la leggenda, svegliare il pubblico addormentato."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Pelle", "descrizione": "tesa sulla caldaia."},
+      {"n": 2, "nome": "Cerchio", "descrizione": "tiene la pelle in tensione."},
+      {"n": 3, "nome": "Tiranti", "descrizione": "regolano la tensione."},
+      {"n": 4, "nome": "Caldaia", "descrizione": "di rame, emisferica."},
+      {"n": 5, "nome": "Pedale", "descrizione": "cambia la nota tendendo tutti i tiranti."},
+      {"n": 6, "nome": "Battente", "descrizione": "con testa di feltro."}
+    ]
+  },
+  "tom": {
+    "descrizione": [
+      "I tom sono tamburi cilindrici con una o due pelli, che nella batteria si collocano fra il rullante e la cassa. Si distinguono i tom sospesi, montati sopra la grancassa o su supporti, e il timpano a terra (floor tom), più grande, su tre piedini.",
+      "Ogni tom ha un fusto di legno (acero, betulla) o di metallo, cerchi che tengono le pelli e una serie di tiranti con le loro meccaniche per regolarne la tensione."
+    ],
+    "suono": [
+      "I tom hanno un suono rotondo, profondo e quasi intonato, diverso per ogni dimensione: in una batteria sono di solito accordati a intervalli regolari, dal più acuto al più grave, e usati soprattutto per i «fill», i passaggi di collegamento fra una frase e l'altra."
+    ],
+    "tecnica": [
+      "Si suonano con bacchette, spazzole o mazzuole. Cambiando la tensione della pelle e il punto in cui si colpisce si ottengono suoni più lunghi e cantanti o più corti e secchi."
+    ],
+    "storia": [
+      "Il nome tom-tom fu usato in Occidente per tamburi di origine asiatica e africana. Nei primi decenni del Novecento i batteristi jazz li aggiunsero alla loro batteria, montando tamburi cinesi con pelli inchiodate; poi furono costruiti tom con tiranti e pelli regolabili.",
+      "Gene Krupa ne fece uno dei protagonisti del jazz con l'assolo di «Sing, Sing, Sing» (1937). Nel rock i passaggi sui tom sono diventati firme sonore di molti batteristi."
+    ],
+    "curiosita": [
+      "Le pelli di plastica, introdotte negli anni Cinquanta, hanno sostituito quelle animali perché non risentono dell'umidità."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Pelle battente", "descrizione": "quella che si colpisce."},
+      {"n": 2, "nome": "Cerchio", "descrizione": "tiene la pelle in tensione."},
+      {"n": 3, "nome": "Fusto", "descrizione": "di legno o metallo."},
+      {"n": 4, "nome": "Tiranti e meccaniche", "descrizione": "regolano l'accordatura."},
+      {"n": 5, "nome": "Supporto", "descrizione": "asta o piedini."},
+      {"n": 6, "nome": "Bacchetta", "descrizione": "di legno."}
+    ]
+  },
+  "taiko": {
+    "descrizione": [
+      "Taiko in giapponese significa semplicemente «grande tamburo», e indica una famiglia di tamburi giapponesi. Il più tipico è il nagadō-daiko: un fusto a forma di botte ricavato da un unico tronco, con due pelli di vacca inchiodate tutto intorno con borchie di metallo e anelli laterali per trasportarlo.",
+      "Le pelli inchiodate non si possono accordare: la tensione viene data una volta per tutte, durante la costruzione, salendo in piedi sulla pelle o usando martinetti."
+    ],
+    "suono": [
+      "Il suono è profondo e potentissimo, un colpo che si sente nel petto. I grandi o-daiko, alti quasi come una persona, sembrano tuoni; i tamburi più piccoli danno ritmi secchi e scattanti."
+    ],
+    "tecnica": [
+      "Si suona con grosse bacchette di legno, i bachi, con ampi movimenti di tutto il corpo: nel taiko il gesto e la postura fanno parte dello spettacolo. Si colpiscono la pelle e il bordo del fusto, e i musicisti spesso accompagnano il ritmo con grida (kakegoe)."
+    ],
+    "storia": [
+      "Tamburi simili arrivarono in Giappone dalla Cina e dalla Corea oltre mille anni fa. Il taiko fu usato nei templi buddhisti e nei santuari shintoisti, nelle feste dei villaggi, nel teatro e anche in battaglia, per dare il passo e i segnali alle truppe.",
+      "Nel 1951 il batterista jazz Daihachi Oguchi creò il «kumi-daiko», l'ensemble di molti taiko diversi suonati insieme. Gruppi come Ondekoza e Kodo, nato nel 1981 sull'isola di Sado, hanno portato il taiko nelle sale di tutto il mondo."
+    ],
+    "curiosita": [
+      "I grandi o-daiko sono ricavati da tronchi di alberi secolari e possono pesare più di una tonnellata."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Pelle", "descrizione": "di vacca, molto spessa."},
+      {"n": 2, "nome": "Borchie", "descrizione": "inchiodano la pelle al fusto."},
+      {"n": 3, "nome": "Fusto", "descrizione": "ricavato da un unico tronco."},
+      {"n": 4, "nome": "Anelli", "descrizione": "maniglie per il trasporto."},
+      {"n": 5, "nome": "Bachi", "descrizione": "grosse bacchette di legno."},
+      {"n": 6, "nome": "Supporto", "descrizione": "tiene il tamburo inclinato o orizzontale."}
+    ]
+  }
+}

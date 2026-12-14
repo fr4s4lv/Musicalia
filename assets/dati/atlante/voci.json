@@ -1,0 +1,55 @@
+{
+  "voce": {
+    "descrizione": [
+      "La voce è lo strumento più antico e personale. Il suono nasce nella laringe, dove due pieghe di tessuto muscolare, le corde vocali, vibrano quando l'aria espirata dai polmoni le attraversa. Negli adulti sono lunghe poco più di un centimetro e mezzo, un po' più negli uomini che nelle donne.",
+      "Il suono della laringe da solo è un ronzio debole: diventa voce passando per la faringe, la bocca e il naso, che fanno da cassa di risonanza. Muovendo lingua, labbra e palato cambiamo la forma di queste cavità, e quindi le frequenze rinforzate (le formanti): così nascono le vocali e i diversi colori della voce."
+    ],
+    "suono": [
+      "Le voci si classificano secondo l'estensione e il timbro: soprano, mezzosoprano e contralto fra le voci femminili; tenore, baritono e basso fra quelle maschili. Ogni voce ha diversi registri, come la voce di petto, più piena, e quella di testa o il falsetto, più leggera."
+    ],
+    "tecnica": [
+      "Il canto lirico si basa sull'appoggio del fiato, controllato dal diaframma, e su una laringe stabile che permette di cantare senza sforzo. I cantanti lirici rinforzano una zona di frequenze intorno ai 3000 hertz, la «formante del cantante», che fa arrivare la voce in fondo a un teatro anche sopra un'orchestra, senza microfono."
+    ],
+    "storia": [
+      "Prima di ogni strumento, gli uomini cantavano. Nel Medioevo il canto gregoriano fissò un repertorio immenso, e la notazione musicale nacque proprio per scriverlo. Intorno al 1600 a Firenze nacque il melodramma, con l'«Euridice» di Jacopo Peri, e da allora l'opera è stata la grande scuola della voce.",
+      "Nel Seicento e nel Settecento dominarono i castrati, come Farinelli; nell'Ottocento il «bel canto» di Rossini, Bellini e Donizetti e poi il canto drammatico di Verdi e Wagner. Nel Novecento il microfono ha cambiato tutto, permettendo stili intimi e parlati, dal crooner al rap."
+    ],
+    "curiosita": [
+      "Nella voce parlata le corde vocali vibrano in media intorno a 100-120 volte al secondo negli uomini e 200-220 nelle donne; nelle note più acute dei soprani superano le mille vibrazioni al secondo."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Laringe e corde vocali", "descrizione": "dove nasce il suono."},
+      {"n": 2, "nome": "Faringe", "descrizione": "prima cavità di risonanza."},
+      {"n": 3, "nome": "Lingua", "descrizione": "modella le vocali."},
+      {"n": 4, "nome": "Labbra", "descrizione": "articolano consonanti e vocali."},
+      {"n": 5, "nome": "Palato", "descrizione": "quello molle apre e chiude il passaggio verso il naso."},
+      {"n": 6, "nome": "Trachea", "descrizione": "porta l'aria dai polmoni."}
+    ]
+  },
+  "coro": {
+    "descrizione": [
+      "Un coro è un gruppo di cantanti che eseguono insieme la stessa musica, divisi in sezioni. Il coro misto classico ha quattro voci: soprani, contralti, tenori e bassi (in breve SATB), ciascuna con più cantanti; esistono anche cori di sole voci femminili, maschili o di voci bianche.",
+      "Il direttore coordina gli attacchi, il tempo, l'equilibrio fra le sezioni e l'interpretazione; in un coro buono ogni cantante ascolta gli altri tanto quanto canta."
+    ],
+    "suono": [
+      "Il suono di un coro è più ricco della somma delle singole voci: le piccole differenze di intonazione e di tempo fra i cantanti creano un effetto avvolgente, detto «effetto coro», che gli strumenti elettronici imitano proprio con questo nome."
+    ],
+    "tecnica": [
+      "Il lavoro corale cura soprattutto l'intonazione, la fusione dei timbri, la pronuncia comune delle vocali e la respirazione: nelle note lunghe i cantanti respirano in momenti diversi, così che il suono non si interrompa mai («respirazione a catena»)."
+    ],
+    "storia": [
+      "Nel teatro greco il coro commentava l'azione cantando e danzando. Nel Medioevo i cori delle cattedrali cantavano il gregoriano, e da lì nacque la polifonia, che nel Rinascimento raggiunse vette altissime con Palestrina, Josquin e Monteverdi.",
+      "Bach scrisse per il coro della chiesa di San Tommaso a Lipsia cantate e passioni; il «Messiah» di Händel (1742) divenne il modello dell'oratorio. Nel 1824 Beethoven introdusse per la prima volta un coro in una sinfonia, nel finale della Nona sull'«Inno alla gioia». Verdi con «Va, pensiero» del «Nabucco» (1842) scrisse forse il coro più amato d'Italia."
+    ],
+    "curiosita": [
+      "Diversi studi hanno osservato che cantando in coro i cantanti tendono a sincronizzare il respiro e perfino il battito cardiaco."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Soprani", "descrizione": "le voci femminili acute, spesso con la melodia."},
+      {"n": 2, "nome": "Contralti", "descrizione": "le voci femminili gravi."},
+      {"n": 3, "nome": "Tenori", "descrizione": "le voci maschili acute."},
+      {"n": 4, "nome": "Bassi", "descrizione": "le voci maschili gravi, fondamento dell'armonia."},
+      {"n": 5, "nome": "Direttore", "descrizione": "guida l'esecuzione con i gesti."}
+    ]
+  }
+}

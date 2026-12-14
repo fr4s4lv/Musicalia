@@ -1,0 +1,129 @@
+{
+  "flauto-di-pan": {
+    "descrizione": [
+      "Il flauto di Pan è una serie di canne di lunghezza diversa, legate una accanto all'altra, ciascuna chiusa in fondo e capace di una sola nota. Si suona soffiando sopra il bordo delle canne, come quando si fa suonare una bottiglia.",
+      "Le canne possono essere di canna palustre, bambù, legno o plastica, disposte in una o due file, dritte o ad arco. Poiché sono chiuse in fondo, ogni canna suona un'ottava sotto una canna aperta della stessa lunghezza."
+    ],
+    "suono": [
+      "Il suono è soffiato, morbido e un po' arioso, con un attacco ricco di rumore di fiato che gli dà un carattere naturale e arcaico."
+    ],
+    "tecnica": [
+      "Il suonatore sposta lo strumento davanti alle labbra per passare da una canna all'altra. Inclinandolo e cambiando la direzione del soffio può piegare l'intonazione di un semitono o più; nel nai romeno si ottengono così tutte le note cromatiche."
+    ],
+    "storia": [
+      "Il nome viene dal mito greco: la ninfa Siringa, per sfuggire al dio Pan, fu trasformata in un canneto, e Pan, tagliate le canne, ne fece uno strumento. In greco si chiamava infatti «syrinx». Flauti a canne multiple sono diffusi in tutto il mondo, dalla Cina alle isole Salomone.",
+      "Nelle Ande il siku o zampoña, suonato da coppie di musicisti che si alternano le note, è uno strumento antichissimo. In Europa il nai romeno è stato reso celebre da Gheorghe Zamfir. Nel «Flauto magico» di Mozart (1791) Papageno, l'uccellatore, si annuncia con una piccola siringa."
+    ],
+    "curiosita": [
+      "Nel siku andino le note della scala sono divise fra due file, chiamate «ira» e «arca»: per suonare una melodia due musicisti devono intrecciare le loro note, quasi conversando."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Imboccature", "descrizione": "il bordo su cui si soffia."},
+      {"n": 2, "nome": "Canne gravi", "descrizione": "le più lunghe, chiuse in fondo."},
+      {"n": 3, "nome": "Legatura", "descrizione": "tiene unite le canne."},
+      {"n": 4, "nome": "Canne acute", "descrizione": "le più corte."}
+    ]
+  },
+  "ocarina": {
+    "descrizione": [
+      "L'ocarina è un flauto globulare: invece di un tubo ha una camera chiusa, di terracotta, porcellana o plastica. Si soffia in un boccaglio, come nel flauto dolce, e l'aria si infrange su uno spigolo davanti a una piccola finestra.",
+      "A differenza degli altri flauti, l'altezza della nota non dipende da quale foro si apre ma da quanta superficie di fori è aperta in totale: la camera si comporta come un risuonatore di Helmholtz, lo stesso principio di una bottiglia."
+    ],
+    "suono": [
+      "Il suono è puro, rotondo e dolce, con pochissimi armonici: ricorda un fischio o un canto d'uccello. L'estensione è limitata, di solito poco più di un'ottava."
+    ],
+    "tecnica": [
+      "Si chiudono i fori con i polpastrelli e i due pollici; la pressione del fiato deve essere regolata con cura, perché soffiando più forte la nota cresce. Per aumentare l'estensione esistono ocarine a due o tre camere."
+    ],
+    "storia": [
+      "Flauti globulari di argilla sono fra gli strumenti più antichi: in Cina lo xun si suonava già settemila anni fa, e se ne trovano in America centrale e in Africa. L'ocarina moderna è però italiana: la inventò nel 1853 Giuseppe Donati a Budrio, vicino a Bologna, trasformando un fischietto in uno strumento accordato secondo la scala.",
+      "Il nome, in dialetto bolognese, significa «piccola oca», per la forma dello strumento. Già negli anni Sessanta dell'Ottocento Budrio ebbe un gruppo di ocarinisti che girò l'Europa, e la tradizione è ancora viva; ogni due anni la città ospita un festival internazionale."
+    ],
+    "curiosita": [
+      "Negli anni Novanta un famoso videogioco giapponese con un'ocarina magica come protagonista ha fatto rinascere l'interesse per lo strumento in tutto il mondo."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Boccaglio", "descrizione": "convoglia l'aria verso lo spigolo."},
+      {"n": 2, "nome": "Finestra e labbro", "descrizione": "dove si forma il suono."},
+      {"n": 3, "nome": "Fori digitali", "descrizione": "più fori aperti, nota più acuta."},
+      {"n": 4, "nome": "Fori dei pollici", "descrizione": "sulla parte inferiore."},
+      {"n": 5, "nome": "Camera", "descrizione": "il corpo cavo che risuona."}
+    ]
+  },
+  "shakuhachi": {
+    "descrizione": [
+      "Lo shakuhachi è il flauto diritto giapponese di bambù. Si ricava dalla parte bassa del fusto, compresa la radice, che forma l'estremità inferiore; in alto ha un'imboccatura tagliata obliquamente, l'utaguchi, spesso rinforzata con un inserto di corno o avorio. Ha cinque fori: quattro davanti e uno dietro per il pollice.",
+      "Il nome indica la sua lunghezza: un «shaku» e otto «sun» (isshaku hassun), cioè circa 54,5 centimetri."
+    ],
+    "suono": [
+      "Il suono è intensissimo e ricco di sfumature: va da un soffio quasi senza nota a un timbro pieno e vibrante, con un'ampia gamma di rumori d'aria che fanno parte dell'espressione. È associato alla meditazione e alla natura."
+    ],
+    "tecnica": [
+      "Con soli cinque fori, le note intermedie si ottengono abbassando o alzando il mento (tecniche «meri» e «kari») e chiudendo parzialmente i fori. Questo permette di piegare dolcemente l'intonazione, con glissandi e vibrati di testa caratteristici."
+    ],
+    "storia": [
+      "Lo shakuhachi arrivò dalla Cina in Giappone verso l'VIII secolo; alcuni esemplari antichi sono conservati nello Shōsō-in di Nara. Nel periodo Edo (1603-1868) era lo strumento dei monaci komusō della setta buddhista Fuke, che giravano mendicando con il volto nascosto da un cesto di paglia e lo suonavano come pratica meditativa, il «suizen», la meditazione del soffio.",
+      "Il loro repertorio, l'«honkyoku», è ancora oggi il cuore della tradizione. Nel Novecento lo shakuhachi è entrato nella musica contemporanea, con compositori come Tōru Takemitsu («November Steps», 1967), e nelle colonne sonore."
+    ],
+    "curiosita": [
+      "I maestri giapponesi dicono «ichi on jōbutsu»: si può raggiungere l'illuminazione con una sola nota."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Utaguchi", "descrizione": "imboccatura tagliata obliquamente."},
+      {"n": 2, "nome": "Giunzione", "descrizione": "molti strumenti sono in due pezzi."},
+      {"n": 3, "nome": "Fori anteriori", "descrizione": "quattro fori per le dita."},
+      {"n": 4, "nome": "Foro del pollice", "descrizione": "sul retro."},
+      {"n": 5, "nome": "Radice", "descrizione": "l'estremità inferiore del bambù."}
+    ]
+  },
+  "cornamusa": {
+    "descrizione": [
+      "La cornamusa è uno strumento ad ancia con una sacca d'aria, tradizionalmente di pelle animale, oggi anche di materiali sintetici. Il suonatore la riempie soffiando in un cannello con una valvola, oppure con un piccolo mantice sotto il braccio; poi la stringe con il braccio, mantenendo un flusso d'aria costante.",
+      "Dalla sacca escono il chanter, la canna con i fori su cui si suona la melodia, e uno o più bordoni, canne senza fori che suonano ciascuna una nota fissa e continua. Ogni canna ha la sua ancia, semplice o doppia."
+    ],
+    "suono": [
+      "Il suono è forte, continuo e penetrante, adatto all'aperto. Il bordone crea un tappeto sonoro immobile su cui la melodia si muove, con un effetto ipnotico e solenne."
+    ],
+    "tecnica": [
+      "Poiché il suono non si interrompe mai, le note uguali ripetute non possono essere separate con la lingua: il suonatore inserisce rapidissimi abbellimenti, le «gracenotes», che diventano lo stile stesso dello strumento."
+    ],
+    "storia": [
+      "Strumenti a sacca sono documentati fin dall'antichità: lo storico romano Svetonio racconta che Nerone sapeva suonare l'«utricularius». Nel Medioevo la cornamusa era diffusissima in tutta Europa, dalle feste di villaggio alle corti, e compare in molti dipinti di Bruegel.",
+      "Ne esistono decine di tipi: la great highland bagpipe scozzese, la gaita galiziana, la musette di corte francese, la uilleann pipe irlandese con il mantice. In Italia la zampogna, con due canne melodiche, accompagna da secoli le novene di Natale insieme alla ciaramella, soprattutto al centro e al sud."
+    ],
+    "curiosita": [
+      "La musica natalizia «Tu scendi dalle stelle», scritta da sant'Alfonso Maria de' Liguori, è legata alla tradizione degli zampognari."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Sacca", "descrizione": "riserva d'aria che il braccio comprime."},
+      {"n": 2, "nome": "Insufflatore", "descrizione": "cannello con valvola per riempire la sacca."},
+      {"n": 3, "nome": "Chanter", "descrizione": "la canna melodica con i fori."},
+      {"n": 4, "nome": "Bordoni", "descrizione": "canne che suonano note fisse."}
+    ]
+  },
+  "shehnai": {
+    "descrizione": [
+      "Lo shehnai è un oboe popolare dell'India settentrionale. Ha un corpo di legno conico con sette o otto fori, una campana di metallo e una piccola ancia doppia, ricavata da una foglia di palma o da canna. Vicino all'ancia ci sono talvolta dei dischetti su cui appoggiare le labbra, e ance di ricambio appese allo strumento."
+    ],
+    "suono": [
+      "Il suono è acuto, penetrante e luminoso, ma capace di grande dolcezza nelle melodie lente. In India è considerato di buon auspicio, ed è la musica di matrimoni, processioni e templi."
+    ],
+    "tecnica": [
+      "L'ancia è tenuta interamente nella bocca, e il suonatore controlla l'intonazione con le labbra e il fiato; aprendo parzialmente i fori ottiene glissandi e microintervalli fondamentali per suonare i raga della musica indiana. Spesso si usa la respirazione circolare, e un secondo shehnai tiene una nota continua di bordone."
+    ],
+    "storia": [
+      "Strumenti simili esistono in tutta l'Asia e nel Mediterraneo, dalla zurna turca al suona cinese. Lo shehnai ha una lunga storia nelle corti e nei templi indiani; per secoli è stato suonato nel «naubat», l'ensemble che segnava le ore alle porte dei palazzi.",
+      "Lo ha reso celebre nel mondo Ustad Bismillah Khan (1916-2006), che lo portò nelle sale da concerto e suonò al Forte Rosso di Delhi il 15 agosto 1947, giorno dell'indipendenza dell'India. Nel 2001 ricevette il Bharat Ratna, la più alta onorificenza civile indiana."
+    ],
+    "curiosita": [
+      "Bismillah Khan suonava ogni giorno sulle rive del Gange a Varanasi, la sua città, che non volle mai lasciare."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ancia doppia", "descrizione": "piccola, di foglia di palma o canna."},
+      {"n": 2, "nome": "Disco per le labbra", "descrizione": "appoggio vicino all'ancia."},
+      {"n": 3, "nome": "Fori digitali", "descrizione": "sette o otto."},
+      {"n": 4, "nome": "Corpo", "descrizione": "di legno, conico."},
+      {"n": 5, "nome": "Campana", "descrizione": "di metallo."}
+    ]
+  }
+}

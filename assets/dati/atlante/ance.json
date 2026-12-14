@@ -1,0 +1,132 @@
+{
+  "fisarmonica": {
+    "descrizione": [
+      "La fisarmonica è uno strumento ad ance libere: sottili linguette metalliche, fissate su una piastrina sopra una fessura, vibrano liberamente quando l'aria le attraversa. L'aria la fornisce il mantice, un soffietto di cartone e tela piegato a fisarmonica (da cui il nome) che il suonatore apre e chiude con il braccio sinistro.",
+      "Sul lato destro, la cassa del canto porta una tastiera simile a quella del pianoforte (o una bottoniera, nella fisarmonica cromatica a bottoni) per la melodia; sul lato sinistro una bottoniera, di solito con il sistema Stradella, dà le note di basso e gli accordi già pronti: maggiori, minori, di settima e diminuiti. Ogni nota può far suonare più ance insieme, intonate all'unisono o all'ottava, che il suonatore sceglie con i registri."
+    ],
+    "suono": [
+      "Il suono è pieno e vibrante, con un colore che cambia molto secondo i registri: dolce e simile all'organo con le ance all'ottava, frizzante e ondeggiante nel registro «musette», dove due ance leggermente scordate fra loro producono i battimenti tipici del valzer parigino."
+    ],
+    "tecnica": [
+      "Il mantice è il «respiro» della fisarmonica: dalla sua pressione dipendono volume, attacco ed espressione, e i cambi di direzione vanno nascosti nel fraseggio. La mano destra suona la melodia, la sinistra bassi e accordi. Tecniche particolari sono il «bellow shake», un rapido scuotimento del mantice che produce un tremolo, e il glissando sulla tastiera."
+    ],
+    "storia": [
+      "Il principio dell'ancia libera è antichissimo: in Cina lo sheng, un organo a bocca di canne di bambù, si suona da oltre tremila anni. In Europa arrivò nel Settecento, e nei primi decenni dell'Ottocento nacquero diversi strumenti a mantice; nel 1829 a Vienna il costruttore Cyrill Demian brevettò l'«Accordion», con bottoni che suonavano accordi interi.",
+      "In Italia la culla della fisarmonica è Castelfidardo, nelle Marche, dove nel 1863 Paolo Soprani avviò la prima produzione; nel Novecento la città divenne uno dei principali centri di costruzione al mondo. La fisarmonica accompagnò l'emigrazione e diventò la voce del liscio, della musette francese, del tango, del folk e del cajun; nella musica colta hanno scritto per lei compositori come Sofia Gubaidulina e Luciano Berio."
+    ],
+    "curiosita": [
+      "Una fisarmonica da concerto può contenere più di cinquecento ance, ciascuna accordata a mano limando la linguetta."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tastiera del canto", "descrizione": "per la melodia, a tasti o a bottoni."},
+      {"n": 2, "nome": "Mantice", "descrizione": "soffietto piegato che fornisce l'aria."},
+      {"n": 3, "nome": "Bottoniera dei bassi", "descrizione": "bassi e accordi già pronti (sistema Stradella)."},
+      {"n": 4, "nome": "Registri", "descrizione": "scelgono quali file di ance suonano."},
+      {"n": 5, "nome": "Cinghia dei bassi", "descrizione": "tiene la mano sinistra e serve a muovere il mantice."},
+      {"n": 6, "nome": "Cassa del canto", "descrizione": "contiene le ance della mano destra."}
+    ]
+  },
+  "armonica": {
+    "descrizione": [
+      "L'armonica a bocca è un piccolo strumento ad ance libere che sta nel palmo di una mano. Un pettine di legno o plastica forma una fila di canali; sopra e sotto ci sono due piastre con le ance, una che suona soffiando e una che suona aspirando, protette da due coperchi metallici.",
+      "La più diffusa è l'armonica diatonica a dieci fori, intonata in una tonalità precisa; l'armonica cromatica ha un tasto laterale (il registro a pistone) che sposta l'aria su un'altra serie di ance intonate un semitono sopra."
+    ],
+    "suono": [
+      "Il suono è caldo e un po' nasale, molto vicino alla voce umana: può essere dolce e malinconico o graffiante e gridato. Le mani a coppa intorno allo strumento lo filtrano, creando effetti di «wah» e vibrato."
+    ],
+    "tecnica": [
+      "Si suona soffiando e aspirando nei fori, isolando una nota con le labbra o con la lingua. La tecnica più caratteristica è il «bending»: cambiando la forma della bocca e della gola si piega l'intonazione verso il basso, ottenendo note che l'armonica diatonica in teoria non ha. È il cuore del suono blues."
+    ],
+    "storia": [
+      "L'armonica nacque in Germania nei primi decenni dell'Ottocento; nel 1821 Christian Friedrich Buschmann costruì un piccolo strumento ad ance da soffiare. Dal 1857 l'orologiaio Matthias Hohner ne avviò a Trossingen la produzione in serie, esportandone milioni in America, dove divenne lo strumento dei cowboy, dei lavoratori e dei soldati.",
+      "Nel Novecento il blues ne fece una voce protagonista, con Sonny Terry e Little Walter, che la suonava amplificata in un microfono. Bob Dylan e Neil Young l'hanno resa inseparabile dalla canzone d'autore; Stevie Wonder e il belga Toots Thielemans hanno portato l'armonica cromatica nel pop e nel jazz."
+    ],
+    "curiosita": [
+      "Nel dicembre 1965 l'astronauta Wally Schirra suonò «Jingle Bells» con un'armonica a bordo della Gemini 6: fu uno dei primi strumenti suonati nello spazio."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Coperchi", "descrizione": "proteggono le ance e proiettano il suono."},
+      {"n": 2, "nome": "Fori", "descrizione": "uno per ogni canale."},
+      {"n": 3, "nome": "Pettine", "descrizione": "forma i canali dell'aria."},
+      {"n": 4, "nome": "Ancia di soffio", "descrizione": "vibra quando si soffia."},
+      {"n": 5, "nome": "Ancia di aspirazione", "descrizione": "vibra quando si aspira."}
+    ]
+  },
+  "armonium": {
+    "descrizione": [
+      "L'armonium è un organo ad ance libere: invece delle canne ha file di ance metalliche, messe in vibrazione dall'aria. Il suonatore fornisce l'aria azionando con i piedi due grandi pedali-mantice, che riempiono un serbatoio interno; una tastiera di quattro-cinque ottave apre le valvole delle singole ance.",
+      "I registri, a pomelli o a tiranti sopra la tastiera, scelgono le diverse file di ance, con timbri e altezze diverse. Nel registro «espressione» l'aria arriva direttamente dai pedali, e il suonatore può modulare il volume con i piedi."
+    ],
+    "suono": [
+      "Il suono è morbido e sostenuto, più intimo di quello dell'organo a canne, con un colore caldo e leggermente vibrante. È adatto all'accompagnamento del canto e alle melodie lente."
+    ],
+    "tecnica": [
+      "Suonare l'armonium richiede coordinazione: i piedi pompano con regolarità, mentre le mani suonano come su un organo, legando le note. Con il registro di espressione il pedale diventa un controllo dinamico, simile all'arco di un violino."
+    ],
+    "storia": [
+      "Il nome «harmonium» fu brevettato a Parigi nel 1840 da Alexandre Debain. Nell'Ottocento l'armonium entrò in innumerevoli chiese, cappelle e salotti, perché costava poco e non aveva bisogno di manutenzione come l'organo a canne; in America si diffuse una versione ad aspirazione, il «reed organ».",
+      "Rossini scrisse la Petite messe solennelle (1863) per due pianoforti e armonium, Dvořák le Bagatelle op. 47 e César Franck molti pezzi per lo strumento. Portato in India dai missionari, l'armonium vi è diventato uno strumento tradizionale, in versione a mantice manuale, per accompagnare il canto classico, i qawwali e i canti devozionali."
+    ],
+    "curiosita": [
+      "In India l'armonium è così diffuso che dal 1940 e per circa trent'anni la radio nazionale lo bandì perché non poteva suonare i microintervalli della musica indiana."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tastiera", "descrizione": "apre le valvole delle ance."},
+      {"n": 2, "nome": "Registri", "descrizione": "scelgono le file di ance."},
+      {"n": 3, "nome": "Pedali-mantice", "descrizione": "pompati con i piedi forniscono l'aria."},
+      {"n": 4, "nome": "Serbatoio", "descrizione": "accumula l'aria e ne rende costante la pressione."},
+      {"n": 5, "nome": "Cassa", "descrizione": "contiene le ance e le casse di risonanza."}
+    ]
+  },
+  "bandoneon": {
+    "descrizione": [
+      "Il bandoneón è uno strumento ad ance libere con un mantice fra due casse quadrate, ciascuna con una bottoniera. Non ha bassi e accordi pronti come la fisarmonica: ogni bottone dà una singola nota, sia a destra sia a sinistra.",
+      "È di solito «bisonoro»: lo stesso bottone produce una nota diversa secondo che il mantice si apra o si chiuda. Un bandoneón classico ha 71 bottoni e 142 note, distribuite in modo che sembra casuale: il suonatore deve impararne quattro disposizioni diverse."
+    ],
+    "suono": [
+      "Il suono è profondo, intenso e struggente, con un velo di malinconia: è la voce del tango. Può essere morbido come un organo o mordente e ritmico nei passaggi staccati."
+    ],
+    "tecnica": [
+      "Si suona seduti, con lo strumento appoggiato su una o su entrambe le ginocchia; il mantice si apre e si chiude con energia, ed è usato anche per accenti percussivi. La valvola d'aria, azionata dal pollice destro, permette di muovere il mantice senza suonare."
+    ],
+    "storia": [
+      "Il bandoneón deriva dalla concertina tedesca, ideata a Chemnitz da Carl Friedrich Uhlig nel 1834. Verso il 1846-1850 il commerciante di strumenti Heinrich Band, di Krefeld, ne ampliò la tastiera; il nome nacque dalla fusione di «Band» e «Akkordion». Era pensato per la musica sacra e popolare nelle zone dove non c'erano organi.",
+      "Alla fine dell'Ottocento arrivò in Argentina e in Uruguay con gli emigranti tedeschi e italiani, e diventò l'anima del tango, nelle «orquestas típicas» di Aníbal Troilo e Osvaldo Pugliese. Astor Piazzolla ne fece lo strumento del «tango nuevo» e lo portò nelle sale da concerto di tutto il mondo."
+    ],
+    "curiosita": [
+      "Gli strumenti più apprezzati restano quelli costruiti in Germania prima della Seconda guerra mondiale, in particolare dalla ditta Alfred Arnold: i bandoneonisti li cercano ancora oggi."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Bottoniera sinistra", "descrizione": "note gravi e medie."},
+      {"n": 2, "nome": "Bottoniera destra", "descrizione": "note medie e acute."},
+      {"n": 3, "nome": "Mantice", "descrizione": "ogni bottone suona una nota diversa in apertura e in chiusura."},
+      {"n": 4, "nome": "Cinghie", "descrizione": "tengono le mani sulle casse."},
+      {"n": 5, "nome": "Valvola d'aria", "descrizione": "fa entrare o uscire l'aria senza suonare."}
+    ]
+  },
+  "melodica": {
+    "descrizione": [
+      "La melodica è uno strumento ad ance libere con una piccola tastiera, a cui si soffia attraverso un boccaglio o un tubo flessibile. Ogni tasto apre una valvola che fa passare l'aria su un'ancia metallica, come nell'armonica a bocca.",
+      "Esiste in diverse taglie, soprano, contralto e basso, con estensioni da due a tre ottave."
+    ],
+    "suono": [
+      "Il suono è a metà strada fra l'armonica e la fisarmonica: chiaro, un po' nasale, con un attacco netto. La pressione del fiato permette di modulare il volume e dare piccole inflessioni espressive."
+    ],
+    "tecnica": [
+      "Si può suonare tenendola in verticale, con il boccaglio corto, o appoggiata su un tavolo con il tubo flessibile. Permette di suonare accordi, cosa impossibile con quasi tutti gli altri fiati."
+    ],
+    "storia": [
+      "La melodica fu lanciata dalla Hohner nel 1958, e strumenti simili furono prodotti in Giappone e in Italia. Economica e leggera, divenne lo strumento di molte scuole, soprattutto in Asia.",
+      "I musicisti l'hanno presa sul serio: Augustus Pablo ne fece la voce sognante del reggae e del dub giamaicano, e la si sente nel jazz, nel pop e nella musica da strada."
+    ],
+    "curiosita": [
+      "In Giappone, dove la chiamano «kenban hāmonika» (armonica a tastiera), quasi ogni bambino ne riceve una alla scuola elementare."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Boccaglio", "descrizione": "da cui si soffia."},
+      {"n": 2, "nome": "Tubo flessibile", "descrizione": "permette di suonarla appoggiata."},
+      {"n": 3, "nome": "Tastiera", "descrizione": "ogni tasto apre una valvola."},
+      {"n": 4, "nome": "Cassa", "descrizione": "contiene la camera d'aria e le ance."}
+    ]
+  }
+}

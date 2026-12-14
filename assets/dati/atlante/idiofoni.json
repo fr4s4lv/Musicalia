@@ -1,0 +1,262 @@
+{
+  "celesta": {
+    "descrizione": [
+      "La celesta sembra un piccolo pianoforte verticale, ma dentro non ha corde: i martelletti, azionati dalla tastiera, colpiscono lamine di acciaio, ognuna posta sopra una cassetta di risonanza di legno che ne amplifica il suono. Un pedale, come quello del pianoforte, solleva gli smorzatori e lascia vibrare le note.",
+      "L'estensione è di quattro o cinque ottave; la musica si scrive un'ottava sotto i suoni reali."
+    ],
+    "suono": [
+      "Il suono è delicato, cristallino e argentino, come di campanelle lontane: da qui il nome, che significa «celeste». Il volume è piccolo, per cui in orchestra la celesta si usa in momenti trasparenti e magici."
+    ],
+    "tecnica": [
+      "Si suona come un pianoforte, ma il tocco ha poche sfumature di dinamica. Di solito in orchestra la suona il pianista, che spesso passa dall'uno all'altro strumento nello stesso brano."
+    ],
+    "storia": [
+      "La celesta fu brevettata nel 1886 a Parigi da Auguste Mustel, costruttore di armonium. Čajkovskij la scoprì a Parigi nel 1891 e la fece arrivare in Russia in segreto, perché nessun altro compositore la usasse prima di lui: la impiegò nello «Schiaccianoci» (1892), nella celebre «Danza della fata confetto».",
+      "Nel Novecento la usarono Mahler, Holst nei «Pianeti», Bartók nella «Musica per archi, percussioni e celesta» (1936). È spesso la voce della magia e dell'infanzia, anche nelle colonne sonore: sua è la melodia iniziale della musica dei film di Harry Potter."
+    ],
+    "curiosita": [
+      "Il nonno della celesta è il «typophone», sempre di Mustel, che usava diapason invece delle lamine."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tastiera", "descrizione": "aziona i martelletti."},
+      {"n": 2, "nome": "Lamine d'acciaio", "descrizione": "producono il suono."},
+      {"n": 3, "nome": "Risuonatori di legno", "descrizione": "cassette che amplificano ogni lamina."},
+      {"n": 4, "nome": "Pedale", "descrizione": "lascia vibrare le note."},
+      {"n": 5, "nome": "Mobile", "descrizione": "contiene la meccanica."}
+    ]
+  },
+  "glockenspiel": {
+    "descrizione": [
+      "Il glockenspiel («gioco di campane» in tedesco) è una serie di lamine di acciaio disposte come i tasti di un pianoforte, su due file, in una custodia che fa anche da supporto. Si suona con due battenti dalle teste dure, di plastica, gomma o metallo.",
+      "La musica si scrive due ottave sotto i suoni reali: è uno degli strumenti più acuti dell'orchestra."
+    ],
+    "suono": [
+      "Il suono è luminoso, scintillante e penetrante, con una lunga risonanza. Basta un tocco di glockenspiel per dare brillantezza a una melodia raddoppiata dai violini o dai flauti."
+    ],
+    "tecnica": [
+      "Il percussionista colpisce il centro delle lamine con battenti leggeri; con teste più morbide il suono diventa più dolce. Nelle bande in marcia si usa una versione verticale, la lira, tenuta con un braccio."
+    ],
+    "storia": [
+      "All'origine c'erano i carillon di campanelle. Nel Settecento Händel nel «Saul» e Mozart nel «Flauto magico» (1791) usarono uno strumento a tastiera con campanelle o lamine: è il magico strumento di Papageno, che fa ballare chi lo sente.",
+      "Nell'Ottocento il glockenspiel a lamine si affermò nell'orchestra: lo usarono Wagner nella «Valchiria», Čajkovskij nella «Bella addormentata», Dukas nell'«Apprendista stregone». Nel Novecento è entrato nel pop e nel rock, da Bruce Springsteen ai Coldplay."
+    ],
+    "curiosita": [
+      "I metallofoni giocattolo per bambini, con lamine colorate, sono spesso glockenspiel in miniatura."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Lamine d'acciaio", "descrizione": "più corte, più acute."},
+      {"n": 2, "nome": "Custodia", "descrizione": "fa da supporto e da cassa."},
+      {"n": 3, "nome": "Battenti", "descrizione": "con teste dure."},
+      {"n": 4, "nome": "Perni di fissaggio", "descrizione": "tengono le lamine nei punti dove vibrano meno."}
+    ]
+  },
+  "xilofono": {
+    "descrizione": [
+      "Lo xilofono è una serie di barre di legno duro, di solito palissandro, o di materiale sintetico, disposte come i tasti di un pianoforte: davanti la fila delle note naturali, dietro quella delle alterazioni. Le barre poggiano su cordoni o feltri nei punti dove vibrano meno; nei modelli da concerto sotto ogni barra c'è un tubo risonatore.",
+      "La musica si scrive un'ottava sotto i suoni reali."
+    ],
+    "suono": [
+      "Il suono è secco, legnoso, brillante e di breve durata: ogni colpo è netto e preciso. Per questo lo xilofono è perfetto per passaggi rapidi, ritmi incisivi ed effetti umoristici."
+    ],
+    "tecnica": [
+      "Si suona con due battenti dalla testa dura (plastica, gomma dura, legno); i virtuosi ne usano anche quattro. Per sostenere una nota lunga si usa il tremolo, un rapido alternarsi delle bacchette."
+    ],
+    "storia": [
+      "Gli xilofoni sono antichissimi in Africa e nel Sud-est asiatico: il balafon dell'Africa occidentale, con le zucche come risuonatori, ha una tradizione di molti secoli. In Europa uno strumento a barre di legno, la «paglia di legno», era noto dal Cinquecento.",
+      "Saint-Saëns lo portò nell'orchestra con la «Danza macabra» (1874), dove imita il battere delle ossa degli scheletri, e lo riprese nei «Fossili» del «Carnevale degli animali». All'inizio del Novecento divenne popolarissimo nel vaudeville americano, e poi nelle partiture di Mahler, Stravinskij e Šostakovič."
+    ],
+    "curiosita": [
+      "Il nome viene dal greco: «xylon», legno, e «phonē», suono."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Barre naturali", "descrizione": "fila anteriore, come i tasti bianchi."},
+      {"n": 2, "nome": "Barre alterate", "descrizione": "fila posteriore, come i tasti neri."},
+      {"n": 3, "nome": "Cordone di sospensione", "descrizione": "sostiene le barre nei punti nodali."},
+      {"n": 4, "nome": "Battente", "descrizione": "dalla testa dura."}
+    ]
+  },
+  "marimba": {
+    "descrizione": [
+      "La marimba è uno xilofono grande e grave, con barre di palissandro più larghe e sottili e, sotto ciascuna, un lungo tubo risonatore accordato sulla nota. La marimba da concerto ha un'estensione di cinque ottave e può superare i due metri e mezzo di larghezza.",
+      "La parte inferiore di ogni barra è scavata ad arco: così l'artigiano accorda non solo la nota fondamentale, ma anche il primo armonico importante, due ottave sopra. Nello xilofono, invece, l'armonico accordato è una dodicesima: per questo la marimba suona più morbida."
+    ],
+    "suono": [
+      "Il suono è caldo, rotondo e profondo, quasi vellutato nel registro grave, con una risonanza più lunga di quella dello xilofono. È capace di sonorità intime e di grandi slanci virtuosistici."
+    ],
+    "tecnica": [
+      "Si suona con battenti dalla testa morbida, avvolta in filo; il marimbista suona spesso con quattro battenti, due per mano, tenuti incrociati o con la presa Stevens, per eseguire accordi e polifonie, come un pianista."
+    ],
+    "storia": [
+      "La marimba ha radici africane: strumenti simili, con zucche come risuonatori, furono portati in America centrale dagli schiavi africani. Lì, in Guatemala e nel sud del Messico, si sviluppò in uno strumento grande, cromatico, suonato da più musicisti insieme: oggi è lo strumento nazionale del Guatemala.",
+      "Nel Novecento le ditte americane costruirono la marimba da concerto, e in Giappone la virtuosa Keiko Abe contribuì a crearne il repertorio solistico e lo strumento a cinque ottave. Oggi ha concerti con orchestra e un posto importante nella musica contemporanea e minimalista, come in Steve Reich."
+    ],
+    "curiosita": [
+      "In molte lingue bantu «rimba» indica una barra o una lamina, e «ma-rimba» il plurale: tante barre."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Barre naturali", "descrizione": "di palissandro, scavate ad arco sotto."},
+      {"n": 2, "nome": "Barre alterate", "descrizione": "fila posteriore."},
+      {"n": 3, "nome": "Cordone di sospensione", "descrizione": "sostiene le barre."},
+      {"n": 4, "nome": "Battente", "descrizione": "con testa morbida avvolta in filo."},
+      {"n": 5, "nome": "Risuonatori", "descrizione": "tubi accordati sotto ogni barra."}
+    ]
+  },
+  "vibrafono": {
+    "descrizione": [
+      "Il vibrafono ha la forma di una marimba, ma le barre sono di alluminio e sotto ci sono risuonatori metallici. In cima a ogni risuonatore gira un disco, mosso da un piccolo motore elettrico: aprendo e chiudendo il tubo produce l'ondeggiamento del suono che dà il nome allo strumento.",
+      "Una barra smorzatrice imbottita di feltro, comandata da un pedale, ferma le barre; premendo il pedale le note risuonano a lungo, come nel pianoforte."
+    ],
+    "suono": [
+      "Il suono è morbido, lungo, sognante; con il motore acceso diventa pulsante e ondeggiante, a motore spento è puro e cristallino. È una delle voci tipiche del jazz e della musica da film."
+    ],
+    "tecnica": [
+      "Si suona con due o quattro battenti morbidi, avvolti in filo. Una tecnica importante è lo smorzamento: il vibrafonista ferma le singole note con un battente o con le dita mentre ne suona altre, per evitare che tutto si confonda. Con un archetto di contrabbasso si possono ottenere suoni lunghi e misteriosi."
+    ],
+    "storia": [
+      "Il vibrafono nacque negli Stati Uniti negli anni Venti: nel 1921 Hermann Winterhoff della ditta Leedy sperimentò un vibrato meccanico, e nel 1927 la Deagan mise in commercio il «vibraharp» con barre di alluminio e pedale.",
+      "Lionel Hampton lo rese celebre nel jazz, prima con Louis Armstrong e poi con Benny Goodman; Milt Jackson, nel Modern Jazz Quartet, e Gary Burton, con la tecnica a quattro battenti, ne hanno ampliato le possibilità. Nella musica colta lo ha usato fra i primi Alban Berg nell'opera «Lulu»."
+    ],
+    "curiosita": [
+      "Tecnicamente il motore non produce un vibrato (variazione di altezza) ma un tremolo (variazione di intensità): il nome è rimasto comunque."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Barre naturali", "descrizione": "di alluminio."},
+      {"n": 2, "nome": "Barre alterate", "descrizione": "fila posteriore."},
+      {"n": 3, "nome": "Cordone di sospensione", "descrizione": "sostiene le barre."},
+      {"n": 4, "nome": "Battente", "descrizione": "morbido, avvolto in filo."},
+      {"n": 5, "nome": "Risuonatori", "descrizione": "tubi con dischi rotanti in cima."},
+      {"n": 6, "nome": "Pedale smorzatore", "descrizione": "solleva il feltro dalle barre."},
+      {"n": 7, "nome": "Motore", "descrizione": "fa girare i dischi e crea l'ondeggiamento."}
+    ]
+  },
+  "campane-tubolari": {
+    "descrizione": [
+      "Le campane tubolari sono tubi di ottone o di acciaio, appesi in verticale a un telaio in due file, come i tasti di un pianoforte. Ogni tubo ha in cima un cappuccio rinforzato su cui si colpisce con un martello di cuoio o di plastica. Una barra smorzatrice, comandata da un pedale, ferma la vibrazione.",
+      "L'estensione è di solito di un'ottava e mezza, dal Do centrale del pianoforte in su."
+    ],
+    "suono": [
+      "Il suono imita quello delle campane di chiesa: solenne, ricco di armonici, con una risonanza lunghissima. È un suono complesso, in cui l'orecchio percepisce una nota che in realtà è un effetto degli armonici più che una vibrazione reale."
+    ],
+    "tecnica": [
+      "Si colpisce il bordo del cappuccio, non il centro del tubo; i colpi più forti danno un suono più ricco e campanaro. Il pedale permette di lasciar risuonare le note o di fermarle."
+    ],
+    "storia": [
+      "Le campane vere sono troppo grandi e pesanti per un teatro: per questo nel 1886 l'inglese John Hampton di Coventry brevettò i tubi come sostituto. Da allora si usano in teatro e in orchestra ogni volta che la partitura chiede campane, come nell'«Ouverture 1812» di Čajkovskij o nelle scene di chiesa delle opere.",
+      "Nel 1973 il musicista inglese Mike Oldfield intitolò «Tubular Bells» il suo primo album, diventato celebre anche per l'uso nel film «L'esorcista»."
+    ],
+    "curiosita": [
+      "La nota che si sente nelle campane tubolari è una «nota virtuale»: il cervello la ricostruisce dagli armonici, ma nel suono non esiste una vibrazione a quella frequenza."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Tubi", "descrizione": "di ottone, più corti più acuti."},
+      {"n": 2, "nome": "Cappucci", "descrizione": "la zona che si colpisce."},
+      {"n": 3, "nome": "Barra smorzatrice", "descrizione": "ferma la vibrazione."},
+      {"n": 4, "nome": "Pedale", "descrizione": "solleva lo smorzatore."},
+      {"n": 5, "nome": "Martello", "descrizione": "di cuoio o di plastica."}
+    ]
+  },
+  "carillon": {
+    "descrizione": [
+      "Il carillon è uno strumento formato da almeno 23 campane di bronzo intonate cromaticamente, sistemate in un campanile e suonate da un musicista con una tastiera. Le campane restano ferme: a suonare sono i batacchi, collegati ai tasti con tiranti di metallo.",
+      "La tastiera è fatta di bacchette di legno che si abbassano con il pugno chiuso, protetto da un guanto, e di una pedaliera per le campane più gravi, che possono pesare diverse tonnellate."
+    ],
+    "suono": [
+      "Il suono riempie le piazze e si sente a chilometri. Le campane hanno un armonico molto forte che corrisponde a una terza minore sopra la nota: per questo il carillon ha un colore leggermente malinconico, anche nei brani allegri."
+    ],
+    "tecnica": [
+      "Il carillonista dosa la forza del pugno per ottenere sfumature dal pianissimo al fortissimo. Il tremolo sulle campane acute serve a sostenere le melodie, perché le campane piccole si spengono rapidamente."
+    ],
+    "storia": [
+      "Il carillon nacque nelle Fiandre e nei Paesi Bassi nel Quattrocento-Cinquecento, dalle campane che suonavano le ore con un tamburo meccanico a pioli. Nel Seicento i fratelli François e Pieter Hemony impararono ad accordare le campane con grande precisione, e il carillon divenne un vero strumento.",
+      "Ancora oggi le città del Belgio e dei Paesi Bassi hanno carillon nei loro campanili e nei municipi; a Mechelen, in Belgio, ha sede dal 1922 la più antica scuola di carillon del mondo. Grandi carillon si trovano anche negli Stati Uniti, in Canada e in alcune città europee."
+    ],
+    "curiosita": [
+      "La parola «carillon» viene dal latino medievale «quadrilionem», un gruppo di quattro campane."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Campane", "descrizione": "almeno 23, accordate cromaticamente."},
+      {"n": 2, "nome": "Tiranti", "descrizione": "collegano i tasti ai batacchi."},
+      {"n": 3, "nome": "Tastiera a bacchette", "descrizione": "si suona con i pugni."},
+      {"n": 4, "nome": "Pedaliera", "descrizione": "per le campane gravi."},
+      {"n": 5, "nome": "Cella campanaria", "descrizione": "la parte alta della torre."}
+    ]
+  },
+  "kalimba": {
+    "descrizione": [
+      "La kalimba è un lamellofono: una serie di lamelle di metallo, di lunghezze diverse, fissate a un'estremità su una tavoletta o una cassa di legno. Si suona pizzicando le estremità libere con i pollici, ed è per questo chiamata anche «piano da pollice».",
+      "Le lamelle passano sopra un ponticello e sono tenute ferme da una barra di pressione; più la parte libera è lunga, più la nota è grave. Le note sono di solito disposte alternando destra e sinistra, con le più gravi al centro."
+    ],
+    "suono": [
+      "Il suono è dolce, cristallino e rilassante, simile a un carillon o a un'arpa, con una risonanza morbida. Le lamelle sono spesso avvolte da anellini o perline che aggiungono un leggero ronzio."
+    ],
+    "tecnica": [
+      "Si tiene con entrambe le mani e si pizzicano le lamelle con i pollici, a volte anche con gli indici. Coprendo e scoprendo il foro posteriore della cassa si ottiene un effetto di vibrato."
+    ],
+    "storia": [
+      "I lamellofoni sono tipici dell'Africa subsahariana e hanno una storia di molti secoli. Il più celebre è la mbira degli Shona dello Zimbabwe, suonata nelle cerimonie per comunicare con gli spiriti degli antenati, spesso dentro una grande zucca che amplifica il suono.",
+      "Negli anni Cinquanta l'etnomusicologo Hugh Tracey creò una versione con scala occidentale e la chiamò «kalimba», diffondendola in Europa e in America. Oggi è uno degli strumenti più amati da chi si avvicina alla musica."
+    ],
+    "curiosita": [
+      "Nel 2020 l'UNESCO ha riconosciuto l'arte della costruzione e della musica della mbira come patrimonio culturale immateriale del Malawi e dello Zimbabwe."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Lamelle", "descrizione": "di metallo, si pizzicano con i pollici."},
+      {"n": 2, "nome": "Ponticello", "descrizione": "su cui appoggiano le lamelle."},
+      {"n": 3, "nome": "Barra di pressione", "descrizione": "tiene ferme le lamelle."},
+      {"n": 4, "nome": "Foro di risonanza", "descrizione": "lascia uscire il suono."},
+      {"n": 5, "nome": "Cassa", "descrizione": "di legno, amplifica la vibrazione."}
+    ]
+  },
+  "steel-drum": {
+    "descrizione": [
+      "Lo steel drum (o steelpan) è ricavato da un fusto d'acciaio da petrolio: il fondo viene battuto a martello fino a diventare un piatto concavo, poi diviso in zone, ognuna intonata su una nota precisa. Le zone vengono temperate a fuoco e rifinite a mano con piccoli colpi.",
+      "Ogni strumento ha una «gonna», la parte cilindrica del fusto, più o meno lunga secondo il registro: le pan acute hanno gonne corte, i bassi usano fusti interi, anche sei o nove per musicista."
+    ],
+    "suono": [
+      "Il suono è brillante, solare e metallico, con una risonanza morbida: subito associato alle feste tropicali. Le diverse taglie formano un'intera orchestra, la steel band, dalla «tenor pan» melodica ai bassi profondi."
+    ],
+    "tecnica": [
+      "Si suona con bacchette dalla punta di gomma, più morbide per i bassi. Le note sono disposte a cerchio, di solito per quinte, così che le note vicine siano in rapporto armonico. Il tremolo («roll») sostiene le note lunghe."
+    ],
+    "storia": [
+      "Lo steelpan nacque a Trinidad e Tobago negli anni Trenta e Quaranta del Novecento. Le autorità coloniali avevano proibito i tamburi di pelle durante il carnevale, e i musicisti dei quartieri poveri cominciarono a percuotere oggetti metallici: bidoni, pentole e infine i fusti di petrolio lasciati dalle raffinerie.",
+      "Pionieri come Winston «Spree» Simon ed Ellie Mannette scoprirono come intonare le zone del fondo. Oggi lo steelpan è lo strumento nazionale di Trinidad e Tobago, e il concorso «Panorama» del carnevale vede sfidarsi orchestre di oltre cento musicisti."
+    ],
+    "curiosita": [
+      "Lo steelpan è considerato l'unico strumento acustico importante inventato nel Novecento."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Campi sonori", "descrizione": "ogni zona è una nota."},
+      {"n": 2, "nome": "Piatto concavo", "descrizione": "il fondo del fusto battuto a martello."},
+      {"n": 3, "nome": "Bordo", "descrizione": "l'orlo del fusto."},
+      {"n": 4, "nome": "Gonna", "descrizione": "la parte cilindrica, più lunga per le note gravi."},
+      {"n": 5, "nome": "Bacchetta", "descrizione": "con punta di gomma."}
+    ]
+  },
+  "handpan": {
+    "descrizione": [
+      "L'handpan è formato da due gusci di acciaio incollati, che ricordano un disco volante. Sul guscio superiore c'è una cupola centrale, il «ding», circondata da sette-nove campi tonali concavi, ciascuno intonato su una nota; il guscio inferiore ha un foro, il «gu», che fa risuonare l'aria all'interno.",
+      "Le note formano di solito una scala precisa, scelta al momento della costruzione: ogni handpan è quindi legato a un'atmosfera e non può cambiare tonalità."
+    ],
+    "suono": [
+      "Il suono è etereo, avvolgente e meditativo, con una lunga risonanza e armonici ricchi: ogni nota fa vibrare leggermente anche le altre, creando un alone sonoro."
+    ],
+    "tecnica": [
+      "Si suona con le mani, appoggiato sulle ginocchia: con i polpastrelli, i pollici e il palmo, colpendo e rimbalzando subito per lasciare vibrare la nota. Colpi sul guscio e sul bordo aggiungono suoni percussivi."
+    ],
+    "storia": [
+      "Il primo strumento di questo tipo fu l'«Hang», inventato nel 2000 a Berna da Felix Rohner e Sabina Schärer della ditta PANArt, costruttori di steelpan. Fu presentato nel 2001 alla fiera musicale di Francoforte e conquistò subito musicisti di strada e appassionati.",
+      "Poiché PANArt ne produceva pochi esemplari, a partire da metà degli anni Duemila molti artigiani nel mondo hanno cominciato a costruire strumenti simili, chiamati genericamente «handpan»."
+    ],
+    "curiosita": [
+      "«Hang» in dialetto bernese significa «mano»."
+    ],
+    "parti": [
+      {"n": 1, "nome": "Ding", "descrizione": "la cupola centrale, nota più grave."},
+      {"n": 2, "nome": "Campi tonali", "descrizione": "le note intorno al ding."},
+      {"n": 3, "nome": "Guscio superiore", "descrizione": "di acciaio temprato."},
+      {"n": 4, "nome": "Giunzione", "descrizione": "dove i due gusci sono uniti."},
+      {"n": 5, "nome": "Gu", "descrizione": "foro sul guscio inferiore."}
+    ]
+  }
+}
