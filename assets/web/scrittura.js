@@ -239,7 +239,7 @@ function elementoEvento(ev) {
   return document.getElementById(ev.pausa || ev.note.length > 1 ? ev.id : `${ev.id}-0`);
 }
 function rigoSvg(b, r) {
-  const m = document.getElementById(S.comp.battute[b].id);
+  const m = S.comp.battute[b] && document.getElementById(S.comp.battute[b].id);
   if (!m) return null;
   return m.querySelectorAll(':scope > g.staff')[r] || null;
 }
@@ -430,11 +430,52 @@ function altezzaVicina(passo) {
 
 // ---------------------------------------------------------------- selezione
 function selezionati() { return S.sel.map((id) => P.trova(S.comp, id)).filter(Boolean); }
+// tutti gli eventi (entrambe le voci) delle battute b0..b1 sui righi indicati
+function eventiDiBattute(b0, b1, righi) {
+  const ids = [];
+  for (const r of righi) for (let b = Math.min(b0, b1); b <= Math.max(b0, b1); b++) {
+    const bat = S.comp.battute[b];
+    if (!bat) continue;
+    for (const v of [0, 1]) if (!v || P.haVoce2(bat, r)) P.voce(bat, r, v).forEach((e) => ids.push(e.id));
+  }
+  return ids;
+}
+// selezione di battute intere: righi = elenco dei righi (uno solo o tutti)
+function selezionaBattute(b0, b1, righi, avvisa = true) {
+  S.sel = eventiDiBattute(b0, b1, righi);
+  S.selBattute = { b0: Math.min(b0, b1), b1: Math.max(b0, b1), righi };
+  S.selNota = null;
+  S.modo = 'seleziona';
+  S.cursore = { b: Math.min(b0, b1), r: righi[0], v: 0, i: 0 };
+  evidenzia();
+  if (avvisa) {
+    const nb = S.selBattute.b1 - S.selBattute.b0 + 1;
+    const dove = righi.length === S.comp.righi.length && righi.length > 1 ? 'tutti i righi' : S.comp.righi.length > 1 ? (righi[0] === 0 ? 'rigo superiore' : 'rigo inferiore') : '';
+    avviso(`${nb === 1 ? `Battuta ${S.selBattute.b0 + 1}` : `Battute ${S.selBattute.b0 + 1}–${S.selBattute.b1 + 1}`}${dove ? ` (${dove})` : ''} selezionat${nb === 1 ? 'a' : 'e'}: con «Seleziona più note» toccare un'altra battuta per estendere`);
+  }
+}
+function selezionaTutto(righi) {
+  selezionaBattute(0, S.comp.battute.length - 1, righi || S.comp.righi.map((_, r) => r));
+}
 function seleziona(id, estendi) {
   const t = P.trova(S.comp, id);
   if (!t) return;
+  // estensione di una selezione a battute intere: si allarga fino alla battuta toccata
+  if (estendi && S.sel.length && S.selBattute) {
+    const sb = S.selBattute;
+    const righi = sb.righi.includes(t.r) ? sb.righi : S.comp.righi.map((_, r) => r);
+    selezionaBattute(Math.min(sb.b0, t.b), Math.max(sb.b1, t.b), righi, false);
+    return;
+  }
+  S.selBattute = null;
   if (estendi && S.sel.length) {
     const primo = P.trova(S.comp, S.sel[0]);
+    if (primo && (primo.r !== t.r || (primo.v || 0) !== (t.v || 0))) {
+      // da un rigo (o voce) all'altro: si prendono le battute intere coinvolte
+      const righi = primo.r === t.r ? [t.r] : S.comp.righi.map((_, r) => r);
+      selezionaBattute(primo.b, t.b, righi, false);
+      return;
+    }
     if (primo && primo.r === t.r && (primo.v || 0) === (t.v || 0)) {
       const seq = P.sequenza(S.comp, t.r, t.v || 0);
       const a = seq.findIndex((x) => x.ev.id === primo.ev.id), z = seq.findIndex((x) => x.ev.id === id);
@@ -514,16 +555,84 @@ function muovi(d) {
 function copia() {
   const sel = selezionati();
   if (!sel.length) return false;
-  const seq = P.sequenza(S.comp, sel[0].r, sel[0].v || 0).map((x) => x.ev.id);
-  sel.sort((a, b) => (a.r - b.r) || (seq.indexOf(a.ev.id) - seq.indexOf(b.ev.id)));
+  sel.sort((a, b) => (a.r - b.r) || ((a.v || 0) - (b.v || 0)) || (a.b - b.b) || (a.i - b.i));
   S.appunti = sel.map((t) => JSON.parse(JSON.stringify(t.ev)));
+  // da dove viene ogni elemento: serve per incollare passaggi su più righi o due voci
+  S.appuntiPosti = sel.map((t) => ({ r: t.r, v: t.v || 0 }));
+  // battute intere: si copiano come blocco, e incollandole sostituiscono le battute di destinazione
+  S.appuntiBattute = null;
+  const sb = S.selBattute;
+  if (sb && eventiDiBattute(sb.b0, sb.b1, sb.righi).length === S.sel.length) {
+    const blocco = [];
+    for (let b = sb.b0; b <= sb.b1; b++) {
+      const bat = S.comp.battute[b];
+      blocco.push(sb.righi.map((r) => ({ v1: JSON.parse(JSON.stringify(P.voce(bat, r, 0))), v2: P.haVoce2(bat, r) ? JSON.parse(JSON.stringify(P.voce(bat, r, 1))) : null })));
+    }
+    S.appuntiBattute = { righi: sb.righi, blocco };
+    avviso(`${blocco.length === 1 ? 'Battuta copiata' : `${blocco.length} battute copiate`}: incollandole sostituiscono le battute dal cursore in poi`);
+    aggiornaIncolla();
+    return true;
+  }
   avviso(S.appunti.length === 1 ? (S.appunti[0].pausa ? 'Pausa copiata' : 'Nota copiata') : `${S.appunti.length} elementi copiati`);
   aggiornaIncolla();
   return true;
 }
 function incolla() {
-  if (!S.appunti || !S.appunti.length) return;
+  if (!S.appuntiBattute && (!S.appunti || !S.appunti.length)) return;
   const nuovi = [];
+  if (S.appuntiBattute) {
+    const { righi, blocco } = S.appuntiBattute;
+    const tutti = righi.length === S.comp.righi.length;
+    const dest = tutti ? righi : [S.cursore.r];
+    const b0 = S.cursore.b;
+    modifica(() => {
+      blocco.forEach((perRigo, k) => {
+        const b = b0 + k;
+        while (S.comp.battute.length <= b) S.comp.battute.push(P.nuovaBattuta(S.comp.righi.length));
+        const bat = S.comp.battute[b];
+        perRigo.forEach((dati, j) => {
+          const r = dest[j];
+          if (r == null) return;
+          const nuovi1 = dati.v1.map((e) => { const c = JSON.parse(JSON.stringify(e)); c.id = P.nuovoId(); nuovi.push(c.id); return c; });
+          bat.righi[r] = nuovi1;
+          if (dati.v2) {
+            const nuovi2 = dati.v2.map((e) => { const c = JSON.parse(JSON.stringify(e)); c.id = P.nuovoId(); nuovi.push(c.id); return c; });
+            P.voce(bat, r, 1).splice(0, Infinity, ...nuovi2);
+          } else if (bat.v2) bat.v2[r] = [];
+        });
+      });
+      S.cursore = { b: b0, r: dest[0], v: 0, i: 0 };
+    });
+    S.sel = nuovi; S.selBattute = { b0, b1: b0 + blocco.length - 1, righi: dest }; S.modo = 'seleziona';
+    evidenzia();
+    return;
+  }
+  const posti = S.appuntiPosti || [];
+  const gruppi = new Set(posti.map((p) => `${p.r}/${p.v}`));
+  if (gruppi.size > 1 && posti.length === S.appunti.length) {
+    // passaggio su più righi o voci: ogni rigo/voce si incolla dall'inizio della battuta del cursore
+    const rMin = Math.min(...posti.map((p) => p.r));
+    const base = S.comp.righi.length > 1 && gruppi.size && [...gruppi].every((g) => g.startsWith(`${rMin}/`)) ? S.cursore.r : 0;
+    modifica(() => {
+      const cursori = {};
+      S.appunti.forEach((ev, k) => {
+        const p = posti[k];
+        const r = Math.min(S.comp.righi.length - 1, base + p.r - rMin);
+        const chiave = `${r}/${p.v}`;
+        if (!cursori[chiave]) {
+          if (p.v) { const bat = S.comp.battute[S.cursore.b]; if (!P.haVoce2(bat, r)) P.voce(bat, r, 1); }
+          cursori[chiave] = { b: S.cursore.b, r, v: p.v, i: 0 };
+        }
+        const copia = JSON.parse(JSON.stringify(ev));
+        copia.id = P.nuovoId();
+        cursori[chiave] = P.inserisci(S.comp, cursori[chiave], copia, !!S.correzione);
+        nuovi.push(copia.id);
+      });
+    });
+    S.sel = nuovi; S.selBattute = null; S.modo = 'seleziona';
+    evidenzia();
+    return;
+  }
   modifica(() => {
     let c = { ...S.cursore };
     for (const ev of S.appunti) {
@@ -547,7 +656,7 @@ function duplica() {
 }
 function aggiornaIncolla() {
   const b = $('incolla');
-  if (b) b.disabled = !(S.appunti && S.appunti.length);
+  if (b) b.disabled = !((S.appunti && S.appunti.length) || S.appuntiBattute);
 }
 
 // ---------------------------------------------------------------- barra sopra la nota selezionata
@@ -613,6 +722,9 @@ function barraBattuta(b, r) {
   div();
   bt('＋ prima', () => modifica(() => { S.comp.battute.splice(b, 0, P.nuovaBattuta(S.comp.righi.length)); S.cursore = { b, r, v: 0, i: 0 }; S.sel = []; }), 'Inserire una battuta vuota prima di questa', 'testo');
   bt('＋ dopo', () => modifica(() => { S.comp.battute.splice(b + 1, 0, P.nuovaBattuta(S.comp.righi.length)); S.cursore = { b: b + 1, r, v: 0, i: 0 }; S.sel = []; }), 'Inserire una battuta vuota dopo questa', 'testo');
+  bt('Seleziona', () => { barra.remove(); selezionaBattute(b, b, [r]); }, S.comp.righi.length > 1 ? 'Selezionare la battuta su questo rigo' : 'Selezionare tutta la battuta', 'testo');
+  if (S.comp.righi.length > 1) bt('Seleziona tutti i righi', () => { barra.remove(); selezionaBattute(b, b, S.comp.righi.map((_, k) => k)); }, 'Selezionare la battuta su tutti i righi', 'testo');
+  div();
   bt('Svuota', () => modifica(() => { const nb = P.nuovaBattuta(S.comp.righi.length); const bat = S.comp.battute[b]; bat.righi = nb.righi; delete bat.v2; S.cursore = { b, r, v: 0, i: 0 }; S.sel = []; }), 'Togliere tutte le note della battuta', 'testo');
   bt('Elimina battuta', () => modifica(() => {
     if (S.comp.battute.length <= 1) { S.comp.battute[0] = P.nuovaBattuta(S.comp.righi.length); S.cursore = { b: 0, r, v: 0, i: 0 }; return; }
@@ -678,6 +790,36 @@ function barraNota() {
   };
   const div = () => { const d = document.createElement('span'); d.className = 'div'; barra.appendChild(d); };
   const pausa = sel.every((x) => x.ev.pausa);
+  if (S.selBattute) {
+    const ok = eventiDiBattute(S.selBattute.b0, S.selBattute.b1, S.selBattute.righi);
+    if (ok.length !== S.sel.length || ok.some((id, k) => id !== S.sel[k])) S.selBattute = null;
+  }
+  if (S.selBattute) {
+    const { b0, b1, righi } = S.selBattute;
+    const tutti = righi.length === S.comp.righi.length;
+    const et = document.createElement('span'); et.className = 'nome';
+    et.textContent = b0 === b1 ? `Battuta ${b0 + 1}` : `Battute ${b0 + 1}–${b1 + 1}`;
+    barra.appendChild(et);
+    bt('Copia', () => copia(), 'Copiare le battute selezionate', 'testo');
+    bt('Svuota', () => modifica(() => {
+      for (let b = b0; b <= b1; b++) {
+        const bat = S.comp.battute[b], nb = P.nuovaBattuta(S.comp.righi.length);
+        for (const r of righi) { bat.righi[r] = nb.righi[r]; if (bat.v2) bat.v2[r] = []; }
+      }
+      S.sel = []; S.selBattute = null; S.cursore = { b: b0, r: righi[0], v: 0, i: 0 };
+    }), 'Togliere le note lasciando le battute', 'testo');
+    if (tutti) bt('Elimina battute', () => modifica(() => {
+      const n = b1 - b0 + 1;
+      if (n >= S.comp.battute.length) { S.comp.battute = [P.nuovaBattuta(S.comp.righi.length)]; }
+      else {
+        const ultimoCambio = S.comp.battute.slice(b0, b1 + 1).reverse().find((x) => x.cambio);
+        if (ultimoCambio && S.comp.battute[b1 + 1] && !S.comp.battute[b1 + 1].cambio) S.comp.battute[b1 + 1].cambio = ultimoCambio.cambio;
+        S.comp.battute.splice(b0, n);
+      }
+      S.sel = []; S.selBattute = null; S.cursore = { b: Math.min(b0, S.comp.battute.length - 1), r: 0, v: 0, i: 0 };
+    }), 'Eliminare le battute selezionate con tutte le note', 'testo rosso');
+    div();
+  }
   if (!pausa) {
     const nome = sel.length === 1 && !t.ev.pausa ? noteDi(t.ev).map((n) => P.nomeNota(n)).join(' · ') : `${sel.length} note`;
     const et = document.createElement('span'); et.className = 'nome'; et.textContent = nome; barra.appendChild(et);
@@ -965,6 +1107,8 @@ function costruisciScheda() {
     metti(tasto('Voce 1', () => cambiaVoce(0), { on: !S.cursore.v, titolo: 'Voce principale del rigo (gambi in su quando c\'è una seconda voce)' }));
     metti(tasto('Voce 2', () => cambiaVoce(1), { on: !!S.cursore.v, titolo: 'Seconda voce sullo stesso rigo (gambi in giù)' }));
     metti(tasto('Seleziona più note', () => { S.estendi = !S.estendi; costruisciScheda(); }, { on: S.estendi, titolo: 'Toccare la prima e l\'ultima nota per selezionare un passaggio (come Maiusc)' }));
+    metti(tasto('Seleziona tutto', () => selezionaTutto(), { titolo: 'Selezionare tutto lo spartito (Ctrl+A)' }));
+    if (S.comp.righi.length > 1) metti(tasto('Tutto il rigo', () => selezionaTutto([S.cursore.r]), { titolo: 'Selezionare tutte le battute del rigo con il cursore (Ctrl+Maiusc+A)' }));
     metti(tasto('Il tocco scrive', () => { S.toccoInserisce = !S.toccoInserisce; costruisciScheda(); }, { on: S.toccoInserisce, titolo: 'Toccando il pentagramma si scrive una nota' }));
     metti(tasto('Elimina', eliminaSelezione, { titolo: 'Elimina (Canc)' }));
   }
@@ -1233,15 +1377,38 @@ async function avviaEsecuzione() {
     esec.attive.forEach((id) => { if (!nuove.has(id)) { const el = document.getElementById(id); if (el) el.classList.remove('attiva'); } });
     nuove.forEach((id) => { const el = document.getElementById(id); if (el) el.classList.add('attiva'); });
     esec.attive = nuove;
+    // battuta in esecuzione: evidenziata e tenuta in vista
+    let battuta = null;
+    for (const x of tm) { if (x.tstamp > t) break; if (x.measureOn) battuta = x.measureOn; }
+    if (battuta && battuta !== esec.battuta) { esec.battuta = battuta; luceBattuta(battuta, true); }
     requestAnimationFrame(anima);
   };
   requestAnimationFrame(anima);
   iconaPlay();
 }
+function luceBattuta(id, scorri) {
+  document.querySelectorAll('#spartito .battuta-luce').forEach((l) => (l.style.display = 'none'));
+  const m = id && document.getElementById(id);
+  const pagina = m && m.closest('.pagina');
+  if (!pagina) return;
+  let luce = pagina.querySelector('.battuta-luce');
+  if (!luce) { luce = document.createElement('div'); luce.className = 'battuta-luce'; pagina.appendChild(luce); }
+  const r = m.getBoundingClientRect(), p = pagina.getBoundingClientRect();
+  Object.assign(luce.style, { display: 'block', left: `${r.left - p.left - 4}px`, top: `${r.top - p.top - 6}px`, width: `${r.width + 8}px`, height: `${r.height + 12}px` });
+  if (!scorri) return;
+  // spazio libero fra la testata e il pannello in basso
+  const sopra = (document.querySelector('.testata')?.getBoundingClientRect().bottom || 64) + 10;
+  const pan = $('pannello');
+  const sotto = (pan && pan.offsetParent !== null ? pan.getBoundingClientRect().top : window.innerHeight) - 10;
+  if (r.top < sopra || r.bottom > sotto) {
+    window.scrollTo({ top: Math.max(0, window.scrollY + r.top - sopra - Math.max(0, (sotto - sopra - r.height) * 0.15)), behavior: 'smooth' });
+  }
+}
 function fermaEsecuzione() {
   if (!S.esec) return;
   clearInterval(S.esec.timer);
   S.esec.attive.forEach((id) => { const el = document.getElementById(id); if (el) el.classList.remove('attiva'); });
+  luceBattuta(null);
   S.esec = null;
   motore.silenzio();
   iconaPlay();
@@ -1371,6 +1538,7 @@ function suTasto(e) {
   if (ctrl && k.toLowerCase() === 'x') { if (copia()) { e.preventDefault(); eliminaSelezione(); } return; }
   if (ctrl && k.toLowerCase() === 'v') { e.preventDefault(); incolla(); return; }
   if (ctrl && k.toLowerCase() === 'd') { e.preventDefault(); duplica(); return; }
+  if (ctrl && k.toLowerCase() === 'a') { e.preventDefault(); selezionaTutto(e.shiftKey ? [S.cursore.r] : null); return; }
   if (k === ' ') { e.preventDefault(); $('suona').click(); return; }
   if (/^[a-gA-G]$/.test(k) && !ctrl) { inserisciAltezza(altezzaVicina(k.toLowerCase())); return; }
   if (/^[1-7]$/.test(k)) { const d = [1, 2, 4, 8, 16, 32, 64][+k - 1]; if (S.modo === 'seleziona' && S.sel.length) suSelezione((x) => { x.d = d; }); S.durata = d; costruisciScheda(); aggiornaStato(); return; }
@@ -1381,7 +1549,7 @@ function suTasto(e) {
   if (k === 'ArrowLeft') { e.preventDefault(); muovi(-1); return; }
   if (k === 'ArrowRight') { e.preventDefault(); muovi(1); return; }
   if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); eliminaSelezione(); return; }
-  if (k === 'Escape') { S.sel = []; S.modo = 'inserisci'; S.accordo = false; evidenzia(); costruisciScheda(); return; }
+  if (k === 'Escape') { S.selBattute = null; S.sel = []; S.modo = 'inserisci'; S.accordo = false; evidenzia(); costruisciScheda(); return; }
   if (k === '+' || k === '#') { suSelezione((x) => noteDi(x).forEach((n) => { n.alt = Math.min(2, (n.alt || 0) + 1); })); return; }
   if (k === '-') { suSelezione((x) => noteDi(x).forEach((n) => { n.alt = Math.max(-2, (n.alt || 0) - 1); })); return; }
   if (k === '=') { suSelezione((x) => noteDi(x).forEach((n) => { n.alt = 0; })); return; }
