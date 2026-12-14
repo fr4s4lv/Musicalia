@@ -281,8 +281,15 @@
       return !!ev && !ev.pausa && !ev.grazia && !ev.terzina && ev.d >= 8 && !ev.noTrave;
     };
     const mov = (t) => Math.floor((t + 0.001) / movimento);
-    const lega = (k) => unibile(k) && unibile(k + 1) && mov(inizi[k]) === mov(inizi[k + 1])
-      && mov(inizi[k] + ticks(eventi[k]) - 0.002) === mov(inizi[k]);
+    // ev.trave sulla nota successiva decide a mano: 'spezza' separa dalla precedente, 'unisci' la lega
+    // anche oltre il movimento; senza indicazione si raggruppa per movimento
+    const lega = (k) => {
+      if (!unibile(k) || !unibile(k + 1)) return false;
+      const scelta = eventi[k + 1].trave;
+      if (scelta === 'spezza') return false;
+      if (scelta === 'unisci') return true;
+      return mov(inizi[k]) === mov(inizi[k + 1]) && mov(inizi[k] + ticks(eventi[k]) - 0.002) === mov(inizi[k]);
+    };
     return eventi.map((_, k) => {
       const prima = k > 0 && lega(k - 1);
       const dopo = lega(k);
@@ -831,6 +838,8 @@
             }
             const ev = { id: nuovoId(), d, p: Math.min(punti, 2) };
             if (terzina) ev.terzina = true;
+            const fascio = figli(el, 'beam').find((x) => (x.getAttribute('number') || '1') === '1');
+            ev._fascio = fascio ? fascio.textContent.trim() : '';
             if (grazia) ev.grazia = grazia.getAttribute('slash') === 'yes' ? 'unacc' : 'acc';
             if (nota) { ev.note = [nota]; rapporto.note++; } else { ev.pausa = true; if (figlio(figlio(el, 'rest'), 'x') || (figlio(el, 'rest') && figlio(el, 'rest').getAttribute('measure') === 'yes')) ev.misura = true; }
             const nots = figlio(el, 'notations');
@@ -916,6 +925,22 @@
       }
       if (rapporto.perse > perseprima) bat.sospetta = true;
     }
+    // travi dello spartito letto: dove differiscono dal raggruppamento automatico si annota la scelta
+    comp.battute.forEach((bat, b) => {
+      const liste = [...bat.righi, ...(bat.v2 || [])].filter(Array.isArray);
+      for (const eventi of liste) {
+        const conInfo = eventi.some((e) => e._fascio);
+        if (conInfo) {
+          const auto = travi(comp, b, eventi);
+          for (let k = 1; k < eventi.length; k++) {
+            const letto = ['begin', 'continue'].includes(eventi[k - 1]._fascio) && ['continue', 'end'].includes(eventi[k]._fascio);
+            const automatico = ['begin', 'continue'].includes(auto[k - 1]) && ['continue', 'end'].includes(auto[k]);
+            if (letto !== automatico) eventi[k].trave = letto ? 'unisci' : 'spezza';
+          }
+        }
+        eventi.forEach((e) => { delete e._fascio; });
+      }
+    });
     if (!comp.battute.length) comp.battute.push(nuovaBattuta(totRighi));
     rapporto.sospette = comp.battute.filter((x) => x.sospetta).length;
     return { comp, rapporto };

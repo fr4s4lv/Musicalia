@@ -699,6 +699,18 @@ function barraNota() {
     bt('⁀ valore', () => suSelezione((e) => noteDi(e).forEach((n) => { n.leg = !n.leg; })), 'Legatura di valore con la nota successiva', 'testo');
     bt('⁀ portamento', legaturaPortamento, 'Legatura di portamento fino alla nota successiva (o sulle note selezionate)', 'testo');
     div();
+    if (sel.some((x) => x.ev.d >= 8)) {
+      // con più note selezionate si agisce fra di esse; con una sola, fra questa e la precedente
+      const bersagli = sel.length > 1 ? sel.slice(1) : sel;
+      const tutti = (val) => bersagli.every((x) => x.ev.trave === val);
+      const imposta = (val) => {
+        const togli = tutti(val);
+        modifica(() => bersagli.forEach((x) => { if (togli) delete x.ev.trave; else x.ev.trave = val; }));
+      };
+      bt('⌐¬ unisci', () => imposta('unisci'), sel.length > 1 ? 'Unire con una trave le note selezionate' : 'Unire con una trave alla nota precedente', `testo${tutti('unisci') ? ' on' : ''}`);
+      bt('⌐ ¬ separa', () => imposta('spezza'), sel.length > 1 ? 'Separare le travi fra le note selezionate' : 'Staccare la trave dalla nota precedente', `testo${tutti('spezza') ? ' on' : ''}`);
+      div();
+    }
   }
   [2, 4, 8, 16, 32].forEach((d) => bt(iconaNota(d), () => { suSelezione((e) => { e.d = d; }); S.durata = d; }, P.NOMI_DURATE[d], sel.every((x) => x.ev.d === d) ? 'on' : ''));
   bt(glifo([{ cerchio: [0, 0, 60] }], { h: 8 }), () => suSelezione((e) => { e.p = e.p ? 0 : 1; }), 'Punto di valore', sel.every((x) => x.ev.p) ? 'on' : '');
