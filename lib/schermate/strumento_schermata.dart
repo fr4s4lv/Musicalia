@@ -87,6 +87,12 @@ class _Scheda extends StatelessWidget {
   const _Scheda({required this.strumento});
   final Strumento strumento;
 
+  static Future<(VoceAtlante?, String?)> _carica(String id) async {
+    final v = await Atlante.istanza.voce(id);
+    final svg = await Atlante.istanza.disegno(id);
+    return (v, svg);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
@@ -119,7 +125,7 @@ class _Scheda extends StatelessWidget {
         ];
 
     return FutureBuilder<(VoceAtlante?, String?)>(
-      future: () async => (await Atlante.istanza.voce(strumento.id), await Atlante.istanza.disegno(strumento.id))(),
+      future: _carica(strumento.id),
       builder: (context, snap) {
         if (!snap.hasData) return const SizedBox(height: 120);
         final (v, svg) = snap.data!;
