@@ -613,7 +613,9 @@
             parti.push(`<voice>${numVoce}</voice>`, tipo);
             if (n && visibili.has(idn)) parti.push(`<accidental>${{ '-2': 'flat-flat', '-1': 'flat', 0: 'natural', 1: 'sharp', 2: 'double-sharp' }[n.alt || 0]}</accidental>`);
             parti.push(tm, staffTag);
-            if (tr[kEv]) parti.push(`<beam number="1">${tr[kEv]}</beam>`);
+            // la trave va solo sulla prima nota dell'accordo: ripetuta sulle altre, Verovio apre una trave
+            // dentro l'accordo e scarta buona parte delle note della battuta
+            if (tr[kEv] && j === 0) parti.push(`<beam number="1">${tr[kEv]}</beam>`);
             const nots = [];
             if (tieStop.has(idn)) nots.push('<tied type="stop"/>');
             if (tieStart.has(idn)) nots.push('<tied type="start"/>');

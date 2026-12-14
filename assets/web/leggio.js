@@ -49,6 +49,13 @@ function aBase64(buf) {
 }
 
 // ---------- caricamento ----------
+/** Le correzioni salvate dalle versioni precedenti ripetevano la trave su ogni nota degli accordi:
+ *  Verovio ne perdeva le note. Qui si tolgono le travi dalle note «chord» prima di caricare. */
+function riparaTravi(xml) {
+  if (!xml.includes('<chord/>')) return xml;
+  return xml.replace(/<note>(?:(?!<\/note>)[\s\S])*?<chord\/>(?:(?!<\/note>)[\s\S])*?<\/note>/g, (n) => n.replace(/<beam[^>]*>[^<]*<\/beam>/g, ''));
+}
+
 async function carica() {
   const brano = parametri.get('brano');
   if (!brano) { errore('Nessuno spartito indicato.'); return; }
@@ -60,7 +67,7 @@ async function carica() {
   if (nome.endsWith('.mxl')) {
     ok = stato.tk.loadZipDataBase64(aBase64(await risposta.arrayBuffer()));
   } else {
-    ok = stato.tk.loadData(await risposta.text());
+    ok = stato.tk.loadData(riparaTravi(await risposta.text()));
   }
   if (!ok) throw new Error('Formato non riconosciuto');
   attesa('Impaginazione…', 0.35);
