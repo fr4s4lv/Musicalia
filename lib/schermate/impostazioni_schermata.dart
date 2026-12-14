@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../main.dart' show mostraInformazioni;
+import '../servizi/audiveris.dart';
+import '../servizi/riconoscimento.dart';
 import '../servizi/sincronia.dart';
 import '../servizi/strumenti.dart';
 import '../widget/scelta_lettura.dart';
@@ -111,6 +113,10 @@ class ImpostazioniSchermata extends StatelessWidget {
                   ),
                 ),
               ]),
+              if (Audiveris.istanza.supportato) ...[
+                titolo('Secondo motore: Audiveris'),
+                const _Audiveris(),
+              ],
               titolo('Cartella condivisa'),
               const _Sincronizzazione(),
               titolo('Musicalia'),
@@ -226,6 +232,100 @@ class _Sincronizzazione extends StatelessWidget {
                     child: const Text('Scollegare'),
                   ),
               ]),
+            ]);
+          },
+        ),
+      ),
+    );
+  }
+}
+
+
+/// Secondo motore di riconoscimento: scaricamento, scelta, rimozione.
+class _Audiveris extends StatefulWidget {
+  const _Audiveris();
+
+  @override
+  State<_Audiveris> createState() => _AudiverisState();
+}
+
+class _AudiverisState extends State<_Audiveris> {
+  final a = Audiveris.istanza;
+
+  @override
+  void initState() {
+    super.initState();
+    a.controlla();
+  }
+
+  Future<void> _installa() async {
+    try {
+      await a.installa();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Audiveris è pronto: si può scegliere nella lettura dei PDF.')));
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Audiveris non installato: ${'$e'.replaceFirst('Bad state: ', '')}')));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final schema = Theme.of(context).colorScheme;
+    return Card(
+      elevation: 0,
+      color: schema.surfaceContainerLow,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: schema.outlineVariant)),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: ListenableBuilder(
+          listenable: Listenable.merge([a.installato, a.scaricamento, Impostazioni.istanza.motore]),
+          builder: (context, _) {
+            final scarico = a.scaricamento.value;
+            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                'Audiveris è un programma libero di riconoscimento degli spartiti che lavora in modo diverso da homr: '
+                'i due motori sbagliano in punti diversi. Con «Confronto» Musicalia legge con entrambi e tiene, battuta per battuta, '
+                'la versione che torna, recuperando anche le battute perse. Il risultato arriva sull\'iPad e sull\'iPhone con la cartella condivisa.',
+                style: t.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              if (scarico != null) ...[
+                LinearProgressIndicator(value: scarico > 0 ? scarico : null),
+                const SizedBox(height: 8),
+                Row(children: [
+                  Expanded(child: Text(scarico < 0.92 ? 'Scaricamento… ${(scarico / 0.92 * 100).round()}%' : 'Installazione…')),
+                  TextButton(onPressed: a.annullaScaricamento, child: const Text('Annulla')),
+                ]),
+              ] else if (!a.installato.value)
+                FilledButton.tonalIcon(
+                  onPressed: _installa,
+                  icon: const Icon(Icons.download_outlined),
+                  label: const Text('Scaricare Audiveris (circa 80 MB)'),
+                )
+              else ...[
+                Text('Motore predefinito', style: t.titleSmall),
+                const SizedBox(height: 8),
+                SegmentedButton<Motore>(
+                  segments: [for (final m in Motore.values) ButtonSegment(value: m, label: Text(m.etichetta))],
+                  selected: {Motore.daNome(Impostazioni.istanza.motore.value)},
+                  onSelectionChanged: (s) => Impostazioni.istanza.impostaMotore(s.first.name),
+                ),
+                const SizedBox(height: 8),
+                Row(children: [
+                  Expanded(child: Text('Audiveris ${Audiveris.versione} installato', style: t.bodySmall)),
+                  TextButton(
+                    onPressed: () async {
+                      await a.rimuovi();
+                      if (Impostazioni.istanza.motore.value != 'homr') await Impostazioni.istanza.impostaMotore('homr');
+                    },
+                    child: const Text('Rimuovere'),
+                  ),
+                ]),
+              ],
             ]);
           },
         ),

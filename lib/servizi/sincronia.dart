@@ -274,8 +274,9 @@ class Sincronia {
       final cambioR = r != null && (st == null || st['r'] != r);
 
       Future<void> invia() async {
-        // prima i file (non cambiano), poi la scheda che li annuncia
-        if (!remoti.containsKey(file)) await c.carica(p.join(dirBrani, file), 'spartiti/$file');
+        // prima il file (che cambia con le correzioni e le nuove letture), poi la scheda che lo annuncia;
+        // il PDF originale invece non cambia
+        await c.carica(p.join(dirBrani, file), 'spartiti/$file');
         final o = b!.originale;
         if (o != null && !remoti.containsKey(o) && await File(p.join(dirBrani, o)).exists()) {
           await c.carica(p.join(dirBrani, o), 'spartiti/$o');
@@ -297,8 +298,13 @@ class Sincronia {
             return;
           }
         }
-        if (!await File(p.join(dirBrani, file)).exists()) {
-          if (!await c.scarica('spartiti/$file', p.join(dirBrani, file))) return; // file non ancora arrivato
+        // lo spartito si riscarica sempre: può essere stato corretto o riletto sull'altro dispositivo
+        final arrivo = File(p.join(tmp.path, 'spartito-ricevuto'));
+        if (await c.scarica('spartiti/$file', arrivo.path)) {
+          await arrivo.copy(p.join(dirBrani, file));
+          await arrivo.delete();
+        } else if (!await File(p.join(dirBrani, file)).exists()) {
+          return; // file non ancora arrivato
         }
         final o = j['originale'] as String?;
         if (o != null && !await File(p.join(dirBrani, o)).exists()) {

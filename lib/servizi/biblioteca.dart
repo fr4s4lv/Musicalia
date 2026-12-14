@@ -190,6 +190,20 @@ class Biblioteca extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Sostituisce lo spartito con una nuova lettura del PDF (la prima resta per il ripristino).
+  Future<void> sostituisciLettura(Brano b, String xml, String dettaglio) async {
+    final f = File(p.join((await cartellaImportati()).path, b.file));
+    final copia = await _copiaLettura(b);
+    if (!await copia.exists() && await f.exists()) await f.copy(copia.path);
+    await f.writeAsString(xml);
+    if (b.correzione != null) await Composizioni.istanza.elimina(b.correzione!);
+    b.correzione = null;
+    b.dettaglio = dettaglio;
+    b.modificato = DateTime.now();
+    await _salva();
+    notifyListeners();
+  }
+
   Future<File> _copiaLettura(Brano b) async {
     final d = Directory(p.join((await _cartellaDati()).path, 'letture originali'));
     if (!await d.exists()) await d.create(recursive: true);

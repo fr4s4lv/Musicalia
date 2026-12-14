@@ -94,53 +94,9 @@ class BibliotecaSchermata extends StatelessWidget {
     }
   }
 
-  Future<Brano?> _riconosci(BuildContext context, String pdf, SceltaLettura scelta) async {
-    final stato = ValueNotifier(const Avanzamento(0, 0, 'Avvio…'));
-    Brano? risultato;
-    Object? errore;
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (c) => AlertDialog(
-        title: Text('Lettura di «${p.basenameWithoutExtension(pdf)}»'),
-        content: ValueListenableBuilder<Avanzamento>(
-          valueListenable: stato,
-          builder: (_, a, __) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            LinearProgressIndicator(value: a.totali > 0 ? a.fatte / a.totali : null),
-            const SizedBox(height: 12),
-            Text(a.messaggio),
-            const SizedBox(height: 6),
-            Text('Il riconoscimento richiede da qualche secondo a mezzo minuto per pagina.', style: Theme.of(c).textTheme.bodySmall),
-          ]),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Riconoscimento.istanza.annulla();
-            },
-            child: const Text('Annulla'),
-          ),
-        ],
-      ),
-    );
-    try {
-      risultato = await Riconoscimento.istanza.riconosci(pdf, (a) => stato.value = a, letture: scelta.letture, dpi: scelta.dpi);
-    } catch (e) {
-      errore = e;
-    }
-    if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
-    if (errore != null && context.mounted) {
-      await showDialog<void>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: const Text('Lettura non riuscita'),
-          content: Text('$errore'.replaceFirst('Bad state: ', '')),
-          actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Chiudi'))],
-        ),
-      );
-    }
-    return risultato;
-  }
+  Future<Brano?> _riconosci(BuildContext context, String pdf, SceltaLettura scelta) =>
+      conAvanzamento(context, 'Lettura di «${p.basenameWithoutExtension(pdf)}»',
+          (av) => Riconoscimento.istanza.riconosci(pdf, av, letture: scelta.letture, dpi: scelta.dpi, motore: scelta.motore));
 
   void _apri(BuildContext context, Brano b) {
     Navigator.of(context).push(PageRouteBuilder(
@@ -263,9 +219,50 @@ class _SchedaBrano extends StatefulWidget {
 class _SchedaBranoState extends State<_SchedaBrano> {
   bool _sopra = false;
 
+  Future<void> _rileggi(String pdf) async {
+    final b = widget.brano;
+    final scelta = await SceltaLettura.chiedi(context, sempre: true, titolo: 'Rileggere «${b.titolo}»');
+    if (scelta == null || !mounted) return;
+    if (b.correzione != null) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Rileggere il PDF?'),
+          content: const Text('La nuova lettura sostituisce lo spartito e le correzioni fatte finora. '
+              'Si potrà sempre tornare alla prima lettura dal menu dello spartito.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
+            TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Rileggere')),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    final f = await conAvanzamento(context, 'Nuova lettura di «${b.titolo}»',
+        (av) => Riconoscimento.istanza.leggi(pdf, av, letture: scelta.letture, dpi: scelta.dpi, motore: scelta.motore));
+    if (f == null) return;
+    try {
+      await Biblioteca.istanza.sostituisciLettura(b, await f.readAsString(), switch (scelta.motore) {
+        Motore.homr => 'Riletto da PDF',
+        Motore.audiveris => 'Riletto da PDF (Audiveris)',
+        Motore.entrambi => 'Riletto da PDF (homr e Audiveris)',
+      });
+    } finally {
+      try {
+        await f.parent.delete(recursive: true);
+      } catch (_) {}
+    }
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Nuova lettura salvata nello spartito.')));
+  }
+
   Future<void> _menu() async {
     final b = widget.brano;
     if (!b.importato) return;
+    final bib = Biblioteca.istanza;
+    final copia = await bib.haLetturaOriginale(b);
+    final pdf = b.originale == null ? null : p.join((await bib.cartellaImportati()).path, b.originale!);
+    final rileggibile = Riconoscimento.istanza.disponibile && pdf != null && File(pdf).existsSync() && b.correggibile;
+    if (!mounted) return;
     final scelta = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
@@ -280,7 +277,14 @@ class _SchedaBranoState extends State<_SchedaBrano> {
               subtitle: const Text('Le modifiche vengono salvate nello spartito'),
               onTap: () => Navigator.pop(c, 'correggi'),
             ),
-          if (b.correzione != null)
+          if (rileggibile)
+            ListTile(
+              leading: const Icon(Icons.document_scanner_outlined),
+              title: const Text('Rileggere il PDF…'),
+              subtitle: const Text('Con un altro motore o con il confronto homr–Audiveris'),
+              onTap: () => Navigator.pop(c, 'rileggi'),
+            ),
+          if (b.correzione != null || copia)
             ListTile(leading: const Icon(Icons.restore), title: const Text('Tornare alla lettura originale'), onTap: () => Navigator.pop(c, 'ripristina')),
           ListTile(leading: const Icon(Icons.save_alt_outlined), title: const Text('Salvare una copia del file…'), subtitle: Text(b.file), onTap: () => Navigator.pop(c, 'salva')),
           if (Platform.isMacOS || Platform.isWindows)
@@ -304,7 +308,7 @@ class _SchedaBranoState extends State<_SchedaBrano> {
         context: context,
         builder: (c) => AlertDialog(
           title: const Text('Tornare alla lettura originale?'),
-          content: const Text('Le correzioni fatte su questo spartito andranno perse.'),
+          content: const Text('Le correzioni e le nuove letture fatte su questo spartito andranno perse.'),
           actions: [
             TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
             TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Ripristinare')),
@@ -313,6 +317,7 @@ class _SchedaBranoState extends State<_SchedaBrano> {
       );
       if (ok == true) await Biblioteca.istanza.ripristinaLettura(b);
     }
+    if (scelta == 'rileggi' && pdf != null) await _rileggi(pdf);
     if (scelta == 'rimuovi') await _rimuovi();
     if (scelta == 'salva' || scelta == 'mostra') {
       final percorso = p.join((await Biblioteca.istanza.cartellaImportati()).path, b.file);
@@ -490,4 +495,51 @@ class _Vuoto extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// Esegue una lettura sul computer mostrando l'avanzamento; null se annullata o non riuscita
+/// (l'errore viene mostrato).
+Future<T?> conAvanzamento<T>(BuildContext context, String titolo, Future<T> Function(void Function(Avanzamento)) lavoro) async {
+  final stato = ValueNotifier(const Avanzamento(0, 0, 'Avvio…'));
+  T? risultato;
+  Object? errore;
+  showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (c) => AlertDialog(
+      title: Text(titolo),
+      content: ValueListenableBuilder<Avanzamento>(
+        valueListenable: stato,
+        builder: (_, a, __) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          LinearProgressIndicator(value: a.totali > 0 ? a.fatte / a.totali : null),
+          const SizedBox(height: 12),
+          Text(a.messaggio),
+          const SizedBox(height: 6),
+          Text('Il riconoscimento richiede da qualche secondo a mezzo minuto per pagina.', style: Theme.of(c).textTheme.bodySmall),
+        ]),
+      ),
+      actions: [
+        TextButton(onPressed: Riconoscimento.istanza.annulla, child: const Text('Annulla')),
+      ],
+    ),
+  );
+  try {
+    risultato = await lavoro((a) => stato.value = a);
+  } catch (e) {
+    errore = e;
+  }
+  if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+  final testo = '$errore'.replaceFirst('Bad state: ', '');
+  if (errore != null && context.mounted && testo != 'Lettura annullata.') {
+    await showDialog<void>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Lettura non riuscita'),
+        content: Text(testo),
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Chiudi'))],
+      ),
+    );
+  }
+  return risultato;
 }

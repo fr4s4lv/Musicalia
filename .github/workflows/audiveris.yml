@@ -1,0 +1,110 @@
+name: Pacchetti di Audiveris
+
+# Audiveris (https://github.com/Audiveris/audiveris, licenza AGPL v3) è il secondo motore
+# di riconoscimento, facoltativo, che Musicalia scarica dalle Impostazioni su Mac e Windows.
+# Qui si prendono gli installatori ufficiali, se ne estrae il programma (con il suo Java)
+# e lo si pubblica, senza modifiche, come pacchetto .zip nella pagina delle versioni.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audiveris.yml']
+
+env:
+  VERSIONE: '5.11.0'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Estrai Audiveris dall'installatore
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download $env:VERSIONE -R Audiveris/audiveris -p "Audiveris-$env:VERSIONE-windows-x86_64.msi" -D msi
+          $msi = (Get-ChildItem msi/*.msi)[0].FullName
+          $dest = Join-Path $PWD 'estratto'
+          Start-Process msiexec.exe -Wait -ArgumentList @('/a', "`"$msi`"", '/qn', "TARGETDIR=`"$dest`"")
+          $exe = Get-ChildItem -Recurse $dest -Filter Audiveris.exe | Select-Object -First 1
+          if (-not $exe) { Get-ChildItem -Recurse $dest | Select-Object -First 40; throw 'Audiveris.exe non trovato' }
+          New-Item -ItemType Directory -Force pacchetto | Out-Null
+          Copy-Item -Recurse $exe.Directory.FullName pacchetto/Audiveris
+          Get-ChildItem pacchetto/Audiveris | Select-Object Name
+      - name: Prova sullo spartito di esempio
+        shell: pwsh
+        run: |
+          $p = Start-Process pacchetto/Audiveris/Audiveris.exe -Wait -PassThru -NoNewWindow -ArgumentList @('-batch', '-export', '-output', "$PWD/prova", '--', "$PWD/omr/prova.pdf")
+          Get-ChildItem -Recurse prova
+          if (-not (Get-ChildItem -Recurse prova -Filter *.mxl)) { throw 'nessun risultato' }
+      - name: Pacchetto
+        shell: pwsh
+        run: |
+          Compress-Archive -Path pacchetto/Audiveris -DestinationPath audiveris-windows-x86_64.zip
+          (Get-Item audiveris-windows-x86_64.zip).Length
+      - uses: actions/upload-artifact@v6
+        with:
+          name: audiveris-windows
+          path: audiveris-windows-x86_64.zip
+          compression-level: 0
+
+  mac:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            arch: arm64
+          - os: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Estrai Audiveris dall'immagine disco
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$VERSIONE" -R Audiveris/audiveris -p "Audiveris-$VERSIONE-macosx-${{ matrix.arch }}.dmg" -D dmg
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/audiveris dmg/*.dmg
+          mkdir -p pacchetto
+          ditto /tmp/audiveris/Audiveris.app pacchetto/Audiveris.app
+          hdiutil detach /tmp/audiveris
+          ls pacchetto/Audiveris.app/Contents/MacOS
+      - name: Prova sullo spartito di esempio
+        run: |
+          pacchetto/Audiveris.app/Contents/MacOS/Audiveris -batch -export -output "$PWD/prova" -- "$PWD/omr/prova.pdf" | tail -5
+          find prova -name '*.mxl' | grep .
+      - name: Pacchetto
+        run: |
+          cd pacchetto
+          ditto -c -k --sequesterRsrc --keepParent Audiveris.app ../audiveris-macos-${{ matrix.arch }}.zip
+          ls -la ../audiveris-macos-${{ matrix.arch }}.zip
+      - uses: actions/upload-artifact@v6
+        with:
+          name: audiveris-mac-${{ matrix.arch }}
+          path: audiveris-macos-${{ matrix.arch }}.zip
+          compression-level: 0
+
+  pubblica:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: pacchetti
+          merge-multiple: true
+      - name: Versione «audiveris-${{ env.VERSIONE }}»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la pacchetti
+          TAG="audiveris-$VERSIONE"
+          NOTE="Audiveris $VERSIONE (https://github.com/Audiveris/audiveris), programma libero con licenza AGPL v3, ripubblicato senza modifiche: il codice sorgente è su https://github.com/Audiveris/audiveris/tree/$VERSIONE. Musicalia lo scarica da qui come secondo motore di riconoscimento facoltativo su Mac e Windows."
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" pacchetti/*.zip --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" pacchetti/*.zip --title "Audiveris $VERSIONE per Musicalia" --notes "$NOTE" --latest=false -R "$GITHUB_REPOSITORY"
+          fi

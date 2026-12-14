@@ -9,8 +9,8 @@ jobs:
   omr-windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Installa homr
@@ -21,11 +21,15 @@ jobs:
         shell: bash
         run: |
           cd omr
-          pyinstaller --noconfirm --onedir --name musicalia-omr --hidden-import pagine --hidden-import correzione --hidden-import testi --hidden-import allineamento --hidden-import rilettura --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
+          pyinstaller --noconfirm --onedir --name musicalia-omr --hidden-import pagine --hidden-import correzione --hidden-import testi --hidden-import allineamento --hidden-import rilettura --hidden-import confronto --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
+          cp ../tools/testi/testi-windows.ps1 dist/musicalia-omr/
+          export MUSICALIA_OCR='["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "'"$(cygpath -m "$PWD/dist/musicalia-omr/testi-windows.ps1")"'"]'
+          echo "$MUSICALIA_OCR"
           ./dist/musicalia-omr/musicalia-omr.exe prova.pdf prova.musicxml
           echo "battute riconosciute: $(grep -o '<measure ' prova.musicxml | wc -l)"
+          echo "scritte: $(grep -o 'Inventio' prova.musicxml | head -1)"
           du -sh dist/musicalia-omr
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: omr-windows
           path: omr/dist/musicalia-omr
@@ -33,8 +37,8 @@ jobs:
   omr-mac:
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Installa homr (versioni compatibili con i Mac Intel)
@@ -46,13 +50,20 @@ jobs:
       - name: Programma di riconoscimento
         run: |
           cd omr
-          pyinstaller --noconfirm --onedir --name musicalia-omr --hidden-import pagine --hidden-import correzione --hidden-import testi --hidden-import allineamento --hidden-import rilettura --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
+          pyinstaller --noconfirm --onedir --name musicalia-omr --hidden-import pagine --hidden-import correzione --hidden-import testi --hidden-import allineamento --hidden-import rilettura --hidden-import confronto --collect-all homr --collect-all rapidocr --collect-all pypdfium2 --collect-all onnxruntime musicalia_omr.py
           file dist/musicalia-omr/musicalia-omr
+          # lettura delle scritte con Vision, per Mac Intel e Apple
+          swiftc -O -target x86_64-apple-macos11 -o /tmp/testi-x86 ../tools/testi/musicalia-testi.swift
+          swiftc -O -target arm64-apple-macos11 -o /tmp/testi-arm ../tools/testi/musicalia-testi.swift
+          lipo -create /tmp/testi-x86 /tmp/testi-arm -output dist/musicalia-omr/musicalia-testi
+          file dist/musicalia-omr/musicalia-testi
+          export MUSICALIA_OCR="[\"$PWD/dist/musicalia-omr/musicalia-testi\"]"
           ./dist/musicalia-omr/musicalia-omr prova.pdf prova.musicxml
           echo "battute riconosciute: $(grep -o '<measure ' prova.musicxml | wc -l)"
+          echo "scritte: $(grep -o 'Inventio' prova.musicxml | head -1)"
           du -sh dist/musicalia-omr
           tar czf ../omr-mac.tgz -C dist musicalia-omr
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: omr-mac
           path: omr-mac.tgz
@@ -61,7 +72,7 @@ jobs:
     needs: omr-windows
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Strumenti di sistema
         run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
@@ -70,7 +81,7 @@ jobs:
           cache: true
       - name: Suoni (se mancano)
         run: python tools/scarica_suoni.py
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Riconoscimento nell'app (Pyodide, onnxruntime-web, modelli)
@@ -89,7 +100,7 @@ jobs:
       - run: flutter build windows --release
         env:
           CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: omr-windows
           path: omr-dist
@@ -105,7 +116,7 @@ jobs:
         shell: pwsh
         run: |
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" tools\installatore.iss
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Musicalia-Windows
           path: dist/*
@@ -114,14 +125,14 @@ jobs:
     needs: omr-mac
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
       - name: Suoni (se mancano)
         run: python3 tools/scarica_suoni.py
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Riconoscimento nell'app (Pyodide, onnxruntime-web, modelli)
@@ -155,7 +166,7 @@ jobs:
           done
       - run: flutter pub get
       - run: dart run flutter_launcher_icons -f tools/icone_apple.yaml
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: omr-mac
           path: .
@@ -174,7 +185,7 @@ jobs:
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
           zip -qr dist/Musicalia-ios.ipa Payload
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Musicalia-Apple
           path: dist/*

@@ -94,6 +94,9 @@ class Impostazioni {
   /// Risoluzione con cui si leggono le pagine dei PDF (punti per pollice).
   final risoluzione = ValueNotifier<int>(Platform.isIOS ? 240 : 300);
 
+  /// Motore di riconoscimento sul computer: homr, audiveris o entrambi (nome dell'enum Motore).
+  final motore = ValueNotifier<String>('homr');
+
   /// Chiedere modalità e risoluzione a ogni importazione di un PDF.
   final chiediAllaLettura = ValueNotifier<bool>(true);
 
@@ -115,6 +118,7 @@ class Impostazioni {
         final r = j['risoluzione'];
         if (r is int && r >= 150 && r <= 450) risoluzione.value = r;
         if (j['chiedi'] is bool) chiediAllaLettura.value = j['chiedi'] as bool;
+        if (j['motore'] is String) motore.value = j['motore'] as String;
       }
     } catch (_) {}
   }
@@ -134,6 +138,11 @@ class Impostazioni {
     await _salva();
   }
 
+  Future<void> impostaMotore(String nome) async {
+    motore.value = nome;
+    await _salva();
+  }
+
   Future<void> impostaChiedi(bool si) async {
     chiediAllaLettura.value = si;
     await _salva();
@@ -141,7 +150,7 @@ class Impostazioni {
 
   Future<void> _salva() async {
     try {
-      await (await _file).writeAsString(jsonEncode({'tema': tema.value.name, 'letture': letture.value, 'risoluzione': risoluzione.value, 'chiedi': chiediAllaLettura.value}));
+      await (await _file).writeAsString(jsonEncode({'tema': tema.value.name, 'letture': letture.value, 'risoluzione': risoluzione.value, 'chiedi': chiediAllaLettura.value, 'motore': motore.value}));
     } catch (_) {}
   }
 }

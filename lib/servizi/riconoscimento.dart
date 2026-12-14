@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'audiveris.dart';
 import 'biblioteca.dart';
 
 /// Avanzamento del riconoscimento: pagine fatte su pagine totali (0 se non ancora note).
@@ -13,6 +14,17 @@ class Avanzamento {
   final int fatte;
   final int totali;
   final String messaggio;
+}
+
+/// Motore con cui leggere un PDF sul computer.
+enum Motore {
+  homr('homr'),
+  audiveris('Audiveris'),
+  entrambi('Confronto');
+
+  const Motore(this.etichetta);
+  final String etichetta;
+  static Motore daNome(String? n) => Motore.values.firstWhere((m) => m.name == n, orElse: () => Motore.homr);
 }
 
 /// Lettura degli spartiti PDF con il programma di riconoscimento incluso nell'app
@@ -49,14 +61,33 @@ class Riconoscimento {
     _annullato = true;
     _processo?.kill();
     _processo = null;
+    Audiveris.istanza.annulla();
+  }
+
+  /// Comando per la lettura delle scritte (titolo, tempo, diciture) con il sistema.
+  String? get _comandoTesti {
+    final dir = p.dirname(percorsoProgramma ?? '');
+    if (Platform.isMacOS) {
+      final f = p.join(dir, 'musicalia-testi');
+      return File(f).existsSync() ? jsonEncode([f]) : null;
+    }
+    if (Platform.isWindows) {
+      final f = p.join(dir, 'testi-windows.ps1');
+      return File(f).existsSync() ? jsonEncode(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', f]) : null;
+    }
+    return null;
   }
 
   /// Riconosce il PDF e aggiunge il risultato alla biblioteca.
-  Future<Brano> riconosci(String pdf, void Function(Avanzamento) avanzamento, {int letture = 2, int dpi = 300}) async {
-    final r = await leggi(pdf, avanzamento, letture: letture, dpi: dpi);
+  Future<Brano> riconosci(String pdf, void Function(Avanzamento) avanzamento, {int letture = 2, int dpi = 300, Motore motore = Motore.homr}) async {
+    final r = await leggi(pdf, avanzamento, letture: letture, dpi: dpi, motore: motore);
     try {
       avanzamento(const Avanzamento(1, 1, 'Aggiunta alla biblioteca…'));
-      return await Biblioteca.istanza.importa(r.path, dettaglio: 'Riconosciuto da PDF', pdfOriginale: pdf);
+      return await Biblioteca.istanza.importa(r.path, dettaglio: switch (motore) {
+        Motore.homr => 'Riconosciuto da PDF',
+        Motore.audiveris => 'Riconosciuto da PDF (Audiveris)',
+        Motore.entrambi => 'Riconosciuto da PDF (homr e Audiveris)',
+      }, pdfOriginale: pdf);
     } finally {
       try {
         await r.parent.delete(recursive: true);
@@ -66,13 +97,56 @@ class Riconoscimento {
 
   /// Riconosce il PDF e restituisce il file MusicXML prodotto, in una cartella
   /// temporanea che il chiamante deve cancellare.
-  Future<File> leggi(String pdf, void Function(Avanzamento) avanzamento, {int letture = 2, int dpi = 300}) async {
+  Future<File> leggi(String pdf, void Function(Avanzamento) avanzamento, {int letture = 2, int dpi = 300, Motore motore = Motore.homr}) async {
     if (_inCorso) throw StateError('È già in corso la lettura di un altro spartito: riprovare tra poco.');
     _inCorso = true;
     try {
-      return await _leggi(pdf, avanzamento, letture, dpi);
+      if (motore == Motore.homr) return await _leggi(pdf, avanzamento, letture, dpi);
+      return await _conAudiveris(pdf, avanzamento, letture, dpi, motore == Motore.entrambi);
     } finally {
       _inCorso = false;
+    }
+  }
+
+  /// Lettura con Audiveris, da sola o confrontata battuta per battuta con quella di homr.
+  Future<File> _conAudiveris(String pdf, void Function(Avanzamento) avanzamento, int letture, int dpi, bool confronto) async {
+    final programma = percorsoProgramma;
+    if (programma == null || !File(programma).existsSync()) {
+      throw StateError('Il riconoscimento dei PDF è disponibile su Mac e Windows.');
+    }
+    File? homr;
+    if (confronto) {
+      homr = await _leggi(pdf, (a) => avanzamento(Avanzamento(a.fatte, a.totali, 'homr: ${a.messaggio}')), letture, dpi);
+    }
+    final lavoro = homr?.parent ??
+        await Directory(p.join((await getTemporaryDirectory()).path, 'musicalia-pdf-${DateTime.now().millisecondsSinceEpoch}')).create(recursive: true);
+    try {
+      final entrata = p.join(lavoro.path, 'audiveris-entrata${p.extension(pdf).toLowerCase()}');
+      await File(pdf).copy(entrata);
+      final movimenti = await Audiveris.istanza.leggi(entrata, lavoro, avanzamento);
+      _annullato = false;
+      avanzamento(Avanzamento(1, 1, confronto ? 'Confronto delle due letture, battuta per battuta…' : 'Preparazione dello spartito…'));
+      final nome = p.basenameWithoutExtension(pdf).replaceAll(RegExp(r'[\\/:*?"<>|]'), '');
+      final uscita = p.join(lavoro.path, '$nome.unito.musicxml');
+      final args = confronto ? ['--confronta', homr!.path, ...movimenti, uscita] : ['--audiveris', ...movimenti, uscita];
+      final r = await Process.run(programma, args, workingDirectory: lavoro.path, stdoutEncoding: utf8, stderrEncoding: utf8);
+      final esito = '${r.stdout}'.split('\n').map((x) => x.trim()).lastWhere((x) => x.startsWith('FATTO') || x.startsWith('ERRORE'), orElse: () => '');
+      if (_annullato) throw StateError('Lettura annullata.');
+      if (!esito.startsWith('FATTO') || !File(uscita).existsSync()) {
+        if (homr != null && homr.existsSync()) return homr; // il confronto non è riuscito: resta la lettura di homr
+        throw StateError('Lettura di Audiveris non utilizzabile (${esito.isEmpty ? 'codice ${r.exitCode}' : esito.substring(7)}).');
+      }
+      // stesso nome del PDF: è quello che finisce in biblioteca
+      final finale = File(p.join(lavoro.path, '$nome.musicxml'));
+      if (homr != null && p.equals(homr.path, finale.path)) await homr.delete();
+      return await File(uscita).rename(finale.path);
+    } catch (_) {
+      if (homr == null) {
+        try {
+          await lavoro.delete(recursive: true);
+        } catch (_) {}
+      }
+      rethrow;
     }
   }
 
@@ -92,7 +166,9 @@ class Riconoscimento {
 
       _annullato = false;
       avanzamento(const Avanzamento(0, 0, 'Preparazione…'));
-      final proc = await Process.start(programma, [entrata, uscita, '$letture', '$dpi'], workingDirectory: lavoro.path);
+      final testi = _comandoTesti;
+      final proc = await Process.start(programma, [entrata, uscita, '$letture', '$dpi'],
+          workingDirectory: lavoro.path, environment: {if (testi != null) 'MUSICALIA_OCR': testi});
       _processo = proc;
       var totali = 0, fatte = 0;
       String? esito;

@@ -1,6 +1,8 @@
 """Musicalia — programma di riconoscimento degli spartiti PDF.
 
 Uso: musicalia-omr <spartito.pdf|immagine> <uscita.musicxml> [letture: 1, 2 o 3] [dpi]
+     musicalia-omr --audiveris <lettura.mxl> [altri movimenti.mxl…] <uscita.musicxml>
+     musicalia-omr --confronta <lettura homr.musicxml> <lettura Audiveris.mxl…> <uscita.musicxml>
 Scrive sullo standard error l'avanzamento di homr ("Merging N files", "Finished ..."),
 e alla fine sullo standard output la riga "FATTO <percorso>" oppure "ERRORE <motivo>".
 """
@@ -13,7 +15,38 @@ import tempfile
 from correzione import correggi_file
 
 
+def audiveris(args):
+    """Lettura di Audiveris (uno o più movimenti .mxl) in un unico MusicXML; con --confronta
+    viene unita battuta per battuta alla lettura di homr."""
+    import confronto
+    confrontare = args[0] == '--confronta'
+    file_h = args[1] if confrontare else None
+    movimenti, uscita = args[(2 if confrontare else 1):-1], os.path.abspath(args[-1])
+    tmp = tempfile.mkdtemp(prefix='musicalia-audiveris-')
+    try:
+        estratti = [confronto.leggi_mxl(m, os.path.join(tmp, f'm{k}.xml')) for k, m in enumerate(movimenti)]
+        if not estratti:
+            print('ERRORE nessuna lettura di Audiveris', flush=True)
+            sys.exit(1)
+        unico = confronto.unisci_movimenti(estratti, os.path.join(tmp, 'audiveris.xml'))
+        if confrontare:
+            n, descrizione = confronto.confronta(file_h, unico, uscita)
+            print(f'CONFRONTO {descrizione}', flush=True)
+        else:
+            shutil.copy(unico, uscita)
+        print(f'FATTO {uscita}', flush=True)
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f'ERRORE {e}', flush=True)
+        sys.exit(1)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ('--audiveris', '--confronta'):
+        return audiveris(sys.argv[1:])
     if len(sys.argv) < 3:
         print('ERRORE uso: musicalia-omr <spartito.pdf> <uscita.musicxml>', flush=True)
         sys.exit(2)

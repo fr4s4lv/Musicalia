@@ -215,6 +215,32 @@ def _inserisci(misura, direzione):
     misura.insert(pos, direzione)
 
 
+def leggi_con_sistema(base, testi_file, uscita_log=sys.stderr):
+    """Su Mac e Windows le scritte le legge un piccolo programma di sistema (Vision sul Mac,
+    il riconoscimento del testo di Windows), indicato dall'app in MUSICALIA_OCR (elenco JSON
+    con il comando: l'immagine della pagina si aggiunge in fondo)."""
+    comando = os.environ.get('MUSICALIA_OCR')
+    immagine = next((base + e for e in ('.png', '.jpg', '.jpeg') if os.path.exists(base + e)), None)
+    if not comando or not immagine:
+        return
+    try:
+        import subprocess
+        args = json.loads(comando) + [immagine]
+        opzioni = {'creationflags': 0x08000000} if os.name == 'nt' else {}  # senza finestra su Windows
+        r = subprocess.run(args, capture_output=True, timeout=120, **opzioni)
+        d = json.loads(r.stdout.decode('utf-8', 'replace').strip() or '{}')
+        if d.get('errore'):
+            print('Lettura delle scritte:', d['errore'], file=uscita_log)
+        with open(testi_file, 'w', encoding='utf-8') as f:
+            righe = d.get('righe') or []
+            if isinstance(righe, dict):
+                righe = [righe]
+            json.dump({'larghezza': d.get('larghezza', 2000), 'righe': righe}, f, ensure_ascii=False)
+        print(f'Scritte lette: {len(righe)}', file=uscita_log, flush=True)
+    except Exception as e:  # noqa: BLE001
+        print('Scritte non lette:', e, file=uscita_log)
+
+
 def annota(radice, pagine, uscita_log=sys.stderr):
     """Aggiunge i testi letti al MusicXML unito (radice) delle pagine scelte (file XML per pagina)."""
     parti = radice.findall('part')
@@ -229,6 +255,8 @@ def annota(radice, pagine, uscita_log=sys.stderr):
         battute = battute_della_pagina(xml_path)
         testi_file = base + '.ocr.json'
         testi = []
+        if not os.path.exists(testi_file):
+            leggi_con_sistema(base, testi_file, uscita_log)
         if os.path.exists(testi_file):
             try:
                 with open(testi_file, encoding='utf-8') as f:
