@@ -84,3 +84,96 @@ h2 { font-family: 'Cormorant', serif; font-weight: 600; font-size: 34px; margin:
 .note-sbagliate { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 20px; }
 .note-sbagliate span { border: 1px solid var(--bordo); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
 .fine-scheda .azioni { justify-content: center; }
+
+/* ---------------------------------------------------------------- schede e allenamento di oggi */
+.schede { display: flex; gap: 6px; margin-bottom: 18px; background: var(--fondo2); padding: 5px; border-radius: 14px; width: fit-content; max-width: 100%; overflow-x: auto; }
+.schede button { border: 0; background: transparent; color: var(--inchiostro); font-size: 14.5px; font-weight: 600; padding: 9px 18px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+.schede button.attiva { background: var(--carta); color: #231D18; box-shadow: 0 2px 8px rgba(60,40,20,0.10); }
+.pannello-scheda[hidden] { display: none; }
+.oggi { display: flex; align-items: center; gap: 16px; justify-content: space-between; background: linear-gradient(120deg, rgba(168,121,58,0.16), rgba(168,121,58,0.04)); border: 1px solid rgba(168,121,58,0.35); border-radius: 18px; padding: 14px 18px; margin-bottom: 22px; }
+.oggi-titolo { font-family: 'Cormorant', serif; font-size: 24px; font-weight: 600; }
+.oggi .sotto { margin: 2px 0 0; }
+.nota-scheda { grid-column: 1 / -1; margin: -4px 0 4px; font-size: 12.5px; color: var(--tenue); line-height: 1.45; }
+.spunta { flex-direction: row !important; align-items: center; gap: 8px !important; font-size: 13.5px !important; color: inherit !important; grid-column: 1 / -1; }
+.metodo { margin-top: 22px; background: var(--carta); color: #231D18; border-radius: 18px; padding: 14px 18px; border: 1px solid var(--bordo); }
+[data-tema="scuro"] .metodo { background: var(--fondo2); color: var(--inchiostro); }
+.metodo h3 { font-family: 'Cormorant', serif; font-size: 22px; margin: 0 0 6px; }
+.metodo ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; }
+
+/* ---------------------------------------------------------------- esercizi di ritmo e prima vista */
+.vista.largo { max-width: 1320px; }
+.regola { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--tenue); }
+.regola input { width: 150px; accent-color: var(--oro); }
+.regola b { min-width: 30px; color: var(--inchiostro); font-size: 15px; }
+.opzioni-riga { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--tenue); }
+.opzioni-riga[hidden], .opzioni-riga [hidden] { display: none !important; }
+.opzioni-riga label { display: flex; align-items: center; gap: 6px; }
+.opzioni-riga select { height: 32px; border-radius: 9px; border: 1px solid var(--bordo); background: var(--carta); color: #231D18; padding: 0 8px; }
+.opzioni-riga .spunta { grid-column: auto; }
+.stato-ingresso { font-size: 12.5px; color: var(--oro); }
+.stato-esercizio { font-size: 14px; color: #5f5244; text-align: center; margin: 6px 12px 2px; min-height: 20px; }
+.esito-riga { font-size: 14.5px; color: #231D18; margin-top: 6px; text-align: center; }
+.esito-riga b { font-family: 'Cormorant', serif; font-size: 26px; }
+.consigli { color: #3d342a; font-size: 14px; line-height: 1.5; max-width: 760px; margin: 10px auto 4px; padding-left: 22px; }
+.consigli li { margin: 4px 0; }
+.consigli li.importante { color: var(--oro); font-weight: 600; list-style: '★ '; }
+.fine-scheda .consigli { text-align: left; color: inherit; }
+.spiega { max-width: 620px; text-align: center; font-size: 16px; line-height: 1.55; color: #3d342a; padding: 20px; border-radius: 16px; transition: background 0.3s; }
+.spiega.silenzio { background: rgba(122,35,56,0.08); }
+.azioni-esercizio { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.azioni-esercizio [hidden] { display: none; }
+.ritmo-foglio svg { overflow: visible; }
+.foglio g.attiva, .foglio g.attiva * { fill: var(--oro) !important; stroke: var(--oro); }
+.foglio g.esito-ok, .foglio g.esito-ok * { fill: #2f7d4a !important; }
+.foglio g.esito-anticipo, .foglio g.esito-anticipo * { fill: #2c6aa8 !important; }
+.foglio g.esito-ritardo, .foglio g.esito-ritardo * { fill: #c2702a !important; }
+.foglio g.esito-mancata, .foglio g.esito-mancata * { fill: #a39a8f !important; }
+.foglio g.esito-sbagliata, .foglio g.esito-sbagliata * { fill: var(--porpora) !important; }
+.pad {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 100%; height: 150px; margin-top: 18px; border-radius: 26px; border: 2px dashed rgba(168,121,58,0.5);
+  background: rgba(168,121,58,0.08); color: var(--inchiostro); font-size: 20px; font-weight: 600; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.pad[hidden] { display: none; }
+.pad small { font-size: 12px; font-weight: 400; color: var(--tenue); }
+.pad.colpo { animation: colpo 0.18s ease-out; }
+@keyframes colpo { from { background: rgba(168,121,58,0.45); transform: scale(0.985); } to { background: rgba(168,121,58,0.08); transform: none; } }
+.grafico { width: 100%; max-width: 560px; height: auto; display: block; margin: 8px auto 0; }
+.grafico .banda { fill: rgba(47,125,74,0.10); }
+.grafico .zero { stroke: rgba(35,29,24,0.25); stroke-dasharray: 4 4; }
+.grafico text { font-size: 10px; fill: #8a7d70; }
+.grafico circle.ok { fill: #2f7d4a; } .grafico circle.anticipo { fill: #2c6aa8; } .grafico circle.ritardo { fill: #c2702a; } .grafico circle.mancata { fill: none; stroke: #a39a8f; stroke-width: 2; }
+.grafico.andamento polyline { fill: none; stroke: var(--oro); stroke-width: 2.5; stroke-linejoin: round; }
+.ritmo-palette-cornice[hidden] { display: none; }
+.ritmo-palette { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.ritmo-palette .figura { min-width: 70px; height: 66px; border-radius: 14px; border: 1px solid var(--bordo); background: var(--carta); cursor: pointer; padding: 4px 8px; display: flex; align-items: center; justify-content: center; }
+.ritmo-palette .figura svg { height: 54px; width: auto; color: #231D18; }
+.ritmo-palette .figura.testo { font-size: 14px; font-weight: 600; color: #231D18; }
+.ritmo-palette .figura.oro { background: var(--oro); color: #1b140e; border-color: transparent; }
+.pv-foglio { position: relative; }
+.pv-pagina { position: relative; display: inline-block; }
+.coperta { position: absolute; background: var(--carta); border-radius: 6px; box-shadow: 0 0 0 2px rgba(168,121,58,0.25) inset; }
+.coperta::after { content: '…'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(168,121,58,0.6); font-size: 26px; }
+.controllo { width: min(680px, 100%); background: rgba(168,121,58,0.10); border: 1px solid rgba(168,121,58,0.35); border-radius: 16px; padding: 12px 16px; color: #231D18; margin: 4px 0 6px; }
+.controllo[hidden] { display: none; }
+.controllo-testa { display: flex; justify-content: space-between; align-items: center; font-family: 'Cormorant', serif; font-size: 21px; }
+.controllo .conto { font-size: 26px; color: var(--oro); font-weight: 700; }
+.controllo ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
+.risposte-int { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.risposte-int button { font-size: 19px; height: 58px; }
+#pv-tastiera-cornice { overflow-x: auto; }
+
+/* ---------------------------------------------------------------- progressi */
+.riquadri { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.riquadro { background: var(--carta); color: #231D18; border-radius: 16px; border: 1px solid var(--bordo); padding: 14px 16px; display: flex; flex-direction: column; }
+[data-tema="scuro"] .riquadro { background: var(--fondo2); color: var(--inchiostro); }
+.riquadro b { font-family: 'Cormorant', serif; font-size: 38px; line-height: 1; }
+.riquadro span { font-size: 12px; color: var(--tenue); margin-top: 4px; }
+.elenco-sessioni { display: flex; flex-direction: column; gap: 6px; }
+.elenco-sessioni div { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; font-size: 13.5px; border-bottom: 1px solid var(--bordo); padding: 6px 0; }
+.elenco-sessioni span:first-child { color: var(--tenue); }
+.note-sbagliate .vuoto { border: 0; color: var(--tenue); }
+#progressi .note-sbagliate { justify-content: flex-start; }
+.esito .spiega-breve { display: block; font-family: 'Inter', sans-serif; font-size: 13.5px; color: #5f5244; margin-top: 4px; text-align: center; }
+#int-esito { text-align: center; }

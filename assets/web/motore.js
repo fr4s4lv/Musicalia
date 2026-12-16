@@ -122,6 +122,10 @@ class Motore {
     o.connect(g).connect(this.secco);
     o.start(quando);
     o.stop(quando + 0.08);
+    // anche i click programmati si fermano con «silenzio»
+    const voce = { g, src: o };
+    this.voci.add(voce);
+    o.onended = () => this.voci.delete(voce);
   }
 
   // ricrea il contesto audio da capo (quando il sistema lo ha congelato) e ricarica i suoni

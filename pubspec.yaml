@@ -25,6 +25,8 @@ dependencies:
     path: plugins/flutter_onnxruntime
   testo_pagina:
     path: plugins/testo_pagina
+  midi_ingresso:
+    path: plugins/midi_ingresso
 
 dev_dependencies:
   flutter_test:

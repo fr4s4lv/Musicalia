@@ -18,6 +18,22 @@
 
 <!-- scelta dell'esercizio -->
 <section id="vista-scelta" class="vista">
+  <nav class="schede" id="schede">
+    <button data-scheda="note" class="attiva">Note</button>
+    <button data-scheda="ritmo">Ritmo</button>
+    <button data-scheda="pv">Prima vista</button>
+    <button data-scheda="progressi">Progressi</button>
+  </nav>
+
+  <div class="oggi" id="oggi">
+    <div>
+      <div class="oggi-titolo">Allenamento di oggi</div>
+      <div class="sotto" id="oggi-piano"></div>
+    </div>
+    <button class="pillola oro" id="oggi-via">Inizia</button>
+  </div>
+
+  <div class="pannello-scheda" data-pannello="note">
   <div class="colonne">
     <div class="colonna">
       <h2>Il percorso</h2>
@@ -57,6 +73,176 @@
       </form>
     </div>
   </div>
+  </div>
+
+  <!-- ritmo -->
+  <div class="pannello-scheda" data-pannello="ritmo" hidden>
+    <div class="colonne">
+      <div class="colonna">
+        <h2>Leggere e battere</h2>
+        <p class="sotto">Un ritmo scritto da battere a tempo, con il metronomo. Musicalia misura ogni colpo e ripropone più spesso le figure che riescono peggio. Cinque esercizi per livello.</p>
+        <div id="livelli-ritmo" class="livelli"></div>
+      </div>
+      <div class="colonna">
+        <h2>Altri esercizi</h2>
+        <div class="scheda-libera">
+          <button class="pillola grande" id="ritmo-pulsazione" type="button">Pulsazione interiore</button>
+          <p class="nota-scheda">Il metronomo tace per qualche battuta: si continua a battere da soli. Allena il «tempo interno».</p>
+          <label>Esercizio<select id="ritmo-modo-libero">
+            <option value="leggi">Leggere e battere</option>
+            <option value="dettato">Dettato ritmico (ascoltare e scrivere)</option>
+          </select></label>
+          <label>Livello<select id="ritmo-livello-libero"></select></label>
+          <button class="pillola oro grande" id="ritmo-libero-via" type="button">Inizia</button>
+          <button class="pillola grande" id="ritmo-calibra" type="button">Calibrare il ritardo del dispositivo</button>
+          <p class="nota-scheda" id="ritmo-calibrazione"></p>
+        </div>
+        <div class="metodo">
+          <h3>Il metodo</h3>
+          <ul>
+            <li><b>Contare a voce</b>: «1 e 2 e». Il conteggio si può mostrare sotto le note.</li>
+            <li><b>Lenti e precisi</b>: quando tutti i colpi sono verdi, alzare il tempo di 5.</li>
+            <li><b>Poco ma ogni giorno</b>: dieci minuti al giorno valgono più di un'ora la settimana.</li>
+            <li><b>Il corpo aiuta</b>: battere il piede sul battito mentre la mano batte il ritmo.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- prima vista -->
+  <div class="pannello-scheda" data-pannello="pv" hidden>
+    <div class="colonne">
+      <div class="colonna">
+        <h2>Lettura a prima vista</h2>
+        <p class="sotto">Frammenti sempre nuovi per pianoforte, dal livello scelto. Prima dieci secondi per guardare, poi si suona senza fermarsi. Quattro frammenti per livello.</p>
+        <div id="livelli-pv" class="livelli"></div>
+      </div>
+      <div class="colonna">
+        <h2>Impostazioni</h2>
+        <form id="pv-impostazioni" class="scheda-libera" onsubmit="return false">
+          <label>Come rispondere<select name="ingresso">
+            <option value="tastiera">Tastiera sullo schermo</option>
+            <option value="microfono">Pianoforte vero (microfono)</option>
+            <option value="midi">Tastiera MIDI</option>
+          </select></label>
+          <label>Modalità<select name="modo">
+            <option value="tempo">A tempo (consigliata)</option>
+            <option value="attesa">Attesa della nota giusta</option>
+          </select></label>
+          <p class="nota-scheda" id="pv-avviso-ingresso"></p>
+          <p class="nota-scheda" id="pv-avviso-modo"></p>
+          <label>Ampiezza della mano<select name="mano">
+            <option value="9">Mano piccola (fino alla sesta)</option>
+            <option value="11">Media (fino alla settima)</option>
+            <option value="12">Fino all'ottava</option>
+            <option value="14">Mano grande (oltre l'ottava)</option>
+          </select></label>
+          <label class="spunta"><input type="checkbox" name="coperta"> Battuta coperta (per allenare lo sguardo avanti)</label>
+        </form>
+        <h2 style="margin-top:22px">Altri esercizi</h2>
+        <div class="scheda-libera">
+          <p class="nota-scheda" style="grid-column:1/-1">Lettura per intervalli: riconoscere a colpo d'occhio la distanza fra due note, senza nominarle.</p>
+          <button class="pillola" id="int-23" type="button">Seconde e terze</button>
+          <button class="pillola" id="int-5" type="button">Fino alla quinta</button>
+          <button class="pillola grande" id="int-8" type="button">Fino all'ottava</button>
+          <p class="nota-scheda" style="grid-column:1/-1">Frammenti dagli spartiti della biblioteca, uno dopo l'altro, a tempo lento.</p>
+          <label style="grid-column:1/-1">Spartito<select id="pv-brano"></select></label>
+          <label>Battute per volta<select id="pv-brano-battute"><option>2</option><option selected>4</option><option>8</option></select></label>
+          <button class="pillola oro" id="pv-brano-via" type="button">Inizia</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- progressi -->
+  <div class="pannello-scheda" data-pannello="progressi" hidden>
+    <div id="progressi"></div>
+  </div>
+</section>
+
+<!-- esercizio di ritmo -->
+<section id="vista-ritmo" class="vista" hidden>
+  <div class="esercizio-testa">
+    <button class="icona" id="ritmo-esci" title="Torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="titolo-esercizio" id="ritmo-titolo"></div>
+    <div class="spingi"></div>
+    <label class="regola">Tempo <input type="range" id="ritmo-tempo" min="40" max="160" step="2"> <b id="ritmo-tempo-val"></b></label>
+  </div>
+  <div class="opzioni-riga" id="ritmo-opzioni-leggi">
+    <label class="spunta"><input type="checkbox" id="ritmo-conteggio"> Mostrare il conteggio</label>
+    <label>Metronomo <select id="ritmo-metronomo">
+      <option value="sempre">sempre</option>
+      <option value="primo">solo sul primo battito</option>
+      <option value="attacco">solo nella battuta di attacco</option>
+    </select></label>
+  </div>
+  <div class="progresso"><div id="ritmo-progresso"></div></div>
+  <div class="leggio-esercizio">
+    <div class="foglio ritmo-foglio" id="ritmo-foglio"></div>
+    <div class="stato-esercizio" id="ritmo-stato"></div>
+    <div class="esito-riga" id="ritmo-esito"></div>
+    <div id="ritmo-grafico"></div>
+    <ul class="consigli" id="ritmo-consigli"></ul>
+  </div>
+  <div class="ritmo-palette-cornice" id="ritmo-palette-cornice" hidden><div class="ritmo-palette" id="ritmo-palette"></div></div>
+  <div class="azioni-esercizio">
+    <button class="pillola" id="ritmo-ascolta">Ascolta</button>
+    <button class="pillola oro" id="ritmo-via">Inizia</button>
+    <button class="pillola" id="ritmo-avanti" hidden>Avanti</button>
+  </div>
+  <button class="pad" id="ritmo-pad">Battere qui<small>o la barra spaziatrice</small></button>
+</section>
+
+<!-- esercizio di prima vista -->
+<section id="vista-pv" class="vista largo" hidden>
+  <div class="esercizio-testa">
+    <button class="icona" id="pv-esci" title="Torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="titolo-esercizio" id="pv-titolo"></div>
+    <div class="spingi"></div>
+    <label class="regola">Tempo <input type="range" id="pv-tempo" min="30" max="140" step="2"> <b id="pv-tempo-val"></b></label>
+  </div>
+  <div class="opzioni-riga">
+    <label id="pv-mani-cornice">Mani <select id="pv-mani">
+      <option value="tutte">insieme</option>
+      <option value="destra">solo destra</option>
+      <option value="sinistra">solo sinistra</option>
+    </select></label>
+    <label class="spunta"><input type="checkbox" id="pv-altra" checked> l'altra mano la suona l'app</label>
+    <label class="spunta"><input type="checkbox" id="pv-metronomo" checked> metronomo</label>
+    <span class="stato-ingresso" id="pv-ingresso-stato"></span>
+  </div>
+  <div class="progresso"><div id="pv-progresso"></div></div>
+  <div class="leggio-esercizio">
+    <div class="foglio pv-foglio" id="pv-foglio"></div>
+    <div class="controllo" id="pv-controllo" hidden>
+      <div class="controllo-testa"><b>Prima di suonare</b><span class="conto" id="pv-controllo-conto"></span></div>
+      <ul id="pv-controllo-lista"></ul>
+    </div>
+    <div class="stato-esercizio" id="pv-stato"></div>
+    <div class="esito-riga" id="pv-esito"></div>
+    <ul class="consigli" id="pv-consigli"></ul>
+  </div>
+  <div class="azioni-esercizio">
+    <button class="pillola" id="pv-ascolta">Ascolta</button>
+    <button class="pillola oro" id="pv-via">Pronto</button>
+    <button class="pillola" id="pv-avanti" hidden>Avanti</button>
+  </div>
+  <div class="tastiera-cornice" id="pv-tastiera-cornice"></div>
+</section>
+
+<!-- lettura per intervalli -->
+<section id="vista-int" class="vista" hidden>
+  <div class="esercizio-testa">
+    <button class="icona" id="int-esci" title="Torna agli esercizi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="titolo-esercizio">Lettura per intervalli</div>
+  </div>
+  <div class="progresso"><div id="int-progresso"></div></div>
+  <div class="leggio-esercizio">
+    <div class="foglio" id="int-foglio"></div>
+    <div class="esito" id="int-esito">&nbsp;</div>
+  </div>
+  <div class="risposte risposte-int" id="int-risposte"></div>
 </section>
 
 <!-- esercizio -->
@@ -91,9 +277,11 @@
     <h2 id="fine-titolo"></h2>
     <p class="sotto" id="fine-dettaglio"></p>
     <div class="note-sbagliate" id="sbagliate"></div>
+    <ul class="consigli" id="fine-consigli"></ul>
     <div class="azioni">
       <button class="pillola" id="altra-scelta">Altri esercizi</button>
-      <button class="pillola oro" id="ripeti-esercizio">Ripeti</button>
+      <button class="pillola" id="ripeti-esercizio">Ripeti</button>
+      <button class="pillola oro" id="prossimo-esercizio" hidden>Livello successivo</button>
     </div>
   </div>
 </section>
@@ -102,6 +290,11 @@
 <script id="controllo-avvio">setTimeout(function(){ if(!window.verovioPronto && window.mostraErrore) window.mostraErrore("Il motore di notazione non si è avviato dopo 25 secondi (moduli JavaScript non supportati?). " + navigator.userAgent); }, 25000);</script>
 <script src="motore.js"></script>
 <script src="partitura.js"></script>
+<script src="studio.js"></script>
+<script src="ingressi.js"></script>
+<script src="ritmo.js"></script>
+<script src="primavista.js"></script>
+<script src="progressi.js"></script>
 <script src="lettura.js"></script>
 </body>
 </html>

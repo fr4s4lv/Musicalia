@@ -14,7 +14,7 @@ const TONALITA = {
   '-5': 'Re♭ maggiore (5♭)', '-6': 'Sol♭ maggiore (6♭)', '-7': 'Do♭ maggiore (7♭)',
 };
 
-const S = { tk: null, strumenti: [], es: null, record: {} };
+const S = window.S = { tk: null, strumenti: [], es: null, record: {}, suonoPiano: 'pianoforte' };
 
 // ---------------------------------------------------------------- insiemi di note
 const alta = (c) => P.CHIAVI[c].alta;
@@ -59,10 +59,60 @@ function salvaRecord() {
   if (window.flutter_inappwebview) window.flutter_inappwebview.callHandler('record', JSON.stringify(S.record));
 }
 function stelle(n, classe = '') { return `<span class="${classe}">${'★'.repeat(n)}<span class="vuota">${'★'.repeat(3 - n)}</span></span>`; }
-function mostra(vista) { ['scelta', 'esercizio', 'fine'].forEach((v) => { $(`vista-${v}`).hidden = v !== vista; }); window.scrollTo(0, 0); }
+function mostra(vista) {
+  const prima = ['ritmo', 'pv', 'int'].find((v) => !$(`vista-${v}`).hidden);
+  if (prima && prima !== vista) { if (window.Ritmo) Ritmo.ferma(); if (window.PrimaVista) PrimaVista.ferma(); }
+  ['scelta', 'esercizio', 'fine', 'ritmo', 'pv', 'int'].forEach((v) => { $(`vista-${v}`).hidden = v !== vista; });
+  window.scrollTo(0, 0);
+}
+window.mostra = mostra;
+// ritorno alla scelta, sulla scheda da cui si era partiti
+function esci() {
+  window.sessione = null;
+  costruisciScelta();
+  mostra('scelta');
+}
+window.esci = esci;
+function schedaAttiva(nome) {
+  document.querySelectorAll('#schede button').forEach((b) => b.classList.toggle('attiva', b.dataset.scheda === nome));
+  document.querySelectorAll('.pannello-scheda').forEach((p) => { p.hidden = p.dataset.pannello !== nome; });
+  try { localStorage.setItem('musicalia-scheda', nome); } catch (e) { /* niente */ }
+  if (nome === 'progressi') Progressi.costruisci();
+  if (nome === 'pv') PrimaVista.costruisciBiblioteca();
+}
+// fine comune degli esercizi di ritmo e prima vista
+function fineGenerica(o) {
+  $('progresso').style.width = '100%';
+  $('stelle').innerHTML = stelle(o.stelle);
+  $('fine-titolo').textContent = o.titolo;
+  $('fine-dettaglio').textContent = o.dettaglio;
+  $('sbagliate').innerHTML = '';
+  $('fine-consigli').innerHTML = '';
+  const sess = window.sessione;
+  const pross = $('prossimo-esercizio');
+  if (sess && sess.i < sess.passi.length - 1) {
+    pross.hidden = false;
+    pross.textContent = `Continua l'allenamento (${sess.i + 2} di ${sess.passi.length})`;
+    pross.onclick = () => Progressi.prossimoPasso();
+  } else if (o.prossimo) {
+    pross.hidden = false;
+    pross.textContent = 'Livello successivo';
+    pross.onclick = o.prossimo;
+  } else pross.hidden = true;
+  if (sess && sess.i >= sess.passi.length - 1) {
+    window.sessione = null;
+    $('fine-consigli').innerHTML = '<li class="importante">Allenamento di oggi completato. A domani!</li>';
+  }
+  S.ripeti = o.ripeti;
+  mostra('fine');
+}
+window.fineGenerica = fineGenerica;
 
 // ---------------------------------------------------------------- scelta
 function costruisciScelta() {
+  Ritmo.costruisci();
+  PrimaVista.costruisci();
+  Progressi.costruisciOggi();
   const cont = $('livelli');
   cont.innerHTML = '';
   LIVELLI.forEach((l, k) => {
@@ -235,6 +285,9 @@ function aggiornaContatori() {
 }
 function fine() {
   const es = S.es;
+  S.ripeti = null;
+  $('prossimo-esercizio').hidden = true;
+  $('fine-consigli').innerHTML = '';
   const perc = es.giuste / es.quante;
   const medio = es.tempi.length ? es.tempi.reduce((a, b) => a + b, 0) / es.tempi.length : 0;
   const n = perc >= 0.95 ? 3 : perc >= 0.8 ? 2 : perc >= 0.6 ? 1 : 0;
@@ -259,9 +312,15 @@ function fine() {
 
 // ---------------------------------------------------------------- avvio
 function collega() {
-  $('esci').onclick = () => { costruisciScelta(); mostra('scelta'); };
-  $('altra-scelta').onclick = () => { costruisciScelta(); mostra('scelta'); };
-  $('ripeti-esercizio').onclick = () => { const c = S.es; avvia({ id: c.id, titolo: c.titolo, chiave: c.chiave, armature: c.armature, note: c.note, modo: c.modo, risposta: c.risposta, quante: c.quante, strumento: c.strumento }); };
+  $('esci').onclick = esci;
+  $('altra-scelta').onclick = esci;
+  $('ritmo-esci').onclick = esci;
+  $('pv-esci').onclick = esci;
+  $('int-esci').onclick = esci;
+  document.querySelectorAll('#schede button').forEach((b) => { b.onclick = () => schedaAttiva(b.dataset.scheda); });
+  Ritmo.collega();
+  PrimaVista.collega();
+  $('ripeti-esercizio').onclick = () => { if (S.ripeti) { const r = S.ripeti; r(); return; } const c = S.es; avvia({ id: c.id, titolo: c.titolo, chiave: c.chiave, armature: c.armature, note: c.note, modo: c.modo, risposta: c.risposta, quante: c.quante, strumento: c.strumento }); };
   $('riascolta').onclick = () => S.es && S.es.attuale && suona(S.es.attuale);
   document.addEventListener('keydown', (e) => {
     if ($('vista-esercizio').hidden || !S.es || S.es.risposta !== 'nomi') return;
@@ -282,8 +341,16 @@ async function avvioVerovio() {
       if (r) S.record = { ...JSON.parse(r), ...S.record };
     } catch (e) { /* niente */ }
   }
+  const piano = S.strumenti.find((x) => x.id === 'pianoforte') || S.strumenti[0];
+  S.suonoPiano = piano.suono;
+  S.suonoRitmo = piano.suono;
+  motore.avvia();
+  motore.carica(S.suonoPiano);
   costruisciScelta();
   collega();
+  let scheda = 'note';
+  try { scheda = localStorage.getItem('musicalia-scheda') || 'note'; } catch (e) { /* niente */ }
+  schedaAttiva(scheda);
   $('attesa').classList.add('via');
 }
 if (window.verovioPronto) avvioVerovio();

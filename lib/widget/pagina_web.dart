@@ -74,6 +74,8 @@ class _PaginaWebState extends State<PaginaWeb> {
         isInspectable: true,
       ),
       onWebViewCreated: widget.onCreata,
+      // pagine dell'app servite in locale: microfono e MIDI per gli esercizi di lettura
+      onPermissionRequest: (c, richiesta) async => PermissionResponse(resources: richiesta.resources, action: PermissionResponseAction.GRANT),
       onWebContentProcessDidTerminate: (c) {
         if (widget.onTerminata != null) {
           widget.onTerminata!();

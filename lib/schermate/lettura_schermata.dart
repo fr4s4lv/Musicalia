@@ -1,11 +1,28 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:midi_ingresso/midi_ingresso.dart';
 
 import '../main.dart' show PulsanteTema;
+import '../servizi/biblioteca.dart';
 import '../servizi/composizioni.dart';
 import '../widget/pagina_web.dart';
 
-class LetturaSchermata extends StatelessWidget {
+class LetturaSchermata extends StatefulWidget {
   const LetturaSchermata({super.key});
+
+  @override
+  State<LetturaSchermata> createState() => _LetturaSchermataState();
+}
+
+class _LetturaSchermataState extends State<LetturaSchermata> {
+  StreamSubscription<NotaMidi>? _midi;
+
+  @override
+  void dispose() {
+    _midi?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +55,31 @@ class LetturaSchermata extends StatelessWidget {
         parametri: {'tema': scuro ? 'scuro' : 'chiaro'},
         onCreata: (c) {
                 c.addJavaScriptHandler(handlerName: 'leggiRecord', callback: (_) => RecordLettura.leggi());
+                // spartiti della biblioteca per la lettura a prima vista
+                c.addJavaScriptHandler(
+                  handlerName: 'brani',
+                  callback: (_) {
+                    final b = Biblioteca.istanza;
+                    return [
+                      for (final x in [...b.importati, ...b.inclusi])
+                        if (x.file.toLowerCase().endsWith('.musicxml') || x.file.toLowerCase().endsWith('.xml') || x.file.toLowerCase().endsWith('.mxl') || x.file.toLowerCase().endsWith('.mei'))
+                          {'titolo': x.titolo, 'autore': x.autore, 'url': x.percorsoServer},
+                    ];
+                  },
+                );
+                // tastiera MIDI su iPhone, iPad e Mac: le note passano alla pagina
+                c.addJavaScriptHandler(
+                  handlerName: 'midiAvvia',
+                  callback: (_) async {
+                    final m = MidiIngresso.istanza;
+                    if (!m.supportato) return {'supportato': false};
+                    final nomi = await m.avvia();
+                    _midi ??= m.note.listen((n) {
+                      c.evaluateJavascript(source: 'window.midiIngresso && window.midiIngresso(${n.acceso}, ${n.numero}, ${n.velocita})');
+                    });
+                    return {'supportato': true, 'dispositivi': nomi};
+                  },
+                );
                 c.addJavaScriptHandler(
                   handlerName: 'record',
                   callback: (a) async {
