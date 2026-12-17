@@ -287,6 +287,8 @@ class Sincronia {
           return false;
         }
         await riparaFile(arrivo.path);
+        // la versione di questo dispositivo resta fra le copie di sicurezza
+        await bib.copiaDiSicurezza(file, motivo: 'prima della sincronizzazione');
         await arrivo.copy(p.join(dirBrani, file));
         await arrivo.delete();
         return true;
@@ -364,16 +366,22 @@ class Sincronia {
           await ricevi();
         } else if (cambioL) {
           await invia();
-        } else {
-          // la scheda non è cambiata, ma il file sì (o non si sa con quale versione si è sincronizzato):
-          // si riscarica, così una copia vecchia o incompleta non resta per sempre
+        } else if (st != null && st['f'] != null && st['fl'] != null) {
+          // la scheda non è cambiata, ma uno dei due file sì: se è cambiato solo quello nella cartella
+          // lo si scarica, se solo quello di qui lo si invia; se sono cambiati entrambi vince il più
+          // recente (l'altro resta fra le copie di sicurezza). La prima volta non si tocca nulla.
           final remoto = remoti[file];
           final locale = File(p.join(dirBrani, file));
-          final firmaL = await locale.exists() ? '${await locale.length()}:${(await locale.lastModified()).millisecondsSinceEpoch}' : null;
-          if (remoto != null && (st?['f'] == null || st!['f'] != remoto.firma)) {
-            await scaricaSpartito();
-          } else if (firmaL != null && st?['fl'] != null && st!['fl'] != firmaL) {
-            await c.carica(locale.path, 'spartiti/$file');
+          if (remoto != null && await locale.exists()) {
+            final mtimeL = (await locale.lastModified()).millisecondsSinceEpoch;
+            final firmaL = '${await locale.length()}:$mtimeL';
+            final remCambiato = st['f'] != remoto.firma;
+            final locCambiato = st['fl'] != firmaL;
+            if (remCambiato && (!locCambiato || remoto.modificato > mtimeL)) {
+              await scaricaSpartito();
+            } else if (locCambiato) {
+              await c.carica(locale.path, 'spartiti/$file');
+            }
           }
         }
       } else {

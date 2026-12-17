@@ -98,7 +98,32 @@ class BibliotecaSchermata extends StatelessWidget {
       conAvanzamento(context, 'Lettura di «${p.basenameWithoutExtension(pdf)}»',
           (av) => Riconoscimento.istanza.riconosci(pdf, av, letture: scelta.letture, dpi: scelta.dpi, motore: scelta.motore));
 
-  void _apri(BuildContext context, Brano b) {
+  Future<void> _apri(BuildContext context, Brano b) async {
+    if (await Biblioteca.istanza.correzioneDaRimettere(b)) {
+      if (!context.mounted) return;
+      final scelta = await showDialog<String>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Rimettere la correzione?'),
+          content: const Text('Questo spartito ha una correzione salvata, ma lo spartito attuale è diverso da quello che avevi corretto: '
+              'forse è stato sostituito dalla sincronizzazione o da una nuova lettura.\n\n'
+              'Si può rimettere la correzione, oppure tenere lo spartito così com\'è (la versione attuale resta comunque fra le versioni precedenti).'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, 'tieni'), child: const Text('Tenere così')),
+            FilledButton(onPressed: () => Navigator.pop(c, 'rimetti'), child: const Text('Rimettere la correzione')),
+          ],
+        ),
+      );
+      if (!context.mounted) return;
+      if (scelta == 'rimetti') {
+        await EditorSchermata.rimetti(context, b);
+      } else if (scelta == 'tieni') {
+        await Biblioteca.istanza.tieniSpartito(b);
+      } else {
+        return;
+      }
+      if (!context.mounted) return;
+    }
     Navigator.of(context).push(PageRouteBuilder(
       transitionDuration: const Duration(milliseconds: 420),
       pageBuilder: (_, __, ___) => LeggioSchermata(brano: b),
@@ -110,6 +135,15 @@ class BibliotecaSchermata extends StatelessWidget {
         ),
       ),
     ));
+  }
+
+  Future<void> _cestino(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => const _Cestino(),
+    );
   }
 
   @override
@@ -158,6 +192,7 @@ class BibliotecaSchermata extends StatelessWidget {
                           ),
                         ),
                         if (!largo) const PulsanteTema(),
+                        IconButton(tooltip: 'Cestino', icon: const Icon(Icons.delete_sweep_outlined), onPressed: () => _cestino(context)),
                         IconButton(tooltip: 'Impostazioni', icon: const Icon(Icons.settings_outlined), onPressed: () => ImpostazioniSchermata.apri(context)),
                       ],
                     ),
@@ -262,6 +297,7 @@ class _SchedaBranoState extends State<_SchedaBrano> {
     final copia = await bib.haLetturaOriginale(b);
     final pdf = b.originale == null ? null : p.join((await bib.cartellaImportati()).path, b.originale!);
     final rileggibile = Riconoscimento.istanza.disponibile && pdf != null && File(pdf).existsSync() && b.correggibile;
+    final copie = await bib.copieDiSicurezza(b.file);
     if (!mounted) return;
     final scelta = await showModalBottomSheet<String>(
       context: context,
@@ -293,7 +329,21 @@ class _SchedaBranoState extends State<_SchedaBrano> {
               title: Text(Platform.isMacOS ? 'Mostrare nel Finder' : 'Mostrare in Esplora file'),
               onTap: () => Navigator.pop(c, 'mostra'),
             ),
-          ListTile(leading: const Icon(Icons.delete_outline), title: const Text('Rimuovere dalla biblioteca'), onTap: () => Navigator.pop(c, 'rimuovi')),
+          if (b.correzione != null)
+            ListTile(
+              leading: const Icon(Icons.settings_backup_restore),
+              title: const Text('Rimettere la correzione nello spartito'),
+              subtitle: const Text('Se lo spartito è stato sostituito, per esempio dalla sincronizzazione'),
+              onTap: () => Navigator.pop(c, 'rimetti'),
+            ),
+          if (copie.isNotEmpty)
+            ListTile(
+              leading: const Icon(Icons.history),
+              title: const Text('Recuperare una versione precedente…'),
+              subtitle: Text('${copie.length} ${copie.length == 1 ? 'copia' : 'copie'} di sicurezza'),
+              onTap: () => Navigator.pop(c, 'versioni'),
+            ),
+          ListTile(leading: const Icon(Icons.delete_outline), title: const Text('Togliere o eliminare…'), onTap: () => Navigator.pop(c, 'rimuovi')),
           const SizedBox(height: 8),
         ]),
       ),
@@ -319,6 +369,11 @@ class _SchedaBranoState extends State<_SchedaBrano> {
     }
     if (scelta == 'rileggi' && pdf != null) await _rileggi(pdf);
     if (scelta == 'rimuovi') await _rimuovi();
+    if (scelta == 'versioni') await _versioni(copie);
+    if (scelta == 'rimetti' && mounted) {
+      final ok = await EditorSchermata.rimetti(context, b);
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ok ? 'Correzione rimessa nello spartito.' : 'Correzione non trovata su questo dispositivo.')));
+    }
     if (scelta == 'salva' || scelta == 'mostra') {
       final percorso = p.join((await Biblioteca.istanza.cartellaImportati()).path, b.file);
       if (scelta == 'mostra') {
@@ -366,18 +421,83 @@ class _SchedaBranoState extends State<_SchedaBrano> {
   }
 
   Future<void> _rimuovi() async {
-    final ok = await showDialog<bool>(
+    final b = widget.brano;
+    final scelta = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('Rimuovere «${widget.brano.titolo}»?'),
-        content: const Text('Lo spartito verrà tolto dalla biblioteca di Musicalia. Il file originale non viene toccato.'),
+        title: Text('Togliere «${b.titolo}»?'),
+        content: const Text(
+          '«Togliere dalla biblioteca» lo sposta nel cestino: resta recuperabile per 30 giorni, con la correzione.\n\n'
+          '«Eliminare definitivamente» cancella lo spartito, il PDF, le correzioni e le copie di sicurezza, '
+          'anche dagli altri dispositivi collegati alla cartella condivisa.\n\n'
+          'Il file da cui era stato importato, fuori da Musicalia, non viene toccato.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
-          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Rimuovi')),
+          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Annulla')),
+          TextButton(
+            onPressed: () => Navigator.pop(c, 'elimina'),
+            style: TextButton.styleFrom(foregroundColor: Theme.of(c).colorScheme.error),
+            child: const Text('Eliminare definitivamente'),
+          ),
+          FilledButton(onPressed: () => Navigator.pop(c, 'togli'), child: const Text('Togliere dalla biblioteca')),
         ],
       ),
     );
-    if (ok == true) await Biblioteca.istanza.elimina(widget.brano);
+    if (scelta == 'togli') {
+      await Biblioteca.istanza.togli(b);
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Spartito spostato nel cestino.')));
+    } else if (scelta == 'elimina' && mounted) {
+      final sicuro = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Eliminare definitivamente?'),
+          content: Text('«${b.titolo}» non si potrà più recuperare.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
+            TextButton(
+              onPressed: () => Navigator.pop(c, true),
+              style: TextButton.styleFrom(foregroundColor: Theme.of(c).colorScheme.error),
+              child: const Text('Eliminare'),
+            ),
+          ],
+        ),
+      );
+      if (sicuro == true) await Biblioteca.istanza.eliminaDefinitivamente(b);
+    }
+  }
+
+  Future<void> _versioni(List<({File file, DateTime data, String motivo})> copie) async {
+    final b = widget.brano;
+    String data(DateTime d) =>
+        '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year} ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+    final scelta = await showDialog<File>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Versioni precedenti'),
+        content: SizedBox(
+          width: 420,
+          child: ListView(shrinkWrap: true, children: [
+            const Padding(
+              padding: EdgeInsets.only(bottom: 8),
+              child: Text('Ogni volta che lo spartito viene sostituito, la versione di prima viene conservata qui (le ultime cinque).'),
+            ),
+            for (final x in copie)
+              ListTile(
+                leading: const Icon(Icons.description_outlined),
+                title: Text(data(x.data)),
+                subtitle: Text(x.motivo.isEmpty ? 'copia di sicurezza' : x.motivo),
+                onTap: () => Navigator.pop(c, x.file),
+              ),
+          ]),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Chiudi'))],
+      ),
+    );
+    if (scelta == null) return;
+    await Biblioteca.istanza.recuperaCopia(b, scelta);
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Versione recuperata. Quella sostituita resta fra le versioni precedenti.')));
+    }
   }
 
   @override
@@ -542,4 +662,108 @@ Future<T?> conAvanzamento<T>(BuildContext context, String titolo, Future<T> Func
     );
   }
   return risultato;
+}
+
+
+/// Spartiti tolti dalla biblioteca: si ripristinano o si eliminano per sempre (dopo 30 giorni da soli).
+class _Cestino extends StatefulWidget {
+  const _Cestino();
+
+  @override
+  State<_Cestino> createState() => _CestinoState();
+}
+
+class _CestinoState extends State<_Cestino> {
+  List<({Brano brano, DateTime tolto})>? _voci;
+
+  @override
+  void initState() {
+    super.initState();
+    _carica();
+  }
+
+  Future<void> _carica() async {
+    final v = await Biblioteca.istanza.cestino();
+    if (mounted) setState(() => _voci = v);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final voci = _voci;
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.75),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
+            child: Text('Cestino', style: t.titleLarge),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+            child: Text('Gli spartiti tolti dalla biblioteca restano qui per 30 giorni.', style: t.bodySmall),
+          ),
+          if (voci == null)
+            const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
+          else if (voci.isEmpty)
+            const Padding(padding: EdgeInsets.all(24), child: Center(child: Text('Il cestino è vuoto.')))
+          else
+            Flexible(
+              child: ListView(shrinkWrap: true, children: [
+                for (final v in voci)
+                  ListTile(
+                    leading: const Icon(Icons.music_note_outlined),
+                    title: Text(v.brano.titolo),
+                    subtitle: Text('${v.brano.autore.isEmpty ? '' : '${v.brano.autore} · '}tolto il ${v.tolto.day}/${v.tolto.month}/${v.tolto.year}'),
+                    trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                      IconButton(
+                        tooltip: 'Ripristinare',
+                        icon: const Icon(Icons.restore_from_trash_outlined),
+                        onPressed: () async {
+                          await Biblioteca.istanza.ripristina(v.brano);
+                          await _carica();
+                        },
+                      ),
+                      IconButton(
+                        tooltip: 'Eliminare definitivamente',
+                        icon: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
+                        onPressed: () async {
+                          await Biblioteca.istanza.eliminaDefinitivamente(v.brano);
+                          await _carica();
+                        },
+                      ),
+                    ]),
+                  ),
+              ]),
+            ),
+          if (voci != null && voci.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+              child: TextButton.icon(
+                onPressed: () async {
+                  final ok = await showDialog<bool>(
+                    context: context,
+                    builder: (c) => AlertDialog(
+                      title: const Text('Svuotare il cestino?'),
+                      content: const Text('Gli spartiti del cestino non si potranno più recuperare.'),
+                      actions: [
+                        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
+                        TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Svuotare')),
+                      ],
+                    ),
+                  );
+                  if (ok != true) return;
+                  for (final v in voci) {
+                    await Biblioteca.istanza.eliminaDefinitivamente(v.brano);
+                  }
+                  await _carica();
+                },
+                icon: const Icon(Icons.delete_forever_outlined),
+                label: const Text('Svuotare il cestino'),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
 }

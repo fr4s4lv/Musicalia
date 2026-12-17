@@ -1361,14 +1361,19 @@ async function avviaEsecuzione() {
   const esec = { attive: new Set() };
   S.esec = esec;
   const ora = () => inizio + (motore.ctx.currentTime - t0) * 1000;
-  esec.timer = setInterval(() => {
-    const fin = ora() + 400;
+  // finestra nascosta o schermo spento: si programma tutto il resto (i timer vengono rallentati)
+  const pianifica = () => {
+    if (S.esec !== esec) return;
+    const fin = ora() + (document.hidden ? 20 * 60 * 1000 : 400);
     while (k < eventi.length && eventi[k].t < fin) {
       const e = eventi[k++];
       motore.nota(st.suono, e.p, t0 + (e.t - inizio) / 1000, e.d / 1000, e.v);
     }
     if (ora() > durata + 500) fermaEsecuzione();
-  }, 40);
+  };
+  esec.timer = setInterval(pianifica, 40);
+  esec.visibilita = () => pianifica();
+  document.addEventListener('visibilitychange', esec.visibilita);
   const anima = () => {
     if (S.esec !== esec) return;
     const t = ora();
@@ -1407,6 +1412,7 @@ function luceBattuta(id, scorri) {
 function fermaEsecuzione() {
   if (!S.esec) return;
   clearInterval(S.esec.timer);
+  if (S.esec.visibilita) document.removeEventListener('visibilitychange', S.esec.visibilita);
   S.esec.attive.forEach((id) => { const el = document.getElementById(id); if (el) el.classList.remove('attiva'); });
   luceBattuta(null);
   S.esec = null;
@@ -1649,6 +1655,18 @@ async function avvioVerovio() {
     motore.avvia();
     motore.carica(strumento().suono);
     if (parametri.get('nuovo') === '1') apriImpostazioni();
+    // riscrive nello spartito la correzione salvata e torna indietro
+    if (parametri.get('rimetti') === '1') {
+      $('attesa-testo').textContent = 'Rimetto la correzione nello spartito…';
+      $('attesa').classList.remove('via');
+      let ok = false;
+      try {
+        const st = strumento();
+        ok = await flutter().callHandler('salvaBrano', P.aMusicXml(S.comp, { programma: GM[st && st.suono] ?? 0, nomeStrumento: st ? st.nome : '' }), S.comp.fonte || '', S.comp.originale || '');
+      } catch (e) { console.warn('rimessa', e); }
+      flutter().callHandler('rimessa', !!ok);
+      return;
+    }
     if (S.rapportoImport) {
       salvaPresto();
       const r = S.rapportoImport;

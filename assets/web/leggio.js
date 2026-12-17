@@ -205,9 +205,13 @@ function ferma() {
   if (prima) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Con la finestra in primo piano si prepara mezzo secondo alla volta; se la finestra è nascosta,
+// minimizzata o lo schermo è spento, il sistema rallenta i timer della pagina: si programma allora
+// tutto il resto del brano nel motore audio, che non viene rallentato.
+const ANTICIPO_NASCOSTO = 20 * 60 * 1000;
 function pianifica() {
   const ora = adesso();
-  const finestra = ora + 450 * stato.fattore;
+  const finestra = ora + (document.hidden ? ANTICIPO_NASCOSTO : 450 * stato.fattore);
   const ev = stato.eventi;
   while (stato.prossimo < ev.length && ev[stato.prossimo].t < finestra) {
     const e = ev[stato.prossimo++];
@@ -226,6 +230,8 @@ function pianifica() {
   }
   if (ora > stato.durata + 600) ferma();
 }
+
+document.addEventListener('visibilitychange', () => { if (stato.inEsecuzione) pianifica(); });
 
 function pulisciEvidenze() {
   stato.attive.forEach((id) => { const el = document.getElementById(id); if (el) el.classList.remove('attiva'); });

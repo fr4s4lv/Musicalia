@@ -21,6 +21,7 @@ class Brano {
     this.importato = false,
     this.originale,
     this.correzione,
+    this.correzioneImpronta,
     DateTime? aggiunto,
     DateTime? modificato,
   })  : aggiunto = aggiunto ?? DateTime.now(),
@@ -38,6 +39,11 @@ class Brano {
 
   /// Composizione di Scrittura con cui lo spartito è stato corretto (si riapre quella).
   String? correzione;
+
+  /// Impronta (CRC32) dello spartito scritto dall'ultima correzione: se il file non
+  /// corrisponde più, è stato sostituito (sincronizzazione, nuova lettura) e la correzione
+  /// si può rimettere.
+  int? correzioneImpronta;
   final DateTime aggiunto;
 
   /// Ultima modifica di titolo, autore o strumento (per la sincronizzazione).
@@ -61,6 +67,7 @@ class Brano {
         importato: importato,
         originale: j['originale'] as String?,
         correzione: j['correzione'] as String?,
+        correzioneImpronta: (j['correzioneImpronta'] as num?)?.toInt(),
         aggiunto: DateTime.tryParse(j['aggiunto'] as String? ?? ''),
         modificato: DateTime.tryParse(j['modificato'] as String? ?? ''),
       );
@@ -73,6 +80,7 @@ class Brano {
         'strumento': strumento,
         if (originale != null) 'originale': originale,
         if (correzione != null) 'correzione': correzione,
+        if (correzioneImpronta != null) 'correzioneImpronta': correzioneImpronta,
         'modificato': modificato.toUtc().toIso8601String(),
         'aggiunto': aggiunto.toIso8601String(),
       };
@@ -158,6 +166,7 @@ class Biblioteca extends ChangeNotifier {
     caricata = true;
     notifyListeners();
     _riparaTutti();
+    _pulisciCestino();
   }
 
   /// Una volta sola: ripara gli spartiti salvati con le versioni che scrivevano male le travi negli accordi.
@@ -204,7 +213,9 @@ class Biblioteca extends ChangeNotifier {
       final f = File(p.join((await cartellaImportati()).path, b.file));
       final copia = await _copiaLettura(b);
       if (!await copia.exists() && await f.exists()) await f.copy(copia.path);
+      await copiaDiSicurezza(b.file, motivo: 'prima della correzione', seNonDa: const Duration(minutes: 30));
       await f.writeAsString(xml);
+      b.correzioneImpronta = getCrc32(utf8.encode(xml));
     }
     b.modificato = DateTime.now();
     await _salva();
@@ -216,6 +227,7 @@ class Biblioteca extends ChangeNotifier {
     final f = File(p.join((await cartellaImportati()).path, b.file));
     final copia = await _copiaLettura(b);
     if (!await copia.exists() && await f.exists()) await f.copy(copia.path);
+    await copiaDiSicurezza(b.file, motivo: 'prima della nuova lettura');
     await f.writeAsString(xml);
     if (b.correzione != null) await Composizioni.istanza.elimina(b.correzione!);
     b.correzione = null;
@@ -237,6 +249,7 @@ class Biblioteca extends ChangeNotifier {
   Future<void> ripristinaLettura(Brano b) async {
     final copia = await _copiaLettura(b);
     if (!await copia.exists()) return;
+    await copiaDiSicurezza(b.file, motivo: 'prima del ripristino');
     await copia.copy(p.join((await cartellaImportati()).path, b.file));
     await copia.delete();
     if (b.correzione != null) await Composizioni.istanza.elimina(b.correzione!);
@@ -337,22 +350,167 @@ class Biblioteca extends ChangeNotifier {
   }
 
   /// Toglie uno spartito eliminato su un altro dispositivo.
+  /// Tolto su un altro dispositivo: qui finisce nel cestino (si può sempre ripristinare).
   Future<void> eliminatoAltrove(String file) async {
     final i = importati.indexWhere((b) => b.file == file);
-    if (i >= 0) await elimina(importati[i]);
+    if (i >= 0) await togli(importati[i]);
   }
 
-  Future<void> elimina(Brano b) async {
+  // ---------------------------------------------------------------- cestino
+  Future<Directory> _cartellaCestino() async {
+    final d = Directory(p.join((await _cartellaDati()).path, 'cestino'));
+    if (!await d.exists()) await d.create(recursive: true);
+    return d;
+  }
+
+  /// Spartiti tolti dalla biblioteca, i più recenti prima.
+  Future<List<({Brano brano, DateTime tolto})>> cestino() async {
+    final out = <({Brano brano, DateTime tolto})>[];
+    try {
+      await for (final d in (await _cartellaCestino()).list()) {
+        if (d is! Directory) continue;
+        final scheda = File(p.join(d.path, 'scheda.json'));
+        if (!await scheda.exists()) continue;
+        final j = jsonDecode(await scheda.readAsString()) as Map<String, dynamic>;
+        out.add((brano: Brano.daJson(j['brano'] as Map<String, dynamic>, importato: true), tolto: DateTime.tryParse(j['tolto'] as String? ?? '') ?? DateTime.now()));
+      }
+    } catch (_) {}
+    out.sort((a, b) => b.tolto.compareTo(a.tolto));
+    return out;
+  }
+
+  /// Toglie lo spartito dalla biblioteca e lo mette nel cestino per 30 giorni (file, PDF e correzione restano).
+  Future<void> togli(Brano b) async {
     if (!b.importato) return;
-    importati.remove(b);
-    final f = File(p.join((await cartellaImportati()).path, b.file));
-    if (await f.exists()) await f.delete();
-    if (b.originale != null) {
-      final o = File(p.join((await cartellaImportati()).path, b.originale!));
-      if (await o.exists()) await o.delete();
+    final dir = await cartellaImportati();
+    final dest = Directory(p.join((await _cartellaCestino()).path, b.file));
+    if (await dest.exists()) await dest.delete(recursive: true);
+    await dest.create(recursive: true);
+    for (final nome in [b.file, if (b.originale != null) b.originale!]) {
+      final f = File(p.join(dir.path, nome));
+      if (await f.exists()) {
+        await f.copy(p.join(dest.path, nome));
+        await f.delete();
+      }
     }
+    await File(p.join(dest.path, 'scheda.json')).writeAsString(jsonEncode({'brano': b.aJson(), 'tolto': DateTime.now().toIso8601String()}));
+    importati.remove(b);
     await _salva();
     notifyListeners();
+  }
+
+  /// Rimette nella biblioteca uno spartito del cestino (e, con la cartella condivisa, sugli altri dispositivi).
+  Future<void> ripristina(Brano b) async {
+    final dir = await cartellaImportati();
+    final da = Directory(p.join((await _cartellaCestino()).path, b.file));
+    if (!await da.exists()) return;
+    await for (final f in da.list()) {
+      if (f is File && p.basename(f.path) != 'scheda.json') await f.copy(p.join(dir.path, p.basename(f.path)));
+    }
+    await da.delete(recursive: true);
+    importati.removeWhere((x) => x.file == b.file);
+    b.modificato = DateTime.now();
+    importati.add(b);
+    await _salva();
+    notifyListeners();
+  }
+
+  /// Elimina per sempre: spartito, PDF, lettura originale, copie di sicurezza e correzione.
+  Future<void> eliminaDefinitivamente(Brano b) async {
+    final dir = await cartellaImportati();
+    final daCestino = Directory(p.join((await _cartellaCestino()).path, b.file));
+    if (await daCestino.exists()) await daCestino.delete(recursive: true);
+    for (final nome in [b.file, if (b.originale != null) b.originale!]) {
+      final f = File(p.join(dir.path, nome));
+      if (await f.exists()) await f.delete();
+    }
+    final lettura = await _copiaLettura(b);
+    if (await lettura.exists()) await lettura.delete();
+    final copie = Directory(p.join((await _cartellaDati()).path, 'copie di sicurezza', b.file));
+    if (await copie.exists()) await copie.delete(recursive: true);
+    if (b.correzione != null) {
+      try {
+        await Composizioni.istanza.elimina(b.correzione!);
+      } catch (_) {}
+    }
+    final c = importati.remove(b);
+    if (c) await _salva();
+    notifyListeners();
+  }
+
+  /// Il cestino si svuota da solo dopo 30 giorni.
+  Future<void> _pulisciCestino() async {
+    for (final x in await cestino()) {
+      if (DateTime.now().difference(x.tolto).inDays >= 30) await eliminaDefinitivamente(x.brano);
+    }
+  }
+
+  // ---------------------------------------------------------------- copie di sicurezza
+  /// Copia dello spartito prima di ogni sostituzione (sincronizzazione, correzione, nuova lettura,
+  /// ripristino): se ne tengono le ultime cinque, recuperabili dal menu dello spartito.
+  Future<void> copiaDiSicurezza(String file, {String motivo = '', Duration? seNonDa}) async {
+    try {
+      final f = File(p.join((await cartellaImportati()).path, file));
+      if (!await f.exists()) return;
+      final d = Directory(p.join((await _cartellaDati()).path, 'copie di sicurezza', file));
+      if (!await d.exists()) await d.create(recursive: true);
+      final esistenti = await copieDiSicurezza(file);
+      if (esistenti.isNotEmpty) {
+        final ultima = esistenti.first;
+        if (seNonDa != null && DateTime.now().difference(ultima.data) < seNonDa) return;
+        // identica all'ultima copia: non serve
+        if (await ultima.file.length() == await f.length() && getCrc32(await ultima.file.readAsBytes()) == getCrc32(await f.readAsBytes())) return;
+      }
+      final m = motivo.replaceAll(RegExp(r'[\\/:*?"<>|~]'), '');
+      await f.copy(p.join(d.path, '${DateTime.now().millisecondsSinceEpoch}~$m${p.extension(file)}'));
+      for (final c in (await copieDiSicurezza(file)).skip(5)) {
+        await c.file.delete();
+      }
+    } catch (_) {}
+  }
+
+  Future<List<({File file, DateTime data, String motivo})>> copieDiSicurezza(String file) async {
+    final d = Directory(p.join((await _cartellaDati()).path, 'copie di sicurezza', file));
+    if (!await d.exists()) return [];
+    final out = <({File file, DateTime data, String motivo})>[];
+    await for (final f in d.list()) {
+      if (f is! File) continue;
+      final nome = p.basenameWithoutExtension(f.path);
+      final parti = nome.split('~');
+      final ms = int.tryParse(parti.first);
+      if (ms == null) continue;
+      out.add((file: f, data: DateTime.fromMillisecondsSinceEpoch(ms), motivo: parti.length > 1 ? parti.sublist(1).join('~') : ''));
+    }
+    out.sort((a, b) => b.data.compareTo(a.data));
+    return out;
+  }
+
+  /// Rimette una copia di sicurezza al posto dello spartito (quello attuale diventa a sua volta una copia).
+  Future<void> recuperaCopia(Brano b, File copia) async {
+    final f = File(p.join((await cartellaImportati()).path, b.file));
+    await copiaDiSicurezza(b.file, motivo: 'prima del recupero');
+    await copia.copy(f.path);
+    b.modificato = DateTime.now();
+    await _salva();
+    notifyListeners();
+  }
+
+  // ---------------------------------------------------------------- correzione da rimettere
+  /// True se lo spartito ha una correzione salvata ma il file non è quello che la correzione aveva scritto.
+  Future<bool> correzioneDaRimettere(Brano b) async {
+    if (b.correzione == null || !b.correggibile) return false;
+    if (!await (await Composizioni.istanza.file(b.correzione!)).exists()) return false;
+    final f = File(p.join((await cartellaImportati()).path, b.file));
+    if (!await f.exists()) return false;
+    return b.correzioneImpronta == null || getCrc32(await f.readAsBytes()) != b.correzioneImpronta;
+  }
+
+  /// Lo spartito attuale va bene così: non lo si chiede più.
+  Future<void> tieniSpartito(Brano b) async {
+    final f = File(p.join((await cartellaImportati()).path, b.file));
+    if (!await f.exists()) return;
+    b.correzioneImpronta = getCrc32(await f.readAsBytes());
+    await _salva();
   }
 
   ({String? titolo, String? autore}) _leggiMetadati(List<int> bytes, String est) {

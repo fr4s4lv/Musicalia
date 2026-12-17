@@ -152,6 +152,9 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" ios/Runner/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" ios/Runner/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :LSSupportsOpeningDocumentsInPlace bool true" ios/Runner/Info.plist || true
+          # riproduzione anche con l'app in secondo piano o lo schermo spento (come i lettori musicali)
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" ios/Runner/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" ios/Runner/Info.plist || true
           # microfono per gli esercizi di lettura (riconoscimento delle note suonate)
           for f in ios/Runner/Info.plist macos/Runner/Info.plist; do
             /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Musicalia ascolta lo strumento negli esercizi di lettura per riconoscere le note suonate.'" $f || true

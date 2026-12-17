@@ -195,9 +195,12 @@ class _ScritturaSchermataState extends State<ScritturaSchermata> {
 }
 
 class EditorSchermata extends StatefulWidget {
-  const EditorSchermata({super.key, required this.id, this.nuova = false, this.da, this.originale, this.brano});
+  const EditorSchermata({super.key, required this.id, this.nuova = false, this.da, this.originale, this.brano, this.rimetti = false});
   final String id;
   final bool nuova;
+
+  /// Solo per riscrivere nello spartito la correzione salvata: si apre, salva e si chiude.
+  final bool rimetti;
 
   /// Brano (MusicXML) da importare per correggerlo, con l'eventuale PDF originale.
   final String? da;
@@ -208,6 +211,16 @@ class EditorSchermata extends StatefulWidget {
 
   @override
   State<EditorSchermata> createState() => _EditorSchermataState();
+
+  /// Riscrive nello spartito la correzione salvata (se lo spartito è stato sostituito).
+  static Future<bool> rimetti(BuildContext context, Brano b) async {
+    if (b.correzione == null || !await (await Composizioni.istanza.file(b.correzione!)).exists()) return false;
+    if (!context.mounted) return false;
+    final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(
+      builder: (_) => EditorSchermata(id: b.correzione!, originale: b.originaleServer, brano: b, rimetti: true),
+    ));
+    return ok == true;
+  }
 
   /// Apre la correzione di uno spartito della biblioteca: riprende quella già iniziata,
   /// altrimenti importa lo spartito. Le modifiche vengono scritte nello spartito.
@@ -262,6 +275,7 @@ class _EditorSchermataState extends State<EditorSchermata> {
             if (widget.da != null) 'da': widget.da!,
             if (widget.originale != null) 'originale': widget.originale!,
             if (brano != null) 'brano': '1',
+            if (widget.rimetti) 'rimetti': '1',
             'tema': scuro ? 'scuro' : 'chiaro',
           },
           onCreata: (c) {
@@ -270,6 +284,16 @@ class _EditorSchermataState extends State<EditorSchermata> {
               handlerName: 'salva',
               callback: (a) async {
                 if (a.length >= 2) await Composizioni.istanza.salva(a[0] as String, a[1] as String);
+                return true;
+              },
+            );
+            c.addJavaScriptHandler(
+              handlerName: 'rimessa',
+              callback: (a) async {
+                if (mounted && widget.rimetti) {
+                  _salvato = true;
+                  Navigator.of(context).pop(a.isNotEmpty && a[0] == true);
+                }
                 return true;
               },
             );
