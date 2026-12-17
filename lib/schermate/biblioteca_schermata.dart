@@ -116,7 +116,7 @@ class BibliotecaSchermata extends StatelessWidget {
       );
       if (!context.mounted) return;
       if (scelta == 'rimetti') {
-        await EditorSchermata.rimetti(context, b);
+        await EditorSchermata.rimettiCorrezione(context, b);
       } else if (scelta == 'tieni') {
         await Biblioteca.istanza.tieniSpartito(b);
       } else {
@@ -371,7 +371,7 @@ class _SchedaBranoState extends State<_SchedaBrano> {
     if (scelta == 'rimuovi') await _rimuovi();
     if (scelta == 'versioni') await _versioni(copie);
     if (scelta == 'rimetti' && mounted) {
-      final ok = await EditorSchermata.rimetti(context, b);
+      final ok = await EditorSchermata.rimettiCorrezione(context, b);
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ok ? 'Correzione rimessa nello spartito.' : 'Correzione non trovata su questo dispositivo.')));
     }
     if (scelta == 'salva' || scelta == 'mostra') {

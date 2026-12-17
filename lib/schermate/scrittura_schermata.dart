@@ -213,7 +213,7 @@ class EditorSchermata extends StatefulWidget {
   State<EditorSchermata> createState() => _EditorSchermataState();
 
   /// Riscrive nello spartito la correzione salvata (se lo spartito è stato sostituito).
-  static Future<bool> rimetti(BuildContext context, Brano b) async {
+  static Future<bool> rimettiCorrezione(BuildContext context, Brano b) async {
     if (b.correzione == null || !await (await Composizioni.istanza.file(b.correzione!)).exists()) return false;
     if (!context.mounted) return false;
     final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(
