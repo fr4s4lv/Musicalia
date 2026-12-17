@@ -52,8 +52,10 @@ function aBase64(buf) {
 /** Le correzioni salvate dalle versioni precedenti ripetevano la trave su ogni nota degli accordi:
  *  Verovio ne perdeva le note. Qui si tolgono le travi dalle note «chord» prima di caricare. */
 function riparaTravi(xml) {
-  if (!xml.includes('<chord/>')) return xml;
-  return xml.replace(/<note>(?:(?!<\/note>)[\s\S])*?<chord\/>(?:(?!<\/note>)[\s\S])*?<\/note>/g, (n) => n.replace(/<beam[^>]*>[^<]*<\/beam>/g, ''));
+  const accordo = /<chord\s*\/>|<chord\s*>\s*<\/chord>/;
+  if (!accordo.test(xml)) return xml;
+  // ogni nota (con o senza attributi): se è una nota «chord», via le travi
+  return xml.replace(/<note\b[^>]*>[\s\S]*?<\/note>/g, (n) => (accordo.test(n) ? n.replace(/<beam\b[^>]*>[^<]*<\/beam>\s*/g, '') : n));
 }
 
 async function carica() {

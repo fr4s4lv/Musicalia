@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'composizioni.dart';
+import 'ripara_musicxml.dart';
 
 class Brano {
   Brano({
@@ -156,6 +157,26 @@ class Biblioteca extends ChangeNotifier {
     }
     caricata = true;
     notifyListeners();
+    _riparaTutti();
+  }
+
+  /// Una volta sola: ripara gli spartiti salvati con le versioni che scrivevano male le travi negli accordi.
+  Future<void> _riparaTutti() async {
+    try {
+      final cartella = await cartellaImportati();
+      final segno = File(p.join(cartella.path, '.riparazione-travi-1'));
+      if (await segno.exists()) return;
+      for (final b in List.of(importati)) {
+        await riparaFile(p.join(cartella.path, b.file));
+      }
+      final letture = Directory(p.join((await _cartellaDati()).path, 'letture originali'));
+      if (await letture.exists()) {
+        await for (final f in letture.list()) {
+          if (f is File) await riparaFile(f.path);
+        }
+      }
+      await segno.writeAsString(DateTime.now().toIso8601String());
+    } catch (_) {/* si riprova al prossimo avvio */}
   }
 
   Future<void> _salva() async {
@@ -249,6 +270,7 @@ class Biblioteca extends ChangeNotifier {
       nome = '${base.isEmpty ? 'Spartito' : base} ${_sigla()}$est';
     }
     await File(p.join(cartella.path, nome)).writeAsBytes(bytes);
+    await riparaFile(p.join(cartella.path, nome));
     final meta = _leggiMetadati(bytes, est);
     final b = Brano(
       file: nome,

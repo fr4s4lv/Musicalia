@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'biblioteca.dart';
 import 'composizioni.dart';
+import 'ripara_musicxml.dart';
 
 /// Una voce della cartella condivisa.
 class VoceRemota {
@@ -273,6 +274,24 @@ class Sincronia {
       final cambioL = l != null && (st == null || st['l'] != l);
       final cambioR = r != null && (st == null || st['r'] != r);
 
+      // scarica lo spartito (riparato) solo se è arrivato per intero: la cartella del servizio
+      // cloud può annunciare il file prima di averlo copiato tutto
+      Future<bool> scaricaSpartito() async {
+        final remoto = remoti[file];
+        if (remoto == null || remoto.dimensione <= 0) return false;
+        final arrivo = File(p.join(tmp.path, 'spartito-ricevuto${p.extension(file)}'));
+        if (!await c.scarica('spartiti/$file', arrivo.path)) return false;
+        final dim = await arrivo.length();
+        if (dim < remoto.dimensione) {
+          await arrivo.delete();
+          return false;
+        }
+        await riparaFile(arrivo.path);
+        await arrivo.copy(p.join(dirBrani, file));
+        await arrivo.delete();
+        return true;
+      }
+
       Future<void> invia() async {
         // prima il file (che cambia con le correzioni e le nuove letture), poi la scheda che lo annuncia;
         // il PDF originale invece non cambia
@@ -299,11 +318,7 @@ class Sincronia {
           }
         }
         // lo spartito si riscarica sempre: può essere stato corretto o riletto sull'altro dispositivo
-        final arrivo = File(p.join(tmp.path, 'spartito-ricevuto'));
-        if (await c.scarica('spartiti/$file', arrivo.path)) {
-          await arrivo.copy(p.join(dirBrani, file));
-          await arrivo.delete();
-        } else if (!await File(p.join(dirBrani, file)).exists()) {
+        if (!await scaricaSpartito() && !await File(p.join(dirBrani, file)).exists()) {
           return; // file non ancora arrivato
         }
         final o = j['originale'] as String?;
@@ -349,6 +364,17 @@ class Sincronia {
           await ricevi();
         } else if (cambioL) {
           await invia();
+        } else {
+          // la scheda non è cambiata, ma il file sì (o non si sa con quale versione si è sincronizzato):
+          // si riscarica, così una copia vecchia o incompleta non resta per sempre
+          final remoto = remoti[file];
+          final locale = File(p.join(dirBrani, file));
+          final firmaL = await locale.exists() ? '${await locale.length()}:${(await locale.lastModified()).millisecondsSinceEpoch}' : null;
+          if (remoto != null && (st?['f'] == null || st!['f'] != remoto.firma)) {
+            await scaricaSpartito();
+          } else if (firmaL != null && st?['fl'] != null && st!['fl'] != firmaL) {
+            await c.carica(locale.path, 'spartiti/$file');
+          }
         }
       } else {
         _stato.remove(k);
@@ -422,7 +448,14 @@ class Sincronia {
     final rem2 = {for (final v in await c.elenca('spartiti')) v.nome: v};
     for (final b in bib.importati) {
       if (_stato.containsKey('s:${b.file}')) {
-        _stato['s:${b.file}'] = {'l': _impronta(_infoJson(b)), 'r': rem2['${b.file}.info.json']?.firma};
+        final locale = File(p.join(dirBrani, b.file));
+        final firmaL = await locale.exists() ? '${await locale.length()}:${(await locale.lastModified()).millisecondsSinceEpoch}' : null;
+        _stato['s:${b.file}'] = {
+          'l': _impronta(_infoJson(b)),
+          'r': rem2['${b.file}.info.json']?.firma,
+          'f': rem2[b.file]?.firma,
+          'fl': firmaL,
+        };
       }
     }
     final remc2 = {for (final v in await c.elenca('composizioni')) v.nome: v};
