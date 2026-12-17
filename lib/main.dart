@@ -151,55 +151,81 @@ class _GuscioState extends State<Guscio> with WidgetsBindingObserver {
       );
     }
     final schema = Theme.of(context).colorScheme;
+    final scuro = Theme.of(context).brightness == Brightness.dark;
+    final oroBarra = scuro ? Colori.oroLuce : Colori.oroBrunito;
+    final testoBarra = scuro ? Colori.avorioTesto : Colori.inchiostro;
+    final tenueBarra = scuro ? Colori.tenueScuro : Colori.tenueBarra;
     return Scaffold(
       body: SfondoMusicalia(
         child: Row(
           children: [
-            SafeArea(
-              child: NavigationRail(
-                selectedIndex: _sezione,
-                onDestinationSelected: _vai,
-                labelType: NavigationRailLabelType.all,
-                minWidth: 112,
-                groupAlignment: -0.6,
-                selectedIconTheme: IconThemeData(size: 30, color: schema.onSecondaryContainer),
-                unselectedIconTheme: IconThemeData(size: 30, color: schema.onSurfaceVariant),
-                selectedLabelTextStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: schema.onSurface),
-                unselectedLabelTextStyle: TextStyle(fontSize: 14, color: schema.onSurfaceVariant),
-                leading: Padding(
-                  padding: const EdgeInsets.only(top: 22, bottom: 30),
-                  child: Image.asset('assets/img/chiave.png', height: 54, color: schema.primary),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: scuro
+                      ? const [Colori.noceProfondo, Colori.noceProfondo2]
+                      : const [Colori.sabbia, Colori.sabbiaScura],
                 ),
-                trailing: Expanded(
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 18),
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        const PulsanteTema(),
-                        const SizedBox(height: 6),
-                        IconButton(
-                          tooltip: 'Impostazioni',
-                          iconSize: 28,
-                          icon: const Icon(Icons.settings_outlined),
-                          onPressed: () => ImpostazioniSchermata.apri(context),
-                        ),
-                      ]),
+                border: Border(right: BorderSide(color: scuro ? Colori.noceBordo : Colori.sabbiaBordo)),
+              ),
+              child: SafeArea(
+                right: false,
+                child: Theme(
+                  data: Theme.of(context).copyWith(
+                    colorScheme: schema.copyWith(primary: oroBarra, onSurfaceVariant: tenueBarra),
+                    iconTheme: IconThemeData(color: tenueBarra, size: 30),
+                    iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(iconSize: 30, foregroundColor: tenueBarra)),
+                  ),
+                  child: NavigationRail(
+                    backgroundColor: Colors.transparent,
+                    selectedIndex: _sezione,
+                    onDestinationSelected: _vai,
+                    labelType: NavigationRailLabelType.all,
+                    minWidth: 124,
+                    groupAlignment: -0.6,
+                    indicatorColor: oroBarra.withValues(alpha: scuro ? 0.28 : 0.32),
+                    selectedIconTheme: IconThemeData(size: 36, color: testoBarra),
+                    unselectedIconTheme: IconThemeData(size: 36, color: tenueBarra),
+                    selectedLabelTextStyle: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: testoBarra),
+                    unselectedLabelTextStyle: TextStyle(fontSize: 14.5, color: tenueBarra),
+                    leading: Padding(
+                      padding: const EdgeInsets.only(top: 22, bottom: 30),
+                      child: Image.asset('assets/img/chiave.png', height: 72, color: oroBarra),
                     ),
+                    trailing: Expanded(
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 18),
+                          child: Column(mainAxisSize: MainAxisSize.min, children: [
+                            const PulsanteTema(),
+                            const SizedBox(height: 6),
+                            IconButton(
+                              tooltip: 'Impostazioni',
+                              iconSize: 30,
+                              color: tenueBarra,
+                              icon: const Icon(Icons.settings_outlined),
+                              onPressed: () => ImpostazioniSchermata.apri(context),
+                            ),
+                          ]),
+                        ),
+                      ),
+                    ),
+                    destinations: [
+                      for (final v in _voci)
+                        NavigationRailDestination(
+                          icon: Icon(v.icona),
+                          selectedIcon: Icon(v.attiva),
+                          label: Text(v.nome),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                        ),
+                    ],
                   ),
                 ),
-                destinations: [
-                  for (final v in _voci)
-                    NavigationRailDestination(
-                      icon: Icon(v.icona),
-                      selectedIcon: Icon(v.attiva),
-                      label: Text(v.nome),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                    ),
-                ],
               ),
             ),
-            VerticalDivider(width: 1, color: schema.outline),
             Expanded(child: pagina),
           ],
         ),

@@ -16,6 +16,17 @@ class Colori {
   static const noceCarta = Color(0xFF2A211B);
   static const avorioTesto = Color(0xFFEDE4D3);
   static const tenueScuro = Color(0xFFA89A88);
+
+  // barra laterale (iPad, iPhone orizzontale, Mac, Windows)
+  static const sabbia = Color(0xFFE4D4B6);
+  static const sabbiaScura = Color(0xFFD9C7A6);
+  static const sabbiaBordo = Color(0xFFC9B48E);
+  static const oroBrunito = Color(0xFF8F6428);
+  static const tenueBarra = Color(0xFF5E5044);
+  static const noceProfondo = Color(0xFF0E0A08);
+  static const noceProfondo2 = Color(0xFF130E0B);
+  static const noceBordo = Color(0xFF3A2D22);
+  static const oroLuce = Color(0xFFD4AE6E);
 }
 
 const fontTitoli = 'Cormorant';
