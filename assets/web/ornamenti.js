@@ -242,7 +242,58 @@
     return risultato;
   }
 
-  const api = { espandiAbbellimenti, leggiAbbellimenti, realizza, pedaleETremoli };
+  // ---------------------------------------------------------------- legature di valore
+  // Nei ritornelli Verovio dà alle note e alle battute ripetute un nome con «-rend2», «-rend3»…
+  // che nel disegno non esiste: per evidenziarle si torna al nome della nota disegnata.
+  function base(id) { return id ? String(id).replace(/-rend\d+$/, '') : id; }
+
+  /** Legature di valore dello spartito disegnato: ritorna
+   *  { fineDi: Map(nota d'arrivo -> nota di partenza), archiDi: Map(nota -> [id degli archi]) }. */
+  function leggiLegature(tk, radiceDom) {
+    const fineDi = new Map();
+    const archiDi = new Map();
+    const visti = new Set();
+    const dom = radiceDom || (typeof document !== 'undefined' ? document : null);
+    if (!dom) return { fineDi, archiDi };
+    dom.querySelectorAll('g.tie').forEach((g) => {
+      if (!g.id || visti.has(g.id)) return;
+      visti.add(g.id);
+      let a;
+      try { a = tk.getElementAttr(g.id) || {}; } catch (e) { return; }
+      const inizio = (a.startid || '').replace(/^#/, ''), fine = (a.endid || '').replace(/^#/, '');
+      if (!inizio || !fine) return;
+      fineDi.set(fine, inizio);
+      for (const n of [inizio, fine]) { if (!archiDi.has(n)) archiDi.set(n, []); archiDi.get(n).push(g.id); }
+    });
+    return { fineDi, archiDi };
+  }
+
+  /** La nota d'arrivo di una legatura di valore non si ribatte: allunga quella di partenza.
+   *  Le note d'arrivo restano nell'elenco con «muta: true» (si evidenziano ma non suonano)
+   *  e «radice» = la nota che suona davvero. Va chiamata prima degli abbellimenti. */
+  function unisciLegature(eventi, fineDi) {
+    if (!fineDi || !fineDi.size) return eventi;
+    const ordinati = eventi.slice().sort((a, b) => a.t - b.t);
+    const ultimo = new Map(); // nota disegnata -> ultimo evento (nella ripetizione in corso)
+    for (const e of ordinati) {
+      const b = base(e.id);
+      const da = fineDi.get(b);
+      if (da != null) {
+        const prima = ultimo.get(da);
+        const radice = prima && (prima.radice || prima);
+        if (radice && radice.p === e.p && Math.abs(radice.t + radice.d - e.t) < 60) {
+          if (radice.dVista == null) radice.dVista = radice.d; // evidenziata solo per il suo valore
+          radice.d = e.t + e.d - radice.t;
+          e.muta = true;
+          e.radice = radice;
+        }
+      }
+      ultimo.set(b, e);
+    }
+    return ordinati;
+  }
+
+  const api = { espandiAbbellimenti, leggiAbbellimenti, realizza, pedaleETremoli, base, leggiLegature, unisciLegature };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else radice.Ornamenti = api;
 })(typeof window !== 'undefined' ? window : globalThis);

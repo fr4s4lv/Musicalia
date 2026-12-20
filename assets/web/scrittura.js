@@ -148,6 +148,7 @@ function opzioniSchermo() {
     scale: S.scala, pageWidth: Math.round(larghezza * 100 / S.scala), pageHeight: 60000, adjustPageHeight: true,
     breaks: 'auto', footer: 'none', header: 'auto', pageMarginTop: 30, pageMarginBottom: 30,
     pageMarginLeft: 30, pageMarginRight: 30, spacingSystem: 16, font: 'Leipzig',
+    slurMidpointThickness: 0.95, slurEndpointThickness: 0.15, tieMidpointThickness: 0.85, tieEndpointThickness: 0.15,
   };
 }
 function meiCorrente() {
@@ -1339,13 +1340,17 @@ async function avviaEsecuzione() {
     visti.add(id);
     const x = tk.getMIDIValuesForElement(id);
     if (!x || !(x.pitch > 0)) continue;
-    eventi.push({ t: x.time, d: x.duration, p: x.pitch, id, v: vel.get(id) ?? 0.68 });
+    eventi.push({ t: x.time, d: x.duration, p: x.pitch, id, v: vel.get(Ornamenti.base(id)) ?? 0.68 });
   }
   eventi.sort((a, b) => a.t - b.t);
+  // legature di valore: la nota d'arrivo allunga quella di partenza invece di ribatterla
+  const leg = Ornamenti.leggiLegature(tk, $('spartito'));
+  const uniti = Ornamenti.unisciLegature(eventi, leg.fineDi);
+  const suonati = uniti.filter((e) => !e.muta), legati = uniti.filter((e) => e.muta);
   // (la funzione può restituire lo stesso elenco: si copia prima di svuotarlo)
-  const abbelliti = Ornamenti.pedaleETremoli(tk, Ornamenti.espandiAbbellimenti(tk, eventi).slice(), tm);
+  const abbelliti = Ornamenti.pedaleETremoli(tk, Ornamenti.espandiAbbellimenti(tk, suonati).slice(), tm);
   eventi.length = 0;
-  eventi.push(...abbelliti);
+  eventi.push(...abbelliti.concat(legati).sort((a, b) => a.t - b.t));
   const idBattuta = S.comp.battute[S.cursore.b].id;
   let inizio = (tm.find((v) => v.measureOn === idBattuta) || { tstamp: 0 }).tstamp;
   // se è selezionata una nota si parte proprio da quella
@@ -1358,7 +1363,7 @@ async function avviaEsecuzione() {
   const t0 = motore.ctx.currentTime + 0.1;
   let k = eventi.findIndex((e) => e.t >= inizio - 1);
   if (k < 0) k = eventi.length;
-  const esec = { attive: new Set() };
+  const esec = { attive: new Set(), ripresi: new Set() };
   S.esec = esec;
   const ora = () => inizio + (motore.ctx.currentTime - t0) * 1000;
   // finestra nascosta o schermo spento: si programma tutto il resto (i timer vengono rallentati)
@@ -1367,6 +1372,12 @@ async function avviaEsecuzione() {
     const fin = ora() + (document.hidden ? 20 * 60 * 1000 : 400);
     while (k < eventi.length && eventi[k].t < fin) {
       const e = eventi[k++];
+      if (e.muta) {
+        // si parte a metà di una nota legata: se ne fa sentire il resto, una volta sola
+        const r = e.radice;
+        if (r && r.t < inizio - 1 && !esec.ripresi.has(r)) { esec.ripresi.add(r); motore.nota(st.suono, e.p, t0 + (e.t - inizio) / 1000, (r.t + r.d - e.t) / 1000, r.v); }
+        continue;
+      }
       motore.nota(st.suono, e.p, t0 + (e.t - inizio) / 1000, e.d / 1000, e.v);
     }
     if (ora() > durata + 500) fermaEsecuzione();
@@ -1378,13 +1389,21 @@ async function avviaEsecuzione() {
     if (S.esec !== esec) return;
     const t = ora();
     const nuove = new Set();
-    for (const e of eventi) { if (e.t > t) break; if (e.t + e.d > t) nuove.add(e.id); }
+    // (nei ritornelli si evidenziano le note disegnate, con gli archi delle legature di valore)
+    for (const e of eventi) {
+      if (e.t > t) break;
+      if (e.t + (e.muta ? e.d : (e.dVista ?? e.d)) > t) {
+        const b = Ornamenti.base(e.id);
+        nuove.add(b);
+        (leg.archiDi.get(b) || []).forEach((a) => nuove.add(a));
+      }
+    }
     esec.attive.forEach((id) => { if (!nuove.has(id)) { const el = document.getElementById(id); if (el) el.classList.remove('attiva'); } });
     nuove.forEach((id) => { const el = document.getElementById(id); if (el) el.classList.add('attiva'); });
     esec.attive = nuove;
     // battuta in esecuzione: evidenziata e tenuta in vista
     let battuta = null;
-    for (const x of tm) { if (x.tstamp > t) break; if (x.measureOn) battuta = x.measureOn; }
+    for (const x of tm) { if (x.tstamp > t) break; if (x.measureOn) battuta = Ornamenti.base(x.measureOn); }
     if (battuta && battuta !== esec.battuta) { esec.battuta = battuta; luceBattuta(battuta, true); }
     requestAnimationFrame(anima);
   };

@@ -64,6 +64,9 @@ button, select, input { font: inherit; color: inherit; }
 .pagina g.attiva, .pagina g.attiva * { fill: var(--porpora) !important; stroke: var(--porpora); }
 .pagina g.attiva { filter: drop-shadow(0 0 2.5px var(--porpora)) drop-shadow(0 0 5px rgba(160, 40, 90, 0.45)); }
 .pagina g.muta { opacity: 0.28; }
+/* legature di valore (stessa nota, non si ribatte) in oro; quelle di frase restano del colore del testo */
+.pagina g.tie, .pagina g.tie * { fill: var(--oro); stroke: var(--oro); }
+.pagina g.tie.attiva, .pagina g.tie.attiva * { fill: var(--porpora) !important; stroke: var(--porpora); }
 .cursore {
   position: absolute; width: 0; border-left: 2px solid var(--oro);
   box-shadow: 0 0 12px var(--oro-chiaro);

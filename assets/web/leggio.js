@@ -91,6 +91,9 @@ function disegna() {
     header: 'auto',
     font: 'Leipzig',
     spacingSystem: 14,
+    // archi più marcati: le legature si distinguono meglio
+    slurMidpointThickness: 0.95, slurEndpointThickness: 0.15,
+    tieMidpointThickness: 0.85, tieEndpointThickness: 0.15,
   });
   tk.redoLayout();
   const cont = $('spartito');
@@ -131,11 +134,17 @@ function preparaEsecuzione() {
       visti.add(id);
       const v = tk.getMIDIValuesForElement(id);
       if (!v || v.pitch == null || v.pitch <= 0) continue;
-      eventi.push({ t: v.time, d: v.duration, p: v.pitch, id, staff: stato.staffDi.get(id) ?? 0 });
+      eventi.push({ t: v.time, d: v.duration, p: v.pitch, id, staff: stato.staffDi.get(Ornamenti.base(id)) ?? 0 });
     }
   }
   eventi.sort((a, b) => a.t - b.t);
-  stato.eventi = window.Ornamenti ? Ornamenti.pedaleETremoli(tk, Ornamenti.espandiAbbellimenti(tk, eventi).slice(), stato.timemap) : eventi;
+  // legature di valore: la nota d'arrivo allunga quella di partenza invece di ribatterla
+  const leg = Ornamenti.leggiLegature(tk, $('spartito'));
+  stato.archiDi = leg.archiDi;
+  const uniti = Ornamenti.unisciLegature(eventi, leg.fineDi);
+  const suonati = uniti.filter((e) => !e.muta), legati = uniti.filter((e) => e.muta);
+  const abbelliti = Ornamenti.pedaleETremoli(tk, Ornamenti.espandiAbbellimenti(tk, suonati).slice(), stato.timemap);
+  stato.eventi = abbelliti.concat(legati).sort((a, b) => a.t - b.t);
   stato.durata = stato.eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);
   // battiti del metronomo (a semiminime)
   const tm = stato.timemap;
@@ -180,6 +189,7 @@ function avvia(da) {
   stato.prossimoBattito = stato.battiti.findIndex((b) => b.t >= da - 1);
   if (stato.prossimoBattito < 0) stato.prossimoBattito = stato.battiti.length;
   stato.indiceTm = 0;
+  stato.ripresi = new Set();
   stato.inEsecuzione = true;
   pianifica();
   stato.timer = setInterval(pianifica, 40);
@@ -217,6 +227,15 @@ function pianifica() {
     const e = ev[stato.prossimo++];
     if (!suonaStaff(e.staff)) continue;
     const quando = stato.t0 + (e.t - stato.da) / 1000 / stato.fattore;
+    if (e.muta) {
+      // si riparte a metà di una nota legata: si fa sentire il resto, una volta sola
+      const r = e.radice;
+      if (r && r.t < stato.da - 1 && !stato.ripresi.has(r)) {
+        stato.ripresi.add(r);
+        motore.nota(stato.suono, e.p, quando, (r.t + r.d - e.t) / 1000 / stato.fattore, 0.72);
+      }
+      continue;
+    }
     motore.nota(stato.suono, e.p, quando, e.d / 1000 / stato.fattore, 0.72);
   }
   if (stato.metronomo) {
@@ -244,10 +263,16 @@ function anima() {
   if (!stato.inEsecuzione) return;
   const ora = adesso();
   // note attive in questo istante
+  // (nei ritornelli si evidenziano le note disegnate; con loro gli archi delle legature di valore)
   const nuove = new Set();
   for (const e of stato.eventi) {
     if (e.t > ora) break;
-    if (e.t + e.d > ora && suonaStaff(e.staff)) nuove.add(e.id);
+    if (e.t + (e.muta ? e.d : (e.dVista ?? e.d)) > ora && suonaStaff(e.staff)) {
+      const b = Ornamenti.base(e.id);
+      nuove.add(b);
+      const archi = stato.archiDi && stato.archiDi.get(b);
+      if (archi) archi.forEach((a) => nuove.add(a));
+    }
   }
   stato.attive.forEach((id) => { if (!nuove.has(id)) { const el = document.getElementById(id); if (el) el.classList.remove('attiva'); } });
   nuove.forEach((id) => { if (!stato.attive.has(id)) { const el = document.getElementById(id); if (el) el.classList.add('attiva'); } });
@@ -256,7 +281,7 @@ function anima() {
   let battuta = null;
   for (const x of stato.timemap) {
     if (x.tstamp > ora) break;
-    if (x.measureOn) battuta = x.measureOn;
+    if (x.measureOn) battuta = Ornamenti.base(x.measureOn);
   }
   if (battuta && battuta !== stato.battutaAttiva) evidenziaBattuta(battuta);
   aggiornaPosizione(ora);
