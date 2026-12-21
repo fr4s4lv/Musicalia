@@ -794,6 +794,2372 @@
    "suono": "pad_2_warm",
    "min": 36,
    "max": 96
+  },
+  {
+   "id": "rullante",
+   "nome": "Tamburo rullante",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a bacchette",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Rullante",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Colpo al centro",
+       "s": 294
+      },
+      {
+       "zona": "bordo",
+       "nome": "Colpo leggero",
+       "s": 293
+      },
+      {
+       "zona": "cerchio",
+       "nome": "Sul cerchio (side stick)",
+       "s": 296
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Senza cordiera",
+       "s": 292
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo",
+       "s": 295
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tamburo-militare",
+   "nome": "Tamburo militare",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a bacchette",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Tamburo",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Colpo",
+       "s": 299
+      },
+      {
+       "zona": "bordo",
+       "nome": "Colpo leggero",
+       "s": 297
+      },
+      {
+       "zona": "cerchio",
+       "nome": "Sul cerchio",
+       "s": 300
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo",
+       "s": 298,
+       "rullo": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grancassa",
+   "nome": "Grancassa",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a bacchette",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Grancassa",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Colpo forte",
+       "s": 268
+      },
+      {
+       "zona": "bordo",
+       "nome": "Colpo piano",
+       "s": 267
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo (tuono)",
+       "s": 266,
+       "rullo": true
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Grancassa da concerto (soffice)",
+       "s": 136
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "batteria",
+   "nome": "Batteria",
+   "classe": "membranofoni",
+   "famiglia": "Batteria",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "batteria": true,
+   "pezzi": [
+    {
+     "nome": "Crash",
+     "forma": "piatto",
+     "x": 150,
+     "y": 70,
+     "r": 58,
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Crash",
+       "s": 49
+      },
+      {
+       "zona": "bordo",
+       "nome": "Crash",
+       "s": 49
+      },
+      {
+       "zona": "campana",
+       "nome": "Crash",
+       "s": 49
+      }
+     ]
+    },
+    {
+     "nome": "Ride",
+     "forma": "piatto",
+     "x": 470,
+     "y": 78,
+     "r": 64,
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Ride",
+       "s": 51
+      },
+      {
+       "zona": "campana",
+       "nome": "Campana del ride",
+       "s": 53
+      },
+      {
+       "zona": "bordo",
+       "nome": "Ride",
+       "s": 59
+      }
+     ]
+    },
+    {
+     "nome": "Charleston",
+     "forma": "piatto",
+     "x": 58,
+     "y": 188,
+     "r": 46,
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Chiuso",
+       "s": 42
+      },
+      {
+       "zona": "bordo",
+       "nome": "Aperto",
+       "s": 46
+      },
+      {
+       "zona": "campana",
+       "nome": "Chiuso",
+       "s": 42
+      }
+     ]
+    },
+    {
+     "nome": "Tom alto",
+     "forma": "pelle",
+     "x": 250,
+     "y": 110,
+     "r": 38,
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Tom alto",
+       "s": 50
+      },
+      {
+       "zona": "bordo",
+       "nome": "Tom alto",
+       "s": 48
+      }
+     ]
+    },
+    {
+     "nome": "Tom medio",
+     "forma": "pelle",
+     "x": 345,
+     "y": 110,
+     "r": 42,
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Tom medio",
+       "s": 47
+      },
+      {
+       "zona": "bordo",
+       "nome": "Tom medio",
+       "s": 45
+      }
+     ]
+    },
+    {
+     "nome": "Rullante",
+     "forma": "pelle",
+     "x": 165,
+     "y": 210,
+     "r": 50,
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Rullante",
+       "s": 38
+      },
+      {
+       "zona": "bordo",
+       "nome": "Rullante",
+       "s": 40
+      },
+      {
+       "zona": "cerchio",
+       "nome": "Side stick",
+       "s": 37
+      }
+     ]
+    },
+    {
+     "nome": "Timpano",
+     "forma": "pelle",
+     "x": 455,
+     "y": 225,
+     "r": 58,
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Tom basso",
+       "s": 43
+      },
+      {
+       "zona": "bordo",
+       "nome": "Tom basso",
+       "s": 41
+      }
+     ]
+    },
+    {
+     "nome": "Cassa",
+     "forma": "pelle",
+     "x": 305,
+     "y": 250,
+     "r": 72,
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Cassa",
+       "s": 36
+      },
+      {
+       "zona": "bordo",
+       "nome": "Cassa",
+       "s": 35
+      }
+     ]
+    },
+    {
+     "nome": "Pedale del charleston",
+     "forma": "oggetto",
+     "x": 58,
+     "y": 282,
+     "r": 26,
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Pedale",
+       "s": 44
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 100,
+    "battiti": 16,
+    "colpi": [
+     [
+      0,
+      7,
+      0
+     ],
+     [
+      0,
+      2,
+      0
+     ],
+     [
+      1,
+      2,
+      0
+     ],
+     [
+      2,
+      5,
+      0
+     ],
+     [
+      2,
+      2,
+      0
+     ],
+     [
+      3,
+      2,
+      0
+     ],
+     [
+      4,
+      7,
+      0
+     ],
+     [
+      4,
+      2,
+      0
+     ],
+     [
+      5,
+      7,
+      0
+     ],
+     [
+      5,
+      2,
+      0
+     ],
+     [
+      6,
+      5,
+      0
+     ],
+     [
+      6,
+      2,
+      0
+     ],
+     [
+      7,
+      2,
+      1
+     ],
+     [
+      8,
+      7,
+      0
+     ],
+     [
+      8,
+      2,
+      0
+     ],
+     [
+      9,
+      2,
+      0
+     ],
+     [
+      10,
+      5,
+      0
+     ],
+     [
+      10,
+      2,
+      0
+     ],
+     [
+      11,
+      2,
+      0
+     ],
+     [
+      12,
+      7,
+      0
+     ],
+     [
+      12,
+      2,
+      0
+     ],
+     [
+      13,
+      3,
+      0
+     ],
+     [
+      13.5,
+      3,
+      0
+     ],
+     [
+      14,
+      4,
+      0
+     ],
+     [
+      14.5,
+      4,
+      0
+     ],
+     [
+      15,
+      6,
+      0
+     ],
+     [
+      15.5,
+      6,
+      0
+     ],
+     [
+      16,
+      0,
+      0
+     ],
+     [
+      16,
+      7,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "timbales",
+   "nome": "Timbales",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi latinoamericani",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Timbal alto",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Timbal alto",
+       "s": 65
+      }
+     ]
+    },
+    {
+     "nome": "Timbal basso",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Timbal basso",
+       "s": 66
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bonghi",
+   "nome": "Bonghi",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi latinoamericani",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Macho (acuto)",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Aperto",
+       "s": 269
+      },
+      {
+       "zona": "bordo",
+       "nome": "Smorzato",
+       "s": 270
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo",
+       "s": 271
+      }
+     ]
+    },
+    {
+     "nome": "Hembra (grave)",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Aperto",
+       "s": 272
+      },
+      {
+       "zona": "bordo",
+       "nome": "Smorzato",
+       "s": 273
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo",
+       "s": 274
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "congas",
+   "nome": "Congas",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi latinoamericani",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Quinto",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "bordo",
+       "nome": "Aperto",
+       "s": 278
+      },
+      {
+       "zona": "centro",
+       "nome": "Slap",
+       "s": 277
+      }
+     ]
+    },
+    {
+     "nome": "Conga",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "bordo",
+       "nome": "Aperto",
+       "s": 276
+      },
+      {
+       "zona": "centro",
+       "nome": "Slap",
+       "s": 275
+      }
+     ]
+    },
+    {
+     "nome": "Tumba",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "bordo",
+       "nome": "Aperto",
+       "s": 280
+      },
+      {
+       "zona": "centro",
+       "nome": "Slap",
+       "s": 279
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "surdo",
+   "nome": "Surdo",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi latinoamericani",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Surdo",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Aperto",
+       "s": 87
+      },
+      {
+       "zona": "bordo",
+       "nome": "Smorzato",
+       "s": 86
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuica",
+   "nome": "Cuíca",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a frizione",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Cuíca",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Acuta",
+       "s": 78
+      },
+      {
+       "zona": "bordo",
+       "nome": "Grave (aperta)",
+       "s": 79
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "putipu",
+   "nome": "Putipù",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a frizione",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Putipù",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "tamburello",
+   "nome": "Tamburello",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a cornice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Tamburello",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Colpo",
+       "s": 255
+      },
+      {
+       "zona": "bordo",
+       "nome": "Colpo leggero",
+       "s": 254
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Scuotere",
+       "s": 257
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo (col pollice)",
+       "s": 256
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tamburo-a-cornice",
+   "nome": "Tamburo a cornice",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a cornice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Grande",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Colpo",
+       "s": 288
+      },
+      {
+       "zona": "bordo",
+       "nome": "Smorzato",
+       "s": 287
+      },
+      {
+       "zona": "cerchio",
+       "nome": "Con la mano",
+       "s": 286
+      }
+     ]
+    },
+    {
+     "nome": "Piccolo",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Colpo",
+       "s": 291
+      },
+      {
+       "zona": "bordo",
+       "nome": "Smorzato",
+       "s": 290
+      },
+      {
+       "zona": "cerchio",
+       "nome": "Con la mano",
+       "s": 289
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tamburello-salentino",
+   "nome": "Tamburello salentino",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a cornice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Tamburello",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "bodhran",
+   "nome": "Bodhrán",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a cornice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Bodhrán",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "daf",
+   "nome": "Daf",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a cornice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Daf",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "riq",
+   "nome": "Riq",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a cornice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Riq",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "pandeiro",
+   "nome": "Pandeiro",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a cornice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Pandeiro",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "darbuka",
+   "nome": "Darbuka",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a calice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Darbuka",
+     "forma": "pelle",
+     "colpi": [
+      {
+       "zona": "centro",
+       "nome": "Dum (grave)",
+       "s": 281
+      },
+      {
+       "zona": "bordo",
+       "nome": "Tek (secco)",
+       "s": 283
+      },
+      {
+       "zona": "cerchio",
+       "nome": "Ka (sul bordo)",
+       "s": 284
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Colpo smorzato",
+       "s": 282
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Schiocco",
+       "s": 285
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 100,
+    "battiti": 4,
+    "colpi": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1.5,
+      0,
+      2
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      1
+     ],
+     [
+      3.5,
+      0,
+      1
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "djembe",
+   "nome": "Djembe",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi a calice",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Djembe",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "tabla",
+   "nome": "Tabla",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi del mondo",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Dayan",
+     "forma": "pelle",
+     "colpi": []
+    },
+    {
+     "nome": "Bayan",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "mridangam",
+   "nome": "Mridangam",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi del mondo",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Mridangam",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "talking-drum",
+   "nome": "Tamburo parlante",
+   "classe": "membranofoni",
+   "famiglia": "Tamburi del mondo",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Tamburo",
+     "forma": "pelle",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "ocean-drum",
+   "nome": "Ocean drum",
+   "classe": "membranofoni",
+   "famiglia": "Effetti",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Ocean drum",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Onda lenta",
+       "s": 264
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Onda ampia",
+       "s": 265
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piatti-a-due",
+   "nome": "Piatti a due",
+   "classe": "idiofoni",
+   "famiglia": "Piatti e gong",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Piatti",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Colpo forte",
+       "s": 214
+      },
+      {
+       "zona": "bordo",
+       "nome": "Colpo piano",
+       "s": 215
+      },
+      {
+       "zona": "campana",
+       "nome": "Colpo secco (smorzato)",
+       "s": 216
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piatto-sospeso",
+   "nome": "Piatto sospeso",
+   "classe": "idiofoni",
+   "famiglia": "Piatti e gong",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Piatto",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Con il battente",
+       "s": 252
+      },
+      {
+       "zona": "campana",
+       "nome": "Sulla campana",
+       "s": 251
+      },
+      {
+       "zona": "bordo",
+       "nome": "Con la bacchetta",
+       "s": 253
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo in crescendo",
+       "s": 250
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Con l'archetto",
+       "s": 249
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piatti-batteria",
+   "nome": "Piatti della batteria",
+   "classe": "idiofoni",
+   "famiglia": "Piatti e gong",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Crash",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Crash",
+       "s": 49
+      },
+      {
+       "zona": "bordo",
+       "nome": "Crash",
+       "s": 57
+      }
+     ]
+    },
+    {
+     "nome": "Ride",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Ride",
+       "s": 51
+      },
+      {
+       "zona": "campana",
+       "nome": "Campana",
+       "s": 53
+      },
+      {
+       "zona": "bordo",
+       "nome": "Ride",
+       "s": 59
+      }
+     ]
+    },
+    {
+     "nome": "Splash",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Splash",
+       "s": 55
+      }
+     ]
+    },
+    {
+     "nome": "China",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "China",
+       "s": 52
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charleston",
+   "nome": "Charleston",
+   "classe": "idiofoni",
+   "famiglia": "Piatti e gong",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Charleston",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Chiuso",
+       "s": 42
+      },
+      {
+       "zona": "bordo",
+       "nome": "Aperto",
+       "s": 46
+      },
+      {
+       "zona": "campana",
+       "nome": "Chiuso",
+       "s": 42
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Con il pedale",
+       "s": 44
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 110,
+    "battiti": 4,
+    "colpi": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1.5,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      3
+     ],
+     [
+      2.5,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0
+     ],
+     [
+      3.5,
+      0,
+      1
+     ],
+     [
+      4,
+      0,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tam-tam",
+   "nome": "Tam-tam",
+   "classe": "idiofoni",
+   "famiglia": "Piatti e gong",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Tam-tam",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Colpo forte",
+       "s": 226
+      },
+      {
+       "zona": "bordo",
+       "nome": "Colpo piano",
+       "s": 228
+      },
+      {
+       "zona": "campana",
+       "nome": "Colpo fortissimo",
+       "s": 227
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Strisciato",
+       "s": 229
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crotali",
+   "nome": "Cimbalini",
+   "classe": "idiofoni",
+   "famiglia": "Piatti e gong",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Cimbalini",
+     "forma": "piatto",
+     "colpi": [
+      {
+       "zona": "corpo",
+       "nome": "Colpo",
+       "s": 222
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "triangolo",
+   "nome": "Triangolo",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Triangolo",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Colpo",
+       "s": 260
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Colpo leggero",
+       "s": 259
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Smorzato",
+       "s": 258
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Trillo",
+       "s": 261
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "campanaccio",
+   "nome": "Campanaccio",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Campanaccio",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Aperto",
+       "s": 220
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Smorzato",
+       "s": 219
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Campanaccio grande",
+       "s": 221
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 110,
+    "battiti": 4,
+    "colpi": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1.5,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      2.5,
+      0,
+      1
+     ],
+     [
+      3,
+      0,
+      1
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "agogo",
+   "nome": "Agogô",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Agogô",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Campana acuta",
+       "s": 200
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Campana grave",
+       "s": 201
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 105,
+    "battiti": 4,
+    "colpi": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1.5,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      1
+     ],
+     [
+      2.5,
+      0,
+      1
+     ],
+     [
+      3,
+      0,
+      0
+     ],
+     [
+      3.5,
+      0,
+      1
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sonagli",
+   "nome": "Sonagli",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Sonagli",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Scossa",
+       "s": 246
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Colpo",
+       "s": 245
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "albero-di-campane",
+   "nome": "Albero di campane",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Albero di campane",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Glissando",
+       "s": 206
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Glissando lento",
+       "s": 205
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mark-tree",
+   "nome": "Campanelli a vento",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Campanelli",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Verso gli acuti",
+       "s": 234
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Verso i gravi",
+       "s": 235
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Sfiorati",
+       "s": 236
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incudine",
+   "nome": "Incudine",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Incudine",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Colpo forte",
+       "s": 203
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Colpo piano",
+       "s": 202
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Altro punto",
+       "s": 204
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "freno",
+   "nome": "Tamburo di freno",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Tamburo di freno",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Con il martello",
+       "s": 207
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Con il battente di lana",
+       "s": 208
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flexatone",
+   "nome": "Flexatone",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni metalliche",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Flexatone",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Scossa",
+       "s": 223
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Glissando lungo",
+       "s": 225
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Veloce",
+       "s": 224
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "legnetti",
+   "nome": "Legnetti (claves)",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Legnetti",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Colpo",
+       "s": 217
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Colpo forte",
+       "s": 218
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 100,
+    "battiti": 8,
+    "colpi": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      1.5,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0
+     ],
+     [
+      5,
+      0,
+      0
+     ],
+     [
+      6,
+      0,
+      0
+     ],
+     [
+      8,
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wood-block",
+   "nome": "Wood-block",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Wood-block",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Acuto",
+       "s": 76
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Grave",
+       "s": 77
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Colpo secco",
+       "s": 263
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temple-blocks",
+   "nome": "Temple blocks",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Temple blocks",
+     "forma": "oggetto",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "nacchere",
+   "nome": "Nacchere",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Nacchere",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Colpo",
+       "s": 85
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo",
+       "s": 85,
+       "rullo": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frusta",
+   "nome": "Frusta",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Frusta",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Schiocco",
+       "s": 244
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Schiocco leggero",
+       "s": 243
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "raganella",
+   "nome": "Raganella",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Raganella",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Giro lento",
+       "s": 238
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Giro veloce",
+       "s": 237
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tamburo-a-fessura",
+   "nome": "Tamburo a fessura",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Tamburo a fessura",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Labbro acuto",
+       "s": 247
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Labbro grave",
+       "s": 248
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cajon",
+   "nome": "Cajón",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Cajón",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Bassa (al centro)",
+       "s": 211
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Slap (in alto)",
+       "s": 213
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Colpo leggero",
+       "s": 212
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 95,
+    "battiti": 4,
+    "colpi": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1.5,
+      0,
+      2
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      2.5,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      1
+     ],
+     [
+      3.75,
+      0,
+      2
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "triccheballacche",
+   "nome": "Triccheballacche",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni in legno",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Triccheballacche",
+     "forma": "oggetto",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "maracas",
+   "nome": "Maracas",
+   "classe": "idiofoni",
+   "famiglia": "Sonagli e raschiatori",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Maracas",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Colpo",
+       "s": 70
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Scossa (shaker)",
+       "s": 239
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 110,
+    "battiti": 4,
+    "colpi": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1.5,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      2.5,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0
+     ],
+     [
+      3.5,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "shaker",
+   "nome": "Shaker",
+   "classe": "idiofoni",
+   "famiglia": "Sonagli e raschiatori",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Shaker",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Avanti",
+       "s": 240
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Indietro",
+       "s": 241
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rullo",
+       "s": 242
+      }
+     ]
+    }
+   ],
+   "ritmo": {
+    "bpm": 110,
+    "battiti": 4,
+    "colpi": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1.5,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      2.5,
+      0,
+      1
+     ],
+     [
+      3,
+      0,
+      0
+     ],
+     [
+      3.5,
+      0,
+      1
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cabasa",
+   "nome": "Cabasa",
+   "classe": "idiofoni",
+   "famiglia": "Sonagli e raschiatori",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Cabasa",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Colpo",
+       "s": 209
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Rotazione",
+       "s": 210
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guiro",
+   "nome": "Güiro",
+   "classe": "idiofoni",
+   "famiglia": "Sonagli e raschiatori",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Güiro",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Raschiata lunga",
+       "s": 233
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Raschiata media",
+       "s": 232
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Raschiata veloce",
+       "s": 230
+      },
+      {
+       "zona": "pulsante",
+       "nome": "Colpo",
+       "s": 231
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vibraslap",
+   "nome": "Vibraslap",
+   "classe": "idiofoni",
+   "famiglia": "Sonagli e raschiatori",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "pezzi": [
+    {
+     "nome": "Vibraslap",
+     "forma": "oggetto",
+     "colpi": [
+      {
+       "zona": "pulsante",
+       "nome": "Colpo",
+       "s": 262
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "udu",
+   "nome": "Udu",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni del mondo",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Udu",
+     "forma": "oggetto",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "scacciapensieri",
+   "nome": "Scacciapensieri",
+   "classe": "idiofoni",
+   "famiglia": "Percussioni del mondo",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Scacciapensieri",
+     "forma": "oggetto",
+     "colpi": []
+    }
+   ]
+  },
+  {
+   "id": "eolifono",
+   "nome": "Eolifono",
+   "classe": "idiofoni",
+   "famiglia": "Effetti",
+   "suono": "percussioni",
+   "min": 0,
+   "max": 0,
+   "percussione": true,
+   "senzaSuono": true,
+   "pezzi": [
+    {
+     "nome": "Eolifono",
+     "forma": "oggetto",
+     "colpi": []
+    }
+   ]
   }
  ]
 }

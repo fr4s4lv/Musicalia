@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+<path d="M 40 210 L 40 250 A 160 100 0 0 0 360 250 L 360 210" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="200.0" cy="210.0" rx="160.0" ry="100.0" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<ellipse cx="200.0" cy="210.0" rx="154.0" ry="96.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<rect x="35.5" y="250.9" width="20.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="45.5" cy="255.9" rx="7.6" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="76.9" y="295.7" width="20.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="86.9" cy="300.7" rx="7.6" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="148.6" y="321.6" width="20.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="158.6" cy="326.6" rx="7.6" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="231.4" y="321.6" width="20.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="241.4" cy="326.6" rx="7.6" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="303.1" y="295.7" width="20.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="313.1" cy="300.7" rx="7.6" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="344.5" y="250.9" width="20.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="354.5" cy="255.9" rx="7.6" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<line x1="200.0" y1="210.0" x2="200.0" y2="60.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="210.0" r="2.6" fill="#A8793A"/>
+<circle cx="200.0" cy="60.0" r="11" fill="#A8793A"/>
+<text x="200.0" y="64.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<line x1="40.0" y1="230.0" x2="20.0" y2="310.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="40.0" cy="230.0" r="2.6" fill="#A8793A"/>
+<circle cx="20.0" cy="310.0" r="11" fill="#A8793A"/>
+<text x="20.0" y="314.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<line x1="45.5" y1="255.9" x2="40.0" y2="400.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="45.5" cy="255.9" r="2.6" fill="#A8793A"/>
+<circle cx="40.0" cy="400.0" r="11" fill="#A8793A"/>
+<text x="40.0" y="404.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+</svg>

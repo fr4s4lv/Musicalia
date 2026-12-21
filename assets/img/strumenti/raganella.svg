@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+<circle cx="200.0" cy="300.0" r="50.0" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/>
+<path d="M 250.0 300.0 L 263.53975269464746 307.6615812664908 L 246.05304970014424 319.47091711543254" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 243.30127018922195 325.0 L 251.1962493505 338.40500035726376 L 230.147652404356 339.8888337070179" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 225.0 343.30127018922195 L 225.1347523373837 358.85783061699084 L 206.16421599312633 349.61856951978854" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 200.0 350.0 L 192.33841873350917 363.53975269464746 L 180.5290828845675 346.05304970014424" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 175.0 343.30127018922195 L 161.59499964273627 351.1962493505 L 160.1111662929821 330.147652404356" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 156.69872981077805 325.0 L 141.14216938300916 325.1347523373837 L 150.3814304802115 306.16421599312633" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 150.0 300.0 L 136.46024730535257 292.3384187335092 L 153.94695029985573 280.5290828845675" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 156.69872981077808 275.0 L 148.8037506495 261.59499964273624 L 169.85234759564403 260.11116629298203" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 174.99999999999997 256.6987298107781 L 174.86524766261627 241.14216938300916 L 193.83578400687367 250.3814304802115" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 200.0 250.0 L 207.66158126649083 236.46024730535257 L 219.47091711543254 253.94695029985576" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 225.0 256.69872981077805 L 238.40500035726376 248.8037506495 L 239.88883370701794 269.852347595644" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 243.30127018922192 275.0 L 258.85783061699084 274.8652476626163 L 249.6185695197885 293.83578400687367" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80.0" y="200.0" width="240.0" height="40.0" rx="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.4"/>
+<path d="M 300 240 L 250 286" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="200.0" y1="350.0" x2="200.0" y2="470.0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+<line x1="200.0" y1="300.0" x2="60.0" y2="360.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="300.0" r="2.6" fill="#A8793A"/>
+<circle cx="60.0" cy="360.0" r="11" fill="#A8793A"/>
+<text x="60.0" y="364.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<line x1="270.0" y1="270.0" x2="360.0" y2="330.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="270.0" cy="270.0" r="2.6" fill="#A8793A"/>
+<circle cx="360.0" cy="330.0" r="11" fill="#A8793A"/>
+<text x="360.0" y="334.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<line x1="150.0" y1="220.0" x2="100.0" y2="140.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="150.0" cy="220.0" r="2.6" fill="#A8793A"/>
+<circle cx="100.0" cy="140.0" r="11" fill="#A8793A"/>
+<text x="100.0" y="144.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<line x1="200.0" y1="440.0" x2="300.0" y2="470.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="440.0" r="2.6" fill="#A8793A"/>
+<circle cx="300.0" cy="470.0" r="11" fill="#A8793A"/>
+<text x="300.0" y="474.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+</svg>

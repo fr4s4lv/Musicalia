@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+<path d="M 35 230 L 35 260 A 165 110 0 0 0 365 260 L 365 230" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="200.0" cy="230.0" rx="165.0" ry="110.0" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<ellipse cx="200.0" cy="230.0" rx="159.0" ry="106.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<circle cx="175.7" cy="261.3" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="178.0" cy="210.3" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="117.5" cy="217.8" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="293.2" cy="252.8" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="289.6" cy="243.8" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="238.2" cy="241.5" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="86.7" cy="267.4" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="247.1" cy="259.8" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="105.1" cy="167.1" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="122.0" cy="203.6" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="229.9" cy="227.1" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="247.5" cy="192.4" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="229.6" cy="254.3" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="154.6" cy="305.9" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="245.0" cy="292.2" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="145.1" cy="187.9" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="166.5" cy="223.3" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="259.1" cy="244.9" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="161.2" cy="176.7" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="158.0" cy="293.4" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="126.6" cy="244.3" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="232.2" cy="157.7" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="203.9" cy="298.2" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="70.7" cy="216.7" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="190.3" cy="182.1" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="247.7" cy="226.2" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="93.9" cy="268.5" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="256.5" cy="281.4" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="311.0" cy="247.9" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="209.7" cy="162.2" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="255.6" cy="194.5" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="163.6" cy="164.7" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="117.1" cy="200.7" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="272.9" cy="156.1" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="87.4" cy="241.9" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="308.8" cy="258.0" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="116.0" cy="158.4" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="232.6" cy="186.8" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="113.8" cy="278.4" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<circle cx="294.2" cy="238.6" r="2.2" fill="currentColor" stroke="currentColor" stroke-width="0.6"/>
+<line x1="200.0" y1="230.0" x2="200.0" y2="80.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="230.0" r="2.6" fill="#A8793A"/>
+<circle cx="200.0" cy="80.0" r="11" fill="#A8793A"/>
+<text x="200.0" y="84.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<line x1="250.0" y1="260.0" x2="330.0" y2="420.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="250.0" cy="260.0" r="2.6" fill="#A8793A"/>
+<circle cx="330.0" cy="420.0" r="11" fill="#A8793A"/>
+<text x="330.0" y="424.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<line x1="35.0" y1="245.0" x2="30.0" y2="340.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="35.0" cy="245.0" r="2.6" fill="#A8793A"/>
+<circle cx="30.0" cy="340.0" r="11" fill="#A8793A"/>
+<text x="30.0" y="344.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+</svg>

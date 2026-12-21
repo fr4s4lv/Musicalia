@@ -265,7 +265,7 @@ void mostraInformazioni(BuildContext context) {
       SizedBox(height: 8),
       Text('Leggio, scrittura musicale, esercizi di lettura e atlante degli strumenti.'),
       SizedBox(height: 14),
-      Text('Notazione: Verovio (LGPL). Suoni: FluidR3 GM, via midi-js-soundfonts (MIT). '
+      Text('Notazione: Verovio (LGPL). Suoni: FluidR3 GM, via midi-js-soundfonts (MIT); percussioni: FluidR3 GM e Versilian Community Sample Library (CC0). '
           'Caratteri: Cormorant Garamond e Inter (SIL Open Font License). PDF: jsPDF e svg2pdf.js (MIT). '
           'Brani di esempio: corpus di music21.'),
     ],

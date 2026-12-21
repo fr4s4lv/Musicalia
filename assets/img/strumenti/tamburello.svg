@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+<path d="M 80 210 L 80 246 A 120 75 0 0 0 320 246 L 320 210" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="200.0" cy="210.0" rx="120.0" ry="75.0" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<ellipse cx="200.0" cy="210.0" rx="114.0" ry="71.0" fill="none" stroke="currentColor" stroke-width="1"/>
+<rect x="77.9" y="246.2" width="16.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="85.9" cy="251.2" rx="6.1" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="121.5" y="283.7" width="16.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="129.5" cy="288.7" rx="6.1" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="192.0" y="298.0" width="16.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="200.0" cy="303.0" rx="6.1" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="262.5" y="283.7" width="16.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="270.5" cy="288.7" rx="6.1" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<rect x="306.1" y="246.2" width="16.0" height="10.0" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+<ellipse cx="314.1" cy="251.2" rx="6.1" ry="4.0" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+<line x1="200.0" y1="210.0" x2="200.0" y2="85.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="210.0" r="2.6" fill="#A8793A"/>
+<circle cx="200.0" cy="85.0" r="11" fill="#A8793A"/>
+<text x="200.0" y="89.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<line x1="80.0" y1="228.0" x2="60.0" y2="306.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="80.0" cy="228.0" r="2.6" fill="#A8793A"/>
+<circle cx="60.0" cy="306.0" r="11" fill="#A8793A"/>
+<text x="60.0" y="310.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<line x1="85.9" y1="251.2" x2="40.0" y2="375.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="85.9" cy="251.2" r="2.6" fill="#A8793A"/>
+<circle cx="40.0" cy="375.0" r="11" fill="#A8793A"/>
+<text x="40.0" y="379.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+</svg>

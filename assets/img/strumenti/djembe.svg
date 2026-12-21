@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+<path d="M 310.0 120.0 C 310.0 205.0 270.0 242.4 250.0 283.2 C 245.0 334.2 280.0 426.0 280.0 460.0 L 120.0 460.0 C 120.0 426.0 155.0 334.2 150.0 283.2 C 130.0 242.4 90.0 205.0 90.0 120.0 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="200.0" cy="120.0" rx="110.0" ry="22.0" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<line x1="100.0" y1="130.0" x2="111.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="111.0" y1="180.0" x2="122.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="122.0" y1="130.0" x2="133.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="133.0" y1="180.0" x2="144.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="144.0" y1="130.0" x2="155.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="155.0" y1="180.0" x2="166.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="166.0" y1="130.0" x2="177.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="177.0" y1="180.0" x2="188.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="188.0" y1="130.0" x2="199.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="199.0" y1="180.0" x2="210.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="210.0" y1="130.0" x2="221.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="221.0" y1="180.0" x2="232.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="232.0" y1="130.0" x2="243.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="243.0" y1="180.0" x2="254.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="254.0" y1="130.0" x2="265.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="265.0" y1="180.0" x2="276.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="276.0" y1="130.0" x2="287.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="287.0" y1="180.0" x2="298.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="298.0" y1="130.0" x2="309.0" y2="180.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="309.0" y1="180.0" x2="320.0" y2="130.0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M 90 130 C 120 140 280 140 310 130" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100 185 C 130 195 270 195 300 185" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="200.0" y1="120.0" x2="330.0" y2="60.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="120.0" r="2.6" fill="#A8793A"/>
+<circle cx="330.0" cy="60.0" r="11" fill="#A8793A"/>
+<text x="330.0" y="64.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<line x1="150.0" y1="155.0" x2="40.0" y2="140.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="150.0" cy="155.0" r="2.6" fill="#A8793A"/>
+<circle cx="40.0" cy="140.0" r="11" fill="#A8793A"/>
+<text x="40.0" y="144.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<line x1="200.0" y1="190.0" x2="340.0" y2="230.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="190.0" r="2.6" fill="#A8793A"/>
+<circle cx="340.0" cy="230.0" r="11" fill="#A8793A"/>
+<text x="340.0" y="234.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<line x1="150.0" y1="283.2" x2="60.0" y2="313.2" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="150.0" cy="283.2" r="2.6" fill="#A8793A"/>
+<circle cx="60.0" cy="313.2" r="11" fill="#A8793A"/>
+<text x="60.0" y="317.4" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<line x1="200.0" y1="455.0" x2="300.0" y2="495.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="200.0" cy="455.0" r="2.6" fill="#A8793A"/>
+<circle cx="300.0" cy="495.0" r="11" fill="#A8793A"/>
+<text x="300.0" y="499.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+</svg>

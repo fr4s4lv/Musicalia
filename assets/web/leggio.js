@@ -145,6 +145,13 @@ function preparaEsecuzione() {
   const suonati = uniti.filter((e) => !e.muta), legati = uniti.filter((e) => e.muta);
   const abbelliti = Ornamenti.pedaleETremoli(tk, Ornamenti.espandiAbbellimenti(tk, suonati).slice(), stato.timemap);
   stato.eventi = abbelliti.concat(legati).sort((a, b) => a.t - b.t);
+  // parti di percussione: suonano con i campioni della batteria, qualunque sia lo strumento scelto
+  const perc = Ornamenti.notePercussione(tk);
+  const colpi = new Set();
+  if (perc.size) {
+    for (const e of stato.eventi) if (perc.has(Ornamenti.base(e.id))) { e.perc = true; colpi.add(e.p); }
+    stato.caricaPerc = motore.carica('percussioni', null, [...colpi]).catch(() => {});
+  }
   stato.durata = stato.eventi.reduce((m, e) => Math.max(m, e.t + e.d), 0);
   // battiti del metronomo (a semiminime)
   const tm = stato.timemap;
@@ -225,17 +232,18 @@ function pianifica() {
   const ev = stato.eventi;
   while (stato.prossimo < ev.length && ev[stato.prossimo].t < finestra) {
     const e = ev[stato.prossimo++];
-    if (!suonaStaff(e.staff)) continue;
+    if (!e.perc && !suonaStaff(e.staff)) continue;   // la scelta delle mani non tocca le percussioni
     const quando = stato.t0 + (e.t - stato.da) / 1000 / stato.fattore;
     if (e.muta) {
       // si riparte a metà di una nota legata: si fa sentire il resto, una volta sola
       const r = e.radice;
       if (r && r.t < stato.da - 1 && !stato.ripresi.has(r)) {
         stato.ripresi.add(r);
-        motore.nota(stato.suono, e.p, quando, (r.t + r.d - e.t) / 1000 / stato.fattore, 0.72);
+        motore.nota(e.perc ? 'percussioni' : stato.suono, e.p, quando, (r.t + r.d - e.t) / 1000 / stato.fattore, 0.72);
       }
       continue;
     }
+    if (e.perc) { motore.nota('percussioni', e.p, quando, e.d / 1000 / stato.fattore, 0.55); continue; }
     motore.nota(stato.suono, e.p, quando, e.d / 1000 / stato.fattore, 0.72);
   }
   if (stato.metronomo) {
@@ -322,6 +330,7 @@ function iconaPlay() {
 // ---------- strumenti ----------
 async function caricaStrumenti() {
   const dati = await (await fetch('/dati/strumenti.json')).json();
+  dati.strumenti = dati.strumenti.filter((s) => !s.percussione);   // le percussioni senza altezza non suonano melodie
   stato.strumenti = dati.strumenti;
   const sel = $('strumento');
   for (const classe of dati.classi) {
@@ -414,7 +423,7 @@ function collegaComandi() {
     if (nota) {
       t = stato.tk.getTimeForElement(nota.id);
       const ev = stato.eventi.find((x) => x.id === nota.id);
-      if (ev && !stato.inEsecuzione) { motore.avvia(); motore.nota(stato.suono, ev.p, motore.ctx.currentTime, 0.6, 0.75); }
+      if (ev && !stato.inEsecuzione) { motore.avvia(); motore.nota(ev.perc ? 'percussioni' : stato.suono, ev.p, motore.ctx.currentTime, 0.6, ev.perc ? 0.6 : 0.75); }
     } else if (battuta) {
       const x = stato.timemap.find((v) => v.measureOn === battuta.id);
       if (x) t = x.tstamp;

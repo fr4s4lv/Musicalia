@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+<path d="M 150 150 C 230 150 230 330 150 330 C 70 330 70 150 150 150 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="150.0" cy="240.0" rx="30.0" ry="50.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="150.0" cy="170.0" r="5.0" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+<path d="M 260 150 C 340 150 340 330 260 330 C 180 330 180 150 260 150 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="260.0" cy="240.0" rx="30.0" ry="50.0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="260.0" cy="170.0" r="5.0" fill="currentColor" stroke="currentColor" stroke-width="1.4"/>
+<path d="M 150 165 C 150 100 260 100 260 165" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150.0" y1="280.0" x2="80.0" y2="400.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="150.0" cy="280.0" r="2.6" fill="#A8793A"/>
+<circle cx="80.0" cy="400.0" r="11" fill="#A8793A"/>
+<text x="80.0" y="404.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<line x1="260.0" y1="240.0" x2="360.0" y2="340.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="260.0" cy="240.0" r="2.6" fill="#A8793A"/>
+<circle cx="360.0" cy="340.0" r="11" fill="#A8793A"/>
+<text x="360.0" y="344.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<line x1="205.0" y1="115.0" x2="205.0" y2="50.0" stroke="#A8793A" stroke-width="1.3"/>
+<circle cx="205.0" cy="115.0" r="2.6" fill="#A8793A"/>
+<circle cx="205.0" cy="50.0" r="11" fill="#A8793A"/>
+<text x="205.0" y="54.2" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+</svg>

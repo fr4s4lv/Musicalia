@@ -333,7 +333,7 @@ function collega() {
 }
 async function avvioVerovio() {
   S.tk = new verovio.toolkit();
-  S.strumenti = (await (await fetch('/dati/strumenti.json')).json()).strumenti;
+  S.strumenti = (await (await fetch('/dati/strumenti.json')).json()).strumenti.filter((s) => !s.percussione);
   caricaRecord();
   if (window.flutter_inappwebview) {
     try {

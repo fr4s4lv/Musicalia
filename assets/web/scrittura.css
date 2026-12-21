@@ -76,6 +76,7 @@ body { overflow-x: hidden; }
 .t .esp { font-family: 'Cormorant', serif; font-style: italic; font-size: 17px; }
 .t .tmp { font-family: 'Cormorant', serif; font-weight: 700; font-size: 17px; }
 .t.nome-nota { font-family: 'Cormorant', serif; font-size: 19px; font-weight: 600; min-width: 50px; }
+.t.colpo { font-size: 13px; white-space: nowrap; }
 .t.largo { padding: 0 14px; }
 .sep { width: 1px; height: 30px; background: var(--bordo); margin: 0 4px; }
 .contenuto input[type=text], .contenuto input[type=number] {

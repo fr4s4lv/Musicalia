@@ -15,7 +15,64 @@
     C4: { nome: 'Tenore', segno: 'C', riga: 4, alta: 30 },    // Mi4
     C1: { nome: 'Soprano', segno: 'C', riga: 1, alta: 36 },   // Re5
     G2_8: { nome: 'Violino ottava bassa', segno: 'G', riga: 2, alta: 31, dis: 8 },
+    // percussioni: le posizioni sul rigo sono quelle della chiave di violino, ma indicano un colpo, non una nota
+    PERC: { nome: 'Percussioni', segno: 'percussion', riga: 3, alta: 38, perc: true },
   };
+
+  // Colpi delle percussioni: [gruppo, numero General MIDI, nome, posizione sul rigo (passo, ottava), testa della nota].
+  // Le posizioni seguono l'uso più comune per la batteria (cassa nel primo spazio, rullante nel terzo,
+  // piatti sopra il rigo con la testa a croce).
+  const COLPI = [
+    ['Batteria', 36, 'Cassa', 'f', 4, null],
+    ['Batteria', 38, 'Rullante', 'c', 5, null],
+    ['Batteria', 37, 'Side stick', 'c', 5, 'x'],
+    ['Batteria', 50, 'Tom alto', 'e', 5, null],
+    ['Batteria', 47, 'Tom medio', 'd', 5, null],
+    ['Batteria', 43, 'Timpano (tom basso)', 'a', 4, null],
+    ['Batteria', 41, 'Tom basso grave', 'g', 4, null],
+    ['Piatti', 42, 'Charleston chiuso', 'g', 5, 'x'],
+    ['Piatti', 46, 'Charleston aperto', 'g', 5, 'circle'],
+    ['Piatti', 44, 'Charleston col pedale', 'd', 4, 'x'],
+    ['Piatti', 49, 'Crash', 'a', 5, 'x'],
+    ['Piatti', 51, 'Ride', 'f', 5, 'x'],
+    ['Piatti', 53, 'Campana del ride', 'f', 5, 'diamond'],
+    ['Piatti', 55, 'Splash', 'b', 5, 'x'],
+    ['Piatti', 52, 'China', 'c', 6, 'x'],
+    ['Percussioni', 54, 'Tamburello', 'b', 4, 'x'],
+    ['Percussioni', 56, 'Campanaccio', 'e', 5, 'diamond'],
+    ['Percussioni', 81, 'Triangolo', 'a', 5, 'isotriangle'],
+    ['Percussioni', 75, 'Legnetti', 'g', 4, 'x'],
+    ['Percussioni', 76, 'Wood-block', 'b', 4, 'diamond'],
+    ['Percussioni', 70, 'Maracas', 'a', 4, 'x'],
+    ['Percussioni', 85, 'Nacchere', 'e', 4, 'x'],
+    ['Percussioni', 39, 'Battimani', 'e', 4, 'diamond'],
+    ['Latinoamericane', 60, 'Bongo acuto', 'e', 5, 'x'],
+    ['Latinoamericane', 61, 'Bongo grave', 'd', 5, 'x'],
+    ['Latinoamericane', 63, 'Conga aperta', 'c', 5, 'diamond'],
+    ['Latinoamericane', 64, 'Conga grave', 'a', 4, 'diamond'],
+    ['Latinoamericane', 65, 'Timbal alto', 'g', 4, 'diamond'],
+    ['Latinoamericane', 66, 'Timbal basso', 'f', 4, 'x'],
+    ['Latinoamericane', 73, 'Güiro', 'd', 4, 'diamond'],
+    ['Latinoamericane', 69, 'Cabasa', 'e', 4, 'circle'],
+  ].map(([gruppo, colpo, nome, passo, ott, testa]) => ({ gruppo, colpo, nome, passo, ott, testa }));
+  const colpoDi = (gm) => COLPI.find((c) => c.colpo === gm) || null;
+  /** Nota di percussione per un colpo (posizione e testa standard). */
+  function notaColpo(gm) {
+    const c = colpoDi(gm);
+    return c ? { passo: c.passo, ott: c.ott, alt: 0, colpo: gm, ...(c.testa ? { testa: c.testa } : {}) }
+      : { passo: 'c', ott: 5, alt: 0, colpo: gm };
+  }
+  /** Il colpo più adatto a una posizione del rigo (per le note scritte toccando il rigo o con le lettere). */
+  function colpoDaPosizione(passo, ott, testa) {
+    const idx = ott * 7 + PASSI.indexOf(passo);
+    let migliore = null, dist = 1e9;
+    for (const c of COLPI) {
+      const d = Math.abs(c.ott * 7 + PASSI.indexOf(c.passo) - idx) * 2 + ((c.testa || null) === (testa || null) ? 0 : 1);
+      if (d < dist) { dist = d; migliore = c; }
+    }
+    return migliore.colpo;
+  }
+  const ePerc = (comp, r) => !!(CHIAVI[(comp.righi[r] || {}).chiave] || {}).perc;
 
   const DICITURE_TEMPO = [
     ['Larghissimo', 20], ['Grave', 35], ['Largo', 50], ['Lento', 55], ['Larghetto', 63],
@@ -264,6 +321,7 @@
   }
   function clefXml(c) {
     const k = CHIAVI[c] || CHIAVI.G2;
+    if (k.perc) return '<clef shape="perc"/>';
     return `<clef shape="${k.segno}" line="${k.riga}"${k.dis ? ` dis="${k.dis}" dis.place="below"` : ''}/>`;
   }
 
@@ -349,11 +407,11 @@
     const nomeStr = opz.nomeStrumento ? `<label>${esc(opz.nomeStrumento)}</label>` : '';
     if (comp.righi.length > 1) {
       righe.push(`<staffGrp symbol="brace" bar.thru="true">${nomeStr}`);
-      comp.righi.forEach((rg, k) => righe.push(`<staffDef n="${k + 1}" lines="5">${clefXml(rg.chiave)}<instrDef midi.instrnum="${programma}" midi.channel="0"/></staffDef>`));
+      comp.righi.forEach((rg, k) => righe.push(`<staffDef n="${k + 1}" lines="5">${clefXml(rg.chiave)}${ePerc(comp, k) ? '<instrDef midi.channel="9"/>' : `<instrDef midi.instrnum="${programma}" midi.channel="0"/>`}</staffDef>`));
       righe.push('</staffGrp>');
     } else {
       righe.push('<staffGrp>');
-      righe.push(`<staffDef n="1" lines="5">${nomeStr}${clefXml(comp.righi[0].chiave)}<instrDef midi.instrnum="${programma}" midi.channel="0"/></staffDef>`);
+      righe.push(`<staffDef n="1" lines="5">${nomeStr}${clefXml(comp.righi[0].chiave)}${ePerc(comp, 0) ? '<instrDef midi.channel="9"/>' : `<instrDef midi.instrnum="${programma}" midi.channel="0"/>`}</staffDef>`);
       righe.push('</staffGrp>');
     }
     righe.push('</scoreDef><section>');
@@ -387,7 +445,7 @@
         eventi.forEach((ev, k) => {
           if (ev.terzina && !inTerzina) { righe.push('<tuplet num="3" numbase="2" bracket.visible="true" num.visible="true">'); inTerzina = true; }
           if (!inTrave && !inTerzina && tr[k] === 'begin') { righe.push('<beam>'); inTrave = true; }
-          let x = eventoMei(ev, arm, visibili);
+          let x = eventoMei(ev, arm, visibili, ePerc(comp, r));
           const so = spostOtt.get(ev.id);
           if (so && !ev.pausa) x = x.replace(/ oct="(-?\d+)"/g, (_, o) => ` oct="${+o + so}" oct.ges="${o}"`);
           if (ev.trem && !ev.pausa && TREMOLI[ev.trem]) {
@@ -472,7 +530,7 @@
 
   const ARTIC_MEI = { stacc: 'stacc', stacciss: 'stacciss', acc: 'acc', ten: 'ten', marc: 'marc', 'ten-stacc': 'ten stacc', spicc: 'spicc' };
 
-  function eventoMei(ev, arm, altBattuta) {
+  function eventoMei(ev, arm, altBattuta, perc) {
     const dur = ` dur="${ev.d}"${ev.p ? ` dots="${ev.p}"` : ''}`;
     if (ev.pausa) return `<rest xml:id="${ev.id}"${dur}/>`;
     const artic = (ev.art || []).map((a) => ARTIC_MEI[a]).filter(Boolean).join(' ');
@@ -484,6 +542,12 @@
       else if (alt !== 0) acc = ` accid.ges="${ACC_GES[alt]}"`;
       const sill = ev.testo && j === 0 ? `<verse n="1"><syl>${esc(ev.testo)}</syl></verse>` : '';
       const a = conDur && artic ? ` artic="${artic}"` : '';
+      if (perc) {
+        // percussione: posizione sul rigo (loc, 0 = prima riga) e numero del colpo (pnum), nessuna altezza
+        const gm = n.colpo ?? colpoDaPosizione(n.passo, n.ott, n.testa);
+        const loc = n.ott * 7 + PASSI.indexOf(n.passo) - (4 * 7 + 2);
+        return `<note xml:id="${ev.id}-${j}" loc="${loc}" pnum="${gm}"${n.testa ? ` head.shape="${n.testa}"` : ''}${conDur ? dur + grazia : ''}${a}>${sill}</note>`;
+      }
       return `<note xml:id="${ev.id}-${j}" pname="${n.passo}" oct="${n.ott}"${conDur ? dur + grazia : ''}${acc}${a}>${sill}</note>`;
     };
     if (ev.note.length === 1) return nota(ev.note[0], 0, true);
@@ -519,7 +583,17 @@
     out.push('<score-partwise version="4.0">');
     out.push(`<work><work-title>${esc(comp.titolo)}</work-title></work>`);
     out.push(`<identification>${comp.autore ? `<creator type="composer">${esc(comp.autore)}</creator>` : ''}<encoding><software>Musicalia</software></encoding></identification>`);
-    out.push(`<part-list><score-part id="P1"><part-name>${esc(opz.nomeStrumento || 'Strumento')}</part-name>${opz.programma != null ? `<midi-instrument id="P1-I1"><midi-program>${opz.programma + 1}</midi-program></midi-instrument>` : ''}</score-part></part-list>`);
+    const usati = new Set();
+    comp.righi.forEach((_, r) => { if (ePerc(comp, r)) comp.battute.forEach((bat) => [bat.righi[r], (bat.v2 || [])[r] || []].forEach((lv) => lv.forEach((ev) => (ev.note || []).forEach((n) => usati.add(n.colpo ?? colpoDaPosizione(n.passo, n.ott, n.testa)))))); });
+    const strumentiPerc = [...usati].sort((a, b) => a - b).map((gm) => {
+      const c = colpoDi(gm);
+      return { si: `<score-instrument id="P1-X${gm}"><instrument-name>${esc(c ? c.nome : `Percussione ${gm}`)}</instrument-name></score-instrument>`,
+        mi: `<midi-instrument id="P1-X${gm}"><midi-channel>10</midi-channel><midi-unpitched>${gm + 1}</midi-unpitched></midi-instrument>` };
+    });
+    const tuttoPerc = comp.righi.every((_, r) => ePerc(comp, r));
+    const midiMel = opz.programma != null && !tuttoPerc ? `<score-instrument id="P1-I1"><instrument-name>${esc(opz.nomeStrumento || 'Strumento')}</instrument-name></score-instrument>` : '';
+    const midiMelI = opz.programma != null && !tuttoPerc ? `<midi-instrument id="P1-I1"><midi-program>${opz.programma + 1}</midi-program></midi-instrument>` : '';
+    out.push(`<part-list><score-part id="P1"><part-name>${esc(tuttoPerc ? 'Percussioni' : (opz.nomeStrumento || 'Strumento'))}</part-name>${midiMel}${strumentiPerc.map((x) => x.si).join('')}${midiMelI}${strumentiPerc.map((x) => x.mi).join('')}</score-part></part-list>`);
     out.push('<part id="P1">');
     // legature di valore
     const tieStart = new Set(), tieStop = new Set();
@@ -565,7 +639,8 @@
           if (comp.righi.length > 1) out.push(`<staves>${comp.righi.length}</staves>`);
           comp.righi.forEach((rg, k) => {
             const c = CHIAVI[rg.chiave] || CHIAVI.G2;
-            out.push(`<clef number="${k + 1}"><sign>${c.segno}</sign><line>${c.riga}</line>${c.dis ? '<clef-octave-change>-1</clef-octave-change>' : ''}</clef>`);
+            if (c.perc) out.push(`<clef number="${k + 1}"><sign>percussion</sign></clef>`);
+            else out.push(`<clef number="${k + 1}"><sign>${c.segno}</sign><line>${c.riga}</line>${c.dis ? '<clef-octave-change>-1</clef-octave-change>' : ''}</clef>`);
           });
         }
         out.push('</attributes>');
@@ -611,15 +686,20 @@
             const parti = ['<note>'];
             if (ev.grazia) parti.push(ev.grazia === 'unacc' ? '<grace slash="yes"/>' : '<grace/>');
             if (j > 0) parti.push('<chord/>');
+            const perc = n !== null && ePerc(comp, r);
             if (n === null) parti.push('<rest/>');
+            else if (perc) parti.push(`<unpitched><display-step>${n.passo.toUpperCase()}</display-step><display-octave>${n.ott}</display-octave></unpitched>`);
             else parti.push(`<pitch><step>${n.passo.toUpperCase()}</step>${n.alt ? `<alter>${n.alt}</alter>` : ''}<octave>${n.ott}</octave></pitch>`);
             if (!ev.grazia) parti.push(`<duration>${dur}</duration>`);
             const idn = `${ev.id}-${j}`;
             if (tieStop.has(idn)) parti.push('<tie type="stop"/>');
             if (tieStart.has(idn)) parti.push('<tie type="start"/>');
+            if (perc) parti.push(`<instrument id="P1-X${n.colpo ?? colpoDaPosizione(n.passo, n.ott, n.testa)}"/>`);
             parti.push(`<voice>${numVoce}</voice>`, tipo);
-            if (n && visibili.has(idn)) parti.push(`<accidental>${{ '-2': 'flat-flat', '-1': 'flat', 0: 'natural', 1: 'sharp', 2: 'double-sharp' }[n.alt || 0]}</accidental>`);
-            parti.push(tm, staffTag);
+            if (n && !perc && visibili.has(idn)) parti.push(`<accidental>${{ '-2': 'flat-flat', '-1': 'flat', 0: 'natural', 1: 'sharp', 2: 'double-sharp' }[n.alt || 0]}</accidental>`);
+            parti.push(tm);
+            if (perc && n.testa) parti.push(`<notehead>${{ x: 'x', circle: 'circle-x', diamond: 'diamond', isotriangle: 'triangle' }[n.testa] || 'normal'}</notehead>`);
+            parti.push(staffTag);
             // la trave va solo sulla prima nota dell'accordo: ripetuta sulle altre, Verovio apre una trave
             // dentro l'accordo e scarta buona parte delle note della battuta
             if (tr[kEv] && j === 0) parti.push(`<beam number="1">${tr[kEv]}</beam>`);
@@ -708,6 +788,7 @@
   function chiaveDa(clef) {
     const segno = testo(clef, 'sign'), riga = numero(clef, 'line', segno === 'F' ? 4 : 2);
     const ott = numero(clef, 'clef-octave-change', 0);
+    if (segno === 'percussion') return 'PERC';
     if (segno === 'G') return ott === -1 ? 'G2_8' : 'G2';
     if (segno === 'F') return 'F4';
     if (segno === 'C') return { 1: 'C1', 3: 'C3', 4: 'C4' }[riga] || 'C3';
@@ -723,6 +804,12 @@
     const doc = new P().parseFromString(xml, 'application/xml');
     const radice = doc.documentElement;
     if (!radice || radice.nodeName !== 'score-partwise') throw new Error('Serve un MusicXML «score-partwise»');
+    // strumenti di percussione dichiarati nell'elenco delle parti: id -> numero General MIDI
+    const colpiPerc = new Map();
+    for (const mi of doc.getElementsByTagName('midi-instrument')) {
+      const u = mi.getElementsByTagName('midi-unpitched')[0];
+      if (u) colpiPerc.set(mi.getAttribute('id'), parseInt(u.textContent, 10) - 1);
+    }
     const rapporto = { note: 0, perse: 0, voci_unite: 0 };
     const parti = figli(radice, 'part');
     // pentagrammi per parte
@@ -810,7 +897,17 @@
             if (r >= totRighi) continue;
             const idVoce = `${ip}-${testo(el, 'voice') || '1'}`;
             const pitch = figlio(el, 'pitch');
-            const nota = pitch ? { passo: PASSI_XML[testo(pitch, 'step')] || 'c', ott: numero(pitch, 'octave', 4), alt: Math.round(numero(pitch, 'alter', 0)) } : null;
+            const unp = figlio(el, 'unpitched');
+            let nota = pitch ? { passo: PASSI_XML[testo(pitch, 'step')] || 'c', ott: numero(pitch, 'octave', 4), alt: Math.round(numero(pitch, 'alter', 0)) } : null;
+            if (unp) {
+              // nota di percussione: posizione sul rigo, colpo dallo strumento indicato (o dalla posizione)
+              nota = { passo: PASSI_XML[testo(unp, 'display-step')] || 'c', ott: numero(unp, 'display-octave', 5), alt: 0 };
+              const testa = { x: 'x', 'circle-x': 'circle', diamond: 'diamond', triangle: 'isotriangle', cross: 'x' }[testo(el, 'notehead')];
+              if (testa) nota.testa = testa;
+              const strum = figlio(el, 'instrument');
+              const gm = strum ? colpiPerc.get(strum.getAttribute('id')) : null;
+              nota.colpo = gm != null ? gm : colpoDaPosizione(nota.passo, nota.ott, nota.testa);
+            }
             const accordo = !!figlio(el, 'chord');
             const grazia = figlio(el, 'grace');
             if (nota) {
@@ -948,7 +1045,7 @@
 
   const api = {
     TPQ, PASSI, CHIAVI, DICITURE_TEMPO, ESPRESSIONI, DINAMICHE, ARTICOLAZIONI, ORNAMENTI, NOMI_DURATE, NOMI_PASSI,
-    PEDALI, spostamentiOttava, nuova, nuovaBattuta, nuovoId, ticks, capacita, metroDi, armaturaDi, occupato,
+    PEDALI, COLPI, notaColpo, colpoDaPosizione, ePerc, spostamentiOttava, nuova, nuovaBattuta, nuovoId, ticks, capacita, metroDi, armaturaDi, occupato,
     altDaArmatura, midiDi, daIndiceDiatonico, indiceDiatonico, daMidi, enarmonia, nomeNota,
     alterazioniVisibili, voce, haVoce2, vociDi, trova, sequenza, inserisci, elimina, pulisciCoda, aMei, aMusicXml, daMusicXml, intensita, puntoDi,
   };

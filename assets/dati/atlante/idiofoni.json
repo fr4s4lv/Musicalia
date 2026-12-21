@@ -18,11 +18,31 @@
       "Il nonno della celesta è il «typophone», sempre di Mustel, che usava diapason invece delle lamine."
     ],
     "parti": [
-      {"n": 1, "nome": "Tastiera", "descrizione": "aziona i martelletti."},
-      {"n": 2, "nome": "Lamine d'acciaio", "descrizione": "producono il suono."},
-      {"n": 3, "nome": "Risuonatori di legno", "descrizione": "cassette che amplificano ogni lamina."},
-      {"n": 4, "nome": "Pedale", "descrizione": "lascia vibrare le note."},
-      {"n": 5, "nome": "Mobile", "descrizione": "contiene la meccanica."}
+      {
+        "n": 1,
+        "nome": "Tastiera",
+        "descrizione": "aziona i martelletti."
+      },
+      {
+        "n": 2,
+        "nome": "Lamine d'acciaio",
+        "descrizione": "producono il suono."
+      },
+      {
+        "n": 3,
+        "nome": "Risuonatori di legno",
+        "descrizione": "cassette che amplificano ogni lamina."
+      },
+      {
+        "n": 4,
+        "nome": "Pedale",
+        "descrizione": "lascia vibrare le note."
+      },
+      {
+        "n": 5,
+        "nome": "Mobile",
+        "descrizione": "contiene la meccanica."
+      }
     ]
   },
   "glockenspiel": {
@@ -44,10 +64,26 @@
       "I metallofoni giocattolo per bambini, con lamine colorate, sono spesso glockenspiel in miniatura."
     ],
     "parti": [
-      {"n": 1, "nome": "Lamine d'acciaio", "descrizione": "più corte, più acute."},
-      {"n": 2, "nome": "Custodia", "descrizione": "fa da supporto e da cassa."},
-      {"n": 3, "nome": "Battenti", "descrizione": "con teste dure."},
-      {"n": 4, "nome": "Perni di fissaggio", "descrizione": "tengono le lamine nei punti dove vibrano meno."}
+      {
+        "n": 1,
+        "nome": "Lamine d'acciaio",
+        "descrizione": "più corte, più acute."
+      },
+      {
+        "n": 2,
+        "nome": "Custodia",
+        "descrizione": "fa da supporto e da cassa."
+      },
+      {
+        "n": 3,
+        "nome": "Battenti",
+        "descrizione": "con teste dure."
+      },
+      {
+        "n": 4,
+        "nome": "Perni di fissaggio",
+        "descrizione": "tengono le lamine nei punti dove vibrano meno."
+      }
     ]
   },
   "xilofono": {
@@ -69,10 +105,26 @@
       "Il nome viene dal greco: «xylon», legno, e «phonē», suono."
     ],
     "parti": [
-      {"n": 1, "nome": "Barre naturali", "descrizione": "fila anteriore, come i tasti bianchi."},
-      {"n": 2, "nome": "Barre alterate", "descrizione": "fila posteriore, come i tasti neri."},
-      {"n": 3, "nome": "Cordone di sospensione", "descrizione": "sostiene le barre nei punti nodali."},
-      {"n": 4, "nome": "Battente", "descrizione": "dalla testa dura."}
+      {
+        "n": 1,
+        "nome": "Barre naturali",
+        "descrizione": "fila anteriore, come i tasti bianchi."
+      },
+      {
+        "n": 2,
+        "nome": "Barre alterate",
+        "descrizione": "fila posteriore, come i tasti neri."
+      },
+      {
+        "n": 3,
+        "nome": "Cordone di sospensione",
+        "descrizione": "sostiene le barre nei punti nodali."
+      },
+      {
+        "n": 4,
+        "nome": "Battente",
+        "descrizione": "dalla testa dura."
+      }
     ]
   },
   "marimba": {
@@ -94,11 +146,31 @@
       "In molte lingue bantu «rimba» indica una barra o una lamina, e «ma-rimba» il plurale: tante barre."
     ],
     "parti": [
-      {"n": 1, "nome": "Barre naturali", "descrizione": "di palissandro, scavate ad arco sotto."},
-      {"n": 2, "nome": "Barre alterate", "descrizione": "fila posteriore."},
-      {"n": 3, "nome": "Cordone di sospensione", "descrizione": "sostiene le barre."},
-      {"n": 4, "nome": "Battente", "descrizione": "con testa morbida avvolta in filo."},
-      {"n": 5, "nome": "Risuonatori", "descrizione": "tubi accordati sotto ogni barra."}
+      {
+        "n": 1,
+        "nome": "Barre naturali",
+        "descrizione": "di palissandro, scavate ad arco sotto."
+      },
+      {
+        "n": 2,
+        "nome": "Barre alterate",
+        "descrizione": "fila posteriore."
+      },
+      {
+        "n": 3,
+        "nome": "Cordone di sospensione",
+        "descrizione": "sostiene le barre."
+      },
+      {
+        "n": 4,
+        "nome": "Battente",
+        "descrizione": "con testa morbida avvolta in filo."
+      },
+      {
+        "n": 5,
+        "nome": "Risuonatori",
+        "descrizione": "tubi accordati sotto ogni barra."
+      }
     ]
   },
   "vibrafono": {
@@ -120,13 +192,41 @@
       "Tecnicamente il motore non produce un vibrato (variazione di altezza) ma un tremolo (variazione di intensità): il nome è rimasto comunque."
     ],
     "parti": [
-      {"n": 1, "nome": "Barre naturali", "descrizione": "di alluminio."},
-      {"n": 2, "nome": "Barre alterate", "descrizione": "fila posteriore."},
-      {"n": 3, "nome": "Cordone di sospensione", "descrizione": "sostiene le barre."},
-      {"n": 4, "nome": "Battente", "descrizione": "morbido, avvolto in filo."},
-      {"n": 5, "nome": "Risuonatori", "descrizione": "tubi con dischi rotanti in cima."},
-      {"n": 6, "nome": "Pedale smorzatore", "descrizione": "solleva il feltro dalle barre."},
-      {"n": 7, "nome": "Motore", "descrizione": "fa girare i dischi e crea l'ondeggiamento."}
+      {
+        "n": 1,
+        "nome": "Barre naturali",
+        "descrizione": "di alluminio."
+      },
+      {
+        "n": 2,
+        "nome": "Barre alterate",
+        "descrizione": "fila posteriore."
+      },
+      {
+        "n": 3,
+        "nome": "Cordone di sospensione",
+        "descrizione": "sostiene le barre."
+      },
+      {
+        "n": 4,
+        "nome": "Battente",
+        "descrizione": "morbido, avvolto in filo."
+      },
+      {
+        "n": 5,
+        "nome": "Risuonatori",
+        "descrizione": "tubi con dischi rotanti in cima."
+      },
+      {
+        "n": 6,
+        "nome": "Pedale smorzatore",
+        "descrizione": "solleva il feltro dalle barre."
+      },
+      {
+        "n": 7,
+        "nome": "Motore",
+        "descrizione": "fa girare i dischi e crea l'ondeggiamento."
+      }
     ]
   },
   "campane-tubolari": {
@@ -148,11 +248,31 @@
       "La nota che si sente nelle campane tubolari è una «nota virtuale»: il cervello la ricostruisce dagli armonici, ma nel suono non esiste una vibrazione a quella frequenza."
     ],
     "parti": [
-      {"n": 1, "nome": "Tubi", "descrizione": "di ottone, più corti più acuti."},
-      {"n": 2, "nome": "Cappucci", "descrizione": "la zona che si colpisce."},
-      {"n": 3, "nome": "Barra smorzatrice", "descrizione": "ferma la vibrazione."},
-      {"n": 4, "nome": "Pedale", "descrizione": "solleva lo smorzatore."},
-      {"n": 5, "nome": "Martello", "descrizione": "di cuoio o di plastica."}
+      {
+        "n": 1,
+        "nome": "Tubi",
+        "descrizione": "di ottone, più corti più acuti."
+      },
+      {
+        "n": 2,
+        "nome": "Cappucci",
+        "descrizione": "la zona che si colpisce."
+      },
+      {
+        "n": 3,
+        "nome": "Barra smorzatrice",
+        "descrizione": "ferma la vibrazione."
+      },
+      {
+        "n": 4,
+        "nome": "Pedale",
+        "descrizione": "solleva lo smorzatore."
+      },
+      {
+        "n": 5,
+        "nome": "Martello",
+        "descrizione": "di cuoio o di plastica."
+      }
     ]
   },
   "carillon": {
@@ -174,11 +294,31 @@
       "La parola «carillon» viene dal latino medievale «quadrilionem», un gruppo di quattro campane."
     ],
     "parti": [
-      {"n": 1, "nome": "Campane", "descrizione": "almeno 23, accordate cromaticamente."},
-      {"n": 2, "nome": "Tiranti", "descrizione": "collegano i tasti ai batacchi."},
-      {"n": 3, "nome": "Tastiera a bacchette", "descrizione": "si suona con i pugni."},
-      {"n": 4, "nome": "Pedaliera", "descrizione": "per le campane gravi."},
-      {"n": 5, "nome": "Cella campanaria", "descrizione": "la parte alta della torre."}
+      {
+        "n": 1,
+        "nome": "Campane",
+        "descrizione": "almeno 23, accordate cromaticamente."
+      },
+      {
+        "n": 2,
+        "nome": "Tiranti",
+        "descrizione": "collegano i tasti ai batacchi."
+      },
+      {
+        "n": 3,
+        "nome": "Tastiera a bacchette",
+        "descrizione": "si suona con i pugni."
+      },
+      {
+        "n": 4,
+        "nome": "Pedaliera",
+        "descrizione": "per le campane gravi."
+      },
+      {
+        "n": 5,
+        "nome": "Cella campanaria",
+        "descrizione": "la parte alta della torre."
+      }
     ]
   },
   "kalimba": {
@@ -200,11 +340,31 @@
       "Nel 2020 l'UNESCO ha riconosciuto l'arte della costruzione e della musica della mbira come patrimonio culturale immateriale del Malawi e dello Zimbabwe."
     ],
     "parti": [
-      {"n": 1, "nome": "Lamelle", "descrizione": "di metallo, si pizzicano con i pollici."},
-      {"n": 2, "nome": "Ponticello", "descrizione": "su cui appoggiano le lamelle."},
-      {"n": 3, "nome": "Barra di pressione", "descrizione": "tiene ferme le lamelle."},
-      {"n": 4, "nome": "Foro di risonanza", "descrizione": "lascia uscire il suono."},
-      {"n": 5, "nome": "Cassa", "descrizione": "di legno, amplifica la vibrazione."}
+      {
+        "n": 1,
+        "nome": "Lamelle",
+        "descrizione": "di metallo, si pizzicano con i pollici."
+      },
+      {
+        "n": 2,
+        "nome": "Ponticello",
+        "descrizione": "su cui appoggiano le lamelle."
+      },
+      {
+        "n": 3,
+        "nome": "Barra di pressione",
+        "descrizione": "tiene ferme le lamelle."
+      },
+      {
+        "n": 4,
+        "nome": "Foro di risonanza",
+        "descrizione": "lascia uscire il suono."
+      },
+      {
+        "n": 5,
+        "nome": "Cassa",
+        "descrizione": "di legno, amplifica la vibrazione."
+      }
     ]
   },
   "steel-drum": {
@@ -226,11 +386,31 @@
       "Lo steelpan è considerato l'unico strumento acustico importante inventato nel Novecento."
     ],
     "parti": [
-      {"n": 1, "nome": "Campi sonori", "descrizione": "ogni zona è una nota."},
-      {"n": 2, "nome": "Piatto concavo", "descrizione": "il fondo del fusto battuto a martello."},
-      {"n": 3, "nome": "Bordo", "descrizione": "l'orlo del fusto."},
-      {"n": 4, "nome": "Gonna", "descrizione": "la parte cilindrica, più lunga per le note gravi."},
-      {"n": 5, "nome": "Bacchetta", "descrizione": "con punta di gomma."}
+      {
+        "n": 1,
+        "nome": "Campi sonori",
+        "descrizione": "ogni zona è una nota."
+      },
+      {
+        "n": 2,
+        "nome": "Piatto concavo",
+        "descrizione": "il fondo del fusto battuto a martello."
+      },
+      {
+        "n": 3,
+        "nome": "Bordo",
+        "descrizione": "l'orlo del fusto."
+      },
+      {
+        "n": 4,
+        "nome": "Gonna",
+        "descrizione": "la parte cilindrica, più lunga per le note gravi."
+      },
+      {
+        "n": 5,
+        "nome": "Bacchetta",
+        "descrizione": "con punta di gomma."
+      }
     ]
   },
   "handpan": {
@@ -252,11 +432,1231 @@
       "«Hang» in dialetto bernese significa «mano»."
     ],
     "parti": [
-      {"n": 1, "nome": "Ding", "descrizione": "la cupola centrale, nota più grave."},
-      {"n": 2, "nome": "Campi tonali", "descrizione": "le note intorno al ding."},
-      {"n": 3, "nome": "Guscio superiore", "descrizione": "di acciaio temprato."},
-      {"n": 4, "nome": "Giunzione", "descrizione": "dove i due gusci sono uniti."},
-      {"n": 5, "nome": "Gu", "descrizione": "foro sul guscio inferiore."}
+      {
+        "n": 1,
+        "nome": "Ding",
+        "descrizione": "la cupola centrale, nota più grave."
+      },
+      {
+        "n": 2,
+        "nome": "Campi tonali",
+        "descrizione": "le note intorno al ding."
+      },
+      {
+        "n": 3,
+        "nome": "Guscio superiore",
+        "descrizione": "di acciaio temprato."
+      },
+      {
+        "n": 4,
+        "nome": "Giunzione",
+        "descrizione": "dove i due gusci sono uniti."
+      },
+      {
+        "n": 5,
+        "nome": "Gu",
+        "descrizione": "foro sul guscio inferiore."
+      }
+    ]
+  },
+  "piatti-a-due": {
+    "descrizione": [
+      "I piatti a due sono una coppia di grandi dischi di bronzo, con una leggera cupola al centro, che si percuotono l'uno contro l'altro tenendoli per le maniglie di cuoio.",
+      "Sono il punto culminante di tante pagine orchestrali e un elemento immancabile della banda."
+    ],
+    "suono": [
+      "Uno scroscio brillante e potente che si allarga e risuona a lungo; avvicinandoli al petto si smorza il suono di colpo."
+    ],
+    "tecnica": [
+      "I due piatti si fanno strisciare l'uno sull'altro, non si sbattono di piatto (l'aria intrappolata farebbe un suono sordo). Si possono far risuonare alzandoli o smorzare subito."
+    ],
+    "storia": [
+      "Piatti di bronzo erano suonati in Asia e nel Mediterraneo antico. In Europa arrivarono nel Settecento con la musica dei giannizzeri turchi; la fabbrica Zildjian, fondata a Costantinopoli nel 1623, li produce ancora oggi."
+    ],
+    "curiosita": [
+      "La lega dei piatti più pregiati, circa ottanta parti di rame e venti di stagno, era un segreto di famiglia tramandato per secoli."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Piatto sinistro",
+        "descrizione": "disco di bronzo."
+      },
+      {
+        "n": 2,
+        "nome": "Piatto destro",
+        "descrizione": "disco di bronzo."
+      },
+      {
+        "n": 3,
+        "nome": "Maniglia",
+        "descrizione": "cinghia di cuoio."
+      },
+      {
+        "n": 4,
+        "nome": "Cupola",
+        "descrizione": "la parte centrale rialzata."
+      }
+    ]
+  },
+  "piatto-sospeso": {
+    "descrizione": [
+      "Il piatto sospeso è un singolo piatto montato orizzontale su un'asta e suonato con bacchette o battenti.",
+      "In orchestra serve soprattutto per i rulli in crescendo, che salgono da un sussurro a un'onda sonora."
+    ],
+    "suono": [
+      "Con battenti morbidi: un fruscio che cresce; con la bacchetta: un colpo chiaro e scintillante; sulla campana: un suono quasi di campanella."
+    ],
+    "tecnica": [
+      "Si suona con due battenti di feltro (per il rullo), con bacchette di legno, con spazzole o persino con l'archetto di contrabbasso strofinato sul bordo, che dà un suono lungo e spettrale."
+    ],
+    "storia": [
+      "Divenne comune nell'orchestra di fine Ottocento, quando compositori come Debussy e Rimskij-Korsakov cercavano nuovi colori."
+    ],
+    "curiosita": [
+      "Il rullo di piatto sospeso in crescendo è uno degli effetti più usati nelle colonne sonore per annunciare un momento importante."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Campana",
+        "descrizione": "la cupola centrale."
+      },
+      {
+        "n": 2,
+        "nome": "Corpo",
+        "descrizione": "la superficie principale."
+      },
+      {
+        "n": 3,
+        "nome": "Asta",
+        "descrizione": "regge il piatto."
+      },
+      {
+        "n": 4,
+        "nome": "Battenti",
+        "descrizione": "di feltro per i rulli."
+      }
+    ]
+  },
+  "piatti-batteria": {
+    "descrizione": [
+      "Nella batteria ci sono piatti di tipi diversi, ognuno con un compito: il crash per gli accenti, il ride per tenere il tempo, lo splash per piccoli accenti brillanti, il china per un colpo aspro ed esotico.",
+      "Si distinguono per diametro, spessore e forma."
+    ],
+    "suono": [
+      "Il crash esplode e svanisce; il ride ha un «ping» definito, con un alone; la campana del ride è squillante; lo splash è corto e frizzante; il china è ruvido e tagliente."
+    ],
+    "tecnica": [
+      "Si suonano con le bacchette, colpendo con la punta (suono definito) o con il fianco (suono pieno). Si smorzano afferrando il bordo con la mano."
+    ],
+    "storia": [
+      "I piatti moderni nacquero negli anni Venti e Trenta del Novecento, quando i batteristi jazz chiesero ai costruttori piatti più sottili e reattivi."
+    ],
+    "curiosita": [
+      "Il china prende il nome dai piatti cinesi, con il bordo rivolto all'insù, che ne hanno ispirato la forma."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Crash",
+        "descrizione": "per gli accenti."
+      },
+      {
+        "n": 2,
+        "nome": "Ride",
+        "descrizione": "per tenere il tempo."
+      },
+      {
+        "n": 3,
+        "nome": "Campana del ride",
+        "descrizione": "suono squillante."
+      },
+      {
+        "n": 4,
+        "nome": "Splash",
+        "descrizione": "piccolo e brillante."
+      },
+      {
+        "n": 5,
+        "nome": "China",
+        "descrizione": "con il bordo rovesciato."
+      }
+    ]
+  },
+  "charleston": {
+    "descrizione": [
+      "Il charleston (in inglese hi-hat) è formato da due piatti uguali montati uno sopra l'altro su un'asta: un pedale li chiude e li apre.",
+      "È uno dei pezzi più importanti della batteria: tiene la suddivisione del tempo."
+    ],
+    "suono": [
+      "Chiuso: un «tic» corto e preciso; aperto: un fruscio lungo; chiuso col piede: un «ciac» secco."
+    ],
+    "tecnica": [
+      "Si suona con la bacchetta, aprendo e chiudendo i piatti col piede per ottenere colpi corti, lunghi o a metà. Il batterista lo suona spesso con la mano incrociata sopra il rullante."
+    ],
+    "storia": [
+      "Nacque negli anni Venti dal «low-boy», due piatti a pedale bassi, vicino al pavimento; poi l'asta si alzò per poterli suonare con le bacchette."
+    ],
+    "curiosita": [
+      "Il nome italiano viene dal charleston, il ballo di moda negli anni in cui nacque lo strumento."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Piatto superiore",
+        "descrizione": "si muove con il pedale."
+      },
+      {
+        "n": 2,
+        "nome": "Piatto inferiore",
+        "descrizione": "fisso."
+      },
+      {
+        "n": 3,
+        "nome": "Asta",
+        "descrizione": "con il tirante interno."
+      },
+      {
+        "n": 4,
+        "nome": "Pedale",
+        "descrizione": "apre e chiude i piatti."
+      },
+      {
+        "n": 5,
+        "nome": "Frizione",
+        "descrizione": "blocca il piatto superiore sul tirante."
+      }
+    ]
+  },
+  "tam-tam": {
+    "descrizione": [
+      "Il tam-tam è un grande disco di bronzo, piatto e con il bordo ripiegato, appeso a un telaio. Spesso viene chiamato gong, ma a differenza dei gong intonati non ha una nota precisa.",
+      "In orchestra è lo strumento dei momenti solenni, tragici o misteriosi."
+    ],
+    "suono": [
+      "Un rombo che parte quasi in silenzio, si gonfia per qualche istante e poi risuona a lungo, ricchissimo di vibrazioni."
+    ],
+    "tecnica": [
+      "Si suona con un grande battente morbido; conviene «svegliarlo» prima con un colpo leggerissimo, perché il suono si sviluppi bene. Strofinandolo con un triangolo o una spazzola si ottengono effetti stridenti."
+    ],
+    "storia": [
+      "Viene dalla Cina, dove i gong si usano da oltre duemila anni; entrò in orchestra alla fine del Settecento, nella musica per i funerali della Rivoluzione francese."
+    ],
+    "curiosita": [
+      "Il colpo di gong che apriva i film della Rank Organisation è uno dei suoni più famosi della storia del cinema."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Disco",
+        "descrizione": "di bronzo, battuto a mano."
+      },
+      {
+        "n": 2,
+        "nome": "Bordo",
+        "descrizione": "ripiegato."
+      },
+      {
+        "n": 3,
+        "nome": "Telaio",
+        "descrizione": "regge lo strumento."
+      },
+      {
+        "n": 4,
+        "nome": "Cordini",
+        "descrizione": "lo tengono sospeso."
+      },
+      {
+        "n": 5,
+        "nome": "Battente",
+        "descrizione": "grande e morbido."
+      }
+    ]
+  },
+  "crotali": {
+    "descrizione": [
+      "I cimbalini (o cimbali a dita) sono due piccoli piatti di bronzo uniti da un laccio, che si fanno tintinnare uno contro l'altro.",
+      "Dalle danzatrici orientali, che li portano alle dita, al mondo tibetano, dove due dischi simili (tingsha) si usano nella meditazione."
+    ],
+    "suono": [
+      "Un tintinnio acuto, puro e lunghissimo, simile a una campanella."
+    ],
+    "tecnica": [
+      "Si colpiscono di bordo, l'uno contro l'altro, oppure si appoggiano per smorzarli. In orchestra si possono anche appendere e percuotere con un battente."
+    ],
+    "storia": [
+      "Erano già suonati nell'antica Grecia e a Roma (i «crotala» e i «cymbala»), nei riti in onore di Dioniso e di Cibele."
+    ],
+    "curiosita": [
+      "Debussy li usò nel «Prélude à l'après-midi d'un faune», con un effetto delicatissimo verso la fine del brano."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Cimbalino",
+        "descrizione": "piccolo disco di bronzo."
+      },
+      {
+        "n": 2,
+        "nome": "Secondo cimbalino",
+        "descrizione": "uguale al primo."
+      },
+      {
+        "n": 3,
+        "nome": "Laccio",
+        "descrizione": "unisce i due dischi."
+      }
+    ]
+  },
+  "triangolo": {
+    "descrizione": [
+      "Il triangolo è una barra d'acciaio piegata a forma di triangolo, con un angolo lasciato aperto. Si appende a un cordino e si percuote con un battente di metallo.",
+      "Pur essendo piccolo, si sente anche sopra un'orchestra intera."
+    ],
+    "suono": [
+      "Un suono acuto, scintillante e senza altezza precisa, che risuona a lungo; il trillo tra due lati è un tintinnio continuo."
+    ],
+    "tecnica": [
+      "Si colpisce di solito sul lato orizzontale o sul lato esterno. Il trillo si fa muovendo rapidamente il battente dentro un angolo. Con le dita della mano che lo regge si smorza."
+    ],
+    "storia": [
+      "Nel Medioevo aveva spesso anelli infilati sul lato inferiore, come un sonaglio. Arrivò in orchestra nel Settecento con la «musica turca»."
+    ],
+    "curiosita": [
+      "Nel Concerto per pianoforte n. 1 di Liszt il triangolo ha un assolo così evidente che il brano fu soprannominato «concerto del triangolo»."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Barra",
+        "descrizione": "d'acciaio piegata."
+      },
+      {
+        "n": 2,
+        "nome": "Cordino",
+        "descrizione": "lo tiene sospeso."
+      },
+      {
+        "n": 3,
+        "nome": "Battente",
+        "descrizione": "di metallo."
+      },
+      {
+        "n": 4,
+        "nome": "Angolo aperto",
+        "descrizione": "evita che la barra suoni come una campana intonata."
+      }
+    ]
+  },
+  "campanaccio": {
+    "descrizione": [
+      "Il campanaccio è una campana di metallo senza batacchio, schiacciata e squadrata, come quelle appese al collo delle mucche. Nella musica si percuote con una bacchetta.",
+      "Si usa nella musica latinoamericana, nel rock e talvolta in orchestra."
+    ],
+    "suono": [
+      "Un colpo metallico secco e squillante; colpendo vicino alla bocca è più aperto, verso la chiusura più cupo."
+    ],
+    "tecnica": [
+      "Si tiene in mano o si monta sui timbales o sulla batteria; si alternano colpi sul bordo e sulla superficie, aperti e smorzati."
+    ],
+    "storia": [
+      "Deriva dalle campane per il bestiame; Mahler la usò nella Sesta Sinfonia per evocare i pascoli d'alta montagna."
+    ],
+    "curiosita": [
+      "Nella salsa il campanaccio del bongosero (cencerro) segna il passaggio alle parti più trascinanti del brano."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Corpo",
+        "descrizione": "di metallo piegato."
+      },
+      {
+        "n": 2,
+        "nome": "Bocca",
+        "descrizione": "aperta."
+      },
+      {
+        "n": 3,
+        "nome": "Maniglia",
+        "descrizione": "per tenerlo o montarlo."
+      },
+      {
+        "n": 4,
+        "nome": "Bacchetta",
+        "descrizione": "di legno."
+      }
+    ]
+  },
+  "agogo": {
+    "descrizione": [
+      "L'agogô è formato da due (o più) campane di metallo di misura diversa, unite da un manico ricurvo.",
+      "Viene dall'Africa occidentale e oggi è tipico della samba e della capoeira brasiliane."
+    ],
+    "suono": [
+      "Due suoni metallici, uno acuto e uno grave, che si alternano in un dialogo squillante."
+    ],
+    "tecnica": [
+      "Si colpisce con una bacchetta di legno; stringendo le campane fra loro si ottiene anche un colpo secco."
+    ],
+    "storia": [
+      "Discende dalle campane rituali degli yoruba, che lo chiamano proprio «agogo», cioè «campana»."
+    ],
+    "curiosita": [
+      "Esistono agogô di legno o di noce di cocco: hanno un suono più morbido."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Campana acuta",
+        "descrizione": "la più piccola."
+      },
+      {
+        "n": 2,
+        "nome": "Campana grave",
+        "descrizione": "la più grande."
+      },
+      {
+        "n": 3,
+        "nome": "Manico",
+        "descrizione": "ricurvo, unisce le campane."
+      },
+      {
+        "n": 4,
+        "nome": "Bacchetta",
+        "descrizione": "di legno."
+      }
+    ]
+  },
+  "sonagli": {
+    "descrizione": [
+      "I sonagli sono campanelline di metallo chiuse, con una pallina dentro, fissate a una striscia di cuoio o a un manico.",
+      "Il loro suono è subito associato all'inverno e alle slitte."
+    ],
+    "suono": [
+      "Un tintinnio allegro e brillante, continuo quando si scuotono."
+    ],
+    "tecnica": [
+      "Si scuotono a ritmo oppure si tengono fermi e si colpiscono il manico con il pugno, per avere colpi più netti."
+    ],
+    "storia": [
+      "Venivano appesi ai finimenti dei cavalli perché le slitte, silenziose sulla neve, si sentissero arrivare."
+    ],
+    "curiosita": [
+      "Mozart li usò nella «Slittata» (la terza delle sue Danze tedesche K 605), Leroy Anderson nella celebre «Sleigh Ride»."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Sonaglio",
+        "descrizione": "campanella chiusa con una pallina dentro."
+      },
+      {
+        "n": 2,
+        "nome": "Supporto",
+        "descrizione": "striscia o manico."
+      },
+      {
+        "n": 3,
+        "nome": "Impugnatura",
+        "descrizione": "per scuoterli."
+      }
+    ]
+  },
+  "albero-di-campane": {
+    "descrizione": [
+      "L'albero di campane è una pila di piccole campane a coppa, infilate su un'asta verticale dalla più grande alla più piccola.",
+      "Strisciando un battente lungo la pila si ottiene una cascata di suoni."
+    ],
+    "suono": [
+      "Una scala di tintinnii che sale o scende, come uno scintillio magico."
+    ],
+    "tecnica": [
+      "Si fa scorrere un battente di metallo dall'alto in basso o viceversa; si possono anche colpire le campane una alla volta."
+    ],
+    "storia": [
+      "Ricorda le pile di campanelle rituali di molte culture; si diffuse nell'orchestra e nella musica leggera occidentale nel Novecento."
+    ],
+    "curiosita": [
+      "È un effetto amatissimo nelle colonne sonore, per accompagnare una magia o una stella cadente."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Campane",
+        "descrizione": "a coppa, sempre più piccole."
+      },
+      {
+        "n": 2,
+        "nome": "Asta",
+        "descrizione": "verticale."
+      },
+      {
+        "n": 3,
+        "nome": "Battente",
+        "descrizione": "di metallo."
+      }
+    ]
+  },
+  "mark-tree": {
+    "descrizione": [
+      "I campanelli a vento (mark tree) sono una fila di tubetti metallici di lunghezza crescente appesi a un'asta orizzontale.",
+      "Sfiorandoli con la mano o con una bacchetta producono una cascata di tintinnii."
+    ],
+    "suono": [
+      "Un luccichio sonoro, leggero e veloce, che sale o scende."
+    ],
+    "tecnica": [
+      "Si sfiora la fila da un capo all'altro; più lenti si sfiorano, più distinto è ogni tubetto."
+    ],
+    "storia": [
+      "Prende il nome dal batterista americano Mark Stevens, che lo ideò negli anni Sessanta."
+    ],
+    "curiosita": [
+      "Si sente in moltissime canzoni pop: è quel brillio che introduce un ritornello."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Barra",
+        "descrizione": "a cui sono appesi i tubetti."
+      },
+      {
+        "n": 2,
+        "nome": "Tubetti",
+        "descrizione": "di lunghezza crescente."
+      },
+      {
+        "n": 3,
+        "nome": "Bacchetta",
+        "descrizione": "per sfiorarli."
+      }
+    ]
+  },
+  "incudine": {
+    "descrizione": [
+      "In orchestra l'incudine è un blocco d'acciaio (spesso una barra apposita, non una vera incudine da fabbro) percosso con un martello.",
+      "Si usa per evocare il lavoro della forgia."
+    ],
+    "suono": [
+      "Un colpo metallico duro, squillante e brevissimo."
+    ],
+    "tecnica": [
+      "Si percuote con un martello di metallo; per i ritmi rapidi si usano due martelli."
+    ],
+    "storia": [
+      "Verdi la scrisse nel «Trovatore» (il coro degli zingari), Wagner nell'«Oro del Reno», dove ne vuole diciotto per la discesa nel regno dei Nibelunghi."
+    ],
+    "curiosita": [
+      "Le incudini del «Trovatore» sono così famose che il brano è spesso chiamato «Coro delle incudini»."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Piano",
+        "descrizione": "la superficie da battere."
+      },
+      {
+        "n": 2,
+        "nome": "Corno",
+        "descrizione": "la punta conica."
+      },
+      {
+        "n": 3,
+        "nome": "Base",
+        "descrizione": "robusta."
+      },
+      {
+        "n": 4,
+        "nome": "Martello",
+        "descrizione": "di metallo."
+      }
+    ]
+  },
+  "freno": {
+    "descrizione": [
+      "Il tamburo di freno è proprio il tamburo dei freni di un'automobile, riciclato come strumento. È diventato uno strumento d'orchestra moderno.",
+      "Si usa al posto dell'incudine o del campanaccio quando serve un colpo metallico pesante."
+    ],
+    "suono": [
+      "Un rintocco metallico grave e corposo, meno acuto di un campanaccio."
+    ],
+    "tecnica": [
+      "Si percuote con un martello o con bacchette dure; con battenti di lana il suono diventa più morbido."
+    ],
+    "storia": [
+      "I compositori del Novecento, da Varèse a John Cage, cercarono suoni nuovi negli oggetti di tutti i giorni."
+    ],
+    "curiosita": [
+      "Molti percussionisti cercano il loro tamburo di freno dagli sfasciacarrozze, provandone il suono uno per uno."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Superficie",
+        "descrizione": "dove si colpisce."
+      },
+      {
+        "n": 2,
+        "nome": "Corpo",
+        "descrizione": "di ghisa o acciaio."
+      },
+      {
+        "n": 3,
+        "nome": "Martello",
+        "descrizione": "o bacchetta dura."
+      }
+    ]
+  },
+  "flexatone": {
+    "descrizione": [
+      "Il flexatone è una lamina d'acciaio flessibile montata su un telaio, con due palline su molle ai lati.",
+      "Scuotendolo, le palline colpiscono la lamina; piegandola con il pollice si cambia l'altezza."
+    ],
+    "suono": [
+      "Un suono vibrante e ondeggiante, un po' comico e un po' misterioso, che sale e scende come una sirena."
+    ],
+    "tecnica": [
+      "Si scuote con una mano, mentre il pollice preme la lamina per cambiare il suono."
+    ],
+    "storia": [
+      "Brevettato negli anni Venti negli Stati Uniti, piacque subito a compositori come Schönberg e Šostakovič."
+    ],
+    "curiosita": [
+      "È il suono che nei cartoni animati accompagna le cadute e gli spaventi."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Lamina",
+        "descrizione": "d'acciaio flessibile."
+      },
+      {
+        "n": 2,
+        "nome": "Palline",
+        "descrizione": "su molle."
+      },
+      {
+        "n": 3,
+        "nome": "Impugnatura",
+        "descrizione": "del telaio."
+      }
+    ]
+  },
+  "legnetti": {
+    "descrizione": [
+      "I legnetti (claves) sono due bastoncini cilindrici di legno durissimo che si battono l'uno contro l'altro.",
+      "Pochi strumenti sono così semplici, eppure sono fondamentali in tutta la musica cubana."
+    ],
+    "suono": [
+      "Un «toc» secco, acuto e penetrante."
+    ],
+    "tecnica": [
+      "Un legnetto si appoggia sulla mano a coppa (che fa da cassa di risonanza), l'altro lo colpisce. Il ritmo della «clave», di cinque colpi su due battute, regge tutta la salsa e il son."
+    ],
+    "storia": [
+      "Nacquero nei cantieri navali dell'Avana, forse dai pioli di legno usati per costruire le navi."
+    ],
+    "curiosita": [
+      "Nella musica cubana si dice che un musicista «va in clave» quando suona d'accordo con quel ritmo."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Legnetto battente",
+        "descrizione": "colpisce l'altro."
+      },
+      {
+        "n": 2,
+        "nome": "Legnetto appoggiato",
+        "descrizione": "sulla mano."
+      },
+      {
+        "n": 3,
+        "nome": "Mano a coppa",
+        "descrizione": "fa da cassa di risonanza."
+      }
+    ]
+  },
+  "wood-block": {
+    "descrizione": [
+      "Il wood-block è un blocco di legno duro scavato da una o due fessure, che fanno da cassa di risonanza.",
+      "Si percuote con bacchette o battenti duri."
+    ],
+    "suono": [
+      "Un colpo di legno chiaro e asciutto, come uno zoccolo di cavallo; più acuto o più grave a seconda del lato."
+    ],
+    "tecnica": [
+      "Si colpisce vicino alla fessura, dove risuona meglio; si possono usare due blocchi di dimensioni diverse."
+    ],
+    "storia": [
+      "Deriva dai pesci di legno (mokugyo) dei templi buddisti e dai blocchi delle orchestre cinesi."
+    ],
+    "curiosita": [
+      "Nei film e nei cartoni animati imita il trotto dei cavalli e il ticchettio degli orologi."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Blocco",
+        "descrizione": "di legno duro."
+      },
+      {
+        "n": 2,
+        "nome": "Fessura",
+        "descrizione": "cassa di risonanza."
+      },
+      {
+        "n": 3,
+        "nome": "Bacchetta",
+        "descrizione": "o battente duro."
+      }
+    ]
+  },
+  "temple-blocks": {
+    "descrizione": [
+      "I temple blocks sono una serie di blocchi di legno cavi e tondeggianti, di misura diversa, montati su un supporto.",
+      "Ognuno ha un suono più acuto o più grave, ma senza un'intonazione precisa."
+    ],
+    "suono": [
+      "Un «tok» di legno rotondo e cavo, come un passo su un pavimento di legno."
+    ],
+    "tecnica": [
+      "Si suonano con battenti di gomma o di feltro duro, come una piccola tastiera."
+    ],
+    "storia": [
+      "Discendono dai mokugyo, i pesci di legno usati nei templi buddisti per scandire la recitazione dei sutra."
+    ],
+    "curiosita": [
+      "Le vecchie batterie jazz degli anni Venti avevano quasi sempre una fila di temple blocks."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Blocco",
+        "descrizione": "cavo, a forma di testa di pesce."
+      },
+      {
+        "n": 2,
+        "nome": "Bocca",
+        "descrizione": "la fessura che risuona."
+      },
+      {
+        "n": 3,
+        "nome": "Supporto",
+        "descrizione": "tiene i blocchi in fila."
+      }
+    ]
+  },
+  "nacchere": {
+    "descrizione": [
+      "Le nacchere sono due conchiglie di legno duro unite da un cordoncino, che si fanno schioccare l'una contro l'altra con le dita.",
+      "Sono il simbolo della danza spagnola, in particolare del flamenco e delle sevillanas."
+    ],
+    "suono": [
+      "Un crepitio secco e rapido; nei rulli diventa un ticchettio fittissimo."
+    ],
+    "tecnica": [
+      "Il cordoncino si avvolge al pollice; le altre dita battono le due metà. Le ballerine ne tengono una coppia per mano, una più acuta e una più grave. In orchestra si usano nacchere montate su un manico o su un supporto."
+    ],
+    "storia": [
+      "Strumenti simili esistevano già nell'antichità mediterranea; il nome spagnolo «castañuelas» viene dal legno di castagno."
+    ],
+    "curiosita": [
+      "Bizet le usò nella «Carmen», Ravel nella «Rapsodia spagnola»."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Conchiglia",
+        "descrizione": "di legno duro."
+      },
+      {
+        "n": 2,
+        "nome": "Seconda conchiglia",
+        "descrizione": "uguale alla prima."
+      },
+      {
+        "n": 3,
+        "nome": "Cordoncino",
+        "descrizione": "le unisce e si avvolge al pollice."
+      }
+    ]
+  },
+  "frusta": {
+    "descrizione": [
+      "In orchestra la frusta (slapstick) non è una vera frusta: sono due assicelle di legno unite da una cerniera, che si chiudono di scatto.",
+      "Imita lo schiocco di una frusta o di un colpo di pistola."
+    ],
+    "suono": [
+      "Uno schiocco secco e violentissimo."
+    ],
+    "tecnica": [
+      "Si tengono le impugnature e si sbattono le assicelle una contro l'altra; esiste anche una versione a molla, che si suona con una mano sola."
+    ],
+    "storia": [
+      "Mahler, Ravel e Šostakovič la usano per colpi improvvisi; nel Concerto in sol di Ravel apre il brano con uno schiocco."
+    ],
+    "curiosita": [
+      "Il nome inglese «slapstick» è diventato il nome di un genere comico, quello delle torte in faccia e delle cadute."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Assicella",
+        "descrizione": "di legno."
+      },
+      {
+        "n": 2,
+        "nome": "Seconda assicella",
+        "descrizione": "di legno."
+      },
+      {
+        "n": 3,
+        "nome": "Cerniera",
+        "descrizione": "le unisce."
+      },
+      {
+        "n": 4,
+        "nome": "Impugnature",
+        "descrizione": "per afferrarle."
+      }
+    ]
+  },
+  "raganella": {
+    "descrizione": [
+      "La raganella è una ruota dentata che gira contro una o più lamelle di legno elastiche: le lamelle scattano da un dente all'altro e crepitano.",
+      "Era un tempo un giocattolo e uno strumento delle feste popolari."
+    ],
+    "suono": [
+      "Un crepitio ruvido e rumoroso, come il gracidare di una rana (da cui il nome)."
+    ],
+    "tecnica": [
+      "Si fa girare la manovella, o si ruota lo strumento intorno all'impugnatura; più veloce si gira, più fitto è il crepitio."
+    ],
+    "storia": [
+      "Nella Settimana Santa, quando le campane tacciono, si usava al loro posto per chiamare i fedeli."
+    ],
+    "curiosita": [
+      "Richard Strauss la usò in «Till Eulenspiegel» per gli scherzi del protagonista."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Ruota dentata",
+        "descrizione": "fa scattare le lamelle."
+      },
+      {
+        "n": 2,
+        "nome": "Lamella",
+        "descrizione": "di legno elastico."
+      },
+      {
+        "n": 3,
+        "nome": "Telaio",
+        "descrizione": "contiene la lamella."
+      },
+      {
+        "n": 4,
+        "nome": "Impugnatura",
+        "descrizione": "o manovella."
+      }
+    ]
+  },
+  "tamburo-a-fessura": {
+    "descrizione": [
+      "Il tamburo a fessura è una cassa di legno, spesso un tronco scavato, con una fessura a forma di H sulla parte superiore: le due linguette che ne nascono danno due suoni diversi.",
+      "Esiste in moltissime culture, dall'Africa all'Oceania."
+    ],
+    "suono": [
+      "Un colpo di legno profondo e risonante, morbido e caldo."
+    ],
+    "tecnica": [
+      "Si percuote con battenti di gomma o di legno su una linguetta o sull'altra."
+    ],
+    "storia": [
+      "Nelle isole del Pacifico grandi tamburi a fessura, alti come una persona, servivano a mandare segnali fra i villaggi."
+    ],
+    "curiosita": [
+      "Il teponaztli degli Aztechi era un tamburo a fessura considerato sacro."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Linguetta acuta",
+        "descrizione": "la più corta."
+      },
+      {
+        "n": 2,
+        "nome": "Linguetta grave",
+        "descrizione": "la più lunga."
+      },
+      {
+        "n": 3,
+        "nome": "Cassa",
+        "descrizione": "di legno, risuona."
+      },
+      {
+        "n": 4,
+        "nome": "Battente",
+        "descrizione": "di gomma o legno."
+      }
+    ]
+  },
+  "cajon": {
+    "descrizione": [
+      "Il cajón è una cassa di legno su cui ci si siede; si suona battendo con le mani sulla faccia anteriore, sottile, detta «tapa». Un foro sul retro lascia uscire il suono.",
+      "Dentro, corde o molle di cordiera appoggiate alla tapa aggiungono un fruscio simile a quello del rullante."
+    ],
+    "suono": [
+      "Colpi bassi profondi al centro e colpi secchi e schioccanti vicino all'angolo superiore: in pratica cassa e rullante in un solo strumento."
+    ],
+    "tecnica": [
+      "Si suona seduti a cavalcioni, chinati in avanti, con il palmo, le dita e il tallone della mano."
+    ],
+    "storia": [
+      "Nacque in Perù fra gli schiavi africani, a cui era proibito suonare i tamburi; negli anni Settanta Paco de Lucía lo portò nel flamenco."
+    ],
+    "curiosita": [
+      "«Cajón» in spagnolo significa semplicemente «cassone»."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Tapa",
+        "descrizione": "la faccia anteriore, che si colpisce."
+      },
+      {
+        "n": 2,
+        "nome": "Cassa",
+        "descrizione": "di legno."
+      },
+      {
+        "n": 3,
+        "nome": "Foro",
+        "descrizione": "sul retro."
+      },
+      {
+        "n": 4,
+        "nome": "Cordiera",
+        "descrizione": "dietro la tapa."
+      }
+    ]
+  },
+  "triccheballacche": {
+    "descrizione": [
+      "Il triccheballacche è uno strumento napoletano formato da tre (o più) martelletti di legno infilati in una base: quelli esterni sono mobili, quello centrale fisso.",
+      "Sui martelletti sono inchiodati piattini di latta che tintinnano."
+    ],
+    "suono": [
+      "Un battere secco di legno con un tintinnio metallico, allegro e chiassoso."
+    ],
+    "tecnica": [
+      "Si tengono i martelletti esterni e si fanno battere su quello centrale, a ritmo."
+    ],
+    "storia": [
+      "È legato alle feste popolari e al Carnevale di Napoli, insieme al putipù, allo scetavajasse e al tamburo."
+    ],
+    "curiosita": [
+      "Il nome è un'onomatopea del suono che fa."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Martelletto centrale",
+        "descrizione": "fisso."
+      },
+      {
+        "n": 2,
+        "nome": "Martelletti laterali",
+        "descrizione": "mobili."
+      },
+      {
+        "n": 3,
+        "nome": "Piattini",
+        "descrizione": "di latta."
+      },
+      {
+        "n": 4,
+        "nome": "Base",
+        "descrizione": "di legno."
+      }
+    ]
+  },
+  "maracas": {
+    "descrizione": [
+      "Le maracas sono una coppia di sonagli: un piccolo contenitore tondo (in origine una zucca svuotata) riempito di semi o sassolini, con un manico.",
+      "Sono simbolo della musica latinoamericana."
+    ],
+    "suono": [
+      "Un fruscio secco e preciso a ogni movimento."
+    ],
+    "tecnica": [
+      "Si scuotono a ritmo con un colpo deciso del polso: i semi devono cadere tutti insieme per avere un suono netto."
+    ],
+    "storia": [
+      "Furono usate dai popoli indigeni dei Caraibi e del Sudamerica nei riti; poi entrarono nella musica popolare."
+    ],
+    "curiosita": [
+      "Nelle orchestre di salsa il cantante spesso suona le maracas mentre canta."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Guscio",
+        "descrizione": "zucca, legno o plastica."
+      },
+      {
+        "n": 2,
+        "nome": "Semi",
+        "descrizione": "o sassolini all'interno."
+      },
+      {
+        "n": 3,
+        "nome": "Manico",
+        "descrizione": "per impugnarle."
+      }
+    ]
+  },
+  "shaker": {
+    "descrizione": [
+      "Lo shaker è un tubo chiuso, di metallo, legno o plastica, riempito di semi, sabbia o pallini.",
+      "È uno dei sonagli più usati nella musica di oggi."
+    ],
+    "suono": [
+      "Un fruscio regolare e continuo, che sottolinea la suddivisione del ritmo."
+    ],
+    "tecnica": [
+      "Si scuote avanti e indietro con un movimento regolare, accentando alcune scosse."
+    ],
+    "storia": [
+      "Discende dai sonagli di canne e di zucca di tutte le culture del mondo."
+    ],
+    "curiosita": [
+      "Molti studi di registrazione hanno una scatola piena di shaker diversi: ognuno ha il suo colore."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Tubo",
+        "descrizione": "chiuso alle estremità."
+      },
+      {
+        "n": 2,
+        "nome": "Riempimento",
+        "descrizione": "semi, sabbia o pallini."
+      }
+    ]
+  },
+  "cabasa": {
+    "descrizione": [
+      "La cabasa è un cilindro con la superficie ondulata, intorno al quale sono avvolte catenelle di perline d'acciaio; ha un manico.",
+      "In origine era una zucca coperta da una rete di semi."
+    ],
+    "suono": [
+      "Un fruscio metallico, ruvido e preciso."
+    ],
+    "tecnica": [
+      "Si appoggia la mano sulle perline e si ruota il manico avanti e indietro, oppure la si colpisce sul palmo."
+    ],
+    "storia": [
+      "Deriva dallo shekere africano, una zucca avvolta in una rete di semi o conchiglie."
+    ],
+    "curiosita": [
+      "La cabasa moderna, in metallo, fu inventata negli anni Sessanta per avere un suono più costante."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Catenelle",
+        "descrizione": "di perline d'acciaio."
+      },
+      {
+        "n": 2,
+        "nome": "Cilindro",
+        "descrizione": "con superficie ondulata."
+      },
+      {
+        "n": 3,
+        "nome": "Manico",
+        "descrizione": "per ruotarla."
+      }
+    ]
+  },
+  "guiro": {
+    "descrizione": [
+      "Il güiro è una zucca allungata e svuotata, con una serie di scanalature incise sulla superficie. Si raschia con una bacchetta.",
+      "È tipico della musica cubana e caraibica."
+    ],
+    "suono": [
+      "Un raschio ritmico, ruvido e chiaro; lungo o corto a seconda del gesto."
+    ],
+    "tecnica": [
+      "Si tiene con le dita infilate nei fori sotto e si raschia con una bacchetta, alternando raschiate lunghe e brevi."
+    ],
+    "storia": [
+      "Discende dagli strumenti dei popoli taíno dei Caraibi."
+    ],
+    "curiosita": [
+      "Stravinskij lo usò nella «Sagra della primavera» come raschietto, chiamandolo con il nome francese «râpe»."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Corpo",
+        "descrizione": "zucca allungata."
+      },
+      {
+        "n": 2,
+        "nome": "Fori",
+        "descrizione": "per le dita."
+      },
+      {
+        "n": 3,
+        "nome": "Bacchetta",
+        "descrizione": "per raschiare."
+      }
+    ]
+  },
+  "vibraslap": {
+    "descrizione": [
+      "Il vibraslap è una moderna versione della quijada: un'asta di metallo ricurva con una pallina a un capo e una cassetta di legno con rivetti metallici all'altro.",
+      "Colpendo la pallina, la cassetta vibra e i rivetti crepitano."
+    ],
+    "suono": [
+      "Un crepitio ronzante che si spegne lentamente."
+    ],
+    "tecnica": [
+      "Si tiene per l'asta e si colpisce la pallina con il palmo della mano."
+    ],
+    "storia": [
+      "La quijada è una mascella d'asino essiccata: colpita, fa vibrare i denti allentati. Si usa nella musica afro-peruviana e messicana."
+    ],
+    "curiosita": [
+      "Il vibraslap fu inventato negli anni Sessanta proprio per sostituire la mascella d'asino, difficile da trovare e fragile."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Pallina",
+        "descrizione": "si colpisce con la mano."
+      },
+      {
+        "n": 2,
+        "nome": "Asta",
+        "descrizione": "di metallo ricurva."
+      },
+      {
+        "n": 3,
+        "nome": "Cassetta",
+        "descrizione": "con i rivetti."
+      }
+    ]
+  },
+  "udu": {
+    "descrizione": [
+      "L'udu è un vaso di terracotta della Nigeria, con un foro laterale oltre all'apertura in alto.",
+      "In lingua igbo «udu» significa proprio «vaso»."
+    ],
+    "suono": [
+      "Un suono profondo e liquido, come una goccia d'acqua in un pozzo."
+    ],
+    "tecnica": [
+      "Si colpisce il foro laterale con il palmo: l'aria spinta dentro il vaso produce il suono grave; si suona anche sulla superficie con le dita."
+    ],
+    "storia": [
+      "Nato come vaso per l'acqua, era usato dalle donne igbo nelle cerimonie."
+    ],
+    "curiosita": [
+      "Unisce due famiglie: è un idiofono quando se ne percuote la superficie, e funziona come un aerofono quando si colpisce il foro."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Collo",
+        "descrizione": "con l'apertura in alto."
+      },
+      {
+        "n": 2,
+        "nome": "Foro laterale",
+        "descrizione": "da percuotere."
+      },
+      {
+        "n": 3,
+        "nome": "Corpo",
+        "descrizione": "di terracotta."
+      }
+    ]
+  },
+  "scacciapensieri": {
+    "descrizione": [
+      "Lo scacciapensieri è un telaio metallico a forma di ferro di cavallo con una linguetta d'acciaio sottile al centro. Si appoggia ai denti e si pizzica la linguetta.",
+      "La bocca fa da cassa di risonanza: cambiandone la forma si ottengono melodie di armonici."
+    ],
+    "suono": [
+      "Un ronzio metallico fisso, sopra il quale si muovono note acute come una voce che canta."
+    ],
+    "tecnica": [
+      "Si tiene il telaio appoggiato alle labbra, si pizzica la linguetta con il dito e si modella il suono con la bocca e il respiro."
+    ],
+    "storia": [
+      "Diffuso in tutto il mondo, in Italia è tipico della Sicilia (marranzanu) e della Sardegna (trunfa)."
+    ],
+    "curiosita": [
+      "Il marranzanu è diventato un simbolo sonoro della Sicilia nei film."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Telaio",
+        "descrizione": "a ferro di cavallo."
+      },
+      {
+        "n": 2,
+        "nome": "Linguetta",
+        "descrizione": "d'acciaio, vibra."
+      },
+      {
+        "n": 3,
+        "nome": "Punta",
+        "descrizione": "dove si pizzica."
+      }
+    ]
+  },
+  "eolifono": {
+    "descrizione": [
+      "L'eolifono, o macchina del vento, è un grande cilindro di doghe di legno che ruota grazie a una manovella sfregando contro un telo teso.",
+      "Imita il soffio del vento."
+    ],
+    "suono": [
+      "Un sibilo che cresce e cala con la velocità della rotazione, dal soffio leggero alla bufera."
+    ],
+    "tecnica": [
+      "Si gira la manovella più o meno velocemente; tirando il telo il suono diventa più acuto."
+    ],
+    "storia": [
+      "Nato come macchina per gli effetti teatrali, entrò in orchestra con Richard Strauss («Don Chisciotte», «Sinfonia delle Alpi») e Ravel («Dafni e Cloe»)."
+    ],
+    "curiosita": [
+      "Il nome viene da Eolo, il dio dei venti."
+    ],
+    "parti": [
+      {
+        "n": 1,
+        "nome": "Cilindro",
+        "descrizione": "di doghe di legno."
+      },
+      {
+        "n": 2,
+        "nome": "Telo",
+        "descrizione": "teso, sfregato dal cilindro."
+      },
+      {
+        "n": 3,
+        "nome": "Manovella",
+        "descrizione": "lo fa ruotare."
+      }
     ]
   }
 }

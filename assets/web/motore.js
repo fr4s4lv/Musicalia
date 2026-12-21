@@ -51,21 +51,25 @@ class Motore {
     return b;
   }
 
-  async carica(suono, avanzamento) {
+  // «solo»: elenco dei campioni da caricare (le percussioni ne hanno molti: si prendono quelli che servono)
+  async carica(suono, avanzamento, solo) {
     this.avvia();
     this._suoni = this._suoni || new Set();
     this._suoni.add(suono);
-    if (this.buffer[suono]) return;
+    if (this.buffer[suono] && !solo) return;
     const base = `/suoni/${suono}/`;
-    const indice = await (await fetch(base + 'indice.json')).json();
-    const mappa = new Map();
+    this._indici = this._indici || {};
+    const indice = this._indici[suono] || (this._indici[suono] = await (await fetch(base + 'indice.json')).json());
+    const mappa = this.buffer[suono] || new Map();
+    const voluti = solo ? indice.filter((m) => solo.includes(m) && !mappa.has(m)) : indice;
+    if (!voluti.length) { this.buffer[suono] = mappa; return; }
     let fatti = 0;
-    await Promise.all(indice.map(async (m) => {
+    await Promise.all(voluti.map(async (m) => {
       const dati = await (await fetch(`${base}${m}.mp3`)).arrayBuffer();
       const buf = await new Promise((ok, ko) => this.ctx.decodeAudioData(dati, ok, ko));
       mappa.set(m, buf);
       fatti++;
-      if (avanzamento) avanzamento(fatti / indice.length);
+      if (avanzamento) avanzamento(fatti / voluti.length);
     }));
     this.buffer[suono] = mappa;
   }
@@ -84,7 +88,9 @@ class Motore {
     const mappa = this.buffer[suono];
     if (!mappa || !mappa.size) return null;
     if (this.ctx.state !== 'running') { const p = this.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
-    const base = this._piuVicino(mappa, midi);
+    const perc = suono === 'percussioni';
+    if (perc && !mappa.has(midi)) return null;
+    const base = perc ? midi : this._piuVicino(mappa, midi);
     const src = this.ctx.createBufferSource();
     src.buffer = mappa.get(base);
     src.playbackRate.value = Math.pow(2, (midi - base) / 12);
@@ -97,7 +103,8 @@ class Motore {
     const g = this.ctx.createGain();
     const t0 = Math.max(quando, this.ctx.currentTime);
     const rilascio = sost ? 0.12 : 0.35;
-    const fine = t0 + Math.max(durata, 0.05);
+    // le percussioni risuonano per conto loro: la durata scritta non le tronca
+    const fine = t0 + (perc ? Math.max(durata, src.buffer.duration) : Math.max(durata, 0.05));
     g.gain.setValueAtTime(0, t0);
     g.gain.linearRampToValueAtTime(intensita, t0 + (sost ? 0.03 : 0.004));
     g.gain.setValueAtTime(intensita, fine);
@@ -130,6 +137,8 @@ class Motore {
 
   // ricrea il contesto audio da capo (quando il sistema lo ha congelato) e ricarica i suoni
   ricrea() {
+    const gia = {};
+    for (const [k, m] of Object.entries(this.buffer || {})) gia[k] = [...m.keys()];
     this._chiudiContesto();
     this.ctx = null;
     this.buffer = {};
@@ -137,7 +146,7 @@ class Motore {
     this._sbloccato = false;
     this.avvia();
     const suoni = [...(this._suoni || [])];
-    this.ricarica = Promise.all(suoni.map((s) => this.carica(s).catch(() => {})));
+    this.ricarica = Promise.all(suoni.map((s) => this.carica(s, null, s === 'percussioni' ? gia[s] : undefined).catch(() => {})));
     return this.ricarica;
   }
 

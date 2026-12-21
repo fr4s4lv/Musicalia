@@ -23,6 +23,9 @@ class Strumento {
     required this.min,
     required this.max,
     this.provvisorio = false,
+    this.percussione = false,
+    this.senzaSuono = false,
+    this.batteria = false,
   });
   final String id;
   final String nome;
@@ -32,6 +35,13 @@ class Strumento {
   final int min;
   final int max;
   final bool provvisorio;
+
+  /// Percussione senza altezza determinata: niente tastiera, si suona lo strumento disegnato.
+  final bool percussione;
+
+  /// Nessuna registrazione libera di qualità trovata: la scheda non suona.
+  final bool senzaSuono;
+  final bool batteria;
 
   String get iniziale => nome.substring(0, 1);
 }
@@ -59,6 +69,9 @@ class Catalogo {
               min: s['min'] as int,
               max: s['max'] as int,
               provvisorio: s['provvisorio'] as bool? ?? false,
+              percussione: s['percussione'] as bool? ?? false,
+              senzaSuono: s['senzaSuono'] as bool? ?? false,
+              batteria: s['batteria'] as bool? ?? false,
             ))
         .toList();
   }

@@ -45,7 +45,7 @@ class StrumentoSchermata extends StatelessWidget {
                                   style: t.labelSmall?.copyWith(color: schema.primary, letterSpacing: 2.5)),
                               const SizedBox(height: 4),
                               Text(s.nome, style: t.displayLarge?.copyWith(fontSize: 54)),
-                              Text('Estensione: ${nomeNota(s.min)} – ${nomeNota(s.max)}',
+                              Text(s.percussione ? 'Senza altezza determinata' : 'Estensione: ${nomeNota(s.min)} – ${nomeNota(s.max)}',
                                   style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w400, color: schema.onSurfaceVariant, fontSize: 19)),
                             ],
                           ),
@@ -62,11 +62,17 @@ class StrumentoSchermata extends StatelessWidget {
                     ],
                     const SizedBox(height: 22),
                     SizedBox(
-                      height: 330,
+                      height: !s.percussione ? 330 : (s.senzaSuono ? 200 : (s.batteria ? 470 : 420)),
                       child: PaginaWeb(
                         key: ValueKey(scuro),
                         percorso: '/app/strumento.html',
-                        parametri: {'suono': s.suono, 'min': '${s.min}', 'max': '${s.max}', 'tema': scuro ? 'scuro' : 'chiaro'},
+                        parametri: {
+                          'suono': s.suono,
+                          'min': '${s.min}',
+                          'max': '${s.max}',
+                          'tema': scuro ? 'scuro' : 'chiaro',
+                          if (s.percussione) ...{'perc': '1', 'id': s.id},
+                        },
                       ),
                     ),
                     const SizedBox(height: 18),

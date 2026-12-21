@@ -153,7 +153,8 @@ function opzioniSchermo() {
 }
 function meiCorrente() {
   const st = strumento();
-  return P.aMei(S.comp, { programma: GM[st && st.suono] ?? 0, nomeStrumento: st ? st.nome : '' });
+  const soloPerc = S.comp.righi.every((_, r) => P.ePerc(S.comp, r));
+  return P.aMei(S.comp, { programma: GM[st && st.suono] ?? 0, nomeStrumento: soloPerc ? 'Percussioni' : (st ? st.nome : '') });
 }
 function disegna() {
   const tk = S.tk;
@@ -334,11 +335,26 @@ function suonaNote(note) {
   const st = strumento();
   if (!st || !motore.ctx) return;
   motore.avvia();
-  note.forEach((n) => motore.nota(st.suono, P.midiDi(n), motore.ctx.currentTime, 0.5, 0.7));
+  note.forEach((n) => {
+    if (n.colpo != null) { caricaColpi(); motore.nota('percussioni', n.colpo, motore.ctx.currentTime, 0.5, 0.6); }
+    else motore.nota(st.suono, P.midiDi(n), motore.ctx.currentTime, 0.5, 0.7);
+  });
+}
+// campioni dei colpi della tavolozza delle percussioni (si caricano una volta sola)
+function caricaColpi() {
+  if (!S._colpi) S._colpi = motore.carica('percussioni', null, P.COLPI.map((c) => c.colpo)).catch(() => { S._colpi = null; });
+  return S._colpi;
+}
+const rigoPerc = (r = S.cursore.r) => P.ePerc(S.comp, r);
+/** Su un rigo di percussioni ogni nota diventa un colpo: posizione e testa standard di quel colpo. */
+function comeColpo(nota, r = S.cursore.r) {
+  if (!rigoPerc(r) || nota.colpo != null) return nota;
+  return P.notaColpo(P.colpoDaPosizione(nota.passo, nota.ott, nota.testa));
 }
 function inserisciAltezza(nota) {
   fermaEsecuzione();
   memorizza();
+  nota = comeColpo(nota);
   const { b, r, i } = S.cursore;
   // accordo: la nota si aggiunge alla nota selezionata o a quella prima del cursore
   let bersaglio = null;
@@ -367,7 +383,8 @@ function inserisciAltezza(nota) {
   if (bersaglio) {
     const prec = bersaglio.ev;
     {
-      if (!prec.note.some((n) => P.midiDi(n) === P.midiDi(nota))) prec.note.push(nota);
+      const uguale = (n) => (nota.colpo != null ? n.colpo === nota.colpo : P.midiDi(n) === P.midiDi(nota));
+      if (!prec.note.some(uguale)) prec.note.push(nota);
       S.sel = [prec.id];
       S.ultima[r] = nota;
       suonaNote(prec.note);
@@ -498,6 +515,7 @@ function noteDi(ev) {
   return ev.note;
 }
 function sposta(semitoni) {
+  if (selezionati().some((t) => !t.ev.pausa && t.ev.note.some((n) => n.colpo != null))) { passoDiatonico(Math.sign(semitoni)); return; }
   suSelezione((ev) => noteDi(ev).forEach((n) => {
     const m = P.midiDi(n) + semitoni;
     const nuova = Math.abs(semitoni) === 12 ? { ...n, ott: n.ott + Math.sign(semitoni) } : P.daMidi(m, P.armaturaDi(S.comp, S.cursore.b));
@@ -661,8 +679,15 @@ function aggiornaIncolla() {
 }
 
 // ---------------------------------------------------------------- barra sopra la nota selezionata
+function colpoVicino(n, dir) {
+  const ordinati = P.COLPI.slice().sort((a, b) => (P.indiceDiatonico(a) - P.indiceDiatonico(b)) || (a.colpo - b.colpo));
+  const k = ordinati.findIndex((c) => c.colpo === n.colpo);
+  const c = ordinati[Math.max(0, Math.min(ordinati.length - 1, (k < 0 ? 0 : k) + dir))];
+  return P.notaColpo(c.colpo);
+}
 function passoDiatonico(dir) {
   suSelezione((ev, t) => noteDi(ev).forEach((n) => {
+    if (n.colpo != null) { const nuovo = colpoVicino(n, dir), leg = n.leg; for (const k of Object.keys(n)) delete n[k]; Object.assign(n, nuovo, leg ? { leg } : {}); return; }
     Object.assign(n, P.daIndiceDiatonico(P.indiceDiatonico(n) + dir, P.armaturaDi(S.comp, t.b)));
     delete n.cortesia;
   }));
@@ -1098,9 +1123,19 @@ function costruisciScheda() {
     metti(tasto('Accordo', () => { S.accordo = !S.accordo; costruisciScheda(); aggiornaStato(); }, { on: S.accordo, titolo: 'Le note successive si aggiungono alla precedente' }));
     metti(tasto(`${glifo([{ g: window.GLIFI.E883 ? 'E883' : 'E083' }], { h: 18 })}Terzina`, () => { S.terzina = S.terzina ? 0 : 3; costruisciScheda(); aggiornaStato(); }, { on: S.terzina > 0, titolo: 'Le prossime tre note formano una terzina' }));
     metti(sep());
-    ['c', 'd', 'e', 'f', 'g', 'a', 'b'].forEach((p) => metti(tasto(P.NOMI_PASSI[p], () => inserisciAltezza(altezzaVicina(p)), { classe: 'nome-nota', titolo: `${P.NOMI_PASSI[p]} (${p.toUpperCase()})` })));
-    metti(sep());
-    metti(tasto('Tastiera', () => { const v = $('tastiera-cornice').style.display === 'none'; mostraTastiera(v); costruisciScheda(); }, { on: $('tastiera-cornice').style.display !== 'none' }));
+    if (rigoPerc()) {
+      // rigo di percussioni: un pulsante per ogni colpo, raggruppati
+      caricaColpi();
+      let gruppo = null;
+      P.COLPI.forEach((cp) => {
+        if (cp.gruppo !== gruppo) { gruppo = cp.gruppo; metti(etichetta(gruppo)); }
+        metti(tasto(cp.nome, () => inserisciAltezza(P.notaColpo(cp.colpo)), { classe: 'colpo', titolo: `${cp.nome}: nota ${P.NOMI_PASSI[cp.passo]}${cp.ott}${cp.testa ? ', testa ' + { x: 'a croce', circle: 'a cerchio', diamond: 'a rombo', isotriangle: 'a triangolo' }[cp.testa] : ''}` }));
+      });
+    } else {
+      ['c', 'd', 'e', 'f', 'g', 'a', 'b'].forEach((p) => metti(tasto(P.NOMI_PASSI[p], () => inserisciAltezza(altezzaVicina(p)), { classe: 'nome-nota', titolo: `${P.NOMI_PASSI[p]} (${p.toUpperCase()})` })));
+      metti(sep());
+      metti(tasto('Tastiera', () => { const v = $('tastiera-cornice').style.display === 'none'; mostraTastiera(v); costruisciScheda(); }, { on: $('tastiera-cornice').style.display !== 'none' }));
+    }
     if (S.comp.righi.length > 1) {
       metti(tasto('Rigo sopra', () => { S.cursore = { b: S.cursore.b, r: 0, v: 0, i: livello(S.cursore.b, 0, 0).length }; S.sel = []; evidenzia(); costruisciScheda(); }, { on: S.cursore.r === 0 }));
       metti(tasto('Rigo sotto', () => { S.cursore = { b: S.cursore.b, r: 1, v: 0, i: livello(S.cursore.b, 1, 0).length }; S.sel = []; evidenzia(); costruisciScheda(); }, { on: S.cursore.r === 1 }));
@@ -1351,6 +1386,13 @@ async function avviaEsecuzione() {
   const abbelliti = Ornamenti.pedaleETremoli(tk, Ornamenti.espandiAbbellimenti(tk, suonati).slice(), tm);
   eventi.length = 0;
   eventi.push(...abbelliti.concat(legati).sort((a, b) => a.t - b.t));
+  // parti di percussione: con i campioni della batteria
+  const perc = Ornamenti.notePercussione(tk);
+  if (perc.size) {
+    const colpi = new Set();
+    for (const e of eventi) if (perc.has(Ornamenti.base(e.id))) { e.perc = true; colpi.add(e.p); }
+    await motore.carica('percussioni', null, [...colpi]).catch(() => {});
+  }
   const idBattuta = S.comp.battute[S.cursore.b].id;
   let inizio = (tm.find((v) => v.measureOn === idBattuta) || { tstamp: 0 }).tstamp;
   // se è selezionata una nota si parte proprio da quella
@@ -1375,10 +1417,10 @@ async function avviaEsecuzione() {
       if (e.muta) {
         // si parte a metà di una nota legata: se ne fa sentire il resto, una volta sola
         const r = e.radice;
-        if (r && r.t < inizio - 1 && !esec.ripresi.has(r)) { esec.ripresi.add(r); motore.nota(st.suono, e.p, t0 + (e.t - inizio) / 1000, (r.t + r.d - e.t) / 1000, r.v); }
+        if (r && r.t < inizio - 1 && !esec.ripresi.has(r)) { esec.ripresi.add(r); motore.nota(e.perc ? 'percussioni' : st.suono, e.p, t0 + (e.t - inizio) / 1000, (r.t + r.d - e.t) / 1000, r.v); }
         continue;
       }
-      motore.nota(st.suono, e.p, t0 + (e.t - inizio) / 1000, e.d / 1000, e.v);
+      motore.nota(e.perc ? 'percussioni' : st.suono, e.p, t0 + (e.t - inizio) / 1000, e.d / 1000, e.perc ? e.v * 0.8 : e.v);
     }
     if (ora() > durata + 500) fermaEsecuzione();
   };
@@ -1477,7 +1519,14 @@ function preparaImpostazioni() {
         c.righi = [{ chiave: org }];
         S.cursore.r = 0;
       }
-      c.armatura = +f.armatura.value;
+      c.armatura = org === 'PERC' ? 0 : +f.armatura.value;
+      if (org === 'PERC') {
+        // le note già scritte diventano colpi (dalla loro posizione sul rigo)
+        c.battute.forEach((bat) => [bat.righi[0], (bat.v2 || [])[0] || []].forEach((lv) => lv.forEach((ev) => {
+          if (ev.note) ev.note = ev.note.map((n) => (n.colpo != null ? n : Object.assign(P.notaColpo(P.colpoDaPosizione(n.passo, n.ott)), n.leg ? { leg: true } : {})));
+        })));
+        mostraTastiera(false);
+      }
       c.metro = daMetro(f.metro.value);
       c.tempo = { dicitura: f.dicitura.value, bpm: Math.max(20, Math.min(260, +f.bpm.value || 100)) };
     });
@@ -1663,7 +1712,7 @@ function collega() {
 async function avvioVerovio() {
   try {
     S.tk = new verovio.toolkit();
-    S.strumenti = (await (await fetch('/dati/strumenti.json')).json()).strumenti;
+    S.strumenti = (await (await fetch('/dati/strumenti.json')).json()).strumenti.filter((s) => !s.percussione);
     await caricaComposizione();
     preparaImpostazioni();
     collega();

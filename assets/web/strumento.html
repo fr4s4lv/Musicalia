@@ -10,6 +10,33 @@
   body { background: transparent; }
   .riga { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
   .stato-carico { font-size: 13px; color: var(--tenue); }
+  /* percussioni senza altezza */
+  body.modo-perc #cornice { display: none; }
+  #perc { display: none; }
+  body.modo-perc #perc { display: block; }
+  .perc-svg { width: 100%; max-height: 300px; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .perc-svg .cerchio-tamburo { fill: var(--oro); fill-opacity: 0.28; stroke: var(--inchiostro); stroke-width: 2.2; }
+  .perc-svg .pelle { fill: var(--carta); stroke: var(--inchiostro); stroke-width: 1.2; stroke-opacity: 0.5; }
+  .perc-svg .zona { fill: none; stroke: var(--oro); stroke-width: 1.2; stroke-dasharray: 4 5; opacity: 0.7; }
+  .perc-svg .tirante { fill: var(--inchiostro); opacity: 0.7; }
+  .perc-svg .piatto { fill: var(--oro-chiaro); fill-opacity: 0.55; stroke: var(--oro); stroke-width: 2; }
+  .perc-svg .solco { fill: none; stroke: var(--oro); stroke-width: 0.7; opacity: 0.55; }
+  .perc-svg .campana { fill: var(--oro); fill-opacity: 0.55; stroke: var(--oro); stroke-width: 1.4; }
+  .perc-svg .foro { fill: var(--inchiostro); }
+  .perc-svg .asta { stroke: var(--inchiostro); stroke-width: 3; opacity: 0.35; }
+  .perc-svg .pedale-corpo { fill: var(--inchiostro); fill-opacity: 0.12; stroke: var(--inchiostro); stroke-width: 2; }
+  .perc-svg .nome-pezzo { font: 600 13px Inter, sans-serif; fill: var(--inchiostro); pointer-events: none; }
+  .perc-svg .nome-pezzo.dentro { font-size: 11.5px; fill: #231D18; paint-order: stroke; stroke: #FBF7EE; stroke-width: 3px; }
+  .perc-svg .pezzo { transition: transform 0.08s; transform-box: fill-box; transform-origin: center; }
+  .perc-svg .pezzo.colpito { transform: scale(0.97); }
+  .perc-svg .onda { fill: none; stroke: var(--porpora); stroke-width: 3; pointer-events: none; }
+  .aiuto { font-size: 13px; color: var(--tenue); text-align: center; margin: 4px 0 8px; }
+  .colpi { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 6px 0 12px; }
+  .pillola.colpo.premuto { background: var(--oro); color: #1B140E; }
+  .oggetto { border: 1px solid var(--bordo, rgba(35,29,24,0.15)); border-radius: 16px; padding: 14px; margin: 0 0 12px; background: var(--fondo2); }
+  .nome-oggetto { font: 600 15px Inter, sans-serif; text-align: center; margin-bottom: 6px; }
+  .oggetto .pillola.colpo { min-width: 140px; min-height: 52px; font-size: 15px; }
+  .senza-suono { padding: 26px 20px; text-align: center; color: var(--tenue); font-size: 14.5px; line-height: 1.5; border: 1px dashed var(--oro); border-radius: 16px; }
 </style>
 </head>
 <body>
@@ -19,6 +46,7 @@
     <div class="stato-carico" id="carico">Caricamento del suono…</div>
   </div>
   <div class="tastiera-cornice" id="cornice"><div class="tastiera" id="tastiera"></div></div>
+  <div id="perc"></div>
   <div class="azioni">
     <button class="pillola" id="scala">Scala</button>
     <button class="pillola" id="arpeggio">Arpeggio</button>
@@ -27,6 +55,7 @@
   </div>
 </div>
 <script src="motore.js"></script>
+<script src="percussioni.js"></script>
 <script>
 'use strict';
 const p = new URLSearchParams(location.search);
@@ -108,6 +137,7 @@ document.getElementById('estensione').onclick = () => {
   sequenza(note, Math.max(0.07, 3.2 / note.length), 0.35);
 };
 
+if (p.get('perc') === '1') { Percussioni.avvia(p.get('id')); } else {
 costruisci();
 motore.carica(suono).then(() => {
   pronto = true;
@@ -115,6 +145,7 @@ motore.carica(suono).then(() => {
 }).catch(() => {
   document.getElementById('carico').textContent = 'Suono non disponibile.';
 });
+}
 </script>
 </body>
 </html>

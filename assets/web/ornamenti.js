@@ -293,7 +293,33 @@
     return ordinati;
   }
 
-  const api = { espandiAbbellimenti, leggiAbbellimenti, realizza, pedaleETremoli, base, leggiLegature, unisciLegature };
+  // ---------------------------------------------------------------- percussioni senza altezza
+  /** Note delle parti di percussione: quelle scritte «senza altezza» (MEI @pnum senza @pname) e
+   *  tutte le note dei righi assegnati al canale MIDI 10 (indice 9). Per queste Verovio dà come
+   *  altezza il numero del colpo nella mappa General MIDI (36 cassa, 38 rullante, 42 charleston…). */
+  function notePercussione(tk) {
+    const ids = new Set();
+    let mei;
+    try { mei = new DOMParser().parseFromString(tk.getMEI(), 'application/xml'); } catch (e) { return ids; }
+    const idDi = (el) => el.getAttribute('xml:id') || el.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'id');
+    const righiPerc = new Set();
+    for (const sd of mei.getElementsByTagName('staffDef')) {
+      const instr = sd.getElementsByTagName('instrDef')[0];
+      const clef = sd.getElementsByTagName('clef')[0];
+      if ((instr && instr.getAttribute('midi.channel') === '9') || (clef && clef.getAttribute('shape') === 'perc') || sd.getAttribute('clef.shape') === 'perc') {
+        righiPerc.add(sd.getAttribute('n'));
+      }
+    }
+    for (const st of mei.getElementsByTagName('staff')) {
+      const tutto = righiPerc.has(st.getAttribute('n'));
+      for (const n of st.getElementsByTagName('note')) {
+        if (tutto || (n.hasAttribute('pnum') && !n.hasAttribute('pname'))) ids.add(idDi(n));
+      }
+    }
+    return ids;
+  }
+
+  const api = { espandiAbbellimenti, leggiAbbellimenti, realizza, pedaleETremoli, base, leggiLegature, unisciLegature, notePercussione };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else radice.Ornamenti = api;
 })(typeof window !== 'undefined' ? window : globalThis);
