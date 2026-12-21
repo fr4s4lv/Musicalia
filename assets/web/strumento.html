@@ -57,6 +57,31 @@
 <script src="motore.js"></script>
 <script src="percussioni.js"></script>
 <script>
+// collegamento con l'app: scorrimento della scheda e altezza del riquadro
+(function () {
+  function aFlutter(nome, valore) {
+    const f = () => { try { window.flutter_inappwebview.callHandler(nome, valore); } catch (e) { /* fuori dall'app */ } };
+    if (window.flutter_inappwebview && window.flutter_inappwebview.callHandler) f();
+    else window.addEventListener('flutterInAppWebViewPlatformReady', f, { once: true });
+  }
+  window.addEventListener('wheel', (e) => {
+    // lo scorrimento orizzontale resta alla tastiera; quello verticale passa alla scheda
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    aFlutter('scorri', e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY);
+  }, { passive: false });
+  let ultima = 0;
+  function misura() {
+    const el = document.querySelector('.strumento-pagina');
+    if (!el) return;
+    const h = Math.ceil(el.getBoundingClientRect().bottom + window.scrollY + 12);
+    if (Math.abs(h - ultima) > 2) { ultima = h; aFlutter('altezza', h); }
+  }
+  window.addEventListener('load', misura);
+  try { new ResizeObserver(misura).observe(document.querySelector('.strumento-pagina')); } catch (e) { setInterval(misura, 1000); }
+})();
+</script>
+<script>
 'use strict';
 const p = new URLSearchParams(location.search);
 const suono = p.get('suono') || 'acoustic_grand_piano';

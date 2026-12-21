@@ -92,6 +92,8 @@ jobs:
           flutter create --platforms=windows --org it.musicalia --project-name musicalia .
           rm -f test/widget_test.dart
           sed -i 's/L"musicalia"/L"Musicalia"/' windows/runner/main.cpp
+          # finestra grande alla prima apertura, poi misura e posizione ricordate
+          python tools/finestra/applica.py windows
           # flutter_inappwebview usa le coroutine sperimentali, rifiutate dai compilatori recenti
           sed -i '/^project(/a add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)' windows/CMakeLists.txt
           sed -i 's/"FileDescription", "musicalia"/"FileDescription", "Musicalia"/; s/"ProductName", "musicalia"/"ProductName", "Musicalia"/' windows/runner/Runner.rc
@@ -141,6 +143,8 @@ jobs:
         run: |
           flutter create --platforms=ios,macos --org it.musicalia --project-name musicalia .
           rm -f test/widget_test.dart
+          # Mac: finestra grande alla prima apertura, poi misura e posizione ricordate da macOS
+          python3 tools/finestra/applica.py macos
           # ONNX Runtime nativo (lettura dei PDF su iPhone e iPad) richiede iOS 16
           # (CocoaPods prende la versione minima dal progetto se il Podfile non la fissa)
           sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 16.0;/g' ios/Runner.xcodeproj/project.pbxproj

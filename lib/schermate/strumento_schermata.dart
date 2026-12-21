@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../servizi/atlante.dart';
@@ -7,13 +8,52 @@ import '../tema.dart';
 import '../widget/ornamenti.dart';
 import '../widget/pagina_web.dart';
 
-class StrumentoSchermata extends StatelessWidget {
+class StrumentoSchermata extends StatefulWidget {
   const StrumentoSchermata({super.key, required this.strumento});
   final Strumento strumento;
 
   @override
+  State<StrumentoSchermata> createState() => _StrumentoSchermataState();
+}
+
+class _StrumentoSchermataState extends State<StrumentoSchermata> {
+  final _scorrimento = ScrollController();
+
+  /// Altezza del riquadro suonabile: la pagina la comunica appena disegnata.
+  double? _altezza;
+
+  @override
+  void dispose() {
+    _scorrimento.dispose();
+    super.dispose();
+  }
+
+  void _collega(InAppWebViewController c) {
+    // la rotella e il trackpad sopra il riquadro fanno scorrere la scheda (su Mac e Windows
+    // il riquadro tratterrebbe lo scorrimento e la pagina sotto resterebbe ferma)
+    c.addJavaScriptHandler(
+      handlerName: 'scorri',
+      callback: (a) {
+        if (!_scorrimento.hasClients || a.isEmpty) return null;
+        final p = _scorrimento.position;
+        _scorrimento.jumpTo((p.pixels + (a.first as num).toDouble()).clamp(p.minScrollExtent, p.maxScrollExtent));
+        return null;
+      },
+    );
+    c.addJavaScriptHandler(
+      handlerName: 'altezza',
+      callback: (a) {
+        if (a.isEmpty || !mounted) return null;
+        final h = (a.first as num).toDouble().clamp(120.0, 900.0);
+        if (_altezza == null || (h - _altezza!).abs() > 2) setState(() => _altezza = h);
+        return null;
+      },
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final s = strumento;
+    final s = widget.strumento;
     final t = Theme.of(context).textTheme;
     final schema = Theme.of(context).colorScheme;
     final scuro = Theme.of(context).brightness == Brightness.dark;
@@ -25,6 +65,7 @@ class StrumentoSchermata extends StatelessWidget {
       appBar: AppBar(),
       body: SfondoMusicalia(
         child: ListView(
+          controller: _scorrimento,
           padding: EdgeInsets.fromLTRB(28, MediaQuery.paddingOf(context).top + 64, 28, 40),
           children: [
             Center(
@@ -62,9 +103,10 @@ class StrumentoSchermata extends StatelessWidget {
                     ],
                     const SizedBox(height: 22),
                     SizedBox(
-                      height: !s.percussione ? 330 : (s.senzaSuono ? 200 : (s.batteria ? 470 : 420)),
+                      height: _altezza ?? (!s.percussione ? 330 : (s.senzaSuono ? 200 : (s.batteria ? 470 : 420))),
                       child: PaginaWeb(
                         key: ValueKey(scuro),
+                        onCreata: _collega,
                         percorso: '/app/strumento.html',
                         parametri: {
                           'suono': s.suono,
