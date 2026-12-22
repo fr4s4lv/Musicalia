@@ -148,6 +148,14 @@ dialog h2 { font-family: 'Cormorant', serif; font-size: 32px; margin: 0 0 14px; 
   border: 1px solid rgba(214, 120, 40, 0.45); border-radius: 999px; box-shadow: var(--ombra); font-size: 14px;
 }
 .controllo[hidden] { display: none; }
+.battuta-sospetta.da-memoria { background: rgba(40, 110, 200, 0.10); outline-color: rgba(40, 110, 200, 0.65); }
+.originale-pagine { position: relative; }
+.originale-riquadro { position: absolute; pointer-events: none; border-radius: 4px; outline: 2.5px solid rgba(214, 120, 40, 0.9); background: rgba(214, 120, 40, 0.10); }
+.finestra-rilettura { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; }
+.finestra-scheda { background: var(--carta, #fbf7ee); color: #231D18; border-radius: 18px; padding: 20px 22px; max-width: min(460px, 90vw); box-shadow: var(--ombra); }
+.finestra-scheda b { font-family: 'Cormorant', serif; font-size: 22px; font-weight: 600; }
+.finestra-scheda p { margin: 8px 0 16px; line-height: 1.45; }
+.finestra-scelte { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .controllo-segno { width: 10px; height: 10px; border-radius: 50%; background: rgb(214, 120, 40); }
 .originale { display: none; }
 body.con-originale #spartito { width: 55%; }

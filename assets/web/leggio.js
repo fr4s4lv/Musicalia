@@ -28,7 +28,25 @@ const stato = {
   attive: new Set(),
   battutaAttiva: null,
   indiceTm: 0,
+  // aspetto, ricordato per ogni brano
+  modo: 'scorrimento',     // oppure 'pagine'
+  righi: 'normale',
+  note: 'normale',
+  pagina: 0,               // prima pagina visibile (a pagine)
+  perVista: 1,             // pagine affiancate
 };
+const SPAZIO_RIGHI = { stretto: [8, 8], normale: [14, 12], ampio: [24, 18] };          // spacingSystem, spacingStaff
+const SPAZIO_NOTE = { stretto: [0.2, 0.55], normale: [0.25, 0.6], ampio: [0.33, 0.66] };  // spacingLinear, spacingNonLinear
+try {
+  const v = JSON.parse(parametri.get('vista') || '{}');
+  if (v.scala >= 26 && v.scala <= 80) stato.scala = v.scala;
+  if (v.modo === 'pagine' || v.modo === 'scorrimento') stato.modo = v.modo;
+  if (SPAZIO_RIGHI[v.righi]) stato.righi = v.righi;
+  if (SPAZIO_NOTE[v.note]) stato.note = v.note;
+} catch (e) { /* aspetto predefinito */ }
+function salvaVista() {
+  try { window.flutter_inappwebview?.callHandler('vista', JSON.stringify({ scala: stato.scala, modo: stato.modo, righi: stato.righi, note: stato.note })); } catch (e) { /* fuori dall'app */ }
+}
 
 function attesa(testo, frazione) {
   if (testo) $('attesa-testo').textContent = testo;
@@ -79,18 +97,26 @@ async function carica() {
 
 function disegna() {
   const tk = stato.tk;
-  const larghezza = Math.min(window.innerWidth - 56, 1100);
+  const aPagine = stato.modo === 'pagine';
+  // a pagine: pagine alte quanto lo schermo (sopra la barra), due affiancate se lo schermo è largo
+  const altezzaUtile = window.innerHeight - 58 - ($('barra').offsetHeight || 80) - 56;
+  stato.perVista = aPagine && window.innerWidth > 1.25 * altezzaUtile * 1.35 && window.innerWidth >= 900 ? 2 : 1;
+  const larghezza = aPagine
+    ? Math.min((window.innerWidth - 56 - (stato.perVista - 1) * 18) / stato.perVista - 20, 1100)
+    : Math.min(window.innerWidth - 56, 1100);
+  const [sSys, sStaff] = SPAZIO_RIGHI[stato.righi];
+  const [sLin, sNonLin] = SPAZIO_NOTE[stato.note];
   tk.setOptions({
     scale: stato.scala,
     pageWidth: Math.round(larghezza * 100 / stato.scala),
-    pageHeight: 60000,
-    adjustPageHeight: true,
+    pageHeight: aPagine ? Math.max(400, Math.round((altezzaUtile - 28) * 100 / stato.scala)) : 60000,
+    adjustPageHeight: !aPagine,
     breaks: 'auto',
     pageMarginTop: 40, pageMarginBottom: 40, pageMarginLeft: 30, pageMarginRight: 30,
     footer: 'none',
     header: 'auto',
     font: 'Leipzig',
-    spacingSystem: 14,
+    spacingSystem: sSys, spacingStaff: sStaff, spacingLinear: sLin, spacingNonLinear: sNonLin,
     // archi più marcati: le legature si distinguono meglio
     slurMidpointThickness: 0.95, slurEndpointThickness: 0.15,
     tieMidpointThickness: 0.85, tieEndpointThickness: 0.15,
@@ -121,6 +147,32 @@ function disegna() {
   applicaMani();
   stato.attive.clear();
   stato.battutaAttiva = null;
+  cont.classList.toggle('a-pagine', aPagine);
+  $('voltapagina').hidden = !aPagine;
+  if (aPagine) mostraPagina(Math.min(stato.pagina, pagine - 1));
+}
+
+// ---------- leggio a pagine ----------
+function pagineDom() { return [...document.querySelectorAll('#spartito .pagina')]; }
+function mostraPagina(i) {
+  const tutte = pagineDom();
+  if (!tutte.length) return;
+  const passo = stato.perVista;
+  i = Math.max(0, Math.min(i, tutte.length - 1));
+  i -= i % passo;   // con due pagine affiancate si parte sempre da una dispari
+  stato.pagina = i;
+  tutte.forEach((p, k) => p.classList.toggle('vista', k >= i && k < i + passo));
+  const fine = Math.min(tutte.length, i + passo);
+  $('pagina-numero').textContent = passo > 1 && fine - i > 1 ? `${i + 1}–${fine} / ${tutte.length}` : `${i + 1} / ${tutte.length}`;
+  window.scrollTo({ top: 0 });
+  // la luce della battuta va ridisegnata sulla pagina visibile
+  if (stato.battutaAttiva) requestAnimationFrame(() => posizionaLuce(stato.battutaAttiva));
+}
+function voltaPagina(dir) {
+  if (stato.modo !== 'pagine') return false;
+  const prima = stato.pagina;
+  mostraPagina(stato.pagina + dir * stato.perVista);
+  return stato.pagina !== prima;
 }
 
 function preparaEsecuzione() {
@@ -219,7 +271,8 @@ function ferma() {
   pulisciEvidenze();
   aggiornaPosizione(0);
   const prima = document.querySelector('.pagina');
-  if (prima) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (stato.modo === 'pagine') mostraPagina(0);
+  else if (prima) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Con la finestra in primo piano si prepara mezzo secondo alla volta; se la finestra è nascosta,
@@ -301,6 +354,13 @@ function evidenziaBattuta(id) {
   const m = document.getElementById(id);
   document.querySelectorAll('.battuta-luce').forEach((l) => (l.style.display = 'none'));
   if (!m) return;
+  if (stato.modo === 'pagine') {
+    // a pagine: si volta da soli quando la musica arriva a una pagina non visibile
+    const k = pagineDom().indexOf(m.closest('.pagina'));
+    if (k >= 0 && (k < stato.pagina || k >= stato.pagina + stato.perVista)) { mostraPagina(k); return; }
+    posizionaLuce(id);
+    return;
+  }
   const pagina = m.closest('.pagina');
   const luce = pagina.querySelector('.battuta-luce');
   const r = m.getBoundingClientRect(), p = pagina.getBoundingClientRect();
@@ -313,6 +373,20 @@ function evidenziaBattuta(id) {
   if (alto < 70 || basso > h - 150) {
     window.scrollTo({ top: window.scrollY + alto - h * 0.22, behavior: 'smooth' });
   }
+}
+
+function posizionaLuce(id) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  document.querySelectorAll('.battuta-luce').forEach((l) => (l.style.display = 'none'));
+  const pagina = m.closest('.pagina');
+  const luce = pagina.querySelector('.battuta-luce');
+  const r = m.getBoundingClientRect(), p = pagina.getBoundingClientRect();
+  if (!r.width) return;
+  Object.assign(luce.style, {
+    display: 'block', left: `${r.left - p.left - 4}px`, top: `${r.top - p.top - 6}px`,
+    width: `${r.width + 8}px`, height: `${r.height + 12}px`,
+  });
 }
 
 function formatta(ms) {
@@ -394,8 +468,48 @@ function collegaComandi() {
     disegna();
     if (era) avvia(stato.posizione);
   };
-  $('ingrandisci').onclick = () => zoom(6);
-  $('rimpicciolisci').onclick = () => zoom(-6);
+  $('ingrandisci').onclick = () => { zoom(6); salvaVista(); };
+  $('rimpicciolisci').onclick = () => { zoom(-6); salvaVista(); };
+
+  // aspetto: lettura a pagine, spazio fra righi e note (ricordati per il brano)
+  const pannello = $('pannello-aspetto');
+  const segna = () => pannello.querySelectorAll('.segmenti').forEach((g) => g.querySelectorAll('button').forEach((b) => b.classList.toggle('on', stato[g.dataset.chiave] === b.dataset.v)));
+  segna();
+  $('aspetto').onclick = (e) => { e.stopPropagation(); pannello.hidden = !pannello.hidden; $('aspetto').classList.toggle('on', !pannello.hidden); };
+  document.addEventListener('click', (e) => { if (!pannello.hidden && !pannello.contains(e.target) && e.target !== $('aspetto')) { pannello.hidden = true; $('aspetto').classList.remove('on'); } });
+  pannello.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]');
+    if (!b) return;
+    const chiave = b.closest('.segmenti').dataset.chiave;
+    if (stato[chiave] === b.dataset.v) return;
+    const era = stato.inEsecuzione;
+    pausa();
+    stato[chiave] = b.dataset.v;
+    segna();
+    disegna();
+    salvaVista();
+    if (era) avvia(stato.posizione);
+  });
+  $('pagina-prec').onclick = () => voltaPagina(-1);
+  $('pagina-succ').onclick = () => voltaPagina(1);
+  // a pagine: un tocco sul bordo sinistro o destro volta pagina (prima di ogni altra cosa)
+  $('spartito').addEventListener('click', (e) => {
+    if (stato.modo !== 'pagine') return;
+    const bordo = Math.min(140, window.innerWidth * 0.14);
+    if (e.clientX < bordo || e.clientX > window.innerWidth - bordo) {
+      e.stopImmediatePropagation();
+      voltaPagina(e.clientX < bordo ? -1 : 1);
+    }
+  }, true);
+  // e anche un trascinamento orizzontale del dito
+  let tocco = null;
+  $('spartito').addEventListener('touchstart', (e) => { if (e.touches.length === 1) tocco = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+  $('spartito').addEventListener('touchend', (e) => {
+    if (!tocco || stato.modo !== 'pagine') { tocco = null; return; }
+    const t = e.changedTouches[0], dx = t.clientX - tocco.x, dy = t.clientY - tocco.y;
+    tocco = null;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 60) voltaPagina(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   // tocco su una nota o su una battuta: si parte da lì
   $('spartito').addEventListener('click', (e) => {
@@ -442,7 +556,17 @@ function collegaComandi() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.code === 'Space') { e.preventDefault(); $('suona').click(); }
+    if (e.code === 'Space') { e.preventDefault(); $('suona').click(); return; }
+    // pedali voltapagina Bluetooth: si comportano come una tastiera (frecce o pagina su/giù)
+    const avanti = ['ArrowRight', 'ArrowDown', 'PageDown', 'Enter'].includes(e.key);
+    const indietro = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key);
+    if (!avanti && !indietro) return;
+    if (stato.modo === 'pagine') { e.preventDefault(); voltaPagina(avanti ? 1 : -1); return; }
+    if (e.key === 'PageDown' || e.key === 'PageUp' || e.key === 'Enter' || e.key === 'Backspace') {
+      // scorrendo: il pedale porta avanti o indietro di quasi uno schermo
+      e.preventDefault();
+      window.scrollBy({ top: (avanti ? 1 : -1) * (window.innerHeight - 180), behavior: 'smooth' });
+    }
   });
 
   let attesaResize;

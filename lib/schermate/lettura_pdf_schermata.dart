@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../servizi/biblioteca.dart';
+import '../servizi/memoria.dart';
 import '../servizi/motore_onnx.dart';
 import '../servizi/server_locale.dart';
 import '../widget/pagina_web.dart';
@@ -13,13 +14,24 @@ import '../widget/pagina_web.dart';
 /// la pagina web disegna il PDF e lo legge con homr in Pyodide.
 /// Restituisce il brano aggiunto alla biblioteca, oppure null.
 class LetturaPdfSchermata extends StatefulWidget {
-  const LetturaPdfSchermata({super.key, required this.pdf, this.letture = 2, this.dpi = 240});
+  const LetturaPdfSchermata({super.key, required this.pdf, this.letture = 2, this.dpi = 240, this.ritaglio});
   final String pdf;
   final int letture;
   final int dpi;
 
+  /// Rilettura di un solo sistema: pagina e riquadro (x0, y0, x1, y1 in frazioni della pagina).
+  /// In questo modo la schermata non aggiunge nulla alla biblioteca: restituisce il MusicXML.
+  final List<num>? ritaglio;
+
   static Future<Brano?> apri(BuildContext context, String pdf, {int letture = 2, int dpi = 240}) =>
       Navigator.of(context).push<Brano>(MaterialPageRoute(fullscreenDialog: true, builder: (_) => LetturaPdfSchermata(pdf: pdf, letture: letture, dpi: dpi)));
+
+  /// Rilegge da vicino un sistema della pagina (su iPhone e iPad, con il motore dell'app).
+  static Future<String?> rileggi(BuildContext context, String pdf, int pagina, double x0, double y0, double x1, double y1) async {
+    final r = await Navigator.of(context).push<Object>(MaterialPageRoute(
+        fullscreenDialog: true, builder: (_) => LetturaPdfSchermata(pdf: pdf, letture: 3, ritaglio: [pagina, x0, y0, x1, y1])));
+    return r is String ? r : null;
+  }
 
   @override
   State<LetturaPdfSchermata> createState() => _LetturaPdfSchermataState();
@@ -63,6 +75,11 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
       RegExp(r'^(scan|scansione|img|image|document|documento)?[ _-]?\d*$', caseSensitive: false).hasMatch(n);
 
   Future<void> _fatto(String xml, [String titoloPdf = '', String autorePdf = '']) async {
+    if (widget.ritaglio != null) {
+      _finito = true;
+      if (mounted) Navigator.of(context).pop(xml);
+      return;
+    }
     final cartella = await ServerLocale.cartellaLavoro();
     final nome = p.basenameWithoutExtension(widget.pdf).replaceAll(RegExp(r'[\\/:*?"<>|]'), '').trim();
     final f = File(p.join(cartella.path, '${nome.isEmpty ? 'Spartito' : nome}.musicxml'));
@@ -83,7 +100,7 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Interrompere la lettura?'),
-        content: const Text('Lo spartito non verrà aggiunto alla biblioteca.'),
+        content: Text(widget.ritaglio != null ? 'Il rigo resterà com\'è.' : 'Lo spartito non verrà aggiunto alla biblioteca.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Continuare')),
           TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Interrompere')),
@@ -139,6 +156,7 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
                   if (Platform.isIOS) 'motore': 'nativo',
                   'dpi': '${widget.dpi}',
                   'letture': '${widget.letture}',
+                  if (widget.ritaglio != null) 'ritaglio': widget.ritaglio!.join(','),
                 },
                 onTerminata: () {
                   _errore = true;
@@ -157,6 +175,10 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
                       }
                       return null;
                     },
+                  );
+                  c.addJavaScriptHandler(
+                    handlerName: 'memoria',
+                    callback: (a) => MemoriaCorrezioni.istanza.testo(),
                   );
                   c.addJavaScriptHandler(
                     handlerName: 'errore',

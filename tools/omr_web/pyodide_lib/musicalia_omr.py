@@ -13,12 +13,22 @@ from homr.music_xml_generator import XmlGeneratorArguments
 
 def prepara_pagine(percorsi):
     """Le pagine arrivano da pdf.js: come in homr si ritaglia il foglio."""
+    import pulizia
     for p in percorsi:
+        try:
+            f = pulizia.pulisci(p)
+            print(f'Pulizia della pagina: {", ".join(f) if f else "non serve"}', file=sys.stderr, flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f'Pulizia della pagina non riuscita: {e}', file=sys.stderr, flush=True)
         img = cv2.imread(p)
         if img is None:
             raise RuntimeError(f'pagina illeggibile: {p}')
+        alto, largo = img.shape[:2]
         ritaglio, (ox, oy) = autocrop_with_offset(img)
         cv2.imwrite(p, ritaglio)
+        # misure della pagina intera e ritaglio: servono per la posizione delle battute
+        with open(os.path.splitext(p)[0] + '.pagina.json', 'w', encoding='utf-8') as f:
+            json.dump({'w': int(largo), 'h': int(alto), 'scarto': [int(ox), int(oy)]}, f)
         # i testi sono stati letti sulla pagina intera: si ricorda di quanto è stata ritagliata
         testi = os.path.splitext(p)[0] + '.ocr.json'
         if os.path.exists(testi):
@@ -59,4 +69,8 @@ async def riconosci(percorsi, uscita, letture=1):
     pagine.annota_pagina_singola(prodotto)
     import correzione
     n = correzione.correggi_file(prodotto, uscita)
+    # memoria delle correzioni (se l'app l'ha passata) e controllo finale dei ritmi
+    import finitura
+    memoria = '/lavoro/memoria.json'
+    finitura.finisci(uscita, memoria if os.path.exists(memoria) else None)
     return n

@@ -60,6 +60,23 @@ button, select, input { font: inherit; color: inherit; }
   background: linear-gradient(180deg, rgba(255,255,255,0.35), transparent 30%);
 }
 .pagina svg { display: block; color: #231D18; }
+/* leggio a pagine: una (o due affiancate) alla volta, come sul leggio di carta */
+#spartito.a-pagine { flex-direction: row; justify-content: center; align-items: flex-start; padding-top: 58px; gap: 18px; }
+#spartito.a-pagine .pagina { display: none; }
+#spartito.a-pagine .pagina.vista { display: block; }
+.aspetto {
+  position: fixed; right: max(12px, calc(50% - 480px)); bottom: 96px; z-index: 20; width: min(420px, calc(100% - 24px));
+  background: var(--vetro); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid var(--bordo); border-radius: 18px; box-shadow: var(--ombra); padding: 12px 14px; color: var(--inchiostro);
+}
+.aspetto[hidden], .voltapagina[hidden] { display: none; }
+.aspetto-riga { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0; font-size: 14px; }
+.aspetto-nota { font-size: 12.5px; color: var(--tenue); margin: 10px 2px 2px; line-height: 1.4; }
+.voltapagina {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; align-items: center; gap: 10px;
+  background: var(--vetro); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--bordo); border-radius: 999px; padding: 4px 8px; font-size: 14px; color: var(--inchiostro); box-shadow: var(--ombra);
+}
 .pagina svg g.note, .pagina svg g.chord { cursor: pointer; }
 .pagina g.attiva, .pagina g.attiva * { fill: var(--porpora) !important; stroke: var(--porpora); }
 .pagina g.attiva { filter: drop-shadow(0 0 2.5px var(--porpora)) drop-shadow(0 0 5px rgba(160, 40, 90, 0.45)); }

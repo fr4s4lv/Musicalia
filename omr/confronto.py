@@ -139,7 +139,7 @@ def unisci(rh, ra):
     parti_h, parti_a = rh.findall('part'), ra.findall('part')
     mis_h = [p.findall('measure') for p in parti_h]
     mis_a = [p.findall('measure') for p in parti_a]
-    sostituite = 0
+    sostituite = unite = dubbie = 0
     for k, j in sorted(mappa.items()):
         if rilettura._f1(nh[k], na[j]) == 1:
             continue
@@ -167,6 +167,33 @@ def unisci(rh, ra):
                 if k < len(mis_h[ip]) and j < len(mis_a[ip]):
                     _sostituisci(mis_h[ip][k], mis_a[ip][j])
             sostituite += 1
+    # nota per nota: dove le due letture tornano entrambe con il tempo ma non hanno le stesse note
+    #  - se una contiene tutte le note dell'altra (accordi a cui il primo motore ha perso una nota)
+    #    si tiene quella più completa;
+    #  - altrimenti non si può sapere quale sia giusta: la battuta viene segnalata da controllare.
+    nh2 = rilettura.note(rh)
+    ch2 = rilettura.coerenza(rh)
+    for k, j in sorted(mappa.items()):
+        if k >= len(nh2) or j >= len(na):
+            continue
+        if not (k < len(ch2) and ch2[k] == 1 and j < len(ca) and ca[j] == 1):
+            continue
+        a, b = Counter(nh2[k]), Counter(na[j])
+        if a == b:
+            continue
+        istanti_a, istanti_b = {t for t, _ in a}, {t for t, _ in b}
+        if istanti_a == istanti_b and not (a - b) and (b - a):
+            for ip in range(len(parti_h)):
+                if k < len(mis_h[ip]) and j < len(mis_a[ip]):
+                    _sostituisci(mis_h[ip][k], mis_a[ip][j])
+            unite += 1
+            continue
+        if istanti_a == istanti_b and not (b - a):
+            continue   # homr ha già tutte le note di Audiveris (e qualcuna in più)
+        for ip in range(len(parti_h)):
+            if k < len(mis_h[ip]):
+                mis_h[ip][k].set('musicalia-dubbio', 'confronto')
+        dubbie += 1
     # battute che homr ha perso: in Audiveris non hanno corrispondenza, fra due battute accoppiate
     inversa = {j: k for k, j in mappa.items()}
     aggiunte = 0
@@ -192,7 +219,7 @@ def unisci(rh, ra):
         for p in parti_h:
             for n, m in enumerate(p.findall('measure'), 1):
                 m.set('number', str(n))
-    return sostituite, aggiunte
+    return sostituite + unite, aggiunte, dubbie
 
 
 def confronta(homr_xml, audiveris, uscita):
@@ -214,10 +241,10 @@ def confronta(homr_xml, audiveris, uscita):
             return -1, f'tenuta la lettura di Audiveris (coerenza {qa:.0%} contro {qh:.0%})'
         alb_h.write(uscita, encoding='UTF-8', xml_declaration=True)
         return 0, f'tenuta la lettura di homr (coerenza {qh:.0%} contro {qa:.0%})'
-    sostituite, aggiunte = unisci(rh, ra)
+    sostituite, aggiunte, dubbie = unisci(rh, ra)
     pulisci_travi(rh)
     alb_h.write(uscita, encoding='UTF-8', xml_declaration=True)
-    return sostituite + aggiunte, f'{sostituite} battute corrette e {aggiunte} aggiunte da Audiveris'
+    return sostituite + aggiunte, f'{sostituite} battute corrette e {aggiunte} aggiunte da Audiveris, {dubbie} da controllare (le due letture non concordano)'
 
 
 if __name__ == '__main__':

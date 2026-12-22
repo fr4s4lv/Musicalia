@@ -76,12 +76,55 @@ async function pagineDelPdf(url) {
   return pagine;
 }
 
+/** Rilettura di un solo sistema: si disegna la pagina più grande e se ne ritaglia il riquadro. */
+async function riquadroDelPdf(url, pagina, [x0, y0, x1, y1]) {
+  const pdfjs = await import('./pdfjs/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.mjs', location.href).href;
+  const doc = await pdfjs.getDocument({ url, isEvalSupported: false }).promise;
+  stato('Preparazione del rigo da rileggere…', null);
+  const pag = await doc.getPage(pagina);
+  const base = pag.getViewport({ scale: 1 });
+  // 400 dpi, entro i limiti delle tele di iPhone e iPad
+  let scala = 400 / 72;
+  if (base.width * base.height * scala * scala > 16e6) scala = Math.sqrt(16e6 / (base.width * base.height));
+  const vp = pag.getViewport({ scale: scala });
+  const tela = document.createElement('canvas');
+  tela.width = Math.floor(vp.width); tela.height = Math.floor(vp.height);
+  const ctx = tela.getContext('2d', { alpha: false });
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, tela.width, tela.height);
+  await pag.render({ canvasContext: ctx, viewport: vp }).promise;
+  const mx = (x1 - x0) * 0.01, my = (y1 - y0) * 0.12;
+  const a = Math.floor(Math.max(0, y0 - my) * tela.height), b = Math.ceil(Math.min(1, y1 + my) * tela.height);
+  const c = Math.floor(Math.max(0, x0 - mx) * tela.width), d = Math.ceil(Math.min(1, x1 + mx) * tela.width);
+  const rit = document.createElement('canvas');
+  rit.width = d - c + 80; rit.height = b - a + 120;
+  const rc = rit.getContext('2d', { alpha: false });
+  rc.fillStyle = '#fff'; rc.fillRect(0, 0, rit.width, rit.height);
+  rc.drawImage(tela, c, a, d - c, b - a, 40, 60, d - c, b - a);
+  const blob = await new Promise((ok) => rit.toBlob(ok, 'image/png'));
+  tela.width = tela.height = 0;
+  await doc.destroy();
+  return [new Uint8Array(await blob.arrayBuffer())];
+}
+
+async function memoria() {
+  try { return (await flutter()?.callHandler('memoria')) || ''; } catch (e) { return ''; }
+}
+
 async function avvia() {
   try {
-    const pagine = await pagineDelPdf(parametri.get('pdf'));
+    const ritaglio = parametri.get('ritaglio');
+    let pagine;
+    if (ritaglio) {
+      const [pagina, ...riq] = ritaglio.split(',').map(Number);
+      pagine = await riquadroDelPdf(parametri.get('pdf'), pagina, riq);
+      testi.length = 0;
+    } else {
+      pagine = await pagineDelPdf(parametri.get('pdf'));
+    }
     const xml = await riconosci(pagine, ({ fatte, totali, messaggio }) => {
-      stato(messaggio, totali ? Math.min(0.98, (fatte + 0.15) / totali) : null);
-    }, { nativo: parametri.get('motore') === 'nativo', testi, letture: +parametri.get('letture') || 1 });
+      stato(ritaglio ? messaggio.replace(/Pagina 1 di 1/, 'Rigo') : messaggio, totali ? Math.min(0.98, (fatte + 0.15) / totali) : null);
+    }, { nativo: parametri.get('motore') === 'nativo', testi, letture: ritaglio ? 3 : (+parametri.get('letture') || 1), memoria: await memoria() });
     stato('Spartito pronto', 1);
     invia('fatto', xml, datiPdf.titolo, datiPdf.autore);
   } catch (e) {

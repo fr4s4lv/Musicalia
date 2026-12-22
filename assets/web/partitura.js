@@ -620,7 +620,9 @@
     (comp.ottave || []).forEach((l) => { if (OTTAVE[l.tipo]) { ottInizio.set(l.da, l.tipo); ottFine.set(l.a, l.tipo); } });
 
     comp.battute.forEach((bat, b) => {
-      out.push(`<measure number="${b + 1}">`);
+      // la posizione nel PDF resta anche dopo le correzioni (serve per rileggere e per l'originale accanto)
+      const pp = bat.pos;
+      out.push(`<measure number="${b + 1}"${pp ? ` musicalia-pos="${pp.p},${pp.x0.toFixed(4)},${pp.y0.toFixed(4)},${pp.x1.toFixed(4)},${pp.y1.toFixed(4)}"` : ''}>`);
       const precV = comp.battute[b - 1], succV = comp.battute[b + 1];
       const inizioVolta = bat.volta && (!precV || precV.volta !== bat.volta);
       const fineVolta = bat.volta && (!succV || succV.volta !== bat.volta);
@@ -842,6 +844,15 @@
         const mis = figli(parte, 'measure')[k];
         if (!mis) return;
         parte._div = parte._div || 1;
+        // dal riconoscimento: dove sta la battuta nel PDF, e se una verifica l'ha segnalata
+        const posPdf = mis.getAttribute('musicalia-pos');
+        if (posPdf && !bat.pos) {
+          const [pg, x0, y0, x1, y1] = posPdf.split(',').map(Number);
+          if (pg > 0 && [x0, y0, x1, y1].every((v) => v >= 0 && v <= 1)) bat.pos = { p: pg, x0, y0, x1, y1 };
+        }
+        const dubbio = mis.getAttribute('musicalia-dubbio');
+        if (dubbio) { bat.sospetta = true; bat.motivo = bat.motivo || dubbio; }
+        if (mis.getAttribute('musicalia-memoria') === '1') { bat.sospetta = true; bat.motivo = 'memoria'; }
         let pos = 0, ultimo = null;
         const pendenti = {};
         for (const el of figli(mis)) {
@@ -979,7 +990,7 @@
       const perseprima = rapporto.perse;
       for (const mappa of vociRigo) for (const v of mappa.values()) {
         const fine = v.reduce((m, x) => Math.max(m, x.t + x.dur), 0);
-        if (fine > lunghezza + 1e-3 || (fine < lunghezza - 1e-3 && k > 0 && k < nMis - 1 && v.some((x) => !x.ev.pausa))) bat.sospetta = true;
+        if (fine > lunghezza + 1e-3 || (fine < lunghezza - 1e-3 && k > 0 && k < nMis - 1 && v.some((x) => !x.ev.pausa))) { bat.sospetta = true; bat.motivo = 'ritmo'; }
       }
       // assegnazione alle due voci del modello
       for (let r = 0; r < totRighi; r++) {
@@ -1020,7 +1031,7 @@
           else if (finale.some((e) => !e.pausa)) voce(bat, r, 1).push(...finale);
         });
       }
-      if (rapporto.perse > perseprima) bat.sospetta = true;
+      if (rapporto.perse > perseprima) { bat.sospetta = true; bat.motivo = bat.motivo || 'note perse'; }
     }
     // travi dello spartito letto: dove differiscono dal raggruppamento automatico si annota la scelta
     comp.battute.forEach((bat, b) => {

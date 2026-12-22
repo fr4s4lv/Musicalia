@@ -5,6 +5,8 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import '../main.dart' show PulsanteTema;
 import '../servizi/biblioteca.dart';
 import '../servizi/composizioni.dart';
+import '../servizi/riconoscimento.dart';
+import 'lettura_pdf_schermata.dart';
 import '../servizi/salvataggio.dart';
 import '../widget/pagina_web.dart';
 import '../tema.dart';
@@ -285,6 +287,37 @@ class _EditorSchermataState extends State<EditorSchermata> {
               callback: (a) async {
                 if (a.length >= 2) await Composizioni.istanza.salva(a[0] as String, a[1] as String);
                 return true;
+              },
+            );
+            c.addJavaScriptHandler(
+              handlerName: 'rileggi',
+              callback: (a) async {
+                // rilettura di un rigo dal PDF originale: sul computer con il programma di lettura,
+                // su iPhone e iPad con il motore dell'app
+                if (a.length < 5) return null;
+                final fonte = a.length > 5 ? a[5] as String? : null;
+                final pdfServer = a.length > 6 ? a[6] as String? : null;
+                Brano? b = widget.brano;
+                for (final x in Biblioteca.istanza.importati) {
+                  if (b != null) break;
+                  if ((fonte != null && fonte.isNotEmpty && x.percorsoServer == fonte) ||
+                      (pdfServer != null && pdfServer.isNotEmpty && x.originaleServer == pdfServer)) {
+                    b = x;
+                  }
+                }
+                if (b == null) return null;
+                final pdf = await Biblioteca.istanza.pdfOriginale(b);
+                if (pdf == null) return null;
+                final n = [for (final v in a.take(5)) (v as num).toDouble()];
+                try {
+                  if (Riconoscimento.istanza.disponibile) {
+                    return await Riconoscimento.istanza.rileggi(pdf.path, n[0].round(), n[1], n[2], n[3], n[4]);
+                  }
+                  if (!mounted) return null;
+                  return await LetturaPdfSchermata.rileggi(context, pdf.path, n[0].round(), n[1], n[2], n[3], n[4]);
+                } catch (_) {
+                  return null;
+                }
               },
             );
             c.addJavaScriptHandler(

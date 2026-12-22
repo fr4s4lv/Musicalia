@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../main.dart' show mostraInformazioni;
 import '../servizi/audiveris.dart';
+import '../servizi/memoria.dart';
 import '../servizi/riconoscimento.dart';
 import '../servizi/sincronia.dart';
 import '../servizi/strumenti.dart';
@@ -117,6 +118,8 @@ class ImpostazioniSchermata extends StatelessWidget {
                 titolo('Secondo motore: Audiveris'),
                 const _Audiveris(),
               ],
+              titolo('Memoria delle correzioni'),
+              scheda([const _Memoria()]),
               titolo('Cartella condivisa'),
               const _Sincronizzazione(),
               titolo('Musicalia'),
@@ -330,6 +333,61 @@ class _AudiverisState extends State<_Audiveris> {
           },
         ),
       ),
+    );
+  }
+}
+
+
+/// Battute corrette a mano che l'app ricorda per le letture successive.
+class _Memoria extends StatefulWidget {
+  const _Memoria();
+
+  @override
+  State<_Memoria> createState() => _MemoriaState();
+}
+
+class _MemoriaState extends State<_Memoria> {
+  int? _quante;
+
+  @override
+  void initState() {
+    super.initState();
+    _conta();
+  }
+
+  Future<void> _conta() async {
+    final n = await MemoriaCorrezioni.istanza.quante();
+    if (mounted) setState(() => _quante = n);
+  }
+
+  Future<void> _dimentica() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Dimenticare le correzioni?'),
+        content: const Text('Le prossime letture non useranno più le battute corrette finora. Gli spartiti già corretti restano come sono.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Dimenticare')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await MemoriaCorrezioni.istanza.dimentica();
+    await _conta();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final n = _quante;
+    return ListTile(
+      leading: const Icon(Icons.auto_fix_high_outlined),
+      title: Text(n == null ? '…' : (n == 0 ? 'Nessuna battuta ricordata' : (n == 1 ? '1 battuta ricordata' : '$n battute ricordate'))),
+      subtitle: const Text('Quando si salva la correzione di uno spartito letto da PDF, le battute cambiate vengono ricordate: '
+          'se una lettura successiva sbaglia nello stesso modo, la correzione viene applicata da sola (e la battuta resta da controllare). '
+          'Tutto resta su questo dispositivo.'),
+      isThreeLine: true,
+      trailing: n != null && n > 0 ? TextButton(onPressed: _dimentica, child: const Text('Dimenticare')) : null,
     );
   }
 }

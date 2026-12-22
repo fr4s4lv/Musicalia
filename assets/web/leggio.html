@@ -57,8 +57,26 @@
     <button class="icona" id="ingrandisci" title="Ingrandisci">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg>
     </button>
+    <button class="icona" id="aspetto" title="Pagine e spaziatura">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    </button>
   </div>
 </nav>
+
+<div class="aspetto" id="pannello-aspetto" hidden>
+  <div class="aspetto-riga"><span>Lettura</span>
+    <div class="segmenti" data-chiave="modo"><button data-v="scorrimento">Scorrendo</button><button data-v="pagine">A pagine</button></div></div>
+  <div class="aspetto-riga"><span>Spazio fra i righi</span>
+    <div class="segmenti" data-chiave="righi"><button data-v="stretto">Stretto</button><button data-v="normale">Normale</button><button data-v="ampio">Ampio</button></div></div>
+  <div class="aspetto-riga"><span>Spazio fra le note</span>
+    <div class="segmenti" data-chiave="note"><button data-v="stretto">Stretto</button><button data-v="normale">Normale</button><button data-v="ampio">Ampio</button></div></div>
+  <p class="aspetto-nota">A pagine: toccare i bordi dello schermo o scorrere col dito per voltare pagina; funzionano anche le frecce e i pedali voltapagina Bluetooth. Le scelte valgono per questo brano.</p>
+</div>
+<div class="voltapagina" id="voltapagina" hidden>
+  <button class="icona" id="pagina-prec" title="Pagina precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span id="pagina-numero">1 / 1</span>
+  <button class="icona" id="pagina-succ" title="Pagina successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
 
 <script type="module" src="verovio-avvio.mjs"></script>
 <script id="controllo-avvio">setTimeout(function(){ if(!window.verovioPronto && window.mostraErrore) window.mostraErrore("Il motore di notazione non si è avviato dopo 25 secondi (moduli JavaScript non supportati?). " + navigator.userAgent); }, 25000);</script>

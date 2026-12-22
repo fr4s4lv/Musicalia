@@ -17,6 +17,7 @@ dependencies:
   audio_session: '>=0.1.21 <0.3.0'
   wakelock_plus: ^1.2.8
   flutter_svg: ^2.0.10
+  xml: ^6.3.0
   cartella_condivisa:
     path: plugins/cartella_condivisa
   apri_file:

@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'audiveris.dart';
 import 'biblioteca.dart';
+import 'memoria.dart';
 
 /// Avanzamento del riconoscimento: pagine fatte su pagine totali (0 se non ancora note).
 class Avanzamento {
@@ -78,6 +79,41 @@ class Riconoscimento {
     return null;
   }
 
+  /// Memoria delle correzioni per il programma di lettura.
+  Map<String, String> _ambiente() {
+    final m = MemoriaCorrezioni.istanza.file;
+    return {if (m != null && m.existsSync()) 'MUSICALIA_MEMORIA': m.path};
+  }
+
+  /// Rilegge da vicino un solo sistema della pagina (riquadro in frazioni della pagina).
+  /// Restituisce il MusicXML del sistema.
+  Future<String> rileggi(String pdf, int pagina, double x0, double y0, double x1, double y1) async {
+    final programma = percorsoProgramma;
+    if (programma == null || !File(programma).existsSync()) {
+      throw StateError('Il riconoscimento dei PDF è disponibile su Mac e Windows.');
+    }
+    if (_inCorso) throw StateError('È già in corso la lettura di un altro spartito: riprovare tra poco.');
+    _inCorso = true;
+    final lavoro = await Directory(p.join((await getTemporaryDirectory()).path, 'musicalia-rigo-${DateTime.now().millisecondsSinceEpoch}')).create(recursive: true);
+    try {
+      final entrata = p.join(lavoro.path, 'spartito${p.extension(pdf).toLowerCase()}');
+      await File(pdf).copy(entrata);
+      final uscita = p.join(lavoro.path, 'rigo.musicxml');
+      final r = await Process.run(programma, ['--rileggi', entrata, '$pagina', '$x0', '$y0', '$x1', '$y1', uscita],
+          workingDirectory: lavoro.path, stdoutEncoding: utf8, stderrEncoding: utf8, environment: _ambiente());
+      final esito = '${r.stdout}'.split('\n').map((x) => x.trim()).lastWhere((x) => x.startsWith('FATTO') || x.startsWith('ERRORE'), orElse: () => '');
+      if (!esito.startsWith('FATTO') || !File(uscita).existsSync()) {
+        throw StateError('Rilettura non riuscita (${esito.isEmpty ? 'codice ${r.exitCode}' : esito.substring(7)}).');
+      }
+      return await File(uscita).readAsString();
+    } finally {
+      _inCorso = false;
+      try {
+        await lavoro.delete(recursive: true);
+      } catch (_) {}
+    }
+  }
+
   /// Riconosce il PDF e aggiunge il risultato alla biblioteca.
   Future<Brano> riconosci(String pdf, void Function(Avanzamento) avanzamento, {int letture = 2, int dpi = 300, Motore motore = Motore.homr}) async {
     final r = await leggi(pdf, avanzamento, letture: letture, dpi: dpi, motore: motore);
@@ -129,7 +165,7 @@ class Riconoscimento {
       final nome = p.basenameWithoutExtension(pdf).replaceAll(RegExp(r'[\\/:*?"<>|]'), '');
       final uscita = p.join(lavoro.path, '$nome.unito.musicxml');
       final args = confronto ? ['--confronta', homr!.path, ...movimenti, uscita] : ['--audiveris', ...movimenti, uscita];
-      final r = await Process.run(programma, args, workingDirectory: lavoro.path, stdoutEncoding: utf8, stderrEncoding: utf8);
+      final r = await Process.run(programma, args, workingDirectory: lavoro.path, stdoutEncoding: utf8, stderrEncoding: utf8, environment: _ambiente());
       final esito = '${r.stdout}'.split('\n').map((x) => x.trim()).lastWhere((x) => x.startsWith('FATTO') || x.startsWith('ERRORE'), orElse: () => '');
       if (_annullato) throw StateError('Lettura annullata.');
       if (!esito.startsWith('FATTO') || !File(uscita).existsSync()) {
@@ -168,7 +204,7 @@ class Riconoscimento {
       avanzamento(const Avanzamento(0, 0, 'Preparazione…'));
       final testi = _comandoTesti;
       final proc = await Process.start(programma, [entrata, uscita, '$letture', '$dpi'],
-          workingDirectory: lavoro.path, environment: {if (testi != null) 'MUSICALIA_OCR': testi});
+          workingDirectory: lavoro.path, environment: {..._ambiente(), if (testi != null) 'MUSICALIA_OCR': testi});
       _processo = proc;
       var totali = 0, fatte = 0;
       String? esito;

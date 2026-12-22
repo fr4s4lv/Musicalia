@@ -71,6 +71,11 @@ def installa(homr_main):
     def process_concat(percorsi, *a, **k):
         scelte = filtra(list(percorsi))
         allinea(scelte)
+        try:
+            import posizioni
+            posizioni.annota(scelte)
+        except Exception as e:  # noqa: BLE001
+            print('Posizioni non registrate:', e, file=sys.stderr, flush=True)
         risultato = unisci(scelte, *a, **k)
         try:
             import testi
@@ -92,6 +97,11 @@ def annota_pagina_singola(percorso_xml):
     if annotato or not percorso_xml:
         return
     allinea([percorso_xml])
+    try:
+        import posizioni
+        posizioni.annota([percorso_xml])
+    except Exception as e:  # noqa: BLE001
+        print('Posizioni non registrate:', e, file=sys.stderr, flush=True)
     try:
         import testi
         import xml.etree.ElementTree as ET

@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'composizioni.dart';
+import 'memoria.dart';
 import 'ripara_musicxml.dart';
 
 class Brano {
@@ -94,6 +95,14 @@ class Biblioteca extends ChangeNotifier {
   final List<Brano> inclusi = [];
   final List<Brano> importati = [];
   final Map<String, String> _strumentiScelti = {};
+
+  /// Aspetto del leggio scelto per ogni brano (dimensione, lettura a pagine, spaziature).
+  final Map<String, String> _viste = {};
+  String? vista(Brano b) => _viste[b.file];
+  Future<void> impostaVista(Brano b, String vista) async {
+    _viste[b.file] = vista;
+    await _salva();
+  }
   bool caricata = false;
 
   static const estensioni = ['.musicxml', '.xml', '.mxl', '.mei', '.krn'];
@@ -144,6 +153,7 @@ class Biblioteca extends ChangeNotifier {
 
   Future<void> carica() async {
     if (caricata) return;
+    MemoriaCorrezioni.istanza.imposta(File(p.join((await _cartellaDati()).path, 'memoria-correzioni.json')));
     final testo = await rootBundle.loadString('assets/brani/indice.json');
     inclusi
       ..clear()
@@ -158,6 +168,9 @@ class Biblioteca extends ChangeNotifier {
         _strumentiScelti
           ..clear()
           ..addAll((j['strumenti'] as Map? ?? {}).map((k, v) => MapEntry(k as String, v as String)));
+        _viste
+          ..clear()
+          ..addAll((j['viste'] as Map? ?? {}).map((k, v) => MapEntry(k as String, '$v')));
       }
     } catch (_) {/* indice danneggiato: si riparte vuoti */}
     for (final b in inclusi) {
@@ -193,6 +206,7 @@ class Biblioteca extends ChangeNotifier {
     await f.writeAsString(jsonEncode({
       'importati': importati.map((b) => b.aJson()).toList(),
       'strumenti': _strumentiScelti,
+      'viste': _viste,
     }));
   }
 
@@ -215,6 +229,10 @@ class Biblioteca extends ChangeNotifier {
       if (!await copia.exists() && await f.exists()) await f.copy(copia.path);
       await copiaDiSicurezza(b.file, motivo: 'prima della correzione', seNonDa: const Duration(minutes: 30));
       await f.writeAsString(xml);
+      // memoria delle correzioni: le battute cambiate rispetto alla lettura originale
+      try {
+        if (await copia.exists()) await MemoriaCorrezioni.istanza.impara(await copia.readAsString(), xml);
+      } catch (_) {/* la memoria non deve mai impedire il salvataggio */}
       b.correzioneImpronta = getCrc32(utf8.encode(xml));
     }
     b.modificato = DateTime.now();
@@ -244,6 +262,13 @@ class Biblioteca extends ChangeNotifier {
   }
 
   Future<bool> haLetturaOriginale(Brano b) async => (await _copiaLettura(b)).exists();
+
+  /// Il PDF da cui lo spartito è stato riconosciuto, se c'è ancora.
+  Future<File?> pdfOriginale(Brano b) async {
+    if (b.originale == null) return null;
+    final f = File(p.join((await cartellaImportati()).path, b.originale!));
+    return await f.exists() ? f : null;
+  }
 
   /// Torna allo spartito come era uscito dal riconoscimento.
   Future<void> ripristinaLettura(Brano b) async {

@@ -45,8 +45,20 @@ class LeggioSchermata extends StatelessWidget {
       body: PaginaWeb(
         key: ValueKey(scuro),
         percorso: '/app/leggio.html',
-        parametri: {'brano': brano.percorsoServer, 'strumento': brano.strumento, 'tema': scuro ? 'scuro' : 'chiaro'},
+        parametri: {
+          'brano': brano.percorsoServer,
+          'strumento': brano.strumento,
+          'tema': scuro ? 'scuro' : 'chiaro',
+          if (Biblioteca.istanza.vista(brano) != null) 'vista': Biblioteca.istanza.vista(brano)!,
+        },
         onCreata: (c) {
+          c.addJavaScriptHandler(
+            handlerName: 'vista',
+            callback: (a) {
+              if (a.isNotEmpty && a.first is String) Biblioteca.istanza.impostaVista(brano, a.first as String);
+              return null;
+            },
+          );
           c.addJavaScriptHandler(
             handlerName: 'strumento',
             callback: (argomenti) {
