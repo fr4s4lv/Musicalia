@@ -1,5 +1,10 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 import '../servizi/server_locale.dart';
 
@@ -24,6 +29,31 @@ class _PaginaWebState extends State<PaginaWeb> {
   bool _pronto = false;
   String? _errore;
   int _tentativo = 0;
+  bool _caricata = false;
+  Timer? _attesa;
+
+  /// Su Windows il motore delle pagine (WebView2) tiene i suoi dati in una cartella propria:
+  /// senza indicarla userebbe la cartella del programma, che in «Programmi» non è scrivibile,
+  /// e le pagine resterebbero nere. Un solo ambiente per tutta l'app.
+  static Future<WebViewEnvironment?>? _ambiente;
+  static Future<WebViewEnvironment?> _ambienteWindows() async {
+    final versione = await WebViewEnvironment.getAvailableVersion();
+    if (versione == null) {
+      throw StateError('Su questo computer manca Microsoft Edge WebView2, che serve a mostrare gli spartiti. '
+          'Si installa gratuitamente dal sito Microsoft («WebView2 Runtime»).');
+    }
+    final dati = Directory(p.join((await getApplicationSupportDirectory()).path, 'WebView2'));
+    await dati.create(recursive: true);
+    return WebViewEnvironment.create(settings: WebViewEnvironmentSettings(userDataFolder: dati.path));
+  }
+
+  WebViewEnvironment? _ambientePronto;
+
+  @override
+  void dispose() {
+    _attesa?.cancel();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -33,7 +63,25 @@ class _PaginaWebState extends State<PaginaWeb> {
 
   Future<void> _prepara() async {
     await ServerLocale.istanza.verifica();
-    if (mounted) setState(() => _pronto = true);
+    if (Platform.isWindows) {
+      try {
+        _ambientePronto = await (_ambiente ??= _ambienteWindows());
+      } catch (e) {
+        _ambiente = null;
+        if (mounted) setState(() => _errore = e is StateError ? e.message : 'Il motore delle pagine (WebView2) non si è avviato: $e');
+        return;
+      }
+    }
+    if (!mounted) return;
+    setState(() => _pronto = true);
+    // se la pagina non arriva mai, un messaggio invece di uno spazio nero
+    _caricata = false;
+    _attesa?.cancel();
+    _attesa = Timer(const Duration(seconds: 25), () {
+      if (mounted && !_caricata && _errore == null) {
+        setState(() => _errore = 'La pagina non si è avviata entro 25 secondi.');
+      }
+    });
   }
 
   Future<void> _riprova() async {
@@ -64,6 +112,7 @@ class _PaginaWebState extends State<PaginaWeb> {
     final url = Uri.parse('${ServerLocale.istanza.base}${widget.percorso}').replace(queryParameters: widget.parametri.isEmpty ? null : widget.parametri);
     return InAppWebView(
       key: ValueKey('${url.toString()}#$_tentativo'),
+      webViewEnvironment: _ambientePronto,
       initialUrlRequest: URLRequest(url: WebUri(url.toString())),
       initialSettings: InAppWebViewSettings(
         mediaPlaybackRequiresUserGesture: false,
@@ -74,6 +123,10 @@ class _PaginaWebState extends State<PaginaWeb> {
         isInspectable: true,
       ),
       onWebViewCreated: widget.onCreata,
+      onLoadStop: (c, u) {
+        _caricata = true;
+        _attesa?.cancel();
+      },
       // pagine dell'app servite in locale: microfono e MIDI per gli esercizi di lettura
       onPermissionRequest: (c, richiesta) async => PermissionResponse(resources: richiesta.resources, action: PermissionResponseAction.GRANT),
       onWebContentProcessDidTerminate: (c) {
