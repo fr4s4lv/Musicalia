@@ -42,6 +42,8 @@ FILTRI = f'''
                 <category android:name="android.intent.category.DEFAULT" />
 {DATI}
             </intent-filter>
+            <!-- i file li riceve il componente apri_file: Flutter non deve prenderli per pagine dell'app -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
         </activity>'''
 
 RETE = '''<?xml version="1.0" encoding="utf-8"?>

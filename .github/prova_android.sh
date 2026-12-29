@@ -20,6 +20,7 @@ else:
 PY
 }
 adb root; sleep 3
+adb shell settings put global hide_error_dialogs 1
 adb shell wm size 1280x800; adb shell wm density 160
 nproc > prova/processori.txt; adb shell nproc >> prova/processori.txt
 adb install -r dist/Musicalia.apk > prova/installazione.txt 2>&1
@@ -34,7 +35,7 @@ adb shell chmod 666 /data/data/$P/cache/prova.pdf
 adb shell am start -n $P/.MainActivity -a android.intent.action.VIEW -d file:///data/data/$P/cache/prova.pdf -t application/pdf
 sleep 8; foto 4-apri-pdf
 tocca Leggere | tee -a prova/tocchi.txt
-for i in $(seq 1 24); do
+for i in $(seq 1 34); do
   sleep 30
   [ $i = 1 ] && foto 5-lettura-in-corso
   [ $i = 8 ] && foto 6-lettura-in-corso
