@@ -47,7 +47,7 @@ class ApriFile {
   Future<List<String>> avvia({List<String> argomenti = const []}) async {
     if (_avviato) return const [];
     _avviato = true;
-    if (Platform.isIOS || Platform.isMacOS) {
+    if (Platform.isIOS || Platform.isMacOS || Platform.isAndroid) {
       _c.setMethodCallHandler((call) async {
         if (call.method == 'file') {
           final l = (call.arguments as List).cast<String>();

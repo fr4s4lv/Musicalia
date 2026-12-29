@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 
-/// ONNX Runtime nativo per la lettura dei PDF su iPhone e iPad.
+/// ONNX Runtime nativo per la lettura dei PDF su iPhone, iPad e Android.
 ///
 /// Il programma di lettura (Python, nella pagina web) manda qui ogni calcolo dei modelli
 /// attraverso il server interno: così i modelli e la loro memoria stanno nell'app e non nel

@@ -1,0 +1,23 @@
+group = 'it.musicalia.testo_pagina'
+version = '1.0'
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace = 'it.musicalia.testo_pagina'
+    compileSdk = 35
+
+    defaultConfig {
+        minSdk = 23
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    // riconoscimento del testo incluso nell'app: funziona senza rete e senza servizi Google
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+}

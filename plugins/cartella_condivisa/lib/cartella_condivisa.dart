@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
-/// Accesso nativo (iOS) alla cartella condivisa scelta in File.
-class CartellaCondivisaIos {
+/// Accesso nativo (iOS e Android) alla cartella condivisa scelta con il selettore del sistema.
+class CartellaCondivisaNativa {
   static const _c = MethodChannel('musicalia/cartella_condivisa');
 
   /// Mostra la scelta della cartella; restituisce il nome o null se annullato.

@@ -105,7 +105,7 @@ class Impostazioni {
   final letture = ValueNotifier<int>(2);
 
   /// Risoluzione con cui si leggono le pagine dei PDF (punti per pollice).
-  final risoluzione = ValueNotifier<int>(Platform.isIOS ? 240 : 300);
+  final risoluzione = ValueNotifier<int>(Platform.isIOS || Platform.isAndroid ? 240 : 300);
 
   /// Motore di riconoscimento sul computer: homr, audiveris o entrambi (nome dell'enum Motore).
   final motore = ValueNotifier<String>('homr');

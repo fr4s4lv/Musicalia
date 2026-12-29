@@ -14,5 +14,8 @@ dependencies:
 flutter:
   plugin:
     platforms:
+      android:
+        package: it.musicalia.cartella_condivisa
+        pluginClass: CartellaCondivisaPlugin
       ios:
         pluginClass: CartellaCondivisaPlugin

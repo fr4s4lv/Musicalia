@@ -1,5 +1,5 @@
 name: midi_ingresso
-description: Note da una tastiera MIDI collegata (CoreMIDI su iPhone, iPad e Mac).
+description: Note da una tastiera MIDI collegata (CoreMIDI su iPhone, iPad e Mac; MIDI di sistema su Android).
 version: 1.0.0
 publish_to: none
 
@@ -14,6 +14,9 @@ dependencies:
 flutter:
   plugin:
     platforms:
+      android:
+        package: it.musicalia.midi_ingresso
+        pluginClass: MidiIngressoPlugin
       ios:
         pluginClass: MidiIngressoPlugin
       macos:

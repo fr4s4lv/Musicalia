@@ -10,7 +10,7 @@ import '../servizi/motore_onnx.dart';
 import '../servizi/server_locale.dart';
 import '../widget/pagina_web.dart';
 
-/// Lettura di uno spartito PDF direttamente sul dispositivo (iPad, iPhone…):
+/// Lettura di uno spartito PDF direttamente sul dispositivo (iPad, iPhone, Android):
 /// la pagina web disegna il PDF e lo legge con homr in Pyodide.
 /// Restituisce il brano aggiunto alla biblioteca, oppure null.
 class LetturaPdfSchermata extends StatefulWidget {
@@ -153,7 +153,7 @@ class _LetturaPdfSchermataState extends State<LetturaPdfSchermata> {
                   'pdf': _servito!,
                   'titolo': p.basenameWithoutExtension(widget.pdf),
                   'tema': scuro ? 'scuro' : 'chiaro',
-                  if (Platform.isIOS) 'motore': 'nativo',
+                  if (Platform.isIOS || Platform.isAndroid) 'motore': 'nativo',
                   'dpi': '${widget.dpi}',
                   'letture': '${widget.letture}',
                   if (widget.ritaglio != null) 'ritaglio': widget.ritaglio!.join(','),
