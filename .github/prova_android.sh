@@ -20,6 +20,8 @@ else:
 PY
 }
 adb root; sleep 3
+adb shell wm size 1280x800; adb shell wm density 160
+nproc > prova/processori.txt; adb shell nproc >> prova/processori.txt
 adb install -r dist/Musicalia.apk > prova/installazione.txt 2>&1
 adb logcat -G 8M; adb logcat -c
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1
@@ -32,17 +34,16 @@ adb shell chmod 666 /data/data/$P/cache/prova.pdf
 adb shell am start -n $P/.MainActivity -a android.intent.action.VIEW -d file:///data/data/$P/cache/prova.pdf -t application/pdf
 sleep 8; foto 4-apri-pdf
 tocca Leggere | tee -a prova/tocchi.txt
-for i in $(seq 1 40); do
+for i in $(seq 1 24); do
   sleep 30
-  if adb shell dumpsys window | grep -q "nessuna"; then break; fi
   [ $i = 1 ] && foto 5-lettura-in-corso
   [ $i = 8 ] && foto 6-lettura-in-corso
-  if adb shell run-as $P true 2>/dev/null; then :; fi
   if adb shell "ls /data/data/$P/files/Musicalia/brani 2>/dev/null" | grep -q musicxml; then echo "letto dopo $((i*30)) secondi" | tee prova/tempo.txt; break; fi
 done
 sleep 12; foto 7-esito
 adb shell "cat /data/data/$P/files/Musicalia/brani/*.musicxml" > prova/risultato.musicxml 2>/dev/null
 echo "battute: $(grep -o '<measure ' prova/risultato.musicxml | wc -l), scritte: $(grep -oi 'Inventio' prova/risultato.musicxml | head -1)" | tee -a prova/tempo.txt
+adb logcat -d | grep MISURA > prova/misure.txt
 adb shell pidof $P > prova/pid.txt
 adb logcat -d | grep -E "flutter|AndroidRuntime|FATAL|musicalia|chromium|onnx|lowmemory|lmkd" | tail -500 > prova/logcat.txt
 exit 0

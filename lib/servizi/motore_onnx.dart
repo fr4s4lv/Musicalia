@@ -20,6 +20,7 @@ class MotoreOnnx {
   final Map<String, OrtSession> _sessioni = {};
   final Map<int, OrtValue> _tenuti = {};
   int _prossima = 1;
+  final Map<String, int> _n = {}, _ms = {}; // MISURA
   Future<void> _coda = Future.value();
 
   static String _gruppo(String nome) => nome.startsWith('segnet')
@@ -128,7 +129,10 @@ class MotoreOnnx {
         daLiberare.add(v);
       }
 
+      final sw = Stopwatch()..start(); // MISURA
       final uscite = await sessione.run(ingressi);
+      _n[modello] = (_n[modello] ?? 0) + 1; _ms[modello] = (_ms[modello] ?? 0) + sw.elapsedMilliseconds; // MISURA
+      if (!modello.contains('decoder') || _n[modello]! % 50 == 0) print('MISURA ${DateTime.now()} $modello n=${_n[modello]} ms=${_ms[modello]}'); // MISURA
       final nomi = (intest['uscite'] as List?)?.cast<String>() ?? sessione.outputNames;
       final descr = <Map<String, dynamic>>[];
       final blocchi = BytesBuilder(copy: false);
