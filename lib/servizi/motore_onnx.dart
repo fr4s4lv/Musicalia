@@ -21,6 +21,7 @@ class MotoreOnnx {
   final Map<int, OrtValue> _tenuti = {};
   int _prossima = 1;
   final Map<String, int> _n = {}, _ms = {}; // MISURA
+  int _tot = 0, _giri = 0; // MISURA
   Future<void> _coda = Future.value();
 
   static String _gruppo(String nome) => nome.startsWith('segnet')
@@ -81,6 +82,7 @@ class MotoreOnnx {
   }
 
   Future<Uint8List> _esegui(Uint8List richiesta) async {
+    final giro = Stopwatch()..start(); // MISURA
     final bd = ByteData.sublistView(richiesta);
     final lunghezza = bd.getUint32(0, Endian.little);
     final intest = jsonDecode(utf8.decode(richiesta.sublist(4, 4 + lunghezza))) as Map<String, dynamic>;
@@ -170,19 +172,13 @@ class MotoreOnnx {
         ..add(blocchi.takeBytes());
       return out.takeBytes();
     } finally {
-      for (final v in daLiberare) {
-        try {
-          await v.dispose();
-        } catch (_) {}
-      }
-      for (final m in consumati) {
-        final v = _tenuti.remove(m);
-        if (v != null) {
-          try {
-            await v.dispose();
-          } catch (_) {}
-        }
-      }
+      // tutte insieme: a ogni passo le memorie intermedie sono decine, e aspettarle una per una
+      // costava più del calcolo stesso
+      await Future.wait([
+        for (final v in [...daLiberare, for (final m in consumati) _tenuti.remove(m)])
+          if (v != null) v.dispose().then((_) {}, onError: (_) {}),
+      ]);
+      _tot += giro.elapsedMilliseconds; if (_giri++ % 50 == 0) print('MISURA giri=$_giri totale=$_tot memorie=${consumati.length}'); // MISURA
     }
   }
 }
