@@ -22,8 +22,6 @@ class MotoreOnnx {
   final Map<String, OrtSession> _sessioni = {};
   final Map<int, OrtValue> _tenuti = {};
   int _prossima = 1;
-  final Map<String, int> _n = {}, _ms = {}; // MISURA
-  int _tot = 0, _giri = 0; // MISURA
   Future<void> _coda = Future.value();
 
   static String _gruppo(String nome) => nome.startsWith('segnet')
@@ -77,18 +75,17 @@ class MotoreOnnx {
 
   /// Libera tutto (alla fine di una lettura).
   Future<void> libera() async {
-    for (final v in _tenuti.values) {
-      try {
-        await v.dispose();
-      } catch (_) {}
-    }
+    // si svuotano prima gli elenchi: può essere chiamata due volte di seguito (fine lettura e chiusura)
+    final valori = _tenuti.values.toList();
+    final sessioni = _sessioni.values.toList();
     _tenuti.clear();
-    for (final s in _sessioni.values) {
+    _sessioni.clear();
+    await _liberaTutti(valori);
+    for (final s in sessioni) {
       try {
         await s.close();
       } catch (_) {}
     }
-    _sessioni.clear();
   }
 
   /// Una richiesta alla volta, nell'ordine di arrivo.
@@ -99,7 +96,6 @@ class MotoreOnnx {
   }
 
   Future<Uint8List> _esegui(Uint8List richiesta) async {
-    final giro = Stopwatch()..start(); // MISURA
     final bd = ByteData.sublistView(richiesta);
     final lunghezza = bd.getUint32(0, Endian.little);
     final intest = jsonDecode(utf8.decode(richiesta.sublist(4, 4 + lunghezza))) as Map<String, dynamic>;
@@ -148,10 +144,7 @@ class MotoreOnnx {
         daLiberare.add(v);
       }
 
-      final sw = Stopwatch()..start(); // MISURA
       final uscite = await sessione.run(ingressi);
-      _n[modello] = (_n[modello] ?? 0) + 1; _ms[modello] = (_ms[modello] ?? 0) + sw.elapsedMilliseconds; // MISURA
-      if (!modello.contains('decoder') || _n[modello]! % 50 == 0) print('MISURA ${DateTime.now()} $modello n=${_n[modello]} ms=${_ms[modello]}'); // MISURA
       final nomi = (intest['uscite'] as List?)?.cast<String>() ?? sessione.outputNames;
       final descr = <Map<String, dynamic>>[];
       final blocchi = BytesBuilder(copy: false);
@@ -194,7 +187,6 @@ class MotoreOnnx {
         for (final m in consumati)
           if (_tenuti.remove(m) case final v?) v,
       ]);
-      _tot += giro.elapsedMilliseconds; if (_giri++ % 50 == 0) print('MISURA giri=$_giri totale=$_tot memorie=${consumati.length}'); // MISURA
     }
   }
 }

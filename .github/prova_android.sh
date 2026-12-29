@@ -36,7 +36,7 @@ adb shell am start -n $P/.MainActivity -a android.intent.action.VIEW -d file:///
 sleep 8; foto 4-apri-pdf
 tocca Normale | tee -a prova/tocchi.txt; sleep 2
 tocca Leggere | tee -a prova/tocchi.txt
-for i in $(seq 1 80); do
+for i in $(seq 1 7); do
   sleep 30
   [ $i = 1 ] && foto 5-lettura-in-corso
   [ $i = 8 ] && foto 6-lettura-in-corso
