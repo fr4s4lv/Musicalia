@@ -106,6 +106,37 @@ def gradle():
     open(f, 'w', encoding='utf-8').write(t)
 
 
+def radice():
+    """Alcuni pacchetti dichiarano una versione vecchia dell'SDK, rifiutata dalle librerie recenti."""
+    f = os.path.join(os.path.dirname(APP), 'build.gradle.kts')
+    t = open(f, encoding='utf-8').read()
+    if 'compileSdk minimo' in t:
+        return
+    t = '''// compileSdk minimo per tutti i pacchetti
+subprojects {
+    afterEvaluate {
+        val android = extensions.findByName("android") ?: return@afterEvaluate
+        val leggi = android.javaClass.methods.firstOrNull { it.name == "getCompileSdk" && it.parameterCount == 0 }
+        val scrivi = android.javaClass.methods.firstOrNull { it.name == "setCompileSdk" && it.parameterCount == 1 }
+        if (leggi != null && scrivi != null && ((leggi.invoke(android) as? Int) ?: 0) < 36) scrivi.invoke(android, 36)
+    }
+}
+
+''' + t
+    open(f, 'w', encoding='utf-8').write(t)
+
+
+
+def proprieta():
+    """flutter_inappwebview usa ancora un file di regole che le versioni recenti rifiutano."""
+    f = os.path.join(os.path.dirname(APP), 'gradle.properties')
+    t = open(f, encoding='utf-8').read()
+    if 'proguardAndroidTxt' not in t:
+        open(f, 'a', encoding='utf-8').write('\nandroid.r8.proguardAndroidTxt.disallowed=false\n')
+
+
 manifesto()
 gradle()
+radice()
+proprieta()
 print('progetto Android di Musicalia pronto')
