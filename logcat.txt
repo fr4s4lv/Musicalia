@@ -1,0 +1,152 @@
+12-29 12:08:42.845  1142  1499 D ImsResolver: maybeAddedImsService, packageName: it.musicalia.musicalia
+12-29 12:08:42.872   919   919 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: it.musicalia.musicalia, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-29 12:08:42.920  1142  1142 D CarrierSvcBindHelper: onPackageModified: it.musicalia.musicalia
+12-29 12:08:43.009  4911  4911 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:08:43.014  4911  4911 I AndroidRuntime: Using default boot image
+12-29 12:08:43.014  4911  4911 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:08:43.203  1142  1499 D ImsResolver: maybeAddedImsService, packageName: it.musicalia.musicalia
+12-29 12:08:43.243  4911  4911 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-29 12:08:43.287  4911  4911 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-29 12:08:43.288  4911  4911 W Monkey  : args: [-p, it.musicalia.musicalia, -c, android.intent.category.LAUNCHER, 1]
+12-29 12:08:43.288  4911  4911 W Monkey  :  arg: "it.musicalia.musicalia"
+12-29 12:08:43.288  4911  4911 W Monkey  : data="it.musicalia.musicalia"
+12-29 12:08:43.356   916   974 V WindowManagerShell: Transition requested: android.os.BinderProxy@2bc40d5 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=it.musicalia.musicalia/.MainActivity } baseActivity=ComponentInfo{it.musicalia.musicalia/it.musicalia.musicalia.MainActivity} topActivity=ComponentInfo{it.musicalia.musicalia/it.musicalia.musicalia.MainActivity} origActivity=null realActivity=ComponentInfo{it.musicalia.musicalia/it.musicalia.musicalia.MainActivity} numActivities=1 lastActiveTime=77322 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@fa6b0ea} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{dbb6a78 it.musicalia.musicalia.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-29 12:08:43.365   547  1027 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=it.musicalia.musicalia/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-29 12:08:43.390   547   580 I ActivityManager: Start proc 4941:it.musicalia.musicalia/u0a192 for next-top-activity {it.musicalia.musicalia/it.musicalia.musicalia.MainActivity}
+12-29 12:08:43.392   547   984 D CoreBackPreview: Window{1921522 u0 Splash Screen it.musicalia.musicalia}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d013570, mPriority=0, mIsAnimationCallback=false}
+12-29 12:08:43.538  1755  1755 I AiAiEcho: AppFetcherImplV2 updateApps package:[it.musicalia.musicalia], userId:[0], reason:[package is added.].
+12-29 12:08:43.557  1588  3643 I BlockstoreStorage: Clearing Blockstore Data for package it.musicalia.musicalia [CONTEXT service_id=258 ]
+12-29 12:08:43.608  4941  4941 I calia.musicalia: Using CollectorTypeCC GC.
+12-29 12:08:43.608  4941  4941 W calia.musicalia: Unexpected CPU variant for x86: x86_64.
+12-29 12:08:43.608  4941  4941 W calia.musicalia: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 12:08:43.646  4911  4911 I AndroidRuntime: VM exiting with result code 0.
+12-29 12:08:43.667  4941  4941 E calia.musicalia: Not starting debugger since process cannot load the jdwp agent.
+12-29 12:08:43.822  4941  4941 D nativeloader: Configuring clns-6 for other apk /data/app/~~nDwt-_xXdNhp37QjsgICXQ==/it.musicalia.musicalia-7AJIV9uN7VEysRgA4uK8Zw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~nDwt-_xXdNhp37QjsgICXQ==/it.musicalia.musicalia-7AJIV9uN7VEysRgA4uK8Zw==/lib/x86_64:/data/app/~~nDwt-_xXdNhp37QjsgICXQ==/it.musicalia.musicalia-7AJIV9uN7VEysRgA4uK8Zw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.musicalia.musicalia
+12-29 12:08:43.894  4941  4941 V GraphicsEnvironment: ANGLE GameManagerService for it.musicalia.musicalia: false
+12-29 12:08:43.894  4941  4941 V GraphicsEnvironment: it.musicalia.musicalia is not listed in per-application setting
+12-29 12:08:43.912   547   567 V WindowManager: Sent Transition #9 createdAt=12-29 12:08:43.313 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=it.musicalia.musicalia/.MainActivity } baseActivity=ComponentInfo{it.musicalia.musicalia/it.musicalia.musicalia.MainActivity} topActivity=ComponentInfo{it.musicalia.musicalia/it.musicalia.musicalia.MainActivity} origActivity=null realActivity=ComponentInfo{it.musicalia.musicalia/it.musicalia.musicalia.MainActivity} numActivities=1 lastActiveTime=77322 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{c295850 Task{d584647 #8 type=standard I=it.musicalia.musicalia/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4632a49 it.musicalia.musicalia.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-29 12:08:43.912   547   567 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c295850 Task{d584647 #8 type=standard I=it.musicalia.musicalia/.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xc02f7b sb=Rect(0, 0 - 1280, 800) eb=Rect(0, 0 - 1280, 800) d=0},{WCT{RemoteToken{3b55207 Task{bedd763 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x600f709 sb=Rect(0, 0 - 1280, 800) eb=Rect(0, 0 - 1280, 800) d=0}]}
+12-29 12:08:43.960  1755  1755 I AiAiEcho: AppFetcherImpl onPackageChanged it.musicalia.musicalia.
+12-29 12:08:43.982  1755  3620 I AiAiEcho: AppIndexer Package:[it.musicalia.musicalia] UserProfile:[0] Enabled:[true].
+12-29 12:08:43.982  1755  3620 I AiAiEcho: AppFetcherImplV2 updateApps package:[it.musicalia.musicalia], userId:[0], reason:[package is updated.].
+12-29 12:08:44.547  4941  4941 W calia.musicalia: type=1400 audit(0.0:28): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=57946 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=it.musicalia.musicalia
+12-29 12:08:44.675  4941  4972 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-29 12:08:44.868   547  2583 D CoreBackPreview: Window{ff8faf0 u0 it.musicalia.musicalia/it.musicalia.musicalia.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@531ccb4, mPriority=0, mIsAnimationCallback=false}
+12-29 12:08:46.539   547  2005 I ImeTracker: it.musicalia.musicalia:13ff04bf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-29 12:08:46.539   547  2005 I ImeTracker: it.musicalia.musicalia:13ff04bf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 12:08:46.544   547   992 D CoreBackPreview: Window{1921522 u0 Splash Screen it.musicalia.musicalia EXITING}: Setting back callback null
+12-29 12:08:46.565   547  2583 W InputManager-JNI: Input channel object '1921522 Splash Screen it.musicalia.musicalia (client)' was disposed without first being removed with the input manager!
+12-29 12:08:46.600   547   567 I ActivityTaskManager: Displayed it.musicalia.musicalia/.MainActivity for user 0: +3s189ms
+12-29 12:08:46.600   547   567 I ActivityTaskManager: Fully drawn it.musicalia.musicalia/.MainActivity: +3s189ms
+12-29 12:08:46.652  1644  1644 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.musicalia.musicalia fieldId=0 fieldName=null extras=null}, false)
+12-29 12:08:50.220  4941  5136 D ProfileInstaller: Installing profile for it.musicalia.musicalia
+12-29 12:08:50.500  4580  5130 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@2c0bdaf
+12-29 12:09:02.904     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-29 12:09:02.911     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-29 12:09:02.916     0     0 I init    : starting service 'exec 23 (/system/bin/lmkd --reinit)'...
+12-29 12:09:02.981     0     0 I init    : ... started service 'exec 23 (/system/bin/lmkd --reinit)' has pid 5450
+12-29 12:09:02.983     0     0 I init    : Command 'exec_background /system/bin/lmkd --reinit' action=lmkd.reinit=1 (/system/etc/init/lmkd.rc:11) took 68ms and succeeded
+12-29 12:09:02.724   151   151 I lowmemorykiller: lmkd data connection established
+12-29 12:09:02.755   151   151 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-29 12:09:02.755   151   151 I lowmemorykiller: Properties reinitilized
+12-29 12:09:02.755  5450  5450 I lowmemorykiller: lmkd updated properties successfully
+12-29 12:09:02.755   151   151 I lowmemorykiller: lmkd data connection dropped
+12-29 12:09:02.755   151   151 I lowmemorykiller: closing lmkd data connection
+12-29 12:09:03.025     0     0 I init    : Service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5450) exited with status 0 oneshot service took 0.103000 seconds in background
+12-29 12:09:03.031     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/lmkd --reinit)' (pid 5450) process group...
+12-29 12:09:29.005  5948  5948 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:09:29.012  5948  5948 I AndroidRuntime: Using default boot image
+12-29 12:09:29.012  5948  5948 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:09:29.117  5948  5948 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-29 12:09:29.179  5948  5948 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-29 12:09:30.323  5948  5948 D AndroidRuntime: Shutting down VM
+12-29 12:09:39.966  6030  6030 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:09:39.973  6030  6030 I AndroidRuntime: Using default boot image
+12-29 12:09:39.973  6030  6030 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:09:40.114  6030  6030 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-29 12:09:40.190  6030  6030 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-29 12:09:41.378  6030  6030 D AndroidRuntime: Shutting down VM
+12-29 12:09:42.340  4941  4941 W calia.musicalia: Entry not found
+12-29 12:09:42.520  4941  6065 I cr_VariationsUtils: Failed reading seed file "/data/user/0/it.musicalia.musicalia/app_webview/variations_seed_new"
+12-29 12:09:42.520  4941  6065 I cr_VariationsUtils: Failed reading seed file "/data/user/0/it.musicalia.musicalia/app_webview/variations_seed"
+12-29 12:09:42.600   547   580 I ActivityManager: Start proc 6078:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {it.musicalia.musicalia/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 12:09:42.627   547  2375 D ConnectivityService: requestNetwork for uid/pid:10192/4941 activeRequest: null callbackRequest: 146 [NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.musicalia.musicalia UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-29 12:09:42.629   547   838 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.musicalia.musicalia UnderlyingNetworks: Null] ]
+12-29 12:09:42.629   547   838 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.musicalia.musicalia UnderlyingNetworks: Null] ]
+12-29 12:09:42.629   547   838 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.musicalia.musicalia UnderlyingNetworks: Null] ]
+12-29 12:09:42.629   547   838 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.musicalia.musicalia UnderlyingNetworks: Null] ]
+12-29 12:09:42.640   547   580 I ActivityManager: Start proc 6105:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-29 12:09:42.666  6078  6078 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 12:09:43.466  6105  6149 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-29 12:09:46.610  6078  6109 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-29 12:09:46.659  4941  6077 D calia.musicalia: PlayerBase::PlayerBase()
+12-29 12:09:57.742   916   974 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{it.musicalia.musicalia/it.musicalia.musicalia.MainActivity}
+12-29 12:09:57.744   547  2581 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///... typ=application/pdf flg=0x10000000 cmp=it.musicalia.musicalia/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-29 12:10:06.127  6210  6210 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:10:06.134  6210  6210 I AndroidRuntime: Using default boot image
+12-29 12:10:06.134  6210  6210 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:10:06.239  6210  6210 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-29 12:10:06.298  6210  6210 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-29 12:10:07.416  6210  6210 D AndroidRuntime: Shutting down VM
+12-29 12:10:10.387  6236  6236 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:10:10.392  6236  6236 I AndroidRuntime: Using default boot image
+12-29 12:10:10.392  6236  6236 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:10:10.464  6236  6236 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-29 12:10:10.491  6236  6236 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-29 12:10:11.517  6236  6236 D AndroidRuntime: Shutting down VM
+12-29 12:10:22.045  4941  4954 I calia.musicalia: NativeAlloc concurrent copying GC freed 28953(1457KB) AllocSpace objects, 3(124KB) LOS objects, 49% free, 4610KB/9221KB, paused 5.883ms,15us total 175.631ms
+12-29 12:12:09.657  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 28612(1404KB) AllocSpace objects, 3(60KB) LOS objects, 0% free, 9649KB/9649KB, paused 6.014ms,319us total 105.492ms
+12-29 12:12:11.479  4941  4954 I calia.musicalia: Background concurrent copying GC freed 14(48KB) AllocSpace objects, 4(1936KB) LOS objects, 50% free, 17MB/35MB, paused 51us,12us total 147.699ms
+12-29 12:12:12.359  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 205(94KB) AllocSpace objects, 1(4804KB) LOS objects, 13% free, 30MB/35MB, paused 8.832ms,12us total 116.160ms
+12-29 12:12:14.233  4941  4954 I calia.musicalia: Background concurrent copying GC freed 372(112KB) AllocSpace objects, 12(24MB) LOS objects, 50% free, 17MB/34MB, paused 5.862ms,14us total 118.067ms
+12-29 12:12:16.848  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 207(62KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 16MB/16MB, paused 32.898ms,15us total 49.240ms
+12-29 12:12:17.054  4941  4954 I calia.musicalia: Background concurrent copying GC freed 24(63KB) AllocSpace objects, 6(5576KB) LOS objects, 49% free, 19MB/38MB, paused 6.424ms,83us total 206.397ms
+12-29 12:12:19.353  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 514(94KB) AllocSpace objects, 4(13MB) LOS objects, 8% free, 34MB/38MB, paused 15.930ms,83us total 135.126ms
+12-29 12:12:19.538  4941  4954 I calia.musicalia: Background concurrent copying GC freed 77(81KB) AllocSpace objects, 14(25MB) LOS objects, 45% free, 28MB/52MB, paused 67us,12us total 120.099ms
+12-29 12:12:24.371  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 8(63KB) AllocSpace objects, 3(7180KB) LOS objects, 17% free, 29MB/35MB, paused 6.040ms,10us total 77.420ms
+12-29 12:12:26.970  4941  4954 I calia.musicalia: Background concurrent copying GC freed 555(112KB) AllocSpace objects, 13(32MB) LOS objects, 49% free, 15MB/30MB, paused 64us,17us total 127.850ms
+12-29 12:12:28.337  4941  4954 I calia.musicalia: Background concurrent copying GC freed 389(128KB) AllocSpace objects, 7(23MB) LOS objects, 49% free, 7227KB/14MB, paused 4.452ms,11us total 521.383ms
+12-29 12:12:29.885  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 137(62KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 20MB/20MB, paused 13.150ms,86us total 78.456ms
+12-29 12:12:32.753  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 9(63KB) AllocSpace objects, 2(6152KB) LOS objects, 14% free, 25MB/30MB, paused 5.134ms,17us total 64.228ms
+12-29 12:12:33.519  4941  4954 I calia.musicalia: Background concurrent copying GC freed 399(96KB) AllocSpace objects, 7(23MB) LOS objects, 49% free, 7226KB/14MB, paused 13.231ms,14us total 300.338ms
+12-29 12:12:34.845  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 118(62KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 16MB/16MB, paused 6.285ms,17us total 40.797ms
+12-29 12:12:34.957  4941  4954 I calia.musicalia: Background concurrent copying GC freed 65(49KB) AllocSpace objects, 5(5060KB) LOS objects, 49% free, 15MB/31MB, paused 5.678ms,14us total 111.135ms
+12-29 12:12:37.849  4941  4954 I calia.musicalia: Background concurrent copying GC freed 567(112KB) AllocSpace objects, 12(28MB) LOS objects, 49% free, 15MB/30MB, paused 3.023ms,78us total 110.467ms
+12-29 12:12:37.996  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 5(63KB) AllocSpace objects, 3(7180KB) LOS objects, 18% free, 24MB/30MB, paused 5.449ms,12us total 16.972ms
+12-29 12:12:40.749   547   650 I RescueParty: Starting to observe: [android], updated namespace: lmkd_native
+12-29 12:12:41.116     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-29 12:12:41.138     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-29 12:12:41.143     0     0 I init    : starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-29 12:12:41.186     0     0 I init    : ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 6461
+12-29 12:12:41.203     0     0 I init    : Command 'exec_background /system/bin/lmkd --reinit' action=lmkd.reinit=1 (/system/etc/init/lmkd.rc:11) took 63ms and succeeded
+12-29 12:12:40.958   151   151 I lowmemorykiller: lmkd data connection established
+12-29 12:12:41.000   151   151 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-29 12:12:41.000   151   151 I lowmemorykiller: Properties reinitilized
+12-29 12:12:41.000  6461  6461 I lowmemorykiller: lmkd updated properties successfully
+12-29 12:12:41.000   151   151 I lowmemorykiller: lmkd data connection dropped
+12-29 12:12:41.000   151   151 I lowmemorykiller: closing lmkd data connection
+12-29 12:12:41.270     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6461) exited with status 0 oneshot service took 0.117000 seconds in background
+12-29 12:12:41.274     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6461) process group...
+12-29 12:12:41.508  4941  4954 I calia.musicalia: Background concurrent copying GC freed 573(112KB) AllocSpace objects, 7(22MB) LOS objects, 49% free, 20MB/41MB, paused 4.624ms,12us total 253.839ms
+12-29 12:12:44.590  4941  4954 I calia.musicalia: Background concurrent copying GC freed 440(82KB) AllocSpace objects, 17(44MB) LOS objects, 49% free, 7241KB/14MB, paused 43us,12us total 183.739ms
+12-29 12:12:46.714  4941  4954 I calia.musicalia: Background concurrent copying GC freed 41(80KB) AllocSpace objects, 8(8240KB) LOS objects, 49% free, 18MB/37MB, paused 14.671ms,12us total 162.402ms
+12-29 12:12:49.251  4941  4954 I calia.musicalia: Background concurrent copying GC freed 64(49KB) AllocSpace objects, 11(22MB) LOS objects, 49% free, 23MB/47MB, paused 1.108ms,84us total 188.496ms
+12-29 12:12:52.222  4941  4954 I calia.musicalia: Background concurrent copying GC freed 101(66KB) AllocSpace objects, 8(40MB) LOS objects, 49% free, 7242KB/14MB, paused 21us,11us total 127.764ms
+12-29 12:12:54.328  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 460(94KB) AllocSpace objects, 1(2404KB) LOS objects, 0% free, 19MB/19MB, paused 5.977ms,83us total 72.266ms
+12-29 12:12:54.460  4941  4954 I calia.musicalia: Background concurrent copying GC freed 51(80KB) AllocSpace objects, 9(9268KB) LOS objects, 49% free, 13MB/27MB, paused 54us,13us total 130.988ms
+12-29 12:12:54.673  4941  4953 I calia.musicalia: JIT allocated 69KB for compiled code of void com.masicai.flutteronnxruntime.FlutterOnnxruntimePlugin.onMethodCall(io.flutter.plugin.common.MethodCall, io.flutter.plugin.common.MethodChannel$Result)
+12-29 12:12:54.682  4941  4953 I calia.musicalia: Compiler allocated 9355KB to compile void com.masicai.flutteronnxruntime.FlutterOnnxruntimePlugin.onMethodCall(io.flutter.plugin.common.MethodCall, io.flutter.plugin.common.MethodChannel$Result)
+12-29 12:12:55.418  4941  4954 I calia.musicalia: Background concurrent copying GC freed 357(126KB) AllocSpace objects, 5(21MB) LOS objects, 49% free, 9664KB/18MB, paused 25us,15us total 156.901ms
+12-29 12:12:57.250  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 195(78KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 20MB/20MB, paused 11.995ms,92us total 80.819ms
+12-29 12:12:57.385  4941  4954 I calia.musicalia: Background concurrent copying GC freed 38(80KB) AllocSpace objects, 10(11MB) LOS objects, 49% free, 15MB/31MB, paused 67us,14us total 133.813ms
+12-29 12:13:00.338  4941  4954 I calia.musicalia: Background concurrent copying GC freed 368(81KB) AllocSpace objects, 12(27MB) LOS objects, 47% free, 26MB/50MB, paused 4.427ms,64us total 409.880ms
+12-29 12:13:04.164  4941  4954 I calia.musicalia: Background concurrent copying GC freed 450(113KB) AllocSpace objects, 10(41MB) LOS objects, 49% free, 9633KB/18MB, paused 1.760ms,11us total 325.945ms
+12-29 12:13:05.650  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 129(62KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 20MB/20MB, paused 12.686ms,16us total 61.945ms
+12-29 12:13:05.850  4941  4954 I calia.musicalia: Background concurrent copying GC freed 67(81KB) AllocSpace objects, 10(11MB) LOS objects, 49% free, 23MB/47MB, paused 143us,13us total 196.846ms
+12-29 12:13:08.252  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 516(110KB) AllocSpace objects, 11(15MB) LOS objects, 9% free, 42MB/47MB, paused 5.603ms,13us total 96.188ms
+12-29 12:13:11.223  4941  4954 I calia.musicalia: Background concurrent copying GC freed 48(64KB) AllocSpace objects, 8(8240KB) LOS objects, 50% free, 18MB/37MB, paused 70us,81us total 169.476ms
+12-29 12:13:13.791  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 487(94KB) AllocSpace objects, 4(13MB) LOS objects, 13% free, 32MB/37MB, paused 6.348ms,12us total 39.031ms
+12-29 12:13:14.222  4941  4954 I calia.musicalia: Background concurrent copying GC freed 78(81KB) AllocSpace objects, 13(24MB) LOS objects, 50% free, 23MB/47MB, paused 40us,14us total 306.038ms
+12-29 12:13:19.320  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 495(110KB) AllocSpace objects, 7(7724KB) LOS objects, 0% free, 17MB/17MB, paused 1.812ms,85us total 105.154ms
+12-29 12:13:20.392  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 210(94KB) AllocSpace objects, 2(8904KB) LOS objects, 25% free, 26MB/35MB, paused 5.933ms,12us total 135.497ms
+12-29 12:13:40.256  4941  4954 I calia.musicalia: Background young concurrent copying GC freed 1111(142KB) AllocSpace objects, 6(4104KB) LOS objects, 0% free, 20MB/20MB, paused 8.432ms,16us total 176.665ms

@@ -1,0 +1,4 @@
+toccato  Strumenti&#10;Tab 4 of 4
+toccato  Lettura&#10;Tab 3 of 4
+toccato  Normale
+toccato  Leggere
