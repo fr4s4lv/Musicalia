@@ -11,7 +11,7 @@ class NotaMidi {
   final int velocita;
 }
 
-/// Tastiere MIDI su iPhone, iPad e Mac (CoreMIDI). Su Windows si usa il MIDI del motore web.
+/// Tastiere MIDI su iPhone, iPad e Mac (CoreMIDI) e su Android. Su Windows si usa il MIDI del motore web.
 class MidiIngresso {
   MidiIngresso._();
   static final MidiIngresso istanza = MidiIngresso._();
@@ -20,8 +20,15 @@ class MidiIngresso {
   final _note = StreamController<NotaMidi>.broadcast();
   bool _avviato = false;
 
-  bool get supportato => Platform.isIOS || Platform.isMacOS;
+  bool get supportato => Platform.isIOS || Platform.isMacOS || Platform.isAndroid;
   Stream<NotaMidi> get note => _note.stream;
+
+  /// Su Android il permesso del microfono si chiede dall'app, prima che la pagina lo usi;
+  /// altrove ci pensa il sistema.
+  static Future<bool> chiediMicrofono() async {
+    if (!Platform.isAndroid) return true;
+    return (await _c.invokeMethod<bool>('microfono')) ?? false;
+  }
 
   /// Avvia l'ascolto e restituisce i nomi dei dispositivi collegati.
   Future<List<String>> avvia() async {

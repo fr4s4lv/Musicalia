@@ -21,7 +21,7 @@ class VoceRemota {
   String get firma => '$dimensione:$modificato';
 }
 
-/// Accesso alla cartella condivisa: su iPhone e iPad tramite File (segnalibro di sicurezza),
+/// Accesso alla cartella condivisa: su iPhone, iPad e Android con il selettore del sistema (accesso permanente),
 /// su Mac e Windows con un normale percorso (iCloud Drive, OneDrive, Google Drive per desktop…).
 abstract class Cartella {
   Future<List<VoceRemota>> elenca(String dir);
@@ -30,18 +30,18 @@ abstract class Cartella {
   Future<void> rimuovi(String rel);
 }
 
-class _CartellaIos implements Cartella {
+class _CartellaNativa implements Cartella {
   @override
   Future<List<VoceRemota>> elenca(String dir) async => [
-        for (final v in await CartellaCondivisaIos.elenca(dir))
+        for (final v in await CartellaCondivisaNativa.elenca(dir))
           if (v['cartella'] != true) VoceRemota(v['nome'] as String, (v['dimensione'] as num).toInt(), (v['modificato'] as num).toInt()),
       ];
   @override
-  Future<bool> scarica(String rel, String dest) => CartellaCondivisaIos.scarica(rel, dest);
+  Future<bool> scarica(String rel, String dest) => CartellaCondivisaNativa.scarica(rel, dest);
   @override
-  Future<void> carica(String src, String rel) => CartellaCondivisaIos.carica(src, rel);
+  Future<void> carica(String src, String rel) => CartellaCondivisaNativa.carica(src, rel);
   @override
-  Future<void> rimuovi(String rel) => CartellaCondivisaIos.rimuovi(rel);
+  Future<void> rimuovi(String rel) => CartellaCondivisaNativa.rimuovi(rel);
 }
 
 class _CartellaLocale implements Cartella {
@@ -114,7 +114,8 @@ class Sincronia {
   bool _ancora = false;
   bool _applicando = false;
 
-  bool get ios => Platform.isIOS;
+  /// Cartella scelta e letta attraverso il sistema, invece che con un percorso.
+  bool get nativa => Platform.isIOS || Platform.isAndroid;
   bool get collegata => nomeCartella.value != null;
 
   Future<File> get _fileStato async {
@@ -135,7 +136,7 @@ class Sincronia {
 
   Cartella? get _cartella {
     if (!collegata) return null;
-    if (ios) return _CartellaIos();
+    if (nativa) return _CartellaNativa();
     return _percorso == null ? null : _CartellaLocale(_percorso!);
   }
 
@@ -149,8 +150,8 @@ class Sincronia {
         _stato = Map<String, dynamic>.from(j['stato'] as Map? ?? {});
         ultima.value = DateTime.tryParse(j['ultima'] as String? ?? '');
       }
-      if (ios) {
-        nomeCartella.value = await CartellaCondivisaIos.nome();
+      if (nativa) {
+        nomeCartella.value = await CartellaCondivisaNativa.nome();
       } else if (_percorso != null && await Directory(_percorso!).exists()) {
         nomeCartella.value = p.basename(_percorso!);
       }
@@ -169,8 +170,8 @@ class Sincronia {
   /// Scelta della cartella; restituisce false se annullata.
   Future<bool> scegli() async {
     String? nome;
-    if (ios) {
-      nome = await CartellaCondivisaIos.scegli();
+    if (nativa) {
+      nome = await CartellaCondivisaNativa.scegli();
     } else {
       final d = await FilePicker.platform.getDirectoryPath(dialogTitle: 'Cartella condivisa di Musicalia');
       if (d != null) {
@@ -187,7 +188,7 @@ class Sincronia {
   }
 
   Future<void> scollega() async {
-    if (ios) await CartellaCondivisaIos.scollega();
+    if (nativa) await CartellaCondivisaNativa.scollega();
     _percorso = null;
     _stato = {};
     nomeCartella.value = null;

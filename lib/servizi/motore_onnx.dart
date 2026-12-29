@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 
-/// ONNX Runtime nativo per la lettura dei PDF su iPhone e iPad.
+/// ONNX Runtime nativo per la lettura dei PDF su iPhone, iPad e Android.
 ///
 /// Il programma di lettura (Python, nella pagina web) manda qui ogni calcolo dei modelli
 /// attraverso il server interno: così i modelli e la loro memoria stanno nell'app e non nel
@@ -56,20 +58,34 @@ class MotoreOnnx {
     );
   }
 
+  static const _canale = MethodChannel('flutter_onnxruntime');
+
+  /// A ogni passo le memorie intermedie sono decine: liberarle una per una costava più del
+  /// calcolo stesso. Su Android si usa un solo messaggio, altrove partono tutte insieme.
+  static Future<void> _liberaTutti(List<OrtValue> valori) async {
+    if (valori.isEmpty) return;
+    try {
+      if (Platform.isAndroid) {
+        await _canale.invokeMethod<void>('releaseOrtValues', {'valueIds': [for (final v in valori) v.id]});
+      } else {
+        await Future.wait([for (final v in valori) v.dispose().then((_) {}, onError: (_) {})]);
+      }
+    } catch (_) {}
+  }
+
   /// Libera tutto (alla fine di una lettura).
   Future<void> libera() async {
-    for (final v in _tenuti.values) {
-      try {
-        await v.dispose();
-      } catch (_) {}
-    }
+    // si svuotano prima gli elenchi: può essere chiamata due volte di seguito (fine lettura e chiusura)
+    final valori = _tenuti.values.toList();
+    final sessioni = _sessioni.values.toList();
     _tenuti.clear();
-    for (final s in _sessioni.values) {
+    _sessioni.clear();
+    await _liberaTutti(valori);
+    for (final s in sessioni) {
       try {
         await s.close();
       } catch (_) {}
     }
-    _sessioni.clear();
   }
 
   /// Una richiesta alla volta, nell'ordine di arrivo.
@@ -166,19 +182,11 @@ class MotoreOnnx {
         ..add(blocchi.takeBytes());
       return out.takeBytes();
     } finally {
-      for (final v in daLiberare) {
-        try {
-          await v.dispose();
-        } catch (_) {}
-      }
-      for (final m in consumati) {
-        final v = _tenuti.remove(m);
-        if (v != null) {
-          try {
-            await v.dispose();
-          } catch (_) {}
-        }
-      }
+      await _liberaTutti([
+        ...daLiberare,
+        for (final m in consumati)
+          if (_tenuti.remove(m) case final v?) v,
+      ]);
     }
   }
 }

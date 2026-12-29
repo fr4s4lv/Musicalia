@@ -18,7 +18,7 @@ import 'composizioni.dart';
 /// Piccolo server HTTP su 127.0.0.1 che serve al leggio (WebView)
 /// le pagine, i suoni e gli spartiti. Usare http invece di file://
 /// permette al motore audio e a Verovio di funzionare uguale su
-/// iOS, macOS e Windows.
+/// iOS, macOS, Windows e Android.
 class ServerLocale {
   ServerLocale._();
   static final ServerLocale istanza = ServerLocale._();
@@ -109,7 +109,7 @@ class ServerLocale {
           corpo.add(pezzo);
         }
         var righe = <Map<String, dynamic>>[];
-        if (Platform.isIOS) {
+        if (Platform.isIOS || Platform.isAndroid) {
           try {
             final f = File(p.join((await cartellaLavoro()).path, 'ocr-${DateTime.now().microsecondsSinceEpoch}.png'));
             await f.writeAsBytes(corpo.takeBytes());
@@ -124,7 +124,7 @@ class ServerLocale {
         await r.close();
         return;
       }
-      // calcoli dei modelli per la lettura dei PDF (iPhone e iPad)
+      // calcoli dei modelli per la lettura dei PDF (iPhone, iPad e Android)
       if (req.method == 'POST' && percorso.startsWith('/onnx/')) {
         final corpo = BytesBuilder(copy: false);
         await for (final pezzo in req) {

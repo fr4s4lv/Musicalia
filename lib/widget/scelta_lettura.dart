@@ -21,7 +21,7 @@ class SceltaLettura {
 
   static SceltaLettura get predefinita => SceltaLettura(Impostazioni.istanza.letture.value, Impostazioni.istanza.risoluzione.value, motorePredefinito);
 
-  static List<(int, String, String)> get risoluzioni => Platform.isIOS
+  static List<(int, String, String)> get risoluzioni => Platform.isIOS || Platform.isAndroid
       ? const [(200, 'Rapida', '200 dpi'), (240, 'Standard', '240 dpi'), (300, 'Alta', '300 dpi, più memoria')]
       : const [(240, 'Rapida', '240 dpi'), (300, 'Standard', '300 dpi'), (360, 'Alta', '360 dpi')];
 
@@ -122,7 +122,7 @@ class _FinestraState extends State<_Finestra> {
             Text(
               '${SceltaLettura.risoluzioni.firstWhere((r) => r.$1 == _dpi).$3}. '
               'Una risoluzione più alta aiuta con le stampe piccole o fitte, ma richiede più tempo'
-              '${Platform.isIOS ? ' e più memoria' : ''}.',
+              '${Platform.isIOS || Platform.isAndroid ? ' e più memoria' : ''}.',
               style: t.bodySmall,
             ),
             ],

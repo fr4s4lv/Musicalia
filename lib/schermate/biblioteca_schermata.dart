@@ -73,7 +73,7 @@ class BibliotecaSchermata extends StatelessWidget {
     final scelta = pdfs.isNotEmpty && context.mounted ? await SceltaLettura.chiedi(context, pdf: pdfs.length) : null;
     if (scelta != null && context.mounted) {
       if (!Riconoscimento.istanza.disponibile) {
-        // iPad e iPhone: la lettura avviene sul dispositivo
+        // iPad, iPhone e Android: la lettura avviene sul dispositivo
         for (final pdf in pdfs) {
           if (!context.mounted) break;
           final brano = await LetturaPdfSchermata.apri(context, pdf, letture: scelta.letture, dpi: scelta.dpi);

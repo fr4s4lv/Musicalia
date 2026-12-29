@@ -1,5 +1,5 @@
 name: testo_pagina
-description: Lettura dei testi di un'immagine con il riconoscimento del sistema (Vision di Apple).
+description: Lettura dei testi di un'immagine con il riconoscimento del sistema (Vision di Apple; ML Kit su Android).
 version: 1.0.0
 publish_to: none
 
@@ -14,5 +14,8 @@ dependencies:
 flutter:
   plugin:
     platforms:
+      android:
+        package: it.musicalia.testo_pagina
+        pluginClass: TestoPaginaPlugin
       ios:
         pluginClass: TestoPaginaPlugin

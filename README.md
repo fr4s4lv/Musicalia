@@ -1,7 +1,7 @@
 # Musicalia
 
 Leggio, esecuzione degli spartiti e atlante degli strumenti musicali.
-Flutter: iPhone/iPad, Mac, Windows.
+Flutter: iPhone/iPad, Mac, Windows, Android.
 
 ## Prima tappa
 - Biblioteca: brani di esempio e spartiti importati (MusicXML: .musicxml, .xml, .mxl)
@@ -24,6 +24,11 @@ Flutter: iPhone/iPad, Mac, Windows.
 - `assets/web/` leggio e tastiera (HTML/JS) serviti da un server locale su 127.0.0.1
 - `assets/suoni/` campioni FluidR3 GM (MIT); `tools/scarica_suoni.py` li rigenera da `assets/dati/strumenti.json`
 - `.github/workflows/compila.yml` crea le cartelle di piattaforma e compila Windows (.exe + portatile), Mac e iOS (IPA non firmata)
+- `.github/workflows/android.yml` compila `Musicalia.apk`; `tools/android/prepara.py` completa il progetto Android (nome, permessi, «Apri con», firma)
+
+L'APK è firmato con la chiave di prova `tools/android/musicalia-prova.jks`, sempre la stessa, così gli aggiornamenti si installano
+sopra la versione precedente. Per una chiave propria: segreti del repository `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
+`ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (cambiandola, la versione già installata va prima disinstallata).
 
 ## Prossime tappe
 - Lettura dei PDF (riconoscimento ottico) con correzione delle note dubbie

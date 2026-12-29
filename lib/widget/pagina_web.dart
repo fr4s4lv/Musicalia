@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:midi_ingresso/midi_ingresso.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -18,7 +19,7 @@ class PaginaWeb extends StatefulWidget {
   final bool trasparente;
   final void Function(InAppWebViewController)? onCreata;
 
-  /// iOS ha chiuso il motore web (di solito per mancanza di memoria).
+  /// Il sistema (iOS o Android) ha chiuso il motore web (di solito per mancanza di memoria).
   final void Function()? onTerminata;
 
   @override
@@ -121,6 +122,8 @@ class _PaginaWebState extends State<PaginaWeb> {
         supportZoom: false,
         disableContextMenu: true,
         isInspectable: true,
+        // Android ingrandirebbe i testi delle pagine secondo le impostazioni del telefono, scomponendole
+        textZoom: 100,
       ),
       onWebViewCreated: widget.onCreata,
       onLoadStop: (c, u) {
@@ -128,7 +131,19 @@ class _PaginaWebState extends State<PaginaWeb> {
         _attesa?.cancel();
       },
       // pagine dell'app servite in locale: microfono e MIDI per gli esercizi di lettura
-      onPermissionRequest: (c, richiesta) async => PermissionResponse(resources: richiesta.resources, action: PermissionResponseAction.GRANT),
+      onPermissionRequest: (c, richiesta) async {
+        final microfono = richiesta.resources.contains(PermissionResourceType.MICROPHONE);
+        final ok = !microfono || await MidiIngresso.chiediMicrofono();
+        return PermissionResponse(resources: richiesta.resources, action: ok ? PermissionResponseAction.GRANT : PermissionResponseAction.DENY);
+      },
+      // Android: il motore web è stato chiuso e questa vista non è più utilizzabile, se ne crea una nuova
+      onRenderProcessGone: (c, dettaglio) {
+        if (widget.onTerminata != null) {
+          widget.onTerminata!();
+        } else if (mounted) {
+          _riprova();
+        }
+      },
       onWebContentProcessDidTerminate: (c) {
         if (widget.onTerminata != null) {
           widget.onTerminata!();

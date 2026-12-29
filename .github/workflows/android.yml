@@ -1,0 +1,54 @@
+name: Compila Musicalia per Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      # chiave di firma propria, se è stata messa nei segreti del repository; altrimenti quella di prova
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Suoni (se mancano)
+        run: python3 tools/scarica_suoni.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Riconoscimento nell'app (Pyodide, modelli)
+        run: python tools/omr_web/prepara.py
+      - name: Prepara la piattaforma Android
+        run: |
+          flutter create --platforms=android --org it.musicalia --project-name musicalia .
+          rm -f test/widget_test.dart
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/musicalia.jks"
+            export ANDROID_KEYSTORE="$RUNNER_TEMP/musicalia.jks"
+          fi
+          python tools/android/prepara.py
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons -f tools/android/icone.yaml
+      - name: Compila l'APK
+        run: |
+          flutter build apk --release --build-number=${{ github.run_number }}
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/Musicalia.apk
+          ls -la dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Musicalia-Android
+          path: dist/Musicalia.apk

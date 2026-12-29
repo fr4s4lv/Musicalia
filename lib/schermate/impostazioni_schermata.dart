@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../main.dart' show mostraInformazioni;
@@ -169,10 +171,12 @@ class _Sincronizzazione extends StatelessWidget {
             final nome = s.nomeCartella.value;
             return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                'Per avere gli stessi spartiti e le stesse composizioni su iPad, iPhone, Mac e PC: '
+                'Per avere gli stessi spartiti e le stesse composizioni su iPad, iPhone, Android, Mac e PC: '
                 'scegliere su ogni dispositivo la stessa cartella di iCloud Drive, Google Drive, OneDrive o Dropbox. '
                 'Musicalia vi copia gli spartiti importati (con i PDF originali) e le composizioni, e prende quelli degli altri dispositivi. '
-                'Non serve nessun account: i file li spostano le app dei servizi cloud.',
+                'Non serve nessun account: i file li spostano le app dei servizi cloud.'
+                '${Platform.isAndroid ? ' Su Android, se la cartella del servizio non compare nella scelta, serve un\'app che la copi '
+                    'nella memoria del dispositivo (per esempio MEGA, Autosync o FolderSync): poi si sceglie la cartella copiata.' : ''}',
                 style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant, height: 1.4),
               ),
               const SizedBox(height: 16),
@@ -292,7 +296,7 @@ class _AudiverisState extends State<_Audiveris> {
               Text(
                 'Audiveris è un programma libero di riconoscimento degli spartiti che lavora in modo diverso da homr: '
                 'i due motori sbagliano in punti diversi. Con «Confronto» Musicalia legge con entrambi e tiene, battuta per battuta, '
-                'la versione che torna, recuperando anche le battute perse. Il risultato arriva sull\'iPad e sull\'iPhone con la cartella condivisa.',
+                'la versione che torna, recuperando anche le battute perse. Il risultato arriva sugli altri dispositivi con la cartella condivisa.',
                 style: t.bodySmall,
               ),
               const SizedBox(height: 12),
