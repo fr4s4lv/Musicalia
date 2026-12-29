@@ -1180,6 +1180,13 @@ class FlutterOnnxruntimePlugin : FlutterPlugin, MethodCallHandler {
                         result.error("DATA_EXTRACTION_ERROR", e.message, e.stackTraceToString())
                     }
                 }
+                // Musicalia: molti valori con un solo messaggio (le memorie intermedie sono decine a ogni passo)
+                "releaseOrtValues" -> {
+                    for (id in call.argument<List<String>>("valueIds") ?: emptyList()) {
+                        ortValues.remove(id)?.close()
+                    }
+                    result.success(null)
+                }
                 "releaseOrtValue" -> {
                     try {
                         val valueId = call.argument<String>("valueId")

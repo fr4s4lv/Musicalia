@@ -68,7 +68,7 @@ jobs:
       - name: Prova sul tablet simulato
         if: github.ref == 'refs/heads/android'
         continue-on-error: true
-        timeout-minutes: 28
+        timeout-minutes: 50
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34

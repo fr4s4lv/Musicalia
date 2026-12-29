@@ -1,6 +1,7 @@
 import 'dart:convert';
-import 'dart:typed_data';
+import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 
 /// ONNX Runtime nativo per la lettura dei PDF su iPhone, iPad e Android.
@@ -56,6 +57,21 @@ class MotoreOnnx {
         providers: [OrtProvider.CPU],
       ),
     );
+  }
+
+  static const _canale = MethodChannel('flutter_onnxruntime');
+
+  /// A ogni passo le memorie intermedie sono decine: liberarle una per una costava più del
+  /// calcolo stesso. Su Android si usa un solo messaggio, altrove partono tutte insieme.
+  static Future<void> _liberaTutti(List<OrtValue> valori) async {
+    if (valori.isEmpty) return;
+    try {
+      if (Platform.isAndroid) {
+        await _canale.invokeMethod<void>('releaseOrtValues', {'valueIds': [for (final v in valori) v.id]});
+      } else {
+        await Future.wait([for (final v in valori) v.dispose().then((_) {}, onError: (_) {})]);
+      }
+    } catch (_) {}
   }
 
   /// Libera tutto (alla fine di una lettura).
@@ -172,11 +188,10 @@ class MotoreOnnx {
         ..add(blocchi.takeBytes());
       return out.takeBytes();
     } finally {
-      // tutte insieme: a ogni passo le memorie intermedie sono decine, e aspettarle una per una
-      // costava più del calcolo stesso
-      await Future.wait([
-        for (final v in [...daLiberare, for (final m in consumati) _tenuti.remove(m)])
-          if (v != null) v.dispose().then((_) {}, onError: (_) {}),
+      await _liberaTutti([
+        ...daLiberare,
+        for (final m in consumati)
+          if (_tenuti.remove(m) case final v?) v,
       ]);
       _tot += giro.elapsedMilliseconds; if (_giri++ % 50 == 0) print('MISURA giri=$_giri totale=$_tot memorie=${consumati.length}'); // MISURA
     }

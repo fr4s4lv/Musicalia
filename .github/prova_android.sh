@@ -34,8 +34,9 @@ adb push omr/prova.pdf /data/data/$P/cache/prova.pdf
 adb shell chmod 666 /data/data/$P/cache/prova.pdf
 adb shell am start -n $P/.MainActivity -a android.intent.action.VIEW -d file:///data/data/$P/cache/prova.pdf -t application/pdf
 sleep 8; foto 4-apri-pdf
+tocca Normale | tee -a prova/tocchi.txt; sleep 2
 tocca Leggere | tee -a prova/tocchi.txt
-for i in $(seq 1 34); do
+for i in $(seq 1 80); do
   sleep 30
   [ $i = 1 ] && foto 5-lettura-in-corso
   [ $i = 8 ] && foto 6-lettura-in-corso
