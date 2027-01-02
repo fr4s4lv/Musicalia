@@ -119,12 +119,12 @@ class Motore {
   }
 
   // colpo di metronomo sintetizzato
-  click(quando, accento) {
+  click(quando, accento, volume = 1) {
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     o.frequency.value = accento ? 1760 : 1175;
     g.gain.setValueAtTime(0, quando);
-    g.gain.linearRampToValueAtTime(accento ? 0.5 : 0.3, quando + 0.002);
+    g.gain.linearRampToValueAtTime(Math.max(0.0012, (accento ? 0.5 : 0.3) * volume), quando + 0.002);
     g.gain.exponentialRampToValueAtTime(0.001, quando + 0.06);
     o.connect(g).connect(this.secco);
     o.start(quando);

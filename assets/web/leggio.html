@@ -18,59 +18,87 @@
 
 <main id="spartito"></main>
 
-<nav class="barra" id="barra">
-  <div class="gruppo">
-    <button class="tondo" id="suona" title="Suona (barra spaziatrice)">
+<nav class="barra dock" id="barra">
+  <button class="tondo" id="suona" title="Suona (barra spaziatrice)">
       <svg id="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.2 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg>
       <svg id="ico-pausa" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
-    </button>
-    <button class="icona" id="ferma" title="Torna all'inizio">
-      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-    </button>
-    <div class="tempo-pos" id="posizione">0:00</div>
-  </div>
-  <div class="separatore"></div>
-  <div class="gruppo">
-    <span class="etichetta">Tempo</span>
-    <input type="range" id="tempo" min="25" max="200" value="100" step="5">
-    <span class="tempo-valore" id="tempo-valore">100%</span>
-  </div>
-  <div class="separatore"></div>
-  <div class="gruppo">
-    <select class="strumento" id="strumento" title="Strumento"></select>
-  </div>
-  <div class="gruppo" id="gruppo-mani" style="display:none">
-    <div class="segmenti" id="mani">
-      <button data-m="ds" class="on">Due mani</button>
-      <button data-m="d">Destra</button>
-      <button data-m="s">Sinistra</button>
-    </div>
-  </div>
-  <div class="spingi"></div>
-  <div class="gruppo">
-    <button class="icona" id="metronomo" title="Metronomo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6l4 18H5L9 3z"/><path d="M12 15l5-9"/><path d="M7.5 15h9"/></svg>
-    </button>
-    <button class="icona" id="rimpicciolisci" title="Riduci">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>
-    </button>
-    <button class="icona" id="ingrandisci" title="Ingrandisci">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg>
-    </button>
-    <button class="icona" id="aspetto" title="Pagine e spaziatura">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-    </button>
-  </div>
+  </button>
+  <span class="dock-battuta" id="battuta-num" title="Battuta">1 / 1</span>
+  <div class="mappa" id="mappa" title="Le battute del brano: toccarne una per andare lì"></div>
+  <span class="dock-bpm" id="bpm" title="Tempo (battiti al minuto)">♩ 100</span>
+  <button class="icona" id="apri-pannello" title="Comandi e regolazioni">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+  </button>
 </nav>
+<div class="dock-attesa" id="dock-attesa" hidden></div>
 
-<div class="aspetto" id="pannello-aspetto" hidden>
-  <div class="aspetto-riga"><span>Lettura</span>
-    <div class="segmenti" data-chiave="modo"><button data-v="scorrimento">Scorrendo</button><button data-v="pagine">A pagine</button></div></div>
-  <div class="aspetto-riga"><span>Spazio fra i righi</span>
-    <div class="segmenti" data-chiave="righi"><button data-v="stretto">Stretto</button><button data-v="normale">Normale</button><button data-v="ampio">Ampio</button></div></div>
-  <div class="aspetto-riga"><span>Spazio fra le note</span>
-    <div class="segmenti" data-chiave="note"><button data-v="stretto">Stretto</button><button data-v="normale">Normale</button><button data-v="ampio">Ampio</button></div></div>
-  <p class="aspetto-nota">A pagine: toccare i bordi dello schermo o scorrere col dito per voltare pagina; funzionano anche le frecce e i pedali voltapagina Bluetooth. Le scelte valgono per questo brano.</p>
+<div class="leggio-pannello" id="pannello" hidden>
+  <!-- comandi principali -->
+  <div class="vista-pannello" id="vista-principale">
+    <div class="pann-titolo">Leggio</div>
+    <div class="pann-riga"><span>Torna all'inizio</span>
+      <span class="pann-dx"><span class="tempo-pos" id="posizione">0:00</span>
+      <button class="icona" id="ferma" title="Torna all'inizio"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></span></div>
+    <div class="pann-riga"><span>Tempo</span>
+      <span class="pann-dx"><input type="range" id="tempo" min="25" max="200" value="100" step="5"><span class="tempo-valore" id="tempo-valore">100%</span></span></div>
+    <div class="pann-riga"><span>Strumento</span><select class="strumento" id="strumento" title="Strumento"></select></div>
+    <div class="pann-riga" id="gruppo-mani" style="display:none"><span>Mani</span>
+      <div class="segmenti" id="mani"><button data-m="ds" class="on">Due mani</button><button data-m="d">Destra</button><button data-m="s">Sinistra</button></div></div>
+    <div class="pann-riga"><span>Metronomo</span>
+      <button class="icona" id="metronomo" title="Metronomo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6l4 18H5L9 3z"/><path d="M12 15l5-9"/><path d="M7.5 15h9"/></svg></button></div>
+    <div class="pann-riga"><span>Dimensione</span>
+      <span class="pann-dx"><button class="icona" id="rimpicciolisci" title="Riduci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+      <button class="icona" id="ingrandisci" title="Ingrandisci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
+    <div class="pann-riga"><span>Lettura</span>
+      <div class="segmenti" data-chiave="modo"><button data-v="scorrimento">Scorrendo</button><button data-v="pagine">A pagine</button></div></div>
+    <div class="pann-riga"><span>Spazio fra i righi</span>
+      <div class="segmenti" data-chiave="righi"><button data-v="stretto">Stretto</button><button data-v="normale">Normale</button><button data-v="ampio">Ampio</button></div></div>
+    <div class="pann-riga"><span>Spazio fra le note</span>
+      <div class="segmenti" data-chiave="note"><button data-v="stretto">Stretto</button><button data-v="normale">Normale</button><button data-v="ampio">Ampio</button></div></div>
+    <button class="pann-avanti" id="apri-studio"><span>Studio e altre funzioni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <p class="aspetto-nota">A pagine: toccare i bordi dello schermo o scorrere col dito per voltare pagina; funzionano anche le frecce e i pedali voltapagina Bluetooth. Le scelte valgono per questo brano.</p>
+  </div>
+
+  <!-- studio e altre funzioni -->
+  <div class="vista-pannello" id="vista-studio" hidden>
+    <button class="pann-indietro" id="torna-principale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>Studio e altre funzioni</span></button>
+
+    <div class="pann-gruppo">Studiare un passaggio</div>
+    <div class="pann-riga"><span>Ripetere un passaggio</span>
+      <div class="segmenti" data-studio="ripeti"><button data-v="no">No</button><button data-v="si">Sì</button></div></div>
+    <div class="pann-riga pann-sotto" data-se="ripeti"><span>Dalla battuta</span>
+      <span class="pann-dx"><input class="numero-studio" type="number" id="ripeti-da" min="1" value="1"><span>alla</span><input class="numero-studio" type="number" id="ripeti-a" min="1" value="4">
+      <button class="pillola-piccola" id="ripeti-qui" title="Partire dalla battuta evidenziata">Da qui</button></span></div>
+    <div class="pann-riga pann-sotto" data-se="ripeti"><span>Tempo che sale a ogni giro</span>
+      <div class="segmenti" data-studio="crescente"><button data-v="no">No</button><button data-v="si">Sì</button></div></div>
+    <div class="pann-riga pann-sotto" data-se="crescente"><span>Dal</span>
+      <span class="pann-dx"><input class="numero-studio" type="number" id="cresce-da" min="25" max="200" step="5" value="60"><span>% al</span>
+      <input class="numero-studio" type="number" id="cresce-a" min="25" max="200" step="5" value="100"><span>%, passo</span>
+      <input class="numero-studio" type="number" id="cresce-passo" min="1" max="50" step="1" value="5"><span>%</span></span></div>
+    <div class="pann-riga"><span>Battute di attacco</span>
+      <div class="segmenti" data-studio="attacco"><button data-v="0">No</button><button data-v="1">1</button><button data-v="2">2</button></div></div>
+
+    <div class="pann-gruppo">Suonare con l'app</div>
+    <div class="pann-riga"><span id="etichetta-tua">La tua mano</span>
+      <div class="segmenti" data-studio="tua" id="scelta-tua"><button data-v="nessuna">Nessuna</button><button data-v="d">Destra</button><button data-v="s">Sinistra</button><button data-v="tutto" hidden>Tutto</button></div></div>
+    <div class="pann-riga pann-sotto" data-se="tua"><span>La tua parte si sente</span>
+      <div class="segmenti" data-studio="sente"><button data-v="normale">Normale</button><button data-v="piano">Piano</button><button data-v="muta">Muta</button></div></div>
+    <div class="pann-riga"><span>L'app aspetta la nota giusta</span>
+      <div class="segmenti" data-studio="aspetta"><button data-v="no">No</button><button data-v="microfono">Microfono</button><button data-v="midi">MIDI</button><button data-v="tastiera">Tastiera</button></div></div>
+    <p class="aspetto-nota" data-se="aspetta" id="nota-aspetta">La musica si ferma a ogni nota della tua parte finché non la suoni (o sulla tastiera del computer: tasti Z S X D C… come un pianoforte).</p>
+
+    <div class="pann-gruppo">Leggere</div>
+    <div class="pann-riga"><span>Nomi delle note</span>
+      <div class="segmenti" data-studio="nomi"><button data-v="no">No</button><button data-v="sempre">Sempre</button><button data-v="battuta">Battuta che suona</button></div></div>
+    <div class="pann-riga"><span>Trasporto</span>
+      <span class="pann-dx"><button class="icona" id="trasporta-giu" title="Mezzo tono sotto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+      <span class="tempo-valore" id="trasporto-valore">0</span>
+      <button class="icona" id="trasporta-su" title="Mezzo tono sopra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
+
+    <div class="pann-gruppo">Suono</div>
+    <div class="pann-riga"><span>Volume della musica</span><input type="range" id="volume-musica" min="0" max="150" value="100" step="5"></div>
+    <div class="pann-riga"><span>Volume del metronomo</span><input type="range" id="volume-metronomo" min="0" max="150" value="100" step="5"></div>
+  </div>
 </div>
 <div class="voltapagina" id="voltapagina" hidden>
   <button class="icona" id="pagina-prec" title="Pagina precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -82,6 +110,7 @@
 <script id="controllo-avvio">setTimeout(function(){ if(!window.verovioPronto && window.mostraErrore) window.mostraErrore("Il motore di notazione non si è avviato dopo 25 secondi (moduli JavaScript non supportati?). " + navigator.userAgent); }, 25000);</script>
 <script src="motore.js"></script>
 <script src="ornamenti.js"></script>
+<script src="ingressi.js"></script>
 <script src="leggio.js"></script>
 </body>
 </html>

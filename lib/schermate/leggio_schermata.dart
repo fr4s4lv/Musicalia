@@ -1,12 +1,30 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:midi_ingresso/midi_ingresso.dart';
 
 import '../servizi/biblioteca.dart';
 import 'scrittura_schermata.dart';
 import '../widget/pagina_web.dart';
 
-class LeggioSchermata extends StatelessWidget {
+class LeggioSchermata extends StatefulWidget {
   const LeggioSchermata({super.key, required this.brano});
   final Brano brano;
+
+  @override
+  State<LeggioSchermata> createState() => _LeggioSchermataState();
+}
+
+class _LeggioSchermataState extends State<LeggioSchermata> {
+  StreamSubscription<NotaMidi>? _midi;
+
+  Brano get brano => widget.brano;
+
+  @override
+  void dispose() {
+    _midi?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +84,19 @@ class LeggioSchermata extends StatelessWidget {
                 Biblioteca.istanza.impostaStrumento(brano, argomenti.first as String);
               }
               return null;
+            },
+          );
+          // «l'app aspetta la nota giusta» con una tastiera MIDI (iPhone, iPad, Mac)
+          c.addJavaScriptHandler(
+            handlerName: 'midiAvvia',
+            callback: (_) async {
+              final m = MidiIngresso.istanza;
+              if (!m.supportato) return {'supportato': false};
+              final nomi = await m.avvia();
+              _midi ??= m.note.listen((n) {
+                c.evaluateJavascript(source: 'window.midiIngresso && window.midiIngresso(${n.acceso}, ${n.numero}, ${n.velocita})');
+              });
+              return {'supportato': true, 'dispositivi': nomi};
             },
           );
         },
