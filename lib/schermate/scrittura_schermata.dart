@@ -5,6 +5,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import '../main.dart' show PulsanteTema;
 import '../servizi/biblioteca.dart';
 import '../servizi/composizioni.dart';
+import '../servizi/copertine.dart';
 import '../servizi/riconoscimento.dart';
 import '../servizi/strumenti.dart' show Impostazioni;
 import 'lettura_pdf_schermata.dart';
@@ -367,7 +368,26 @@ class _EditorSchermataState extends State<EditorSchermata> {
                 }
                 if (b == null) return false;
                 await Biblioteca.istanza.salvaCorrezione(b, a[0] as String, widget.id);
+                Copertine.istanza.invalida(b);
                 return true;
+              },
+            );
+            c.addJavaScriptHandler(
+              handlerName: 'copertina',
+              callback: (a) async {
+                if (a.isEmpty || a.first is! String) return null;
+                final fonte = a.length > 1 ? a[1] as String? : null;
+                final pdf = a.length > 2 ? a[2] as String? : null;
+                Brano? b = brano;
+                for (final x in Biblioteca.istanza.importati) {
+                  if (b != null) break;
+                  if ((fonte != null && fonte.isNotEmpty && x.percorsoServer == fonte) ||
+                      (pdf != null && pdf.isNotEmpty && x.originaleServer == pdf)) {
+                    b = x;
+                  }
+                }
+                if (b != null) await Copertine.istanza.salva(b, a.first as String);
+                return null;
               },
             );
             c.addJavaScriptHandler(

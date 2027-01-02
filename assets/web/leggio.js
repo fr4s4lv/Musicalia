@@ -1021,6 +1021,13 @@ async function avvioVerovio() {
     fineAttesa();
     if (stato.studio.aspetta !== 'no') avviaIngressi();
     riprendi();
+    // copertina per la biblioteca, con calma, quando lo spartito è già pronto
+    setTimeout(() => {
+      if (!window.Copertina || !window.flutter_inappwebview) return;
+      Copertina.crea(stato.dati)
+        .then((png) => window.flutter_inappwebview.callHandler('copertina', png))
+        .catch(() => { /* resta il pentagramma decorativo */ });
+    }, 2500);
   } catch (e) {
     console.error(e);
     errore(`Non è stato possibile aprire lo spartito.<br><small>${e.message || e}</small>`);

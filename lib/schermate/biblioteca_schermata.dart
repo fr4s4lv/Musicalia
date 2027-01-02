@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:path/path.dart' as p;
 import '../main.dart' show PulsanteTema;
 import '../servizi/anteprime.dart';
 import '../servizi/biblioteca.dart';
+import '../servizi/copertine.dart';
 import '../servizi/salvataggio.dart';
 import '../widget/scelta_lettura.dart';
 import '../servizi/riconoscimento.dart';
@@ -278,6 +280,7 @@ class _SchedaBranoState extends State<_SchedaBrano> {
   @override
   void initState() {
     super.initState();
+    Copertine.istanza.addListener(_carica);
     _carica();
   }
 
@@ -288,9 +291,19 @@ class _SchedaBranoState extends State<_SchedaBrano> {
     _carica();
   }
 
+  Uint8List? _copertina;
+
   Future<void> _carica() async {
     final a = await Anteprime.istanza.di(widget.brano);
     if (mounted && !identical(a, _anteprima)) setState(() => _anteprima = a);
+    final c = await Copertine.istanza.di(widget.brano);
+    if (mounted && !identical(c, _copertina)) setState(() => _copertina = c);
+  }
+
+  @override
+  void dispose() {
+    Copertine.istanza.removeListener(_carica);
+    super.dispose();
   }
 
   Future<void> _rileggi(String pdf) async {
@@ -578,7 +591,13 @@ class _SchedaBranoState extends State<_SchedaBrano> {
                     ),
                   ),
                   padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-                  child: PentagrammaDecorativo(seme: b.titolo, colore: scuro ? Colori.avorioTesto : Colori.inchiostro),
+                  child: _copertina == null
+                      ? PentagrammaDecorativo(seme: b.titolo, colore: scuro ? Colori.avorioTesto : Colori.inchiostro)
+                      // il primo rigo vero: inchiostro colorato secondo il tema
+                      : ColorFiltered(
+                          colorFilter: ColorFilter.mode(scuro ? Colori.avorioScuro : Colori.inchiostro, BlendMode.srcIn),
+                          child: Image.memory(_copertina!, fit: BoxFit.contain, filterQuality: FilterQuality.medium, gaplessPlayback: true),
+                        ),
                 ),
                 Expanded(
                   child: Padding(

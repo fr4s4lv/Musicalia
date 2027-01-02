@@ -62,12 +62,24 @@ function salvaOra() {
     if (parametri.get('brano') || S.comp.fonte || S.comp.originale) {
       try {
         const st = strumento();
-        flutter().callHandler('salvaBrano', P.aMusicXml(S.comp, { programma: GM[st && st.suono] ?? 0, nomeStrumento: st ? st.nome : '' }), S.comp.fonte || '', S.comp.originale || '');
+        const xml = P.aMusicXml(S.comp, { programma: GM[st && st.suono] ?? 0, nomeStrumento: st ? st.nome : '' });
+        Promise.resolve(flutter().callHandler('salvaBrano', xml, S.comp.fonte || '', S.comp.originale || '')).then((ok) => { if (ok) copertinaPresto(xml); });
       } catch (e) { console.warn('salvataggio dello spartito', e); }
     }
   } else try { localStorage.setItem(`musicalia-${S.id}`, json); } catch (e) { /* niente */ }
 }
 window.salvaOra = salvaOra;
+// la copertina nella biblioteca segue le correzioni: rifatta poco dopo l'ultimo salvataggio
+let attesaCopertina = null;
+function copertinaPresto(xml) {
+  clearTimeout(attesaCopertina);
+  attesaCopertina = setTimeout(() => {
+    if (!window.Copertina) return;
+    Copertina.crea({ testo: xml })
+      .then((png) => flutter().callHandler('copertina', png, S.comp.fonte || '', S.comp.originale || ''))
+      .catch(() => { /* resta la copertina di prima */ });
+  }, 4000);
+}
 function salvaPresto() {
   clearTimeout(S._salva);
   S._salva = setTimeout(salvaOra, 600);

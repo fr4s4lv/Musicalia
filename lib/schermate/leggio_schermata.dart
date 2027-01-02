@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:midi_ingresso/midi_ingresso.dart';
 
+import '../servizi/copertine.dart';
 import '../servizi/biblioteca.dart';
 import 'scrittura_schermata.dart';
 import '../widget/pagina_web.dart';
@@ -101,6 +102,13 @@ class _LeggioSchermataState extends State<LeggioSchermata> {
                 final x = Progresso.daJson({...j, 'quando': DateTime.now().toIso8601String()});
                 if (x != null) Biblioteca.istanza.impostaProgresso(brano, x);
               } catch (_) {}
+              return null;
+            },
+          );
+          c.addJavaScriptHandler(
+            handlerName: 'copertina',
+            callback: (a) async {
+              if (a.isNotEmpty && a.first is String) await Copertine.istanza.salva(brano, a.first as String);
               return null;
             },
           );
