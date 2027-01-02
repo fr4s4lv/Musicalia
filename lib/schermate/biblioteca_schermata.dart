@@ -578,11 +578,7 @@ class _SchedaBranoState extends State<_SchedaBrano> {
                     ),
                   ),
                   padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-                  child: _anteprima == null
-                      ? const SizedBox.expand()
-                      : _anteprima!.elementi.isEmpty
-                          ? PentagrammaDecorativo(seme: b.titolo, colore: scuro ? Colori.avorioTesto : Colori.inchiostro)
-                          : CopertinaSpartito(anteprima: _anteprima!, colore: scuro ? Colori.avorioTesto : Colori.inchiostro),
+                  child: PentagrammaDecorativo(seme: b.titolo, colore: scuro ? Colori.avorioTesto : Colori.inchiostro),
                 ),
                 Expanded(
                   child: Padding(
