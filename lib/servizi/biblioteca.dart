@@ -88,6 +88,33 @@ class Brano {
 }
 
 /// Elenco dei brani: quelli inclusi nell'app e quelli importati.
+/// Punto raggiunto nel leggio.
+class Progresso {
+  const Progresso({required this.ms, required this.battuta, required this.battute, required this.tempo, required this.quando});
+
+  /// Posizione nel brano, in millisecondi al tempo scritto.
+  final int ms;
+  final int battuta;
+  final int battute;
+
+  /// Tempo scelto, in percentuale.
+  final int tempo;
+  final DateTime quando;
+
+  /// Né all'inizio né alla fine.
+  bool get aMeta => battuta > 1 && battuta < battute;
+
+  Map<String, dynamic> aJson() => {'ms': ms, 'battuta': battuta, 'battute': battute, 'tempo': tempo, 'quando': quando.toIso8601String()};
+
+  static Progresso? daJson(dynamic j) {
+    if (j is! Map) return null;
+    final quando = DateTime.tryParse('${j['quando']}');
+    if (quando == null) return null;
+    int n(String k) => (j[k] as num?)?.round() ?? 0;
+    return Progresso(ms: n('ms'), battuta: n('battuta'), battute: n('battute'), tempo: n('tempo'), quando: quando);
+  }
+}
+
 class Biblioteca extends ChangeNotifier {
   Biblioteca._();
   static final Biblioteca istanza = Biblioteca._();
@@ -103,6 +130,27 @@ class Biblioteca extends ChangeNotifier {
     _viste[b.file] = vista;
     await _salva();
   }
+  /// Dove si è arrivati col leggio in ogni brano: per «Riprendi» e per lo stato nella biblioteca.
+  final Map<String, Progresso> _progressi = {};
+  Progresso? progresso(Brano b) => _progressi[b.file];
+  Future<void> impostaProgresso(Brano b, Progresso x) async {
+    _progressi[b.file] = x;
+    notifyListeners();
+    await _salva();
+  }
+
+  /// Il brano lasciato a metà più di recente (negli ultimi 30 giorni), se c'è.
+  ({Brano brano, Progresso progresso})? get daRiprendere {
+    ({Brano brano, Progresso progresso})? r;
+    final limite = DateTime.now().subtract(const Duration(days: 30));
+    for (final b in [...importati, ...inclusi]) {
+      final x = _progressi[b.file];
+      if (x == null || !x.aMeta || x.quando.isBefore(limite)) continue;
+      if (r == null || x.quando.isAfter(r.progresso.quando)) r = (brano: b, progresso: x);
+    }
+    return r;
+  }
+
   bool caricata = false;
 
   static const estensioni = ['.musicxml', '.xml', '.mxl', '.mei', '.krn'];
@@ -171,6 +219,11 @@ class Biblioteca extends ChangeNotifier {
         _viste
           ..clear()
           ..addAll((j['viste'] as Map? ?? {}).map((k, v) => MapEntry(k as String, '$v')));
+        _progressi.clear();
+        (j['progressi'] as Map? ?? {}).forEach((k, v) {
+          final x = Progresso.daJson(v);
+          if (x != null) _progressi[k as String] = x;
+        });
       }
     } catch (_) {/* indice danneggiato: si riparte vuoti */}
     for (final b in inclusi) {
@@ -207,6 +260,7 @@ class Biblioteca extends ChangeNotifier {
       'importati': importati.map((b) => b.aJson()).toList(),
       'strumenti': _strumentiScelti,
       'viste': _viste,
+      'progressi': _progressi.map((k, v) => MapEntry(k, v.aJson())),
     }));
   }
 

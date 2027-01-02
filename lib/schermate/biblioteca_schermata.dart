@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
 import '../main.dart' show PulsanteTema;
+import '../servizi/anteprime.dart';
 import '../servizi/biblioteca.dart';
 import '../servizi/salvataggio.dart';
 import '../widget/scelta_lettura.dart';
@@ -98,7 +99,7 @@ class BibliotecaSchermata extends StatelessWidget {
       conAvanzamento(context, 'Lettura di «${p.basenameWithoutExtension(pdf)}»',
           (av) => Riconoscimento.istanza.riconosci(pdf, av, letture: scelta.letture, dpi: scelta.dpi, motore: scelta.motore));
 
-  Future<void> _apri(BuildContext context, Brano b) async {
+  Future<void> _apri(BuildContext context, Brano b, {Progresso? riprendi}) async {
     if (await Biblioteca.istanza.correzioneDaRimettere(b)) {
       if (!context.mounted) return;
       final scelta = await showDialog<String>(
@@ -126,7 +127,7 @@ class BibliotecaSchermata extends StatelessWidget {
     }
     Navigator.of(context).push(PageRouteBuilder(
       transitionDuration: const Duration(milliseconds: 420),
-      pageBuilder: (_, __, ___) => LeggioSchermata(brano: b),
+      pageBuilder: (_, __, ___) => LeggioSchermata(brano: b, riprendi: riprendi),
       transitionsBuilder: (_, a, __, child) => FadeTransition(
         opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
         child: SlideTransition(
@@ -199,9 +200,28 @@ class BibliotecaSchermata extends StatelessWidget {
                   ),
                 ),
               ),
+              if (bib.daRiprendere case final r?)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: _Riprendi(brano: r.brano, progresso: r.progresso, onApri: () => _apri(context, r.brano, riprendi: r.progresso)),
+                  ),
+                ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
-                sliver: SliverToBoxAdapter(child: TitoloSezione('I miei spartiti', sottotitolo: bib.importati.isEmpty ? null : '${bib.importati.length}')),
+                sliver: SliverToBoxAdapter(
+                  child: bib.importati.isEmpty
+                      ? const TitoloSezione('I miei spartiti')
+                      : FutureBuilder<List<Anteprima>>(
+                          future: Future.wait(bib.importati.map(Anteprime.istanza.di)),
+                          builder: (context, f) {
+                            final n = bib.importati.length;
+                            final dubbi = (f.data ?? const <Anteprima>[]).where((a) => a.dubbie > 0).length;
+                            return TitoloSezione('I miei spartiti',
+                                sottotitolo: '$n ${n == 1 ? 'brano' : 'brani'}${dubbi > 0 ? ' · $dubbi da controllare' : ''}');
+                          },
+                        ),
+                ),
               ),
               if (bib.importati.isEmpty)
                 SliverPadding(
@@ -253,6 +273,25 @@ class _SchedaBrano extends StatefulWidget {
 
 class _SchedaBranoState extends State<_SchedaBrano> {
   bool _sopra = false;
+  Anteprima? _anteprima;
+
+  @override
+  void initState() {
+    super.initState();
+    _carica();
+  }
+
+  @override
+  void didUpdateWidget(covariant _SchedaBrano old) {
+    super.didUpdateWidget(old);
+    // a ogni cambiamento della biblioteca: se lo spartito è stato corretto o sostituito, la copertina si aggiorna
+    _carica();
+  }
+
+  Future<void> _carica() async {
+    final a = await Anteprime.istanza.di(widget.brano);
+    if (mounted && !identical(a, _anteprima)) setState(() => _anteprima = a);
+  }
 
   Future<void> _rileggi(String pdf) async {
     final b = widget.brano;
@@ -539,7 +578,11 @@ class _SchedaBranoState extends State<_SchedaBrano> {
                     ),
                   ),
                   padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-                  child: PentagrammaDecorativo(seme: b.titolo, colore: scuro ? Colori.avorioTesto : Colori.inchiostro),
+                  child: _anteprima == null
+                      ? const SizedBox.expand()
+                      : _anteprima!.elementi.isEmpty
+                          ? PentagrammaDecorativo(seme: b.titolo, colore: scuro ? Colori.avorioTesto : Colori.inchiostro)
+                          : CopertinaSpartito(anteprima: _anteprima!, colore: scuro ? Colori.avorioTesto : Colori.inchiostro),
                 ),
                 Expanded(
                   child: Padding(
@@ -549,22 +592,19 @@ class _SchedaBranoState extends State<_SchedaBrano> {
                       children: [
                         Text(b.titolo, maxLines: 2, overflow: TextOverflow.ellipsis, style: t.titleLarge),
                         const SizedBox(height: 3),
-                        Text(b.autore.isEmpty ? 'Autore non indicato' : b.autore,
-                            maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant)),
+                        Text(
+                            [b.autore.isEmpty ? 'Autore non indicato' : b.autore, if (b.dettaglio.isNotEmpty) b.dettaglio.toLowerCase()].join(' · '),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: t.bodyMedium?.copyWith(color: schema.onSurfaceVariant)),
                         const Spacer(),
                         Row(
                           children: [
                             Icon(Icons.music_note, size: 15, color: schema.primary),
                             const SizedBox(width: 4),
                             Flexible(child: Text(strumento?.nome ?? 'Pianoforte', overflow: TextOverflow.ellipsis, style: t.bodySmall)),
-                            const Spacer(),
-                            if (b.dettaglio.isNotEmpty)
-                              Flexible(
-                                child: Text(b.dettaglio,
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.right,
-                                    style: t.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
-                              ),
+                            const SizedBox(width: 8),
+                            _StatoBrano(brano: b, dubbie: _anteprima?.dubbie ?? 0),
                           ],
                         ),
                       ],
@@ -574,6 +614,109 @@ class _SchedaBranoState extends State<_SchedaBrano> {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Etichetta sotto ogni brano: da controllare, da iniziare, in studio, studiato.
+class _StatoBrano extends StatelessWidget {
+  const _StatoBrano({required this.brano, required this.dubbie});
+  final Brano brano;
+  final int dubbie;
+
+  static String quando(DateTime d) {
+    final oggi = DateTime.now();
+    final giorni = DateTime(oggi.year, oggi.month, oggi.day).difference(DateTime(d.year, d.month, d.day)).inDays;
+    if (giorni <= 0) return 'oggi';
+    if (giorni == 1) return 'ieri';
+    if (giorni < 7) return '$giorni giorni fa';
+    return 'il ${d.day}/${d.month}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scuro = Theme.of(context).brightness == Brightness.dark;
+    final x = Biblioteca.istanza.progresso(brano);
+    final (testo, tinta) = dubbie > 0
+        ? ('$dubbie ${dubbie == 1 ? 'battuta' : 'battute'} da controllare', const Color(0xFFB2463A))
+        : x == null
+            ? ('Da iniziare', scuro ? Colori.tenueScuro : Colori.tenue)
+            : x.aMeta
+                ? ('In studio · battuta ${x.battuta}', Colori.oro)
+                : ('Studiato ${quando(x.quando)}', const Color(0xFF5B7F2E));
+    return Flexible(
+      flex: 2,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+        decoration: BoxDecoration(color: tinta.withValues(alpha: scuro ? 0.24 : 0.14), borderRadius: BorderRadius.circular(999)),
+        child: Text(
+          testo,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: scuro ? Color.lerp(tinta, Colors.white, 0.45) : Color.lerp(tinta, Colors.black, 0.25)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Il brano lasciato a metà: un tocco e il leggio riparte dalla battuta e dal tempo di prima.
+class _Riprendi extends StatelessWidget {
+  const _Riprendi({required this.brano, required this.progresso, required this.onApri});
+  final Brano brano;
+  final Progresso progresso;
+  final VoidCallback onApri;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final schema = Theme.of(context).colorScheme;
+    final scuro = Theme.of(context).brightness == Brightness.dark;
+    final frazione = progresso.battute == 0 ? 0.0 : (progresso.battuta / progresso.battute).clamp(0.0, 1.0);
+    return Material(
+      color: scuro ? Colori.noceBordo : Colori.sabbia,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onApri,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 18, 14),
+          child: Row(children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: const BoxDecoration(shape: BoxShape.circle, color: Colori.oro),
+              child: const Icon(Icons.play_arrow_rounded, color: Colori.carta, size: 30),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Text('Riprendere da dove si era rimasti · ${_StatoBrano.quando(progresso.quando)}',
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodySmall?.copyWith(color: schema.onSurfaceVariant)),
+                const SizedBox(height: 2),
+                Text([brano.titolo, if (brano.autore.isNotEmpty) brano.autore].join(' · '),
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: t.titleLarge),
+                const SizedBox(height: 8),
+                Row(children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(3),
+                      child: LinearProgressIndicator(
+                        value: frazione,
+                        minHeight: 5,
+                        color: Colori.oro,
+                        backgroundColor: scuro ? Colori.noceCarta : Colori.sabbiaScura,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text('battuta ${progresso.battuta} / ${progresso.battute} · ${progresso.tempo}%', style: t.bodySmall),
+                ]),
+              ]),
+            ),
+          ]),
         ),
       ),
     );

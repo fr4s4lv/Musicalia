@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:midi_ingresso/midi_ingresso.dart';
@@ -8,8 +9,11 @@ import 'scrittura_schermata.dart';
 import '../widget/pagina_web.dart';
 
 class LeggioSchermata extends StatefulWidget {
-  const LeggioSchermata({super.key, required this.brano});
+  const LeggioSchermata({super.key, required this.brano, this.riprendi});
   final Brano brano;
+
+  /// Aperto da «Riprendi»: si riparte da qui.
+  final Progresso? riprendi;
 
   @override
   State<LeggioSchermata> createState() => _LeggioSchermataState();
@@ -68,6 +72,8 @@ class _LeggioSchermataState extends State<LeggioSchermata> {
           'strumento': brano.strumento,
           'tema': scuro ? 'scuro' : 'chiaro',
           if (Biblioteca.istanza.vista(brano) != null) 'vista': Biblioteca.istanza.vista(brano)!,
+          if (widget.riprendi != null) 'da': '${widget.riprendi!.ms}',
+          if (widget.riprendi != null) 'tempo': '${widget.riprendi!.tempo}',
         },
         onCreata: (c) {
           c.addJavaScriptHandler(
@@ -83,6 +89,18 @@ class _LeggioSchermataState extends State<LeggioSchermata> {
               if (argomenti.isNotEmpty && argomenti.first is String) {
                 Biblioteca.istanza.impostaStrumento(brano, argomenti.first as String);
               }
+              return null;
+            },
+          );
+          c.addJavaScriptHandler(
+            handlerName: 'progresso',
+            callback: (a) {
+              if (a.isEmpty || a.first is! String) return null;
+              try {
+                final j = jsonDecode(a.first as String) as Map<String, dynamic>;
+                final x = Progresso.daJson({...j, 'quando': DateTime.now().toIso8601String()});
+                if (x != null) Biblioteca.istanza.impostaProgresso(brano, x);
+              } catch (_) {}
               return null;
             },
           );

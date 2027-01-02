@@ -538,13 +538,26 @@ function pausa() {
   if (!stato.inEsecuzione) return;
   $('dock-attesa').hidden = true;
   stato.posizione = adesso();
+  inviaProgresso(stato.posizione);
   stato.inEsecuzione = false;
   clearInterval(stato.timer);
   motore.silenzio();
   iconaPlay();
 }
 
+/** Dice all'app dove si è arrivati (per «Riprendi» e lo stato del brano nella biblioteca). */
+function inviaProgresso(ms) {
+  if (!stato.misure.length) return;
+  const battuta = ms >= stato.durata - 1 ? stato.misure.length : indiceMisura(ms) + 1;
+  try {
+    window.flutter_inappwebview?.callHandler('progresso', JSON.stringify({
+      ms: Math.round(ms), battuta, battute: stato.misure.length, tempo: Math.round(stato.fattore * 100),
+    }));
+  } catch (e) { /* fuori dall'app */ }
+}
+
 function ferma() {
+  if (stato.inEsecuzione) inviaProgresso(0);
   pausa();
   stato.posizione = 0;
   pulisciEvidenze();
@@ -592,7 +605,8 @@ function pianifica() {
   } else {
     while (stato.prossimoBattito < stato.battiti.length && stato.battiti[stato.prossimoBattito].t < finestra) stato.prossimoBattito++;
   }
-  if (ora > stato.durata + 600) ferma();
+  if (ora > stato.durata + 600) { inviaProgresso(stato.durata); ferma(); return; }
+  if (!stato._ultimoInvio || performance.now() - stato._ultimoInvio > 5000) { stato._ultimoInvio = performance.now(); inviaProgresso(ora); }
 }
 
 document.addEventListener('visibilitychange', () => { if (stato.inEsecuzione) pianifica(); });
@@ -980,6 +994,20 @@ function collegaComandi() {
   });
 }
 
+/** Aperto da «Riprendi»: si torna alla battuta e al tempo dell'ultima volta, pronti a suonare. */
+function riprendi() {
+  const da = +parametri.get('da');
+  const tempo = +parametri.get('tempo');
+  if (tempo >= 25 && tempo <= 200) impostaTempo(tempo);
+  if (!(da > 0) || !stato.misure.length) return;
+  const m = stato.misure[indiceMisura(da)];
+  stato.posizione = m.inizio;
+  evidenziaBattuta(m.id);
+  aggiornaPosizione(m.inizio);
+  stato._ultimaMappa = null;
+  aggiornaMappa(m.inizio);
+}
+
 // ---------- avvio ----------
 async function avvioVerovio() {
   try {
@@ -992,6 +1020,7 @@ async function avvioVerovio() {
     await motore.carica(stato.suono, (f) => attesa(null, 0.5 + f * 0.5));
     fineAttesa();
     if (stato.studio.aspetta !== 'no') avviaIngressi();
+    riprendi();
   } catch (e) {
     console.error(e);
     errore(`Non è stato possibile aprire lo spartito.<br><small>${e.message || e}</small>`);
