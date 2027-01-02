@@ -234,7 +234,7 @@ class _GuscioState extends State<Guscio> with WidgetsBindingObserver {
   }
 }
 
-/// Alterna tema automatico, chiaro e scuro.
+/// Alterna tema come il sistema, chiaro e scuro.
 class PulsanteTema extends StatelessWidget {
   const PulsanteTema({super.key});
 
@@ -245,7 +245,7 @@ class PulsanteTema extends StatelessWidget {
       valueListenable: imp.tema,
       builder: (context, modo, _) {
         final (icona, nome, prossimo) = switch (modo) {
-          ThemeMode.system => (Icons.brightness_auto_outlined, 'Tema automatico', ThemeMode.light),
+          ThemeMode.system => (Icons.brightness_auto_outlined, 'Tema come il sistema', ThemeMode.light),
           ThemeMode.light => (Icons.light_mode_outlined, 'Tema chiaro', ThemeMode.dark),
           ThemeMode.dark => (Icons.dark_mode_outlined, 'Tema scuro', ThemeMode.system),
         };

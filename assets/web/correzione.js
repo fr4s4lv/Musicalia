@@ -289,8 +289,21 @@ async function rileggiRigo() {
 
 function preparaCorrezione() {
   const pulsante = $('mostra-originale');
-  pulsante.hidden = !S.comp.originale;
-  pulsante.onclick = () => (document.body.classList.contains('con-originale') ? chiudiOriginale() : apriOriginale());
+  // il pulsante c'è sempre in correzione: se il PDF non è noto, lo si sceglie e resta collegato al brano
+  const puoCollegare = parametri.get('puoCollegare') === '1' && !!window.flutter_inappwebview;
+  pulsante.hidden = !S.comp.originale && !puoCollegare;
+  pulsante.onclick = async () => {
+    if (document.body.classList.contains('con-originale')) { chiudiOriginale(); return; }
+    if (!S.comp.originale) {
+      let server = null;
+      try { server = await window.flutter_inappwebview.callHandler('scegliOriginale'); } catch (e) { /* annullato */ }
+      if (!server) return;
+      S.comp.originale = server;
+      ORIG.doc = null;
+      if (typeof salvaPresto === 'function') salvaPresto();
+    }
+    apriOriginale();
+  };
   $('originale-chiudi').onclick = chiudiOriginale;
   $('originale-piu').onclick = () => { ORIG.scala = Math.min(3, ORIG.scala * 1.25); disegnaOriginale(); };
   $('originale-meno').onclick = () => { ORIG.scala = Math.max(0.5, ORIG.scala / 1.25); disegnaOriginale(); };
@@ -309,6 +322,6 @@ function preparaCorrezione() {
   };
   let t;
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(disegnaOriginale, 300); });
-  // su schermi larghi l'originale si apre da solo, la prima volta
-  if (S.comp.originale && parametri.get('da') && window.innerWidth >= 900) apriOriginale();
+  // su schermi larghi l'originale si apre da solo, se scelto nelle impostazioni
+  if (S.comp.originale && parametri.get('apriOriginale') === '1' && window.innerWidth >= 900) apriOriginale();
 }

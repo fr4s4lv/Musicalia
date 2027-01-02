@@ -47,7 +47,7 @@ class ImpostazioniSchermata extends StatelessWidget {
                     padding: const EdgeInsets.all(14),
                     child: SegmentedButton<ThemeMode>(
                       segments: const [
-                        ButtonSegment(value: ThemeMode.system, label: Text('Automatico'), icon: Icon(Icons.brightness_auto_outlined)),
+                        ButtonSegment(value: ThemeMode.system, label: Text('Come il sistema'), icon: Icon(Icons.brightness_auto_outlined)),
                         ButtonSegment(value: ThemeMode.light, label: Text('Chiaro'), icon: Icon(Icons.light_mode_outlined)),
                         ButtonSegment(value: ThemeMode.dark, label: Text('Scuro'), icon: Icon(Icons.dark_mode_outlined)),
                       ],
@@ -105,6 +105,15 @@ class ImpostazioniSchermata extends StatelessWidget {
                       ]),
                     );
                   },
+                ),
+                ValueListenableBuilder<bool>(
+                  valueListenable: Impostazioni.istanza.originaleAccanto,
+                  builder: (_, si, __) => SwitchListTile(
+                    title: const Text('Aprire il PDF originale in correzione'),
+                    subtitle: const Text('Su iPad e computer il PDF da cui è stato letto il brano si apre da solo accanto allo spartito'),
+                    value: si,
+                    onChanged: Impostazioni.istanza.impostaOriginaleAccanto,
+                  ),
                 ),
                 ValueListenableBuilder<bool>(
                   valueListenable: Impostazioni.istanza.chiediAllaLettura,

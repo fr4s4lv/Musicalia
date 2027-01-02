@@ -113,6 +113,9 @@ class Impostazioni {
   /// Chiedere modalità e risoluzione a ogni importazione di un PDF.
   final chiediAllaLettura = ValueNotifier<bool>(true);
 
+  /// In correzione, aprire da solo il PDF originale accanto allo spartito (su schermi larghi).
+  final originaleAccanto = ValueNotifier<bool>(false);
+
   Future<File> get _file async {
     final d = await getApplicationSupportDirectory();
     final c = Directory(p.join(d.path, 'Musicalia'));
@@ -132,6 +135,7 @@ class Impostazioni {
         if (r is int && r >= 150 && r <= 450) risoluzione.value = r;
         if (j['chiedi'] is bool) chiediAllaLettura.value = j['chiedi'] as bool;
         if (j['motore'] is String) motore.value = j['motore'] as String;
+        if (j['originaleAccanto'] is bool) originaleAccanto.value = j['originaleAccanto'] as bool;
       }
     } catch (_) {}
   }
@@ -161,9 +165,14 @@ class Impostazioni {
     await _salva();
   }
 
+  Future<void> impostaOriginaleAccanto(bool si) async {
+    originaleAccanto.value = si;
+    await _salva();
+  }
+
   Future<void> _salva() async {
     try {
-      await (await _file).writeAsString(jsonEncode({'tema': tema.value.name, 'letture': letture.value, 'risoluzione': risoluzione.value, 'chiedi': chiediAllaLettura.value, 'motore': motore.value}));
+      await (await _file).writeAsString(jsonEncode({'tema': tema.value.name, 'letture': letture.value, 'risoluzione': risoluzione.value, 'chiedi': chiediAllaLettura.value, 'motore': motore.value, 'originaleAccanto': originaleAccanto.value}));
     } catch (_) {}
   }
 }

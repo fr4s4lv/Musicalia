@@ -6,6 +6,7 @@ import '../main.dart' show PulsanteTema;
 import '../servizi/biblioteca.dart';
 import '../servizi/composizioni.dart';
 import '../servizi/riconoscimento.dart';
+import '../servizi/strumenti.dart' show Impostazioni;
 import 'lettura_pdf_schermata.dart';
 import '../servizi/salvataggio.dart';
 import '../widget/pagina_web.dart';
@@ -275,8 +276,10 @@ class _EditorSchermataState extends State<EditorSchermata> {
             'id': widget.id,
             if (widget.nuova) 'nuovo': '1',
             if (widget.da != null) 'da': widget.da!,
-            if (widget.originale != null) 'originale': widget.originale!,
+            if ((widget.originale ?? brano?.originaleServer) != null) 'originale': (widget.originale ?? brano?.originaleServer)!,
             if (brano != null) 'brano': '1',
+            if (brano != null && brano.importato) 'puoCollegare': '1',
+            if (Impostazioni.istanza.originaleAccanto.value) 'apriOriginale': '1',
             if (widget.rimetti) 'rimetti': '1',
             'tema': scuro ? 'scuro' : 'chiaro',
           },
@@ -287,6 +290,22 @@ class _EditorSchermataState extends State<EditorSchermata> {
               callback: (a) async {
                 if (a.length >= 2) await Composizioni.istanza.salva(a[0] as String, a[1] as String);
                 return true;
+              },
+            );
+            // nessun PDF noto per questo brano: lo si sceglie e resta collegato
+            c.addJavaScriptHandler(
+              handlerName: 'scegliOriginale',
+              callback: (_) async {
+                final b = widget.brano;
+                if (b == null || !b.importato) return null;
+                final r = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['pdf']);
+                final percorso = r?.files.single.path;
+                if (percorso == null) return null;
+                try {
+                  return await Biblioteca.istanza.collegaOriginale(b, percorso);
+                } catch (_) {
+                  return null;
+                }
               },
             );
             c.addJavaScriptHandler(

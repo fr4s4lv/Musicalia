@@ -112,7 +112,8 @@ function glifo(parti, opz = {}) {
     if (p.cerchio) corpo += `<circle cx="${p.cerchio[0]}" cy="${p.cerchio[1]}" r="${p.cerchio[2]}"/>`;
     if (p.rett) corpo += `<rect x="${p.rett[0]}" y="${p.rett[1]}" width="${p.rett[2]}" height="${p.rett[3]}"/>`;
   }
-  return `<svg class="glifo" data-auto="1" fill="currentColor" xmlns="${NS}" style="height:${opz.h || 30}px">${corpo}</svg>`;
+  // larghezza provvisoria, finché adattaGlifi non misura il segno
+  return `<svg class="glifo" data-auto="1" fill="currentColor" xmlns="${NS}" style="height:${opz.h || 30}px;width:${opz.h || 30}px">${corpo}</svg>`;
 }
 function adattaGlifi(radice) {
   radice.querySelectorAll('svg.glifo[data-auto]').forEach((s) => {
@@ -122,6 +123,9 @@ function adattaGlifi(radice) {
       const w = Math.max(b.width, 400), h = Math.max(b.height, 400);
       const m = Math.max(w, h) * 0.1;
       s.setAttribute('viewBox', `${b.x + b.width / 2 - w / 2 - m} ${b.y + b.height / 2 - h / 2 - m} ${w + 2 * m} ${h + 2 * m}`);
+      // larghezza esplicita: Safari sul Mac, con la sola altezza, darebbe al segno 300 punti di larghezza
+      const alto = parseFloat(s.style.height) || 30;
+      s.style.width = `${(alto * (w + 2 * m)) / (h + 2 * m)}px`;
       s.removeAttribute('data-auto');
     } catch (e) { /* non ancora visibile */ }
   });
@@ -1648,6 +1652,8 @@ async function caricaComposizione() {
     S.rapportoImport = rapporto;
   }
   if (!comp) comp = P.nuova({ pianoforte: true });
+  // una correzione già salvata può non avere il collegamento al PDF: lo dà l'app
+  if (!comp.originale && parametri.get('originale')) comp.originale = parametri.get('originale');
   S.comp = comp;
   if (comp.originale || comp.fonte) {
     // in correzione le note restano dove si mettono: le battute che non tornano vengono segnalate

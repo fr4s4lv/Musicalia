@@ -324,6 +324,19 @@ class Biblioteca extends ChangeNotifier {
     return await f.exists() ? f : null;
   }
 
+  /// Collega a un brano il PDF da cui è stato letto (copiato accanto allo spartito).
+  Future<String?> collegaOriginale(Brano b, String percorso) async {
+    final cartella = await cartellaImportati();
+    final nomePdf = '${p.basenameWithoutExtension(b.file)}.pdf';
+    final destinazione = p.join(cartella.path, nomePdf);
+    if (p.normalize(percorso) != p.normalize(destinazione)) await File(percorso).copy(destinazione);
+    b.originale = nomePdf;
+    b.modificato = DateTime.now();
+    await _salva();
+    notifyListeners();
+    return b.originaleServer;
+  }
+
   /// Torna allo spartito come era uscito dal riconoscimento.
   Future<void> ripristinaLettura(Brano b) async {
     final copia = await _copiaLettura(b);
