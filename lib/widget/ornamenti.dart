@@ -88,7 +88,7 @@ class Medaglione extends StatelessWidget {
       ),
       child: Text(
         testo,
-        style: TextStyle(fontFamily: fontTitoli, fontSize: dimensione * 0.52, fontWeight: FontWeight.w600, color: const Color(0xFF1B140E), height: 1.1),
+        style: TextStyle(fontFamily: fontTitoli, fontSize: dimensione * 0.52, fontWeight: FontWeight.w600, color: const Color(0xFF1B140E), height: 1.1).variato,
       ),
     );
   }

@@ -157,7 +157,7 @@ class BibliotecaSchermata extends StatelessWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _importa(context),
         icon: const Icon(Icons.add),
-        label: const Text('Importa spartito', style: TextStyle(fontWeight: FontWeight.w600)),
+        label: Text('Importa spartito', style: const TextStyle(fontWeight: FontWeight.w600).variato),
       ),
       body: ListenableBuilder(
         listenable: Biblioteca.istanza,
@@ -182,7 +182,7 @@ class BibliotecaSchermata extends StatelessWidget {
                               Text('Biblioteca', style: t.displayLarge?.copyWith(fontSize: largo ? 64 : 48)),
                               const SizedBox(height: 4),
                               Text('Gli spartiti da leggere, ascoltare e studiare',
-                                  style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w400, color: schema.onSurfaceVariant, fontSize: 21)),
+                                  style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w500, color: schema.onSurfaceVariant, fontSize: 21).variato),
                               const SizedBox(height: 16),
                               FilledButton.tonalIcon(
                                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ArchivioSchermata())),
@@ -651,7 +651,7 @@ class _StatoBrano extends StatelessWidget {
           testo,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: scuro ? Color.lerp(tinta, Colors.white, 0.45) : Color.lerp(tinta, Colors.black, 0.25)),
+          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: scuro ? Color.lerp(tinta, Colors.white, 0.45) : Color.lerp(tinta, Colors.black, 0.25)).variato,
         ),
       ),
     );

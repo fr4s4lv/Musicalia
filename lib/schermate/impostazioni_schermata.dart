@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../main.dart' show mostraInformazioni;
+import '../tema.dart';
 import '../servizi/audiveris.dart';
 import '../servizi/memoria.dart';
 import '../servizi/riconoscimento.dart';
@@ -23,7 +24,7 @@ class ImpostazioniSchermata extends StatelessWidget {
     final schema = Theme.of(context).colorScheme;
     Widget titolo(String s) => Padding(
           padding: const EdgeInsets.fromLTRB(4, 26, 4, 8),
-          child: Text(s, style: t.headlineSmall?.copyWith(fontFamily: 'Cormorant', fontWeight: FontWeight.w600)),
+          child: Text(s, style: t.headlineSmall?.copyWith(fontFamily: 'Cormorant', fontWeight: FontWeight.w700).variato),
         );
     Widget scheda(List<Widget> figli) => Card(
           elevation: 0,

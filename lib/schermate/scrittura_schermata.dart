@@ -86,7 +86,7 @@ class _ScritturaSchermataState extends State<ScritturaSchermata> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _apri(Composizioni.istanza.nuovoId(), nuova: true),
         icon: const Icon(Icons.add),
-        label: const Text('Nuova composizione', style: TextStyle(fontWeight: FontWeight.w600)),
+        label: Text('Nuova composizione', style: const TextStyle(fontWeight: FontWeight.w600).variato),
       ),
       body: ListenableBuilder(
         listenable: Composizioni.istanza,
@@ -106,7 +106,7 @@ class _ScritturaSchermataState extends State<ScritturaSchermata> {
                         Text('Scrittura', style: t.displayLarge?.copyWith(fontSize: largo ? 64 : 48)),
                         const SizedBox(height: 4),
                         Text('Pentagramma, note e segni: scrivere, ascoltare, esportare',
-                            style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w400, color: schema.onSurfaceVariant, fontSize: 21)),
+                            style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w500, color: schema.onSurfaceVariant, fontSize: 21).variato),
                       ]),
                     ),
                     if (!largo) const PulsanteTema(),

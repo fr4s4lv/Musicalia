@@ -188,7 +188,7 @@ class _GuscioState extends State<Guscio> with WidgetsBindingObserver {
                     indicatorColor: oroBarra.withValues(alpha: scuro ? 0.28 : 0.32),
                     selectedIconTheme: IconThemeData(size: 36, color: testoBarra),
                     unselectedIconTheme: IconThemeData(size: 36, color: tenueBarra),
-                    selectedLabelTextStyle: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: testoBarra),
+                    selectedLabelTextStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: testoBarra).variato,
                     unselectedLabelTextStyle: TextStyle(fontSize: 14.5, color: tenueBarra),
                     leading: Padding(
                       padding: const EdgeInsets.only(top: 22, bottom: 30),

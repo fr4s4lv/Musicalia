@@ -46,7 +46,7 @@ class _StrumentiSchermataState extends State<StrumentiSchermata> {
                     Text('Strumenti', style: t.displayLarge?.copyWith(fontSize: largo ? 64 : 48)),
                     const SizedBox(height: 4),
                     Text('${cat.strumenti.length} voci, ordinate secondo la classificazione Hornbostel-Sachs',
-                        style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w400, color: schema.onSurfaceVariant, fontSize: 21)),
+                        style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w500, color: schema.onSurfaceVariant, fontSize: 21).variato),
                     const SizedBox(height: 20),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 460),

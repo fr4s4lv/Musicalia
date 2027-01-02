@@ -87,7 +87,7 @@ class _StrumentoSchermataState extends State<StrumentoSchermata> {
                               const SizedBox(height: 4),
                               Text(s.nome, style: t.displayLarge?.copyWith(fontSize: 54)),
                               Text(s.percussione ? 'Senza altezza determinata' : 'Estensione: ${nomeNota(s.min)} – ${nomeNota(s.max)}',
-                                  style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w400, color: schema.onSurfaceVariant, fontSize: 19)),
+                                  style: t.titleLarge?.copyWith(fontStyle: FontStyle.italic, fontWeight: FontWeight.w500, color: schema.onSurfaceVariant, fontSize: 19).variato),
                             ],
                           ),
                         ),
@@ -195,12 +195,12 @@ class _Scheda extends StatelessWidget {
                     height: 26,
                     alignment: Alignment.center,
                     decoration: const BoxDecoration(color: Colori.oro, shape: BoxShape.circle),
-                    child: Text('${p.numero}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
+                    child: Text('${p.numero}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13).variato),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text.rich(TextSpan(children: [
-                      TextSpan(text: p.nome, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      TextSpan(text: p.nome, style: const TextStyle(fontWeight: FontWeight.w700).variato),
                       if (p.descrizione.isNotEmpty) TextSpan(text: ' — ${p.descrizione}'),
                     ]), style: t.bodyMedium?.copyWith(height: 1.4)),
                   ),

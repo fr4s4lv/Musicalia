@@ -57,35 +57,42 @@ ThemeData temaMusicalia(Brightness luminosita) {
   );
   final testo = base.textTheme;
   final colTesto = schema.onSurface;
+  // tutti i testi un po' più grandi e più scuri: Inter e Cormorant sono caratteri variabili,
+  // il peso si sceglie con precisione (medio 500 per i testi, grassetto 700 per i titoli)
+  final testi = testo.copyWith(
+    displayLarge: TextStyle(fontFamily: fontTitoli, fontSize: 64, fontWeight: FontWeight.w600, color: colTesto, letterSpacing: 0.5, height: 1.0),
+    headlineMedium: TextStyle(fontFamily: fontTitoli, fontSize: 35, fontWeight: FontWeight.w700, color: colTesto),
+    titleLarge: TextStyle(fontFamily: fontTitoli, fontSize: 26, fontWeight: FontWeight.w700, color: colTesto, height: 1.15),
+    titleMedium: TextStyle(fontFamily: fontTesto, fontSize: 16, fontWeight: FontWeight.w600, color: colTesto),
+    titleSmall: (testo.titleSmall ?? const TextStyle()).copyWith(fontFamily: fontTesto, fontSize: 15, fontWeight: FontWeight.w600),
+    bodyLarge: (testo.bodyLarge ?? const TextStyle()).copyWith(fontFamily: fontTesto, fontSize: 17, fontWeight: FontWeight.w500),
+    bodyMedium: TextStyle(fontFamily: fontTesto, fontSize: 15, fontWeight: FontWeight.w500, color: colTesto, height: 1.45),
+    bodySmall: TextStyle(fontFamily: fontTesto, fontSize: 13.5, fontWeight: FontWeight.w500, color: schema.onSurfaceVariant),
+    labelLarge: (testo.labelLarge ?? const TextStyle()).copyWith(fontFamily: fontTesto, fontSize: 15, fontWeight: FontWeight.w600),
+    labelMedium: (testo.labelMedium ?? const TextStyle()).copyWith(fontFamily: fontTesto, fontSize: 13, fontWeight: FontWeight.w600),
+    labelSmall: TextStyle(fontFamily: fontTesto, fontSize: 12, letterSpacing: 1.4, fontWeight: FontWeight.w600, color: schema.onSurfaceVariant),
+  );
   return base.copyWith(
-    textTheme: testo.copyWith(
-      displayLarge: TextStyle(fontFamily: fontTitoli, fontSize: 64, fontWeight: FontWeight.w500, color: colTesto, letterSpacing: 0.5, height: 1.0),
-      headlineMedium: TextStyle(fontFamily: fontTitoli, fontSize: 34, fontWeight: FontWeight.w600, color: colTesto),
-      titleLarge: TextStyle(fontFamily: fontTitoli, fontSize: 25, fontWeight: FontWeight.w600, color: colTesto, height: 1.15),
-      titleMedium: TextStyle(fontFamily: fontTesto, fontSize: 15, fontWeight: FontWeight.w600, color: colTesto),
-      bodyMedium: TextStyle(fontFamily: fontTesto, fontSize: 14, color: colTesto, height: 1.45),
-      bodySmall: TextStyle(fontFamily: fontTesto, fontSize: 12.5, color: schema.onSurfaceVariant),
-      labelSmall: TextStyle(fontFamily: fontTesto, fontSize: 11, letterSpacing: 1.4, fontWeight: FontWeight.w600, color: schema.onSurfaceVariant),
-    ),
+    textTheme: pesiVariabili(testi),
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       foregroundColor: colTesto,
       centerTitle: false,
-      titleTextStyle: TextStyle(fontFamily: fontTitoli, fontSize: 26, fontWeight: FontWeight.w600, color: colTesto),
+      titleTextStyle: conPeso(TextStyle(fontFamily: fontTitoli, fontSize: 27, fontWeight: FontWeight.w700, color: colTesto)),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: scuro ? Colori.noceChiaro : Colori.carta,
       indicatorColor: schema.primary.withValues(alpha: 0.22),
       surfaceTintColor: Colors.transparent,
-      labelTextStyle: WidgetStatePropertyAll(TextStyle(fontFamily: fontTesto, fontSize: 12, color: colTesto)),
+      labelTextStyle: WidgetStatePropertyAll(conPeso(TextStyle(fontFamily: fontTesto, fontSize: 13, fontWeight: FontWeight.w500, color: colTesto))),
     ),
     navigationRailTheme: NavigationRailThemeData(
       backgroundColor: Colors.transparent,
       indicatorColor: schema.primary.withValues(alpha: 0.22),
-      selectedLabelTextStyle: TextStyle(fontFamily: fontTesto, fontSize: 12, fontWeight: FontWeight.w600, color: colTesto),
-      unselectedLabelTextStyle: TextStyle(fontFamily: fontTesto, fontSize: 12, color: schema.onSurfaceVariant),
+      selectedLabelTextStyle: conPeso(TextStyle(fontFamily: fontTesto, fontSize: 13, fontWeight: FontWeight.w600, color: colTesto)),
+      unselectedLabelTextStyle: conPeso(TextStyle(fontFamily: fontTesto, fontSize: 13, fontWeight: FontWeight.w500, color: schema.onSurfaceVariant)),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: schema.primary,
@@ -94,6 +101,36 @@ ThemeData temaMusicalia(Brightness luminosita) {
     ),
   );
 }
+
+/// Il peso di un carattere variabile va indicato come variazione, altrimenti Flutter
+/// userebbe il peso normale (o un grassetto finto).
+TextStyle conPeso(TextStyle s) {
+  final w = s.fontWeight ?? FontWeight.w400;
+  return s.copyWith(fontVariations: [FontVariation('wght', w.value.toDouble())]);
+}
+
+extension PesoVariabile on TextStyle {
+  /// Lo stesso stile, con il peso applicato davvero al carattere variabile.
+  TextStyle get variato => conPeso(this);
+}
+
+TextTheme pesiVariabili(TextTheme t) => TextTheme(
+      displayLarge: t.displayLarge == null ? null : conPeso(t.displayLarge!),
+      displayMedium: t.displayMedium == null ? null : conPeso(t.displayMedium!),
+      displaySmall: t.displaySmall == null ? null : conPeso(t.displaySmall!),
+      headlineLarge: t.headlineLarge == null ? null : conPeso(t.headlineLarge!),
+      headlineMedium: t.headlineMedium == null ? null : conPeso(t.headlineMedium!),
+      headlineSmall: t.headlineSmall == null ? null : conPeso(t.headlineSmall!),
+      titleLarge: t.titleLarge == null ? null : conPeso(t.titleLarge!),
+      titleMedium: t.titleMedium == null ? null : conPeso(t.titleMedium!),
+      titleSmall: t.titleSmall == null ? null : conPeso(t.titleSmall!),
+      bodyLarge: t.bodyLarge == null ? null : conPeso(t.bodyLarge!),
+      bodyMedium: t.bodyMedium == null ? null : conPeso(t.bodyMedium!),
+      bodySmall: t.bodySmall == null ? null : conPeso(t.bodySmall!),
+      labelLarge: t.labelLarge == null ? null : conPeso(t.labelLarge!),
+      labelMedium: t.labelMedium == null ? null : conPeso(t.labelMedium!),
+      labelSmall: t.labelSmall == null ? null : conPeso(t.labelSmall!),
+    );
 
 /// Sfondo con un leggero alone caldo in alto.
 class SfondoMusicalia extends StatelessWidget {

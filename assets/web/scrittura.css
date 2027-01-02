@@ -16,7 +16,7 @@ body { overflow-x: hidden; }
   border-radius: 10px; display: flex; flex-direction: column; min-width: 0;
 }
 .titolo-btn:hover { background: var(--bordo); }
-#titolo { font-family: 'Cormorant', serif; font-size: 24px; font-weight: 600; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+#titolo { font-family: 'Cormorant', serif; font-size: 24px; font-weight: 700; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
 #riassunto { font-size: 12px; color: var(--tenue); }
 .tondo.piccolo { width: 42px; height: 42px; }
 .tondo.piccolo svg { width: 18px; height: 18px; }
@@ -65,7 +65,7 @@ body { overflow-x: hidden; }
 .t {
   min-width: 44px; height: 44px; padding: 0 10px; border-radius: 12px; cursor: pointer;
   border: 1px solid var(--bordo); background: var(--carta); color: #231D18;
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px;
   transition: transform 0.08s, background 0.15s;
 }
 [data-tema="scuro"] .t { background: var(--fondo2); color: var(--inchiostro); }
@@ -75,7 +75,7 @@ body { overflow-x: hidden; }
 .t .din { font-family: 'Cormorant', serif; font-style: italic; font-weight: 700; font-size: 22px; }
 .t .esp { font-family: 'Cormorant', serif; font-style: italic; font-size: 17px; }
 .t .tmp { font-family: 'Cormorant', serif; font-weight: 700; font-size: 17px; }
-.t.nome-nota { font-family: 'Cormorant', serif; font-size: 19px; font-weight: 600; min-width: 50px; }
+.t.nome-nota { font-family: 'Cormorant', serif; font-size: 19px; font-weight: 700; min-width: 50px; }
 .t.colpo { font-size: 13px; white-space: nowrap; }
 .t.largo { padding: 0 14px; }
 .sep { width: 1px; height: 30px; background: var(--bordo); margin: 0 4px; }
@@ -98,7 +98,7 @@ dialog.finestra {
 }
 [data-tema="scuro"] dialog.finestra { background: var(--fondo2); color: var(--inchiostro); }
 dialog.finestra::backdrop { background: rgba(20, 12, 8, 0.45); backdrop-filter: blur(3px); }
-dialog h2 { font-family: 'Cormorant', serif; font-size: 32px; margin: 0 0 14px; font-weight: 600; }
+dialog h2 { font-family: 'Cormorant', serif; font-size: 32px; margin: 0 0 14px; font-weight: 700; }
 .campi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; }
 .campi label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; letter-spacing: 0.04em; color: var(--tenue); }
 .campi label.largo { grid-column: 1 / -1; }
@@ -153,7 +153,7 @@ dialog h2 { font-family: 'Cormorant', serif; font-size: 32px; margin: 0 0 14px; 
 .originale-riquadro { position: absolute; pointer-events: none; border-radius: 4px; outline: 2.5px solid rgba(214, 120, 40, 0.9); background: rgba(214, 120, 40, 0.10); }
 .finestra-rilettura { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; }
 .finestra-scheda { background: var(--carta, #fbf7ee); color: #231D18; border-radius: 18px; padding: 20px 22px; max-width: min(460px, 90vw); box-shadow: var(--ombra); }
-.finestra-scheda b { font-family: 'Cormorant', serif; font-size: 22px; font-weight: 600; }
+.finestra-scheda b { font-family: 'Cormorant', serif; font-size: 22px; font-weight: 700; }
 .finestra-scheda p { margin: 8px 0 16px; line-height: 1.45; }
 .finestra-scelte { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .controllo-segno { width: 10px; height: 10px; border-radius: 50%; background: rgb(214, 120, 40); }
@@ -170,7 +170,7 @@ body.con-originale .originale {
 /* sul fondo chiaro del pannello titolo e pulsanti devono restare scuri anche nel tema scuro */
 body.con-originale .originale .icona { color: #231D18; border-color: rgba(35,29,24,.25); background: rgba(255,255,255,.6); opacity: 1; }
 .originale-testata { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--bordo); }
-.originale-testata b { font-family: 'Cormorant', serif; font-size: 20px; font-weight: 600; }
+.originale-testata b { font-family: 'Cormorant', serif; font-size: 20px; font-weight: 700; }
 .originale-pagine { flex: 1; overflow: auto; padding: 8px; -webkit-overflow-scrolling: touch; }
 .originale-pagina { display: block; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
 .originale-attesa { padding: 20px; opacity: 0.7; }
